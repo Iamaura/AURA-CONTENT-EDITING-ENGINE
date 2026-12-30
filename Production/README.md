@@ -41,3 +41,7 @@ Continuum/World Shift upgrade: preserve the performance and existing sequence; f
 
 ## Required actual reference files
 The initial five projects now have asset-specific [downloaded image galleries](references/visual-reference-index.md). Artists must first inspect the actual files, log local image paths and visible detail, compare original lookdev in the relevant asset brief, and preserve license/attribution; use external linked videos for motion research only.
+
+## Production asset acquisition (Blender)
+
+Agents are expected to download and use actual cleared PBR material sets, HDRIs and 3D assets when they improve quality or efficiency, not just open linked previews. Read the [Blender asset acquisition policy](BLENDER_ASSET_ACQUISITION.md) before every asset build. This is separate from the reference-only galleries and their JPEG helper. Eligible free CC0 downloads do not require individual purchase or acquisition approval; all production and lookdev gates still apply.
