@@ -1,0 +1,27 @@
+# New project production packet
+
+Copy the following as three project-local files and a references.json manifest; use [asset brief](ASSET_BRIEF.md) for each hero object. Do not share private media in Git.
+
+## AGENT_PROMPT.md
+Project / artist / outcome / owner / reviewer:
+Read AGENTS.md, Production/README.md and role docs. Inspect current source and authorized local assets, identify baseline and working copy. Deliver one approved treatment, shot plan and tangible reference board before building. Provide a still and short animated comparison before production. Build Resolve Free/Fusion and Blender-compatible outputs, preserve audio and media. Pause if evidence/rights/assets are missing. Do not overwrite approved material. Provide QA and handoff evidence at every gate.
+List specific roles, exact files to inspect, ordered deliverables, no-go constraints, format and approval decisions.
+
+## SHOTS_AND_ASSETS.md
+Project ID, revision, actual source resolution/FPS/frame count (pending until verified), audio range, aspect, format.
+| Shot ID | In–out inclusive / timebase | Lyric cue | Story function | Asset IDs | Reference IDs | Owner/reviewer | Next gate |
+|---|---|---|---|---|---|---|---|
+| S01 | TBD | local | TBD | A01 | TBD | editor/director | G0 |
+
+## REFERENCES.md
+| ID | Exact item/source link | Observed frames/timecodes or image detail | Apply | Do not copy | Rights/use | Local file/status |
+|---|---|---|---|---|---|---|
+| REF-... | specific item, not search results | TBD if unwatched | technique | actual artwork | reference only or cleared | pending |
+
+Include one visual of the real object and at least one detail/alternate angle or personally captured approved photo before lookdev. For motion, log actual watched start/end of the relevant shot. For every item destined for production, update the registry with creator, URL, download info, terms, attribution, usage and hash. Do not silently replace missing sources.
+
+## references.json
+```json
+{"schema_version":1,"project":"NewProject","reference_ids":["R-PAPER"]}
+```
+Use catalog IDs in Production/references/catalog.json; add source-verified items where necessary. Only the explicit licensed stills flagged by catalog can be downloaded by the helper; rights are checked again before use. Use references-for-assets/ for actual local files and notes.

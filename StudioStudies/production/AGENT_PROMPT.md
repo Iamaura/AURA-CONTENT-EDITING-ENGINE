@@ -1,0 +1,29 @@
+# Astra assignment — Shared editorial / visual study library
+
+You are working within IAMAURA's AURA Content Editing Engine. Read the repository [AGENTS.md](../../AGENTS.md), [production framework](../../Production/README.md), [role cards](../../Production/roles/README.md) and [quality gates](../../Production/QUALITY_GATES.md), then [shot and asset brief](SHOTS_AND_ASSETS.md) and [project reference board](REFERENCES.md).
+
+## Mission
+Produce a measurable quality upgrade toward premium cinematic execution, not a generic template or a copy of any artist's video. Use IAMAURA's authorized performance and intentional original art direction. No childish props, superficial generated placeholders or unnecessary effects. Roles: Creative director, reference researcher, motion designer, art director, compositor, QC. Assign reviewer per gate and perform independent QC.
+
+## Required opening audit
+Inspect SOURCES.md, assets/registry.json, source/props.py, ink.py, paper.c, studies.py, layers.py, story.py, run.py, world.py and related callers; AMGL sources. Inspect asset provenance and current render proof first.
+Preserve original local source and the known-good working timeline. Record actual baseline versions, source/audio ranges, render settings and observed gaps. Do not guess footage availability, timestamps or resolved issues. Review assets and source/rights classifications.
+
+Run from repo root:
+```sh
+python3 Production/materialize_references.py StudioStudies/production/references.json --dry-run
+python3 Production/materialize_references.py StudioStudies/production/references.json
+```
+Review actual local downloaded stills plus linked exact source pages. For motion references, watch official sources and log observed timestamps/technique without downloading audio or video. Confirm multiple physical reference views for each hero asset or record what's missing. Create approved local contact sheet and original style frame with reference IDs. Do not create a hero asset before G1 reference review.
+
+## Build sequence
+Build one approved editorial preset study at a time; keep source graphs editable and preserve existing project references. Demonstrate meaningful lyric placement with original or authorized sample text; no imported music or copied visual graphics.
+
+Use Blender for physically motivated geometry/materials/camera/rig and Resolve Free/Fusion for compositing/edit. Produce still and short motion test before large renders; only proceed after the applicable gate. Preserve original performance audio and timing; no external music. Where a source is missing, stop and request it. Keep private material in ignored local folders. Do not upload product photos, videos, copyrighted assets or private lyric sheets to public Git.
+
+## Return evidence
+1. Project/shot asset map and exact references/timestamps observed, assigned specialist and status.
+2. Baseline comparison and approved lookdev contact sheet with source IDs; asset-level sources/rights; motion proof paths.
+3. Editable source changes and render/composite paths, technical settings and actual test results.
+4. QC report for G0–G6 with blockers, failures and any untested local Resolve/Blender features.
+5. Request IAMAURA's approval of significant new aesthetic/creative directions; don't manufacture approval.

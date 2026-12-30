@@ -1,0 +1,5 @@
+# Shared reference catalog
+
+[Machine-readable catalog](catalog.json) contains exact item links and reference use/anti-use notes. Each project selects its own subset in production/references.json. Motion references must be viewed via original sources and exact in/out logged by the assigned agent. No copyrighted audio/video gets copied or downloaded. Direct downloads are limited to explicitly marked CC0 JPEGs; links to real objects are for observation only unless separately cleared. Existing source registry hashes are expected where known; fresh dice photo has no pinned content hash yet and must be verified at first acquisition.
+
+The materializer writes local `references-for-assets/<ID>/reference.jpg` and local `manifest.json`, never a production registry or a public media commit. Inspect actual files and approved reference sheets before lookdev. A missing file is a blocker, not approval to invent. For other stills or angles, capture original photographs or collect specifically authorized source files locally and record source, author and license. The project boards document their intended application.

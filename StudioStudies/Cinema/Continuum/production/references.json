@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "project": "Continuum / World Shift",
+  "reference_ids": [
+    "R-DMB",
+    "R-PRAISE",
+    "R-FOREVER",
+    "R-FOREVER-BTS",
+    "R-TAILOR",
+    "R-TAILOR-BTS",
+    "R-POTATO",
+    "R-DICE",
+    "R-ROLEX",
+    "R-WATCH",
+    "R-STUDIO",
+    "R-NEWS",
+    "R-PAPER",
+    "R-BAFFLER",
+    "R-MUYBRIDGE",
+    "R-FILM",
+    "R-CASHCOUNTER",
+    "R-CURRENCY-RULES",
+    "R-ARCH"
+  ]
+}

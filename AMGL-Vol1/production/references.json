@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "project": "AURA Motion Graphics Library Vol. 1",
+  "reference_ids": [
+    "R-POTATO",
+    "R-DIA",
+    "R-BAFFLER",
+    "R-DMB",
+    "R-NEWS",
+    "R-PAPER",
+    "R-CAMERA",
+    "R-MUYBRIDGE"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "project": "Shared editorial / visual study library",
+  "reference_ids": [
+    "R-POTATO",
+    "R-DIA",
+    "R-BAFFLER",
+    "R-DMB",
+    "R-PRAISE",
+    "R-KIDS",
+    "R-YAMBO",
+    "R-NEWS",
+    "R-PAPER",
+    "R-MUYBRIDGE",
+    "R-WOOD",
+    "R-DENIM",
+    "R-CAMERA",
+    "R-LSD",
+    "R-SUNDRESS"
+  ]
+}

@@ -1,0 +1,39 @@
+# AURA cinematic production framework • v1.0
+
+Artist and final creative approval: IAMAURA. This is a production operating system, not a replacement for the current source tree. The goal is major-label-level intentionality and craftsmanship with a small, repeatable independent pipeline.
+
+## Creative doctrine
+Performance and message first. Use high-fashion editorial composition, documentary intimacy, experimental transitions, truthful materials and purposeful symbolism. The artist's faith and personal world inform metaphors where the lyric motivates them. AURA Press, Reserve, Time, Archives, Dimensions and Transcendence are recurring original visual identities, not mandatory effects. Keep moments of visual rest. Reference other artists for principles, never their expression, exact assets or shot sequences.
+
+## The production package
+Every video, standalone preset and hero prop lives with a production folder and a clear owner. Source code remains in the existing project directories. Each packet contains:
+- AGENT_PROMPT.md — executable assignment with roles, objective, constraints, file map and evidence.
+- SHOTS_AND_ASSETS.md — timecode/shot inventory, item IDs, asset build and owner; individual asset brief when complex.
+- REFERENCES.md — art-direction board: real-world source pages, observable details, type of use, exact timestamps once actually viewed.
+- references.json — project-specific reference IDs, plus shared catalog for exact downloadable licensed stills.
+- Review record (local QA/ or approved text-only status) — baseline, comparisons, approval gates, render/test proof and blockers.
+
+Start from [project packet](templates/PROJECT_PACKET.md) and [asset brief](templates/ASSET_BRIEF.md). Apply [roles](roles/README.md) and [quality gates](QUALITY_GATES.md) across every new project, including non-music commercial work as appropriate. For existing studies:
+| Project | Assignment | References | Shot/asset plan |
+|---|---|---|---|
+| Focus (current World Shift opening) | [Prompt](../StudioStudies/Cinema/Focus/production/AGENT_PROMPT.md) | [Board](../StudioStudies/Cinema/Focus/production/REFERENCES.md) | [Plan](../StudioStudies/Cinema/Focus/production/SHOTS_AND_ASSETS.md) |
+| Continuum (full cinematic study) | [Prompt](../StudioStudies/Cinema/Continuum/production/AGENT_PROMPT.md) | [Board](../StudioStudies/Cinema/Continuum/production/REFERENCES.md) | [Plan](../StudioStudies/Cinema/Continuum/production/SHOTS_AND_ASSETS.md) |
+| Ice (watch / projection / Reserve artwork) | [Prompt](../StudioStudies/Cinema/Ice/production/AGENT_PROMPT.md) | [Board](../StudioStudies/Cinema/Ice/production/REFERENCES.md) | [Plan](../StudioStudies/Cinema/Ice/production/SHOTS_AND_ASSETS.md) |
+| Shared editorial studies | [Prompt](../StudioStudies/production/AGENT_PROMPT.md) | [Board](../StudioStudies/production/REFERENCES.md) | [Plan](../StudioStudies/production/SHOTS_AND_ASSETS.md) |
+| AMGL Vol. 1 | [Prompt](../AMGL-Vol1/production/AGENT_PROMPT.md) | [Board](../AMGL-Vol1/production/REFERENCES.md) | [Preset plan](../AMGL-Vol1/production/SHOTS_AND_ASSETS.md) |
+
+## Tangible reference workflow
+A reference is evidence, not a mood adjective. Open the exact source item; for physical objects capture/collect approved front, side, macro detail and lighting angle; for motion note exact in/out time and behavior (not guessed); for print note hierarchy, material and texture. Pair each reference with a specific asset or shot, what to borrow at a technique level, and what not to copy. Put only cleared or approved local samples under each project's `references-for-assets/<reference-id>/` (ignored by Git). The shared catalog is public metadata with exact links; the downloader only materializes flagged CC0 stills and records hashes under that local folder. Never scrape music videos or download product art automatically. For unavailable assets, request user-provided files or license before proceeding; never silently replace.
+
+From repository root, run e.g.:
+```sh
+python3 Production/materialize_references.py StudioStudies/Cinema/Continuum/production/references.json --dry-run
+python3 Production/materialize_references.py StudioStudies/Cinema/Continuum/production/references.json
+```
+Open the generated local manifest and actual image files. For references that are view-only, use the source page and a personally authored note or storyboard; use a local frame only if authorized. Existing [registry](../StudioStudies/assets/registry.json) remains the production provenance ledger. Do not declare new reference assets production-cleared until terms, trademark/personality rights and intended use are checked.
+
+## Software and handoff
+Resolve Free is the editorial master; Fusion for edit-ready comps, mask/planar tracking, layered typography and composites; Blender for geometry, materials, physically motivated animation and renders. Where feasible export transparent or multilayer EXR, mattes, depth and motion vectors or documented equivalent, then grade in a consistent color pipeline. Keep project-specific format/timebase; don't bake in grain or a look twice. Use working copies, deterministic render versioning and explicit source paths. Optional paid software is a proposal, not a dependency.
+
+## Current pilot
+Continuum/World Shift upgrade: preserve the performance and existing sequence; first approve a single hero asset—[Aura Reserve moving portrait counter](../StudioStudies/Cinema/Continuum/production/assets/AURA-RESERVE.md)—before expensive work on other shots. Existing shots, timings and outputs are baselines to inspect, not automatically signed-off finals. Focus is a later variant; do not mix the exported Continuum timing and Focus frame map without verification.
