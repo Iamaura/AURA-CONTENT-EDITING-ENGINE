@@ -1,0 +1,257 @@
+[
+ {
+  "input": "Input1",
+  "node": "Timing",
+  "key": "Attack",
+  "label": "Entrance fraction",
+  "default": 0.16,
+  "min": 0.04,
+  "max": 0.32
+ },
+ {
+  "input": "Input2",
+  "node": "Timing",
+  "key": "Release",
+  "label": "Exit fraction",
+  "default": 0.13,
+  "min": 0.04,
+  "max": 0.32
+ },
+ {
+  "input": "Input3",
+  "node": "Timing",
+  "key": "Force",
+  "label": "Motion amount",
+  "default": 0.7,
+  "min": 0,
+  "max": 1
+ },
+ {
+  "input": "Input4",
+  "node": "Timing",
+  "key": "Reduce",
+  "label": "Reduced motion",
+  "default": 0,
+  "min": 0,
+  "max": 1
+ },
+ {
+  "input": "Input5",
+  "node": "Timing",
+  "key": "Gap",
+  "label": "Stagger fraction",
+  "default": 0.062,
+  "min": 0,
+  "max": 0.11
+ },
+ {
+  "input": "Input6",
+  "node": "Lead",
+  "key": "StyledText",
+  "label": "Lead Word",
+  "default": null
+ },
+ {
+  "input": "Input7",
+  "node": "Lead",
+  "key": "Font",
+  "label": "Lead Font",
+  "default": null
+ },
+ {
+  "input": "Input8",
+  "node": "Lead",
+  "key": "Style",
+  "label": "Lead Style",
+  "default": null
+ },
+ {
+  "input": "Input9",
+  "node": "Lead",
+  "key": "Size",
+  "label": "Lead Scale",
+  "default": 0.058
+ },
+ {
+  "input": "Input10",
+  "node": "Lead",
+  "key": "CharacterSpacingClone",
+  "label": "Lead Spacing",
+  "default": 1
+ },
+ {
+  "input": "Input11",
+  "node": "Lead",
+  "key": "HorizontalLeftCenterRight",
+  "label": "Lead Alignment",
+  "default": 0
+ },
+ {
+  "input": "Input12",
+  "node": "Lead",
+  "key": "Red1",
+  "label": "Lead Red",
+  "default": 0.83
+ },
+ {
+  "input": "Input13",
+  "node": "Lead",
+  "key": "Green1",
+  "label": "Lead Green",
+  "default": 1
+ },
+ {
+  "input": "Input14",
+  "node": "Lead",
+  "key": "Blue1",
+  "label": "Lead Blue",
+  "default": 0.12
+ },
+ {
+  "input": "Input15",
+  "node": "Hero",
+  "key": "StyledText",
+  "label": "Hero Word",
+  "default": null
+ },
+ {
+  "input": "Input16",
+  "node": "Hero",
+  "key": "Font",
+  "label": "Hero Font",
+  "default": null
+ },
+ {
+  "input": "Input17",
+  "node": "Hero",
+  "key": "Style",
+  "label": "Hero Style",
+  "default": null
+ },
+ {
+  "input": "Input18",
+  "node": "Hero",
+  "key": "Size",
+  "label": "Hero Scale",
+  "default": 0.175
+ },
+ {
+  "input": "Input19",
+  "node": "Hero",
+  "key": "CharacterSpacingClone",
+  "label": "Hero Spacing",
+  "default": 1
+ },
+ {
+  "input": "Input20",
+  "node": "Hero",
+  "key": "HorizontalLeftCenterRight",
+  "label": "Hero Alignment",
+  "default": 0
+ },
+ {
+  "input": "Input21",
+  "node": "Hero",
+  "key": "Red1",
+  "label": "Hero Red",
+  "default": 1
+ },
+ {
+  "input": "Input22",
+  "node": "Hero",
+  "key": "Green1",
+  "label": "Hero Green",
+  "default": 0.92
+ },
+ {
+  "input": "Input23",
+  "node": "Hero",
+  "key": "Blue1",
+  "label": "Hero Blue",
+  "default": 0.73
+ },
+ {
+  "input": "Input24",
+  "node": "Tail",
+  "key": "StyledText",
+  "label": "Tail Word",
+  "default": null
+ },
+ {
+  "input": "Input25",
+  "node": "Tail",
+  "key": "Font",
+  "label": "Tail Font",
+  "default": null
+ },
+ {
+  "input": "Input26",
+  "node": "Tail",
+  "key": "Style",
+  "label": "Tail Style",
+  "default": null
+ },
+ {
+  "input": "Input27",
+  "node": "Tail",
+  "key": "Size",
+  "label": "Tail Scale",
+  "default": 0.075
+ },
+ {
+  "input": "Input28",
+  "node": "Tail",
+  "key": "CharacterSpacingClone",
+  "label": "Tail Spacing",
+  "default": 1
+ },
+ {
+  "input": "Input29",
+  "node": "Tail",
+  "key": "HorizontalLeftCenterRight",
+  "label": "Tail Alignment",
+  "default": 0
+ },
+ {
+  "input": "Input30",
+  "node": "Tail",
+  "key": "Red1",
+  "label": "Tail Red",
+  "default": 1
+ },
+ {
+  "input": "Input31",
+  "node": "Tail",
+  "key": "Green1",
+  "label": "Tail Green",
+  "default": 0.24
+ },
+ {
+  "input": "Input32",
+  "node": "Tail",
+  "key": "Blue1",
+  "label": "Tail Blue",
+  "default": 0.11
+ },
+ {
+  "input": "Input33",
+  "node": "Layout",
+  "key": "Center",
+  "label": "Position",
+  "default": null
+ },
+ {
+  "input": "Input34",
+  "node": "Layout",
+  "key": "Size",
+  "label": "Overall scale",
+  "default": 1
+ },
+ {
+  "input": "Input35",
+  "node": "Layout",
+  "key": "Angle",
+  "label": "Rotation",
+  "default": 0
+ }
+]

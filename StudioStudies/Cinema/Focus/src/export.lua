@@ -1,0 +1,7 @@
+assert(p:GetName()=="AURA - Five Studies")
+local tl=p:GetCurrentTimeline()
+assert(tl:GetName()=="World Shift • Focus")
+r:OpenPage("edit")
+tl:SetCurrentTimecode("01:00:00:00")
+pm:SaveProject()
+assert(pm:ExportProject(p:GetName(),root.."Cinema/Focus/Focus.drp",false))

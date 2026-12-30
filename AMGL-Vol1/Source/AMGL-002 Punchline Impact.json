@@ -1,0 +1,164 @@
+[
+ {
+  "input": "Input1",
+  "node": "Timing",
+  "key": "Attack",
+  "label": "Entrance fraction",
+  "default": 0.16,
+  "min": 0.04,
+  "max": 0.32
+ },
+ {
+  "input": "Input2",
+  "node": "Timing",
+  "key": "Release",
+  "label": "Exit fraction",
+  "default": 0.13,
+  "min": 0.04,
+  "max": 0.32
+ },
+ {
+  "input": "Input3",
+  "node": "Timing",
+  "key": "Force",
+  "label": "Motion amount",
+  "default": 0.7,
+  "min": 0,
+  "max": 1
+ },
+ {
+  "input": "Input4",
+  "node": "Timing",
+  "key": "Reduce",
+  "label": "Reduced motion",
+  "default": 0,
+  "min": 0,
+  "max": 1
+ },
+ {
+  "input": "Input5",
+  "node": "Hit",
+  "key": "StyledText",
+  "label": "Hit Word",
+  "default": null
+ },
+ {
+  "input": "Input6",
+  "node": "Hit",
+  "key": "Font",
+  "label": "Hit Font",
+  "default": null
+ },
+ {
+  "input": "Input7",
+  "node": "Hit",
+  "key": "Style",
+  "label": "Hit Style",
+  "default": null
+ },
+ {
+  "input": "Input8",
+  "node": "Hit",
+  "key": "Size",
+  "label": "Hit Scale",
+  "default": 0.137
+ },
+ {
+  "input": "Input9",
+  "node": "Hit",
+  "key": "CharacterSpacingClone",
+  "label": "Hit Spacing",
+  "default": 1
+ },
+ {
+  "input": "Input10",
+  "node": "Hit",
+  "key": "HorizontalLeftCenterRight",
+  "label": "Hit Alignment",
+  "default": 0
+ },
+ {
+  "input": "Input11",
+  "node": "Hit",
+  "key": "Red1",
+  "label": "Hit Red",
+  "default": 0.83
+ },
+ {
+  "input": "Input12",
+  "node": "Hit",
+  "key": "Green1",
+  "label": "Hit Green",
+  "default": 1
+ },
+ {
+  "input": "Input13",
+  "node": "Hit",
+  "key": "Blue1",
+  "label": "Hit Blue",
+  "default": 0.12
+ },
+ {
+  "input": "Input14",
+  "node": "Offset",
+  "key": "TopLeftRed",
+  "label": "Offset Red",
+  "default": 1
+ },
+ {
+  "input": "Input15",
+  "node": "Offset",
+  "key": "TopLeftGreen",
+  "label": "Offset Green",
+  "default": 0.24
+ },
+ {
+  "input": "Input16",
+  "node": "Offset",
+  "key": "TopLeftBlue",
+  "label": "Offset Blue",
+  "default": 0.11
+ },
+ {
+  "input": "Input17",
+  "node": "Bar",
+  "key": "TopLeftRed",
+  "label": "Bar Red",
+  "default": 0.045
+ },
+ {
+  "input": "Input18",
+  "node": "Bar",
+  "key": "TopLeftGreen",
+  "label": "Bar Green",
+  "default": 0.038
+ },
+ {
+  "input": "Input19",
+  "node": "Bar",
+  "key": "TopLeftBlue",
+  "label": "Bar Blue",
+  "default": 0.067
+ },
+ {
+  "input": "Input20",
+  "node": "Layout",
+  "key": "Center",
+  "label": "Position",
+  "default": null
+ },
+ {
+  "input": "Input21",
+  "node": "Layout",
+  "key": "Size",
+  "label": "Overall scale",
+  "default": 1
+ },
+ {
+  "input": "Input22",
+  "node": "Layout",
+  "key": "Angle",
+  "label": "Rotation",
+  "default": 0
+ }
+]

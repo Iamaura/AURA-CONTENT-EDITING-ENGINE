@@ -1,0 +1,254 @@
+[
+ {
+  "input": "Input1",
+  "node": "Timing",
+  "key": "Attack",
+  "label": "Entrance fraction",
+  "default": 0.16,
+  "min": 0.04,
+  "max": 0.32
+ },
+ {
+  "input": "Input2",
+  "node": "Timing",
+  "key": "Release",
+  "label": "Exit fraction",
+  "default": 0.13,
+  "min": 0.04,
+  "max": 0.32
+ },
+ {
+  "input": "Input3",
+  "node": "Timing",
+  "key": "Force",
+  "label": "Motion amount",
+  "default": 0.7,
+  "min": 0,
+  "max": 1
+ },
+ {
+  "input": "Input4",
+  "node": "Timing",
+  "key": "Reduce",
+  "label": "Reduced motion",
+  "default": 0,
+  "min": 0,
+  "max": 1
+ },
+ {
+  "input": "Input5",
+  "node": "Timing",
+  "key": "Gap",
+  "label": "Stagger fraction",
+  "default": 0.062,
+  "min": 0,
+  "max": 0.11
+ },
+ {
+  "input": "Input6",
+  "node": "Timing",
+  "key": "Tilt",
+  "label": "Paper tilt",
+  "default": 4,
+  "min": -9,
+  "max": 9
+ },
+ {
+  "input": "Input7",
+  "node": "Timing",
+  "key": "Grain",
+  "label": "Show paper grain",
+  "default": 1,
+  "min": 0,
+  "max": 1
+ },
+ {
+  "input": "Input8",
+  "node": "TopStock",
+  "key": "TopLeftRed",
+  "label": "TopStock Red",
+  "default": 1
+ },
+ {
+  "input": "Input9",
+  "node": "TopStock",
+  "key": "TopLeftGreen",
+  "label": "TopStock Green",
+  "default": 0.92
+ },
+ {
+  "input": "Input10",
+  "node": "TopStock",
+  "key": "TopLeftBlue",
+  "label": "TopStock Blue",
+  "default": 0.73
+ },
+ {
+  "input": "Input11",
+  "node": "Top",
+  "key": "StyledText",
+  "label": "Top Word",
+  "default": null
+ },
+ {
+  "input": "Input12",
+  "node": "Top",
+  "key": "Font",
+  "label": "Top Font",
+  "default": null
+ },
+ {
+  "input": "Input13",
+  "node": "Top",
+  "key": "Style",
+  "label": "Top Style",
+  "default": null
+ },
+ {
+  "input": "Input14",
+  "node": "Top",
+  "key": "Size",
+  "label": "Top Scale",
+  "default": 0.111
+ },
+ {
+  "input": "Input15",
+  "node": "Top",
+  "key": "CharacterSpacingClone",
+  "label": "Top Spacing",
+  "default": 1
+ },
+ {
+  "input": "Input16",
+  "node": "Top",
+  "key": "HorizontalLeftCenterRight",
+  "label": "Top Alignment",
+  "default": 0
+ },
+ {
+  "input": "Input17",
+  "node": "Top",
+  "key": "Red1",
+  "label": "Top Red",
+  "default": 0.045
+ },
+ {
+  "input": "Input18",
+  "node": "Top",
+  "key": "Green1",
+  "label": "Top Green",
+  "default": 0.038
+ },
+ {
+  "input": "Input19",
+  "node": "Top",
+  "key": "Blue1",
+  "label": "Top Blue",
+  "default": 0.067
+ },
+ {
+  "input": "Input20",
+  "node": "BaseStock",
+  "key": "TopLeftRed",
+  "label": "BaseStock Red",
+  "default": 1
+ },
+ {
+  "input": "Input21",
+  "node": "BaseStock",
+  "key": "TopLeftGreen",
+  "label": "BaseStock Green",
+  "default": 0.24
+ },
+ {
+  "input": "Input22",
+  "node": "BaseStock",
+  "key": "TopLeftBlue",
+  "label": "BaseStock Blue",
+  "default": 0.11
+ },
+ {
+  "input": "Input23",
+  "node": "Base",
+  "key": "StyledText",
+  "label": "Base Word",
+  "default": null
+ },
+ {
+  "input": "Input24",
+  "node": "Base",
+  "key": "Font",
+  "label": "Base Font",
+  "default": null
+ },
+ {
+  "input": "Input25",
+  "node": "Base",
+  "key": "Style",
+  "label": "Base Style",
+  "default": null
+ },
+ {
+  "input": "Input26",
+  "node": "Base",
+  "key": "Size",
+  "label": "Base Scale",
+  "default": 0.101
+ },
+ {
+  "input": "Input27",
+  "node": "Base",
+  "key": "CharacterSpacingClone",
+  "label": "Base Spacing",
+  "default": 1
+ },
+ {
+  "input": "Input28",
+  "node": "Base",
+  "key": "HorizontalLeftCenterRight",
+  "label": "Base Alignment",
+  "default": 0
+ },
+ {
+  "input": "Input29",
+  "node": "Base",
+  "key": "Red1",
+  "label": "Base Red",
+  "default": 1
+ },
+ {
+  "input": "Input30",
+  "node": "Base",
+  "key": "Green1",
+  "label": "Base Green",
+  "default": 0.92
+ },
+ {
+  "input": "Input31",
+  "node": "Base",
+  "key": "Blue1",
+  "label": "Base Blue",
+  "default": 0.73
+ },
+ {
+  "input": "Input32",
+  "node": "Layout",
+  "key": "Center",
+  "label": "Position",
+  "default": null
+ },
+ {
+  "input": "Input33",
+  "node": "Layout",
+  "key": "Size",
+  "label": "Overall scale",
+  "default": 1
+ },
+ {
+  "input": "Input34",
+  "node": "Layout",
+  "key": "Angle",
+  "label": "Rotation",
+  "default": 0
+ }
+]

@@ -1,0 +1,293 @@
+[
+  {
+    "file": "assets/266441.jpg",
+    "creator": "Eadweard Muybridge",
+    "item": "[Horse and Rider Galloping]",
+    "url": "https://www.metmuseum.org/art/collection/search/266441",
+    "download": "https://images.metmuseum.org/CRDImages/ph/original/DP275559.jpg",
+    "sha256": "dafc4179d4e16dcff9c784ae7b5720a41dcf7f599faa8512567612fe4f0079a0",
+    "license": "CC0 1.0",
+    "evidence": "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access",
+    "date": "2026-12-30",
+    "use": "05",
+    "attribution": "voluntary",
+    "commercial": true,
+    "redistribution": "CC0 permits, project local only",
+    "rights": "historical scans or material surfaces, no endorsement implied"
+  },
+  {
+    "file": "assets/264863.jpg",
+    "creator": "Charles Marville",
+    "item": "[Rue de Constantine]",
+    "url": "https://www.metmuseum.org/art/collection/search/264863",
+    "download": "https://images.metmuseum.org/CRDImages/ph/original/DP278779.jpg",
+    "sha256": "b1468bbd763c3a8da1833a7454aeda48a3062d1c59e5daa186009b1b60dc9516",
+    "license": "CC0 1.0",
+    "evidence": "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access",
+    "date": "2026-12-30",
+    "use": "03",
+    "attribution": "voluntary",
+    "commercial": true,
+    "redistribution": "CC0 permits, project local only",
+    "rights": "historical scans or material surfaces, no endorsement implied"
+  },
+  {
+    "file": "assets/267314.jpg",
+    "creator": "Louis-Emile Durandelle",
+    "item": "Le Nouvel Op\u00e9ra de Paris (Sculpture Ornementale)",
+    "url": "https://www.metmuseum.org/art/collection/search/267314",
+    "download": "https://images.metmuseum.org/CRDImages/ph/original/DP200355.jpg",
+    "sha256": "1ca10f1e745366d6ad8bf7ee74ac6b8443575cf241b8ed2c06f9b27b08d40041",
+    "license": "CC0 1.0",
+    "evidence": "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access",
+    "date": "2026-12-30",
+    "use": "03",
+    "attribution": "voluntary",
+    "commercial": true,
+    "redistribution": "CC0 permits, project local only",
+    "rights": "historical scans or material surfaces, no endorsement implied"
+  },
+  {
+    "file": "assets/199408.jpg",
+    "creator": "Robert Roskell",
+    "item": "Pocket watch",
+    "url": "https://www.metmuseum.org/art/collection/search/199408",
+    "download": "https://images.metmuseum.org/CRDImages/es/original/DP336529.jpg",
+    "sha256": "9b1c24822c97d38971eeab34078ad9a3ed3b70242425fde2caf966ba206bc089",
+    "license": "CC0 1.0",
+    "evidence": "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access",
+    "date": "2026-12-30",
+    "use": "03",
+    "attribution": "voluntary",
+    "commercial": true,
+    "redistribution": "CC0 permits, project local only",
+    "rights": "historical scans or material surfaces, no endorsement implied"
+  },
+  {
+    "file": "assets/266437.jpg",
+    "creator": "Eadweard Muybridge",
+    "item": "Animal Locomotion.  An Electro-Photographic Investigation... of Animal Movements.  Commenced 1872 - Completed 1885.  Volume VII, Men and Woman (Draped) Miscellaneous Subjects",
+    "url": "https://www.metmuseum.org/art/collection/search/266437",
+    "download": "https://images.metmuseum.org/CRDImages/ph/original/DP275123.jpg",
+    "sha256": "92ce62da7502fd851f4274c2f864c65035c509484840e761fdf512d4270ff6ec",
+    "license": "CC0 1.0",
+    "evidence": "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access",
+    "date": "2026-12-30",
+    "use": "02,03,05,Choose Pace",
+    "attribution": "voluntary",
+    "commercial": true,
+    "redistribution": "CC0 permits, project local only",
+    "rights": "historical scans or material surfaces, no endorsement implied"
+  },
+  {
+    "file": "assets/wood_table_worn.jpg",
+    "creator": {
+      "Dimitrios Savva": "Photography",
+      "Rico Cilliers": "Processing"
+    },
+    "item": "Wood Table Worn",
+    "url": "https://polyhaven.com/a/wood_table_worn",
+    "download": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/wood_table_worn/wood_table_worn_diff_1k.jpg",
+    "sha256": "092ab3465a6a24b24d092ea86865f332c3bd239b8eb2fd664b70357082031a3f",
+    "license": "CC0 1.0",
+    "evidence": "https://polyhaven.com/license",
+    "date": "2026-12-30",
+    "use": "02",
+    "attribution": "voluntary",
+    "commercial": true,
+    "redistribution": "CC0 permits, project local only",
+    "rights": "historical scans or material surfaces, no endorsement implied"
+  },
+  {
+    "file": "assets/denim_fabric.jpg",
+    "creator": {
+      "Rob Tuytel": "All"
+    },
+    "item": "Denim Fabric",
+    "url": "https://polyhaven.com/a/denim_fabric",
+    "download": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/denim_fabric/denim_fabric_diff_1k.jpg",
+    "sha256": "d6d0254e2c90768482b0be8cfdc16e18117acc92bad00d406fd4b9be24facdec",
+    "license": "CC0 1.0",
+    "evidence": "https://polyhaven.com/license",
+    "date": "2026-12-30",
+    "use": "04",
+    "attribution": "voluntary",
+    "commercial": true,
+    "redistribution": "CC0 permits, project local only",
+    "rights": "historical scans or material surfaces, no endorsement implied"
+  },
+  {
+    "file": "assets/paper.jpg",
+    "creator": "ambientCG / Lennart Demes",
+    "item": "Paper 001 Color map",
+    "url": "https://ambientcg.com/view?id=Paper001",
+    "download": "https://ambientcg.com/get?file=Paper001_1K-JPG.zip",
+    "sha256": "e8db6f5b91f7882f4711ab5b2dc5c2e91f822d4f80a7d0081991532cf5cd9b9a",
+    "license": "CC0 1.0",
+    "evidence": "https://docs.ambientcg.com/license/",
+    "date": "2026-12-30",
+    "use": "01,02,03,Choose Pace drafts",
+    "attribution": "voluntary",
+    "commercial": true,
+    "redistribution": "CC0 permits, project local only",
+    "rights": "historical scans or material surfaces, no endorsement implied"
+  },
+  {
+    "file": "assets/428739.jpg",
+    "creator": "Heinrich Aldegrever",
+    "item": "Dancing Couple, from \"The Large Wedding Dancers\"",
+    "url": "https://www.metmuseum.org/art/collection/search/428739",
+    "download": "https://images.metmuseum.org/CRDImages/dp/original/DP836748.jpg",
+    "sha256": "457e7901d30b4bdf3e8641ea82382b98f378dfe0ffa7e991d1869bb288cf6266",
+    "license": "CC0 1.0",
+    "evidence": "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access",
+    "date": "2026-12-30",
+    "use": "Choose Pace",
+    "attribution": "voluntary",
+    "commercial": true,
+    "redistribution": "CC0 permits, project local only",
+    "rights": "historical scans or material surfaces, no endorsement implied"
+  },
+  {
+    "name": "Vintage Video Camera",
+    "author": {
+      "James Ray Cock": "Textures",
+      "Jenelle van Heerden": "Photography & Model"
+    },
+    "item": "https://polyhaven.com/a/vintage_video_camera",
+    "source": "Poly Haven",
+    "license": "CC0 1.0",
+    "license_url": "https://polyhaven.com/license",
+    "scope": "Private studio cut only",
+    "commercial": "yes under CC0",
+    "redistribution": "CC0 permits, excluded from template package",
+    "attribution": "not required",
+    "date": "2026-12-30",
+    "derivative": "Blender Cycles studio projection",
+    "review": "check visible trade dress and markings before public release",
+    "files": [
+      {
+        "path": "Period/vintage_video_camera/vintage_video_camera.gltf",
+        "sha256": "29a21d5ba7aefce8222f8a9b9157ea428505b3ddd6a68acfffd290281d4cd291",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/vintage_video_camera/vintage_video_camera_1k.gltf"
+      },
+      {
+        "path": "Period/vintage_video_camera/textures/vintage_video_camera_nor_gl_1k.jpg",
+        "sha256": "3714f504a61e271ec74d7a43ed070f6d3b9f69b346e397d0ea06879d6ca7c5d5",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/vintage_video_camera/vintage_video_camera_nor_gl_1k.jpg"
+      },
+      {
+        "path": "Period/vintage_video_camera/textures/vintage_video_camera_diff_1k.jpg",
+        "sha256": "b9c1317fc1609ae9508d554a898caa95eb01238a7acddc9b28ec03b8753f16aa",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/vintage_video_camera/vintage_video_camera_diff_1k.jpg"
+      },
+      {
+        "path": "Period/vintage_video_camera/textures/vintage_video_camera_arm_1k.jpg",
+        "sha256": "ac45098b92ca7ea7d28936bdb093f4e26a68254ade960523b02867ea2f7a850a",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/vintage_video_camera/vintage_video_camera_arm_1k.jpg"
+      },
+      {
+        "path": "Period/vintage_video_camera/vintage_video_camera.bin",
+        "sha256": "1c92781aba4557dda38c66b1eb328fdb2cc0869e5af40413d69de13a9e28d9f4",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/vintage_video_camera/vintage_video_camera.bin"
+      }
+    ],
+    "file": "../AMGL-Vol1/Private/Period/vintage_video_camera/product.png",
+    "sha256": "ba13e39fb2102da544542b9954d54381765fd807ccd1f819d5968bffc2d654e5",
+    "use": "02,Choose Pace"
+  },
+  {
+    "name": "Portable Cassette Player",
+    "author": {
+      "Mateusz Sadek": "All"
+    },
+    "item": "https://polyhaven.com/a/portable_cassette_player",
+    "source": "Poly Haven",
+    "license": "CC0 1.0",
+    "license_url": "https://polyhaven.com/license",
+    "scope": "Private studio cut only",
+    "commercial": "yes under CC0",
+    "redistribution": "CC0 permits, excluded from template package",
+    "attribution": "not required",
+    "date": "2026-12-30",
+    "derivative": "Blender Cycles studio projection",
+    "review": "check visible trade dress and markings before public release",
+    "files": [
+      {
+        "path": "Period/portable_cassette_player/portable_cassette_player.gltf",
+        "sha256": "7ef3e7b815429601a462fef9cca46639bfc90c0768bc61e0f7a6814ed27ef1e5",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/portable_cassette_player/portable_cassette_player_1k.gltf"
+      },
+      {
+        "path": "Period/portable_cassette_player/textures/portable_cassette_player_nor_gl_1k.jpg",
+        "sha256": "0c2ded713627055753d65d2344abfb7284cd7963f77f5b6f0924997edaba84cd",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/portable_cassette_player/portable_cassette_player_nor_gl_1k.jpg"
+      },
+      {
+        "path": "Period/portable_cassette_player/textures/portable_cassette_player_diff_1k.jpg",
+        "sha256": "bea3b6d37788842c414e49cb618d84d5aa3da08853170ecc6e79b9b70707c8ee",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/portable_cassette_player/portable_cassette_player_diff_1k.jpg"
+      },
+      {
+        "path": "Period/portable_cassette_player/textures/portable_cassette_player_arm_1k.jpg",
+        "sha256": "ebbb6ec6f5b5c75b87b1b72160d35a9b94d27d6b44e8be8c5cf7460ad1361f3d",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/portable_cassette_player/portable_cassette_player_arm_1k.jpg"
+      },
+      {
+        "path": "Period/portable_cassette_player/portable_cassette_player.bin",
+        "sha256": "c56e64a87077f7969202acad96de59e9a2423579ab1f0acc5de64bd3daade716",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/portable_cassette_player/portable_cassette_player.bin"
+      }
+    ],
+    "file": "../AMGL-Vol1/Private/Period/portable_cassette_player/product.png",
+    "sha256": "0072ac223ac88368a50d564f3ce14c1e61c632f6d8f3647359d28c1d47ee7fac",
+    "use": "02"
+  },
+  {
+    "name": "Digital Wrist Watch",
+    "author": {
+      "Adrian C": "All"
+    },
+    "item": "https://polyhaven.com/a/digital_wrist_watch",
+    "source": "Poly Haven",
+    "license": "CC0 1.0",
+    "license_url": "https://polyhaven.com/license",
+    "scope": "Private studio cut only",
+    "commercial": "yes under CC0",
+    "redistribution": "CC0 permits, excluded from template package",
+    "attribution": "not required",
+    "date": "2026-12-30",
+    "derivative": "Blender Cycles studio projection",
+    "review": "check visible trade dress and markings before public release",
+    "files": [
+      {
+        "path": "Period/digital_wrist_watch/digital_wrist_watch.gltf",
+        "sha256": "2e3eca47617111f5a5fa585e63b1d6bd61131bf3de88ed6d97b8b7d27c396952",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/digital_wrist_watch/digital_wrist_watch_1k.gltf"
+      },
+      {
+        "path": "Period/digital_wrist_watch/textures/digital_wrist_watch_nor_gl_1k.jpg",
+        "sha256": "53d43c9fcfe584b6429deea1801b87b7f028907360ff17fcb7aa2484d92bed6e",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/digital_wrist_watch/digital_wrist_watch_nor_gl_1k.jpg"
+      },
+      {
+        "path": "Period/digital_wrist_watch/textures/digital_wrist_watch_diff_1k.jpg",
+        "sha256": "37db96583c44a92a17873c9f2655b9fdfca000a4909480e5e0c2abcfdc3c7238",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/digital_wrist_watch/digital_wrist_watch_diff_1k.jpg"
+      },
+      {
+        "path": "Period/digital_wrist_watch/textures/digital_wrist_watch_arm_1k.jpg",
+        "sha256": "5c6fb2f2a4a2151a395eed34cfb234f06ebc6b8cc97167ce99ff627358106673",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/digital_wrist_watch/digital_wrist_watch_arm_1k.jpg"
+      },
+      {
+        "path": "Period/digital_wrist_watch/digital_wrist_watch.bin",
+        "sha256": "917fc86bcd8498e32298deb79cb0bf081bb83e7502003a576cb7a27be674da7c",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/digital_wrist_watch/digital_wrist_watch.bin"
+      }
+    ],
+    "file": "../AMGL-Vol1/Private/Period/digital_wrist_watch/product.png",
+    "sha256": "23b35652f10b4fb0c7bdfffafc62f7828f701881dbfc85d56069c4b21208fa68",
+    "use": "Choose Pace"
+  }
+]

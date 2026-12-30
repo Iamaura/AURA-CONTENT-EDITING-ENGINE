@@ -1,0 +1,56 @@
+[
+  {
+    "id": "AMGL-001",
+    "creator": "AURA / Codex",
+    "origin": "original Fusion node graph",
+    "url": "Titles/AMGL-001 Mixed Typeface.setting",
+    "acquisition": "2026-12-30",
+    "license": "original local work, release subject to owner approval",
+    "sha256": "65647048d1f4222ef1b5af97eb675dbcdf66c2ee65b25e9c0f0f1bc7fe882091",
+    "scope": "local reusable title",
+    "commercial": "owner review",
+    "redistribution": "pending owner approval",
+    "derivative": "Build/design.py",
+    "external_binaries": [],
+    "font_references_only": [
+      "Courier New",
+      "Impact",
+      "Georgia"
+    ]
+  },
+  {
+    "id": "AMGL-002",
+    "creator": "AURA / Codex",
+    "origin": "original Fusion node graph",
+    "url": "Titles/AMGL-002 Punchline Impact.setting",
+    "acquisition": "2026-12-30",
+    "license": "original local work, release subject to owner approval",
+    "sha256": "155f611f830d3521d472a616e8b66af4cc5aac430970c17f6ee478cf7b672638",
+    "scope": "local reusable title",
+    "commercial": "owner review",
+    "redistribution": "pending owner approval",
+    "derivative": "Build/design.py",
+    "external_binaries": [],
+    "font_references_only": [
+      "Impact"
+    ]
+  },
+  {
+    "id": "AMGL-003",
+    "creator": "AURA / Codex",
+    "origin": "original Fusion node graph",
+    "url": "Titles/AMGL-003 Magazine Cutout.setting",
+    "acquisition": "2026-12-30",
+    "license": "original local work, release subject to owner approval",
+    "sha256": "dacb9fcb14f0360a57edc1e47473dc5dc7f5e726174cdf3c0e4f789620a4a4db",
+    "scope": "local reusable title",
+    "commercial": "owner review",
+    "redistribution": "pending owner approval",
+    "derivative": "Build/design.py",
+    "external_binaries": [],
+    "font_references_only": [
+      "Impact",
+      "Georgia"
+    ]
+  }
+]

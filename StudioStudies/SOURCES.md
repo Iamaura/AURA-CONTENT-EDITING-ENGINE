@@ -1,0 +1,13 @@
+# Picture and type sources
+
+See assets/registry.json for the 12 records with item links, authors, hashes and uses. Original Met records sit beside scans. [Met Open Access](https://www.metmuseum.org/about-the-met/policies-and-documents/open-access) covers the public-domain images under CC0. The film uses Muybridge movement studies for the walking strips and Heinrich Aldegrever’s [Dancing Couple](https://www.metmuseum.org/art/collection/search/428739) for the last embrace. Other scans supply architecture and a pocket watch.
+
+[Poly Haven](https://polyhaven.com/license) supplies the denim, worn wood and CC0 objects. The camera, player and digital watch have local Cycles renders, provenance and Lighting.blend files under ../AMGL-Vol1/Private/Period/. [ambientCG](https://docs.ambientcg.com/license/) supplies Paper 001. [CC0 terms](https://creativecommons.org/publicdomain/zero/1.0/) allow commercial reuse without attribution. Review product markings and trade dress before public release. CC0 covers copyright and does not grant endorsements.
+
+Artist video and sound remain private project media. No reference frames are included as artwork. System fonts are referenced locally, including Futura, Didot, Arial, Impact, Courier New, Rockwell, SignPainter, Bodoni 72, Baskerville and Times New Roman. No font binaries included. Rebuilding on another system requires matching locally licensed faces.
+
+## Direction research
+
+[DIA Nike Statement House](https://dia.tv/project/nike-statement-house/) informed movement paced by the body. [DIA CATK](https://dia.tv/project/catk/) and [The Baffler](https://www.pentagram.com/work/the-baffler?page=1&rel=search) informed changes of type scale. [Nadia Lee Cohen](https://www.itsnicethat.com/articles/he-let-me-go-a-bit-wild-nadia-lee-cohen-directs-aap-rockys-latest-music-video) informed the choice to keep one visual premise per passage. [Ian Teeple](https://www.itsnicethat.com/articles/ian-teeple-illustration-graphic-design-discover-170826) and [Random Studio](https://www.itsnicethat.com/news/fred-perry-raf-simons-graphic-design-lookbook-140219) informed the tactile print edges and fashion contact sheet.
+
+Off Trends uses the existing artist performance, Paper 001 and the vintage camera cutout from MixVarsity. Registry entries remain in assets/registry.json. No new third-party files. The original AURA watch and press were modeled locally in Blender with procedural lights and materials. The social layout, newspaper and noncurrency note designs are original. System fonts are referenced on this Mac. Checksums for the project props and the printed elements are in proof/world.sha256.

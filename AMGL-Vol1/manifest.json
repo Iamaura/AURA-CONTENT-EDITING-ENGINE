@@ -1,0 +1,733 @@
+{
+  "version": "0.1.0",
+  "resolve": "DaVinci Resolve Free 21.2.2 build 9",
+  "os": "macOS 26.7.3",
+  "titles": [
+    {
+      "id": "AMGL-001",
+      "kind": "Fusion title",
+      "file": "Titles/AMGL-001 Mixed Typeface.setting",
+      "version": "0.1.0-review",
+      "sha256": "65647048d1f4222ef1b5af97eb675dbcdf66c2ee65b25e9c0f0f1bc7fe882091",
+      "source": "Source/AMGL-001 Mixed Typeface.setting",
+      "fonts": [
+        "Courier New",
+        "Impact",
+        "Georgia"
+      ],
+      "controls": [
+        {
+          "input": "Input1",
+          "node": "Timing",
+          "key": "Attack",
+          "label": "Entrance fraction",
+          "default": 0.16,
+          "min": 0.04,
+          "max": 0.32
+        },
+        {
+          "input": "Input2",
+          "node": "Timing",
+          "key": "Release",
+          "label": "Exit fraction",
+          "default": 0.13,
+          "min": 0.04,
+          "max": 0.32
+        },
+        {
+          "input": "Input3",
+          "node": "Timing",
+          "key": "Force",
+          "label": "Motion amount",
+          "default": 0.7,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "input": "Input4",
+          "node": "Timing",
+          "key": "Reduce",
+          "label": "Reduced motion",
+          "default": 0,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "input": "Input5",
+          "node": "Timing",
+          "key": "Gap",
+          "label": "Stagger fraction",
+          "default": 0.062,
+          "min": 0,
+          "max": 0.11
+        },
+        {
+          "input": "Input6",
+          "node": "Lead",
+          "key": "StyledText",
+          "label": "Lead Word",
+          "default": null
+        },
+        {
+          "input": "Input7",
+          "node": "Lead",
+          "key": "Font",
+          "label": "Lead Font",
+          "default": null
+        },
+        {
+          "input": "Input8",
+          "node": "Lead",
+          "key": "Style",
+          "label": "Lead Style",
+          "default": null
+        },
+        {
+          "input": "Input9",
+          "node": "Lead",
+          "key": "Size",
+          "label": "Lead Scale",
+          "default": 0.058
+        },
+        {
+          "input": "Input10",
+          "node": "Lead",
+          "key": "CharacterSpacingClone",
+          "label": "Lead Spacing",
+          "default": 1
+        },
+        {
+          "input": "Input11",
+          "node": "Lead",
+          "key": "HorizontalLeftCenterRight",
+          "label": "Lead Alignment",
+          "default": 0
+        },
+        {
+          "input": "Input12",
+          "node": "Lead",
+          "key": "Red1",
+          "label": "Lead Red",
+          "default": 0.83
+        },
+        {
+          "input": "Input13",
+          "node": "Lead",
+          "key": "Green1",
+          "label": "Lead Green",
+          "default": 1
+        },
+        {
+          "input": "Input14",
+          "node": "Lead",
+          "key": "Blue1",
+          "label": "Lead Blue",
+          "default": 0.12
+        },
+        {
+          "input": "Input15",
+          "node": "Hero",
+          "key": "StyledText",
+          "label": "Hero Word",
+          "default": null
+        },
+        {
+          "input": "Input16",
+          "node": "Hero",
+          "key": "Font",
+          "label": "Hero Font",
+          "default": null
+        },
+        {
+          "input": "Input17",
+          "node": "Hero",
+          "key": "Style",
+          "label": "Hero Style",
+          "default": null
+        },
+        {
+          "input": "Input18",
+          "node": "Hero",
+          "key": "Size",
+          "label": "Hero Scale",
+          "default": 0.175
+        },
+        {
+          "input": "Input19",
+          "node": "Hero",
+          "key": "CharacterSpacingClone",
+          "label": "Hero Spacing",
+          "default": 1
+        },
+        {
+          "input": "Input20",
+          "node": "Hero",
+          "key": "HorizontalLeftCenterRight",
+          "label": "Hero Alignment",
+          "default": 0
+        },
+        {
+          "input": "Input21",
+          "node": "Hero",
+          "key": "Red1",
+          "label": "Hero Red",
+          "default": 1
+        },
+        {
+          "input": "Input22",
+          "node": "Hero",
+          "key": "Green1",
+          "label": "Hero Green",
+          "default": 0.92
+        },
+        {
+          "input": "Input23",
+          "node": "Hero",
+          "key": "Blue1",
+          "label": "Hero Blue",
+          "default": 0.73
+        },
+        {
+          "input": "Input24",
+          "node": "Tail",
+          "key": "StyledText",
+          "label": "Tail Word",
+          "default": null
+        },
+        {
+          "input": "Input25",
+          "node": "Tail",
+          "key": "Font",
+          "label": "Tail Font",
+          "default": null
+        },
+        {
+          "input": "Input26",
+          "node": "Tail",
+          "key": "Style",
+          "label": "Tail Style",
+          "default": null
+        },
+        {
+          "input": "Input27",
+          "node": "Tail",
+          "key": "Size",
+          "label": "Tail Scale",
+          "default": 0.075
+        },
+        {
+          "input": "Input28",
+          "node": "Tail",
+          "key": "CharacterSpacingClone",
+          "label": "Tail Spacing",
+          "default": 1
+        },
+        {
+          "input": "Input29",
+          "node": "Tail",
+          "key": "HorizontalLeftCenterRight",
+          "label": "Tail Alignment",
+          "default": 0
+        },
+        {
+          "input": "Input30",
+          "node": "Tail",
+          "key": "Red1",
+          "label": "Tail Red",
+          "default": 1
+        },
+        {
+          "input": "Input31",
+          "node": "Tail",
+          "key": "Green1",
+          "label": "Tail Green",
+          "default": 0.24
+        },
+        {
+          "input": "Input32",
+          "node": "Tail",
+          "key": "Blue1",
+          "label": "Tail Blue",
+          "default": 0.11
+        },
+        {
+          "input": "Input33",
+          "node": "Layout",
+          "key": "Center",
+          "label": "Position",
+          "default": null
+        },
+        {
+          "input": "Input34",
+          "node": "Layout",
+          "key": "Size",
+          "label": "Overall scale",
+          "default": 1
+        },
+        {
+          "input": "Input35",
+          "node": "Layout",
+          "key": "Angle",
+          "label": "Rotation",
+          "default": 0
+        }
+      ],
+      "previews": [
+        "Previews/AMGL-001-Wide.mp4",
+        "Previews/AMGL-001-Tall.mp4"
+      ],
+      "compatibility": "See README.md"
+    },
+    {
+      "id": "AMGL-002",
+      "kind": "Fusion title",
+      "file": "Titles/AMGL-002 Punchline Impact.setting",
+      "version": "0.1.0-review",
+      "sha256": "155f611f830d3521d472a616e8b66af4cc5aac430970c17f6ee478cf7b672638",
+      "source": "Source/AMGL-002 Punchline Impact.setting",
+      "fonts": [
+        "Impact"
+      ],
+      "controls": [
+        {
+          "input": "Input1",
+          "node": "Timing",
+          "key": "Attack",
+          "label": "Entrance fraction",
+          "default": 0.16,
+          "min": 0.04,
+          "max": 0.32
+        },
+        {
+          "input": "Input2",
+          "node": "Timing",
+          "key": "Release",
+          "label": "Exit fraction",
+          "default": 0.13,
+          "min": 0.04,
+          "max": 0.32
+        },
+        {
+          "input": "Input3",
+          "node": "Timing",
+          "key": "Force",
+          "label": "Motion amount",
+          "default": 0.7,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "input": "Input4",
+          "node": "Timing",
+          "key": "Reduce",
+          "label": "Reduced motion",
+          "default": 0,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "input": "Input5",
+          "node": "Hit",
+          "key": "StyledText",
+          "label": "Hit Word",
+          "default": null
+        },
+        {
+          "input": "Input6",
+          "node": "Hit",
+          "key": "Font",
+          "label": "Hit Font",
+          "default": null
+        },
+        {
+          "input": "Input7",
+          "node": "Hit",
+          "key": "Style",
+          "label": "Hit Style",
+          "default": null
+        },
+        {
+          "input": "Input8",
+          "node": "Hit",
+          "key": "Size",
+          "label": "Hit Scale",
+          "default": 0.137
+        },
+        {
+          "input": "Input9",
+          "node": "Hit",
+          "key": "CharacterSpacingClone",
+          "label": "Hit Spacing",
+          "default": 1
+        },
+        {
+          "input": "Input10",
+          "node": "Hit",
+          "key": "HorizontalLeftCenterRight",
+          "label": "Hit Alignment",
+          "default": 0
+        },
+        {
+          "input": "Input11",
+          "node": "Hit",
+          "key": "Red1",
+          "label": "Hit Red",
+          "default": 0.83
+        },
+        {
+          "input": "Input12",
+          "node": "Hit",
+          "key": "Green1",
+          "label": "Hit Green",
+          "default": 1
+        },
+        {
+          "input": "Input13",
+          "node": "Hit",
+          "key": "Blue1",
+          "label": "Hit Blue",
+          "default": 0.12
+        },
+        {
+          "input": "Input14",
+          "node": "Offset",
+          "key": "TopLeftRed",
+          "label": "Offset Red",
+          "default": 1
+        },
+        {
+          "input": "Input15",
+          "node": "Offset",
+          "key": "TopLeftGreen",
+          "label": "Offset Green",
+          "default": 0.24
+        },
+        {
+          "input": "Input16",
+          "node": "Offset",
+          "key": "TopLeftBlue",
+          "label": "Offset Blue",
+          "default": 0.11
+        },
+        {
+          "input": "Input17",
+          "node": "Bar",
+          "key": "TopLeftRed",
+          "label": "Bar Red",
+          "default": 0.045
+        },
+        {
+          "input": "Input18",
+          "node": "Bar",
+          "key": "TopLeftGreen",
+          "label": "Bar Green",
+          "default": 0.038
+        },
+        {
+          "input": "Input19",
+          "node": "Bar",
+          "key": "TopLeftBlue",
+          "label": "Bar Blue",
+          "default": 0.067
+        },
+        {
+          "input": "Input20",
+          "node": "Layout",
+          "key": "Center",
+          "label": "Position",
+          "default": null
+        },
+        {
+          "input": "Input21",
+          "node": "Layout",
+          "key": "Size",
+          "label": "Overall scale",
+          "default": 1
+        },
+        {
+          "input": "Input22",
+          "node": "Layout",
+          "key": "Angle",
+          "label": "Rotation",
+          "default": 0
+        }
+      ],
+      "previews": [
+        "Previews/AMGL-002-Wide.mp4",
+        "Previews/AMGL-002-Tall.mp4"
+      ],
+      "compatibility": "See README.md"
+    },
+    {
+      "id": "AMGL-003",
+      "kind": "Fusion title",
+      "file": "Titles/AMGL-003 Magazine Cutout.setting",
+      "version": "0.1.0-review",
+      "sha256": "dacb9fcb14f0360a57edc1e47473dc5dc7f5e726174cdf3c0e4f789620a4a4db",
+      "source": "Source/AMGL-003 Magazine Cutout.setting",
+      "fonts": [
+        "Impact",
+        "Georgia"
+      ],
+      "controls": [
+        {
+          "input": "Input1",
+          "node": "Timing",
+          "key": "Attack",
+          "label": "Entrance fraction",
+          "default": 0.16,
+          "min": 0.04,
+          "max": 0.32
+        },
+        {
+          "input": "Input2",
+          "node": "Timing",
+          "key": "Release",
+          "label": "Exit fraction",
+          "default": 0.13,
+          "min": 0.04,
+          "max": 0.32
+        },
+        {
+          "input": "Input3",
+          "node": "Timing",
+          "key": "Force",
+          "label": "Motion amount",
+          "default": 0.7,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "input": "Input4",
+          "node": "Timing",
+          "key": "Reduce",
+          "label": "Reduced motion",
+          "default": 0,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "input": "Input5",
+          "node": "Timing",
+          "key": "Gap",
+          "label": "Stagger fraction",
+          "default": 0.062,
+          "min": 0,
+          "max": 0.11
+        },
+        {
+          "input": "Input6",
+          "node": "Timing",
+          "key": "Tilt",
+          "label": "Paper tilt",
+          "default": 4,
+          "min": -9,
+          "max": 9
+        },
+        {
+          "input": "Input7",
+          "node": "Timing",
+          "key": "Grain",
+          "label": "Show paper grain",
+          "default": 1,
+          "min": 0,
+          "max": 1
+        },
+        {
+          "input": "Input8",
+          "node": "TopStock",
+          "key": "TopLeftRed",
+          "label": "TopStock Red",
+          "default": 1
+        },
+        {
+          "input": "Input9",
+          "node": "TopStock",
+          "key": "TopLeftGreen",
+          "label": "TopStock Green",
+          "default": 0.92
+        },
+        {
+          "input": "Input10",
+          "node": "TopStock",
+          "key": "TopLeftBlue",
+          "label": "TopStock Blue",
+          "default": 0.73
+        },
+        {
+          "input": "Input11",
+          "node": "Top",
+          "key": "StyledText",
+          "label": "Top Word",
+          "default": null
+        },
+        {
+          "input": "Input12",
+          "node": "Top",
+          "key": "Font",
+          "label": "Top Font",
+          "default": null
+        },
+        {
+          "input": "Input13",
+          "node": "Top",
+          "key": "Style",
+          "label": "Top Style",
+          "default": null
+        },
+        {
+          "input": "Input14",
+          "node": "Top",
+          "key": "Size",
+          "label": "Top Scale",
+          "default": 0.111
+        },
+        {
+          "input": "Input15",
+          "node": "Top",
+          "key": "CharacterSpacingClone",
+          "label": "Top Spacing",
+          "default": 1
+        },
+        {
+          "input": "Input16",
+          "node": "Top",
+          "key": "HorizontalLeftCenterRight",
+          "label": "Top Alignment",
+          "default": 0
+        },
+        {
+          "input": "Input17",
+          "node": "Top",
+          "key": "Red1",
+          "label": "Top Red",
+          "default": 0.045
+        },
+        {
+          "input": "Input18",
+          "node": "Top",
+          "key": "Green1",
+          "label": "Top Green",
+          "default": 0.038
+        },
+        {
+          "input": "Input19",
+          "node": "Top",
+          "key": "Blue1",
+          "label": "Top Blue",
+          "default": 0.067
+        },
+        {
+          "input": "Input20",
+          "node": "BaseStock",
+          "key": "TopLeftRed",
+          "label": "BaseStock Red",
+          "default": 1
+        },
+        {
+          "input": "Input21",
+          "node": "BaseStock",
+          "key": "TopLeftGreen",
+          "label": "BaseStock Green",
+          "default": 0.24
+        },
+        {
+          "input": "Input22",
+          "node": "BaseStock",
+          "key": "TopLeftBlue",
+          "label": "BaseStock Blue",
+          "default": 0.11
+        },
+        {
+          "input": "Input23",
+          "node": "Base",
+          "key": "StyledText",
+          "label": "Base Word",
+          "default": null
+        },
+        {
+          "input": "Input24",
+          "node": "Base",
+          "key": "Font",
+          "label": "Base Font",
+          "default": null
+        },
+        {
+          "input": "Input25",
+          "node": "Base",
+          "key": "Style",
+          "label": "Base Style",
+          "default": null
+        },
+        {
+          "input": "Input26",
+          "node": "Base",
+          "key": "Size",
+          "label": "Base Scale",
+          "default": 0.101
+        },
+        {
+          "input": "Input27",
+          "node": "Base",
+          "key": "CharacterSpacingClone",
+          "label": "Base Spacing",
+          "default": 1
+        },
+        {
+          "input": "Input28",
+          "node": "Base",
+          "key": "HorizontalLeftCenterRight",
+          "label": "Base Alignment",
+          "default": 0
+        },
+        {
+          "input": "Input29",
+          "node": "Base",
+          "key": "Red1",
+          "label": "Base Red",
+          "default": 1
+        },
+        {
+          "input": "Input30",
+          "node": "Base",
+          "key": "Green1",
+          "label": "Base Green",
+          "default": 0.92
+        },
+        {
+          "input": "Input31",
+          "node": "Base",
+          "key": "Blue1",
+          "label": "Base Blue",
+          "default": 0.73
+        },
+        {
+          "input": "Input32",
+          "node": "Layout",
+          "key": "Center",
+          "label": "Position",
+          "default": null
+        },
+        {
+          "input": "Input33",
+          "node": "Layout",
+          "key": "Size",
+          "label": "Overall scale",
+          "default": 1
+        },
+        {
+          "input": "Input34",
+          "node": "Layout",
+          "key": "Angle",
+          "label": "Rotation",
+          "default": 0
+        }
+      ],
+      "previews": [
+        "Previews/AMGL-003-Wide.mp4",
+        "Previews/AMGL-003-Tall.mp4"
+      ],
+      "compatibility": "See README.md"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+assert(p:GetName()=="AURA - Five Studies")
+local tl=p:GetCurrentTimeline()
+assert(tl:GetName()=="World Shift • Ice")
+r:OpenPage("edit")
+tl:SetCurrentTimecode("01:00:00:00")
+pm:SaveProject()
+assert(pm:ExportProject(p:GetName(),root.."Cinema/Ice/World-Shift-Ice.drp",false))

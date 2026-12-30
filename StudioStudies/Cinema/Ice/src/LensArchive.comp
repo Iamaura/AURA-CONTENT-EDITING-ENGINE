@@ -1,0 +1,128 @@
+Composition {
+	CurrentTime = 0,
+	RenderRange = { 0, 17 },
+	GlobalRange = { 0, 17 },
+	CurrentID = 4,
+	HiQ = true,
+	PlaybackUpdateMode = 0,
+	StereoMode = false,
+	Version = "DaVinci Resolve 21.2.2.0009",
+	SavedOutputs = 0,
+	HeldTools = 0,
+	DisabledTools = 0,
+	LockedTools = 0,
+	AudioOffset = 0,
+	Resumable = true,
+	OutputClips = {
+	},
+	Tools = {
+		MediaIn1 = Loader {
+			ExtentSet = true,
+			CustomData = {
+				MediaProps = {
+					MEDIA_AUDIO_TRACKS_DESC = {
+						{
+							MEDIA_AUDIO_BIT_DEPTH = 32,
+							MEDIA_AUDIO_FRAME_RATE = 30,
+							MEDIA_AUDIO_NUM_CHANNELS = 2,
+							MEDIA_AUDIO_SAMPLE_RATE = 48000,
+							MEDIA_AUDIO_START_TIME = 0,
+							MEDIA_AUDIO_TRACK_ID = "Timeline Audio",
+							MEDIA_AUDIO_TRACK_NAME = "Timeline Audio [World Shift • Ice]"
+						}
+					},
+					MEDIA_AUDIO_TRACKS_NUM = 1,
+					MEDIA_FORMAT_TYPE = "QuickTime",
+					MEDIA_HAS_AUDIO = true,
+					MEDIA_HEIGHT = 1920,
+					MEDIA_IS_SOURCE_RES = true,
+					MEDIA_MARK_IN = 0,
+					MEDIA_MARK_OUT = 17,
+					MEDIA_NAME = "CineArchive.mp4",
+					MEDIA_NUM_FRAMES = 18,
+					MEDIA_NUM_LAYERS = 1,
+					MEDIA_PAR = 1,
+					MEDIA_PATH = "Comp:/../../../../StudioStudies/Cinema/plates/CineArchive.mp4",
+					MEDIA_SRC_FRAME_RATE = 30,
+					MEDIA_START_FRAME = 0,
+					MEDIA_WIDTH = 1080,
+					__Queried = true
+				},
+			},
+			Inputs = {
+				GlobalOut = Input { Value = 17, },
+				AudioTrack = Input { Value = FuID { "Timeline Audio" }, },
+				Layer = Input { Value = "0", },
+				ClipTimeEnd = Input { Value = 17, },
+				["Gamut.SLogVersion"] = Input { Value = FuID { "SLog2" }, },
+				DeepOutputMode = Input {
+					Value = 0,
+					Disabled = true,
+				},
+			},
+			Version = 1,
+			Clips = {
+				Clip {
+					ID = "Clip1",
+					Multiframe = true,
+					Filename = "Comp:/../../../../StudioStudies/Cinema/plates/CineArchive.mp4",
+					Length = 18,
+					LengthSetManually = true,
+					GlobalEnd = 17,
+					TrimOut = 17,
+				}
+			}
+		},
+		LensArchive = Transform {
+			Inputs = {
+				Center = Input { Expression = "Point(0.5,0.5)", },
+				Size = Input { Expression = "1+.033*sin(3.14159*(time-comp.RenderStart)/18)", },
+				Input = Input {
+					SourceOp = "MediaIn1",
+					Source = "Output",
+				}
+			},
+		},
+		MediaOut1 = Saver {
+			Inputs = {
+				Index = Input { Value = "0", },
+				Input = Input {
+					SourceOp = "LensArchive",
+					Source = "Output",
+				}
+			},
+		}
+	},
+	Frames = {
+	},
+	Prefs = {
+		Comp = {
+			Paths = {
+				Map = {
+				},
+			},
+			Interactive = {
+				Proxy = {
+					Scale = 1,
+				},
+			},
+			FrameFormat = {
+				GuideRatio = 1.77777777777778,
+				DepthInteractive = 3,
+				DepthPreview = 3,
+				Width = 1080,
+				Height = 1920,
+				DepthFull = 3,
+			},
+			SpellCheck = {
+			},
+			Unsorted = {
+				GlobalEnd = 17,
+			},
+			Views = {
+				View1 = {
+				},
+			},
+		}
+	},
+}

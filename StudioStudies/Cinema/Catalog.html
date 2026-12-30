@@ -1,0 +1,43 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>AURA Cinematic VFX Engine · 01</title>
+<style>
+*{box-sizing:border-box}body{background:#131411;color:#efece1;font:16px/1.5 system-ui;margin:0 auto;max-width:1240px;padding:4vw}header,footer,.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;font:12px monospace;text-transform:uppercase;letter-spacing:1.4px;border-bottom:1px solid #605e54;padding:15px 0}header b,em,small{color:#ff8858}h1{font:italic clamp(54px,9vw,132px)/.98 Georgia;letter-spacing:-.06em;margin:.35em 0}h2{font:normal 38px/1.1 Georgia}main{display:grid;grid-template-columns:minmax(250px,37%) 1fr;gap:5vw}aside{position:sticky;top:22px;align-self:start}video{width:100%;background:black;display:block;max-height:76vh}button{background:none;color:inherit;border:0;cursor:pointer;font:inherit;padding:8px 4px}button:hover,a,summary{color:#ff996a}button.sel{background:#ff8955;color:#181610}nav button{width:100%;text-align:left;border-bottom:1px solid #48463f;font-size:16px;padding:12px}time{font:13px monospace;display:inline-block;width:5em}p{color:#c9c6ba}summary{cursor:pointer;padding:12px 0;font-size:19px}details{border-top:1px solid #48463f;padding:3px 0}small{letter-spacing:1px}a{text-underline-offset:4px}footer{margin-top:45px}b{font-weight:600}@media(max-width:700px){main{display:block}aside{position:static}video{max-height:55vh}}
+</style>
+<header><b>IAMAURA</b> Cinematic VFX Engine <span>Study 01 / 252 frames</span></header>
+<h1>World Shift</h1>
+<main><aside><video playsinline controls preload=metadata src="World-Shift.mp4"></video>
+<div class=bar><button onclick="step(-1)">− 1 frame</button><span id=counter>000 / 252</span><button onclick="step(1)">+ 1 frame</button></div>
+<div class=bar><button onclick="rate(0.5)">½ speed</button><button onclick="rate(1)">Real time</button><button onclick="v.loop=!v.loop;this.classList.toggle('sel',v.loop)">Loop</button></div>
+</aside><section>
+<small>ATTENTION / TIME / MEDIA / VALUE</small>
+<p>Follow one continuous take from the booth to a collectible note. Select a cue to pause the cut at that frame. Play at normal speed to judge the words, then step through the edges and reflections.</p>
+<nav id=cues></nav>
+<h2>Visual research</h2>
+<p>Time buttons above refer to this AURA edit at 30 fps. The external links below document creative approaches. External scene timings are secondary leads where noted. Full reference playback and shot logging remain unverified.</p>
+<details open><summary>01 &nbsp; Spatial movement · A$AP Forever</summary>
+<p><a href="https://whoodenstudios.com/asap-forever/">Whooden Studios</a> describes a physical arcing rig and 16 mm acquisition. Study how an orbit carries the eye into another space. <a href="https://www.youtube.com/watch?v=BNzc6hG3yN4">Video</a></p>
+<p>Our camera arcs toward the crystal while the portrait keeps its timing. In Blender, animate the lens position and focus target together. In Fusion, use a Transform for the final reframing. Inspect the projected portrait and glass edges at frames 128 and 149. Reject a reflection that hides both eyes throughout the move.</p></details>
+<details><summary>02 &nbsp; Practical illusion · Tailor Swif</summary>
+<p><a href="https://beforesandafters.com/2024/09/12/theres-some-very-fun-practical-effects-gags-and-vfx-in-the-aap-rocky-tailor-swif-music-video/">Production coverage</a> pairs practical gags with visual effects. <a href="https://www.youtube.com/watch?v=5URefVYaJrA">Video</a></p>
+<p>Make a familiar object behave impossibly in one specific way. Our post becomes the moving face of a die. This pass projects six textured faces in code. For a physical follow-up, use a beveled resin cube in Blender, then merge a shadow catcher and reflection pass in Fusion. At frames 60–112 check that every visible face meets its neighbor and the motion returns to the same performance.</p></details>
+<details><summary>03 &nbsp; Fashion montage · D.M.B.</summary>
+<p><a href="https://www.youtube.com/watch?v=0NzlbBmkM3E">Official credits</a> list Sean Price Williams as cinematographer. <a href="https://www.vogue.com/article/asap-rocky-rihanna-dmb-video">Vogue</a> identifies a wardrobe change around 02:50. Use that editorial cue to study how a material can signal a change of scene.</p>
+<p>Here the newsprint changes into film. Print the moving portrait with a dot screen and peel the sheet over the moving gate. The current mesh is code driven. A Blender cloth pass could supply secondary folds. In Fusion, use a slight lens drift and review for pulsing type, cropped headlines and blown highlights.</p></details>
+<details><summary>04 &nbsp; Parallel action · Praise the Lord</summary>
+<p><a href="https://www.nme.com/news/music/skepta-asap-rocky-new-video-praise-the-lord-2333585">NME</a> describes the split-screen city pairing. <a href="https://www.youtube.com/watch?v=Kbj2Zss-5GY">Video</a></p>
+<p>Future test with authorized Jacksonville and Jamaica plates. Align a door, passing bus or hand gesture across a seam. Use two matched camera orientations in Blender for any extension and animate a rectangular mask in Fusion. Play muted to test if the gesture reads across both locations. No location footage has been added.</p></details>
+<details><summary>05 &nbsp; Type as a prop · Potato Salad</summary>
+<p><a href="https://www.youtube.com/watch?v=iu7wJwbLkpo">Reference</a> and <a href="https://www.youtube.com/watch?v=Dj8rnRGnDOk">independent editing discussion</a>. Use lyric emphasis to determine when an object appears. In this edit the counter waits for “trends” and the headline carries “slow dance.”</p>
+<p>Set type on the actual page texture before projection. A version for Fusion can corner-pin Text+ to a moving planar face, with curved surfaces handled by Blender UVs. Check a 216-pixel phone preview. The headline must stay readable and the animated count must never be mistaken for account analytics.</p></details>
+<h2>Library boundaries</h2>
+<p>Spatial, Editorial, Analog and Surreal are the primary studies in this pass. The Motion Graphics Library keeps the reusable titles. Parallel, Temporal, Dreamscape, Glitch and Worlds remain research categories. Original typography is shared across the studies.</p>
+<p>External references are reading and viewing links only. No video or music from those references appears in this package. See <a href="README.md">production notes and rights</a>.</p>
+</section></main><footer>AURA Press · Timepieces · Archives · Reserve<span>Private review</span></footer>
+<script>
+const v=document.querySelector('video'),marks=[[0,'Booth · original framing'],[31,'Trends · frame becomes a post'],[60,'Roll · post turns into a die'],[113,'Pace · watch enters'],[139,'Timepieces · glass and hands'],[155,'Press · halftone portrait'],[180,'Archives · film gate'],[198,'Reserve · feeding paper'],[230,'Portrait · engraved linework'],[239,'Return · live performance']];
+function seek(n){v.pause();v.currentTime=(Math.min(251,Math.max(0,n))+.15)/30}
+function step(i){seek(Math.floor(v.currentTime*30)+i)}
+function rate(r){v.playbackRate=r;v.play()}
+marks.forEach(([n,t])=>{let b=document.createElement('button');b.innerHTML='<time>'+ (n/30).toFixed(2)+' s</time>'+t;b.onclick=()=>seek(n);cues.appendChild(b)})
+function update(){let f=Math.min(251,Math.floor(v.currentTime*30));counter.textContent=String(f).padStart(3,'0')+' / 252';[...cues.children].forEach((b,i)=>b.classList.toggle('sel',f>=marks[i][0]&&f<(marks[i+1]?.[0]??252)));requestAnimationFrame(update)}update()
+</script></html>

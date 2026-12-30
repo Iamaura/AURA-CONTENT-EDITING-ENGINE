@@ -1,0 +1,117 @@
+{
+ Tools = ordered() {
+  Timing = Background {
+   Inputs = {
+     UseFrameFormatSettings = Input { Value = 1, },
+     TopLeftAlpha = Input { Value = 0, },
+     Attack = Input { Value = 0.16, },
+     Release = Input { Value = 0.13, },
+     Force = Input { Value = 0.7, },
+     Reduce = Input { Value = 0, },
+   },
+   ViewInfo = OperatorInfo { Pos = { -176, 82 } },
+   UserControls = ordered() {
+    Attack = { LINKS_Name = "Entrance fraction", LINKID_DataType = "Number", INPID_InputControl = "SliderControl", INP_Default = 0.16, INP_MinScale = 0.04, INP_MaxScale = 0.32, INP_MinAllowed = 0.04, INP_MaxAllowed = 0.32, ICS_ControlPage = "Controls", },
+    Release = { LINKS_Name = "Exit fraction", LINKID_DataType = "Number", INPID_InputControl = "SliderControl", INP_Default = 0.13, INP_MinScale = 0.04, INP_MaxScale = 0.32, INP_MinAllowed = 0.04, INP_MaxAllowed = 0.32, ICS_ControlPage = "Controls", },
+    Force = { LINKS_Name = "Motion amount", LINKID_DataType = "Number", INPID_InputControl = "SliderControl", INP_Default = 0.7, INP_MinScale = 0, INP_MaxScale = 1, INP_MinAllowed = 0, INP_MaxAllowed = 1, ICS_ControlPage = "Controls", },
+    Reduce = { LINKS_Name = "Reduced motion", LINKID_DataType = "Number", INPID_InputControl = "CheckboxControl", INP_Default = 0, INP_MinScale = 0, INP_MaxScale = 1, INP_MinAllowed = 0, INP_MaxAllowed = 1, ICS_ControlPage = "Controls", },
+   },
+  },
+  Hit = TextPlus {
+   Inputs = {
+     UseFrameFormatSettings = Input { Value = 1, },
+     StyledText = Input { Value = "PURPOSE", },
+     Font = Input { Value = "Impact", },
+     Style = Input { Value = "Regular", },
+     Size = Input { Value = 0.137, },
+     HorizontalLeftCenterRight = Input { Value = 0, },
+     CharacterSpacingClone = Input { Value = 1, },
+     Red1 = Input { Value = 0.83, },
+     Green1 = Input { Value = 1, },
+     Blue1 = Input { Value = 0.12, },
+   },
+   ViewInfo = OperatorInfo { Pos = { 230, -30 } },
+  },
+  OffsetMask = RectangleMask {
+   Inputs = {
+     Width = Input { Value = 0.595, },
+     Height = Input { Expression = "0.136*(comp:GetPrefs(\"Comp.FrameFormat.Width\")/comp:GetPrefs(\"Comp.FrameFormat.Height\"))", },
+     Center = Input { Value = { 0.5,0.5 }, },
+     SoftEdge = Input { Value = 0, },
+   },
+   ViewInfo = OperatorInfo { Pos = { -132, -38 } },
+  },
+  Offset = Background {
+   Inputs = {
+     UseFrameFormatSettings = Input { Value = 1, },
+     EffectMask = Input { SourceOp = "OffsetMask", Source = "Mask", },
+     TopLeftRed = Input { Value = 1, },
+     TopLeftGreen = Input { Value = 0.24, },
+     TopLeftBlue = Input { Value = 0.11, },
+   },
+   ViewInfo = OperatorInfo { Pos = { -6, -38 } },
+  },
+  OffsetLand = Merge {
+   Inputs = {
+     Background = Input { SourceOp = "Timing", Source = "Output", },
+     Foreground = Input { SourceOp = "Offset", Source = "Output", },
+     Center = Input { Expression = "Point(0.515,.5+(-0.015)*(comp:GetPrefs(\"Comp.FrameFormat.Width\")/comp:GetPrefs(\"Comp.FrameFormat.Height\")))", },
+     Size = Input { Expression = "(1+(Timing.Force*(1-Timing.Reduce))*(-0.64*(1-min(1,max(0,(((time-comp.RenderStart)/max(1,comp.RenderEnd-comp.RenderStart))-0)/Timing.Attack)))^3+0.21*sin(3.141593*min(1,max(0,(((time-comp.RenderStart)/max(1,comp.RenderEnd-comp.RenderStart))-0)/Timing.Attack))*min(1,max(0,(((time-comp.RenderStart)/max(1,comp.RenderEnd-comp.RenderStart))-0)/Timing.Attack)))-0.24*(1-min(1,max(0,(1-((time-comp.RenderStart)/max(1,comp.RenderEnd-comp.RenderStart)))/Timing.Release)))))", },
+     Angle = Input { Expression = "0", },
+     Blend = Input { Expression = "min(1,max(0,(((time-comp.RenderStart)/max(1,comp.RenderEnd-comp.RenderStart))-0)/Timing.Attack))*min(1,max(0,(1-((time-comp.RenderStart)/max(1,comp.RenderEnd-comp.RenderStart)))/Timing.Release))", },
+   },
+   ViewInfo = OperatorInfo { Pos = { -6, 82 } },
+  },
+  BarMask = RectangleMask {
+   Inputs = {
+     Width = Input { Value = 0.595, },
+     Height = Input { Expression = "0.136*(comp:GetPrefs(\"Comp.FrameFormat.Width\")/comp:GetPrefs(\"Comp.FrameFormat.Height\"))", },
+     Center = Input { Value = { 0.5,0.5 }, },
+     SoftEdge = Input { Value = 0, },
+   },
+   ViewInfo = OperatorInfo { Pos = { -11, -38 } },
+  },
+  Bar = Background {
+   Inputs = {
+     UseFrameFormatSettings = Input { Value = 1, },
+     EffectMask = Input { SourceOp = "BarMask", Source = "Mask", },
+     TopLeftRed = Input { Value = 0.045, },
+     TopLeftGreen = Input { Value = 0.038, },
+     TopLeftBlue = Input { Value = 0.067, },
+   },
+   ViewInfo = OperatorInfo { Pos = { 115, -38 } },
+  },
+  BarLand = Merge {
+   Inputs = {
+     Background = Input { SourceOp = "OffsetLand", Source = "Output", },
+     Foreground = Input { SourceOp = "Bar", Source = "Output", },
+     Center = Input { Expression = "Point(0.5,.5+(0)*(comp:GetPrefs(\"Comp.FrameFormat.Width\")/comp:GetPrefs(\"Comp.FrameFormat.Height\")))", },
+     Size = Input { Expression = "(1+(Timing.Force*(1-Timing.Reduce))*(-0.64*(1-min(1,max(0,(((time-comp.RenderStart)/max(1,comp.RenderEnd-comp.RenderStart))-0)/Timing.Attack)))^3+0.21*sin(3.141593*min(1,max(0,(((time-comp.RenderStart)/max(1,comp.RenderEnd-comp.RenderStart))-0)/Timing.Attack))*min(1,max(0,(((time-comp.RenderStart)/max(1,comp.RenderEnd-comp.RenderStart))-0)/Timing.Attack)))-0.24*(1-min(1,max(0,(1-((time-comp.RenderStart)/max(1,comp.RenderEnd-comp.RenderStart)))/Timing.Release)))))", },
+     Angle = Input { Expression = "0", },
+     Blend = Input { Expression = "min(1,max(0,(((time-comp.RenderStart)/max(1,comp.RenderEnd-comp.RenderStart))-0)/Timing.Attack))*min(1,max(0,(1-((time-comp.RenderStart)/max(1,comp.RenderEnd-comp.RenderStart)))/Timing.Release))", },
+   },
+   ViewInfo = OperatorInfo { Pos = { 115, 82 } },
+  },
+  Land = Merge {
+   Inputs = {
+     Background = Input { SourceOp = "BarLand", Source = "Output", },
+     Foreground = Input { SourceOp = "Hit", Source = "Output", },
+     Center = Input { Expression = "Point(0.5,0.5)", },
+     Size = Input { Expression = "(1+(Timing.Force*(1-Timing.Reduce))*(-0.64*(1-min(1,max(0,(((time-comp.RenderStart)/max(1,comp.RenderEnd-comp.RenderStart))-0)/Timing.Attack)))^3+0.21*sin(3.141593*min(1,max(0,(((time-comp.RenderStart)/max(1,comp.RenderEnd-comp.RenderStart))-0)/Timing.Attack))*min(1,max(0,(((time-comp.RenderStart)/max(1,comp.RenderEnd-comp.RenderStart))-0)/Timing.Attack)))-0.24*(1-min(1,max(0,(1-((time-comp.RenderStart)/max(1,comp.RenderEnd-comp.RenderStart)))/Timing.Release)))))", },
+     Angle = Input { Expression = "0", },
+     Blend = Input { Expression = "min(1,max(0,(((time-comp.RenderStart)/max(1,comp.RenderEnd-comp.RenderStart))-0)/Timing.Attack))*min(1,max(0,(1-((time-comp.RenderStart)/max(1,comp.RenderEnd-comp.RenderStart)))/Timing.Release))", },
+   },
+   ViewInfo = OperatorInfo { Pos = { 230, 82 } },
+  },
+  Layout = Transform {
+   Inputs = {
+     Input = Input { SourceOp = "Land", Source = "Output", },
+     Center = Input { Value = {0.5,0.5}, },
+     Size = Input { Value = 1, },
+     Angle = Input { Value = 0, },
+   },
+   ViewInfo = OperatorInfo { Pos = { 540, 82 } },
+  },
+ },
+ ActiveTool = "Layout",
+}

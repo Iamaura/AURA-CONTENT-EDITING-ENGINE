@@ -1,0 +1,43 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>AURA Cinematic VFX Engine · Continuum</title>
+<style>
+*{box-sizing:border-box}body{background:#131411;color:#efece1;font:16px/1.5 system-ui;margin:0 auto;max-width:1240px;padding:4vw}header,footer,.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;font:12px monospace;text-transform:uppercase;letter-spacing:1.4px;border-bottom:1px solid #605e54;padding:15px 0}header b,em,small{color:#ff8858}h1{font:italic clamp(54px,9vw,132px)/.98 Georgia;letter-spacing:-.06em;margin:.35em 0}h2{font:normal 38px/1.1 Georgia}main{display:grid;grid-template-columns:minmax(250px,37%) 1fr;gap:5vw}aside{position:sticky;top:22px;align-self:start}video{width:100%;background:black;display:block;max-height:76vh}button{background:none;color:inherit;border:0;cursor:pointer;font:inherit;padding:8px 4px}button:hover,a,summary{color:#ff996a}button.sel{background:#ff8955;color:#181610}nav button{width:100%;text-align:left;border-bottom:1px solid #48463f;font-size:16px;padding:12px}time{font:13px monospace;display:inline-block;width:5em}p{color:#c9c6ba}summary{cursor:pointer;padding:12px 0;font-size:19px}details{border-top:1px solid #48463f;padding:3px 0}small{letter-spacing:1px}a{text-underline-offset:4px}footer{margin-top:45px}b{font-weight:600}@media(max-width:700px){main{display:block}aside{position:static}video{max-height:55vh}}
+</style>
+<header><b>IAMAURA</b> Cinematic VFX Engine <span>Continuum / 252 frames</span></header>
+<h1>World Shift</h1>
+
+<main><aside>
+<video controls playsinline preload="auto" src="Continuum.mp4"></video>
+<div class=bar><button onclick="step(-1)">− 1 frame</button><span id=counter>000 / 252</span><button onclick="step(1)">+ 1 frame</button></div>
+<div class=bar><button onclick="play(.5)">½ speed</button><button onclick="play(1)">Real time</button><button onclick="range(0,252)">Full cut</button></div>
+</aside><section>
+<small>ONE TAKE &nbsp; / &nbsp; TWO CUTS</small>
+<h2 id=label>Continuum</h2>
+<div class=bar><button onclick="switchTo(0)" id=newer class=sel>Continuum</button><button onclick="switchTo(1)" id=older>Previous Ice</button></div>
+<p>Switch cuts at the same point in the performance. Choose a passage below to loop it with a few frames on either side.</p>
+<nav id=cues></nav>
+<p>Private review &nbsp;·&nbsp; Simulated engagement &nbsp;·&nbsp; Fictional currency</p>
+</section></main>
+<footer><a href="Continuum.mp4">Play MP4</a><a href="proof/transitions.jpg">Inspect cuts</a><a href="README.md">Source notes</a></footer>
+<script>
+const v=document.querySelector('video'), el=id=>document.getElementById(id);
+let start=0,end=252,selected=0;
+const clips=[[0,60,'From the booth to the post'],[60,113,'Post folds into the die'],[94,116,'Bounce and exit'],[113,152,'Through the crystal'],[152,180,'Slow Dance cover'],[175,202,'Torn page to film gate'],[193,238,'The counter takes over'],[230,252,'Engraving back to skin']];
+function play(speed){v.playbackRate=speed;v.play()}
+function step(delta){v.pause();v.currentTime=(Math.max(0,Math.min(251,Math.floor(v.currentTime*30)+delta))+.1)/30}
+function range(lo,hi){start=Math.max(0,lo-3);end=Math.min(252,hi+3);v.currentTime=start/30;v.play();[...el('cues').children].forEach((b,i)=>b.classList.toggle('sel',clips[i][0]===lo&&clips[i][1]===hi))}
+function switchTo(i){
+ if(i===selected)return;
+ const t=v.currentTime,rate=v.playbackRate,playing=!v.paused;
+ selected=i;v.pause();el('label').textContent=i?'Previous Ice':'Continuum';
+ el('newer').classList.toggle('sel',!i);el('older').classList.toggle('sel',!!i);
+ v.onloadedmetadata=()=>{v.currentTime=t;v.playbackRate=rate;if(playing)v.play()};
+ v.src=i?'../Ice/World-Shift-Ice.mp4':'Continuum.mp4';v.load()
+}
+clips.forEach(([lo,hi,t])=>{let b=document.createElement('button');b.innerHTML='<time>'+(lo/30).toFixed(2)+' s</time>'+t;b.onclick=()=>range(lo,hi);el('cues').appendChild(b)});
+function tick(){
+ if(!v.paused&&!v.seeking&&v.currentTime>=end/30)v.currentTime=start/30;
+ el('counter').textContent=String(Math.min(251,Math.floor(v.currentTime*30))).padStart(3,'0')+' / 252';requestAnimationFrame(tick)
+}
+v.onended=()=>{v.currentTime=start/30;v.play()};tick()
+</script></html>
