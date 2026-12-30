@@ -1,0 +1,128 @@
+{
+  "schema_version": 1,
+  "project": "AMGL-Vol1",
+  "groups": 3,
+  "image_placements": 15,
+  "references": [
+    {
+      "asset_id": "AMGL-001",
+      "reference_id": "V-WOOD-TYPE",
+      "path": "AMGL-001/V-WOOD-TYPE.jpg",
+      "sha256": "5567c6f0304919458b57bb07d89f192f9d87b20e60680d8d7596513d1e0643ae",
+      "source": "https://commons.wikimedia.org/wiki/File:Wood_letterpress_type.jpg",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "asset_id": "AMGL-001",
+      "reference_id": "V-NEWS-LAYOUT",
+      "path": "AMGL-001/V-NEWS-LAYOUT.jpg",
+      "sha256": "0543cad5098a4602df89dc78977e60feca0917765f20e91fab8dc0f41df15a5e",
+      "source": "https://commons.wikimedia.org/wiki/File:Chicago_Tribune_Jun_8_1920_page_1.jpg",
+      "license": "Public domain"
+    },
+    {
+      "asset_id": "AMGL-001",
+      "reference_id": "V-NEWS-EDITORIAL",
+      "path": "AMGL-001/V-NEWS-EDITORIAL.jpg",
+      "sha256": "107f894cea2b00135f668c4b0cc43f22033b179dcf0beb8a7432cafb70e5be88",
+      "source": "https://commons.wikimedia.org/wiki/File:New_York_Times_-_1919-05-04_-_8.jpg",
+      "license": "Public domain"
+    },
+    {
+      "asset_id": "AMGL-001",
+      "reference_id": "V-PRINT-INK",
+      "path": "AMGL-001/V-PRINT-INK.jpg",
+      "sha256": "c82a7c96e9ad405d1bbb26d2a7c4eccd3c986572ce3c0c0e080bc30e908dacbc",
+      "source": "https://commons.wikimedia.org/wiki/File:Typical_Flexo_Printing_example.JPG",
+      "license": "CC0"
+    },
+    {
+      "asset_id": "AMGL-002",
+      "reference_id": "V-WOOD-TYPE",
+      "path": "AMGL-002/V-WOOD-TYPE.jpg",
+      "sha256": "5567c6f0304919458b57bb07d89f192f9d87b20e60680d8d7596513d1e0643ae",
+      "source": "https://commons.wikimedia.org/wiki/File:Wood_letterpress_type.jpg",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "asset_id": "AMGL-002",
+      "reference_id": "V-NEWS-LAYOUT",
+      "path": "AMGL-002/V-NEWS-LAYOUT.jpg",
+      "sha256": "0543cad5098a4602df89dc78977e60feca0917765f20e91fab8dc0f41df15a5e",
+      "source": "https://commons.wikimedia.org/wiki/File:Chicago_Tribune_Jun_8_1920_page_1.jpg",
+      "license": "Public domain"
+    },
+    {
+      "asset_id": "AMGL-002",
+      "reference_id": "V-PARALLEL",
+      "path": "AMGL-002/V-PARALLEL.jpg",
+      "sha256": "64363ceccfe7c2eeaf8adc9bcf59483d50450ccbdca260586480cc5019e40240",
+      "source": "https://commons.wikimedia.org/wiki/File:Split_screen.jpg",
+      "license": "CC BY 2.0"
+    },
+    {
+      "asset_id": "AMGL-002",
+      "reference_id": "V-GLITCH",
+      "path": "AMGL-002/V-GLITCH.jpg",
+      "sha256": "22af37853db48d7e74d673da931bec682f85194e515986bf99d7f6ba2187bfca",
+      "source": "https://commons.wikimedia.org/wiki/File:Example_of_glitched_image_October_2016.jpg",
+      "license": "CC0"
+    },
+    {
+      "asset_id": "AMGL-003",
+      "reference_id": "V-NEWS-EDITORIAL",
+      "path": "AMGL-003/V-NEWS-EDITORIAL.jpg",
+      "sha256": "107f894cea2b00135f668c4b0cc43f22033b179dcf0beb8a7432cafb70e5be88",
+      "source": "https://commons.wikimedia.org/wiki/File:New_York_Times_-_1919-05-04_-_8.jpg",
+      "license": "Public domain"
+    },
+    {
+      "asset_id": "AMGL-003",
+      "reference_id": "V-NEWS-LAYOUT",
+      "path": "AMGL-003/V-NEWS-LAYOUT.jpg",
+      "sha256": "0543cad5098a4602df89dc78977e60feca0917765f20e91fab8dc0f41df15a5e",
+      "source": "https://commons.wikimedia.org/wiki/File:Chicago_Tribune_Jun_8_1920_page_1.jpg",
+      "license": "Public domain"
+    },
+    {
+      "asset_id": "AMGL-003",
+      "reference_id": "R-PAPER",
+      "path": "AMGL-003/R-PAPER.jpg",
+      "sha256": "e8db6f5b91f7882f4711ab5b2dc5c2e91f822d4f80a7d0081991532cf5cd9b9a",
+      "source": "https://ambientcg.com/view?id=Paper001",
+      "license": "CC0 1.0"
+    },
+    {
+      "asset_id": "AMGL-003",
+      "reference_id": "V-PAPER-EDGE",
+      "path": "AMGL-003/V-PAPER-EDGE.jpg",
+      "sha256": "f5dc01550ed1d4df2bf53ad28514ec7e4acc4baf08dd1fd678697ac80fdfef14",
+      "source": "https://commons.wikimedia.org/wiki/File:JournalDechire.jpg",
+      "license": "CC BY 3.0"
+    },
+    {
+      "asset_id": "AMGL-003",
+      "reference_id": "V-PRINT-HALFTONE",
+      "path": "AMGL-003/V-PRINT-HALFTONE.jpg",
+      "sha256": "0d7a47d324b0aae3234ad9e5159f2071f4ab1142d909d6d361c3ab2c743f4f57",
+      "source": "https://commons.wikimedia.org/wiki/File:Halftone_screen.jpg",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "asset_id": "AMGL-003",
+      "reference_id": "V-CAMERA",
+      "path": "AMGL-003/V-CAMERA.jpg",
+      "sha256": "db8c5e740c68482792acec360a616c13fa5faadeb444daa9045d78565f92d5d1",
+      "source": "https://commons.wikimedia.org/wiki/File:Old_school_camera.jpg",
+      "license": "CC0"
+    },
+    {
+      "asset_id": "AMGL-003",
+      "reference_id": "V-CONTACT",
+      "path": "AMGL-003/V-CONTACT.jpg",
+      "sha256": "a0862750e2ebc3c9f7b1a9bcc72c794be76259e2dbeb7dd919f5bb76376a7785",
+      "source": "https://commons.wikimedia.org/wiki/File:Contact_print.jpg",
+      "license": "CC BY 2.5"
+    }
+  ]
+}

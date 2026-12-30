@@ -13,3 +13,10 @@ Ice supplies reusable hero props and portal effects; do not assume a separate fi
 Deliver a versioned full-view and macro still, short dial-motion test, compositing passes, baseline A/B and proof of safe artwork before using in Focus or Continuum.
 
 Before production, attach actual source refs and approved local previews, exact timecode/frame cues if applicable, owner/reviewer and status. All existing baseline claims must be rechecked on actual local media. Apply [asset template](../../../../Production/templates/ASSET_BRIEF.md) per major asset and [quality gates](../../../../Production/QUALITY_GATES.md).
+
+## Tangible asset reference galleries
+- [A-TIME-BODY — Watch body, bezel and construction](visual-references/A-TIME-BODY/README.md)
+- [A-TIME-MATERIAL — Watch metals, gems and directional reflections](visual-references/A-TIME-MATERIAL/README.md)
+- [A-TIME-DIAL — Dial framing, hands and portrait tonal treatment](visual-references/A-TIME-DIAL/README.md)
+- [A-TIME-PORTAL — Dial camera move / optical and physical reference stills](visual-references/A-TIME-PORTAL/README.md)
+- [A-RESERVE-ART — Fictional Reserve artwork / engraved portrait, ink and paper](visual-references/A-RESERVE-ART/README.md)

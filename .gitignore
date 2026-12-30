@@ -48,3 +48,9 @@ ui/
 die/
 dial/
 print/
+
+# Narrow exception: approved, attributed public visual-reference boards only.
+!**/production/visual-references/**/*.jpg
+!**/production/visual-references/**/*.jpeg
+!**/production/visual-references/**/*.png
+!**/production/visual-references/**/*.webp

@@ -1,0 +1,1126 @@
+{
+  "schema_version": 1,
+  "created": "2026-12-30",
+  "classification": "Approved public repository reference-only imagery. Attribution/license applies per file; no production-use clearance implied.",
+  "unique_images": 37,
+  "image_placements": 154,
+  "asset_groups": 30,
+  "images": [
+    {
+      "title": "[Rue de Constantine]",
+      "source": "https://www.metmuseum.org/art/collection/search/264863",
+      "download": "https://images.metmuseum.org/CRDImages/ph/original/DP278779.jpg",
+      "original": "https://images.metmuseum.org/CRDImages/ph/original/DP278779.jpg",
+      "creator": "Charles Marville",
+      "license": "CC0 1.0",
+      "license_url": "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access",
+      "file_status": "source original; repository preview resized/re-encoded, metadata stripped, no crop or content edit",
+      "apply": "historical monochrome tonal detail, fine-print texture",
+      "id": "R-ARCH",
+      "file": "R-ARCH.jpg",
+      "width": 1600,
+      "height": 1226,
+      "bytes": 426069,
+      "sha256": "72c93c0719d2d71ea8bbc1c39a56a1abc19b2cafa164fa00b5dad46554b3db82",
+      "usage": "visual reference only; separate clearance needed for production use",
+      "downloaded_sha256": "b1468bbd763c3a8da1833a7454aeda48a3062d1c59e5daa186009b1b60dc9516",
+      "downloaded_dimensions": [
+        3905,
+        2992
+      ],
+      "git_blob_sha": "65e2d388a17b32826a14c02f1c280c6a90516131",
+      "project_paths": [
+        "StudioStudies/Cinema/Continuum/production/visual-references/A-RESERVE/R-ARCH.jpg",
+        "StudioStudies/Cinema/Focus/production/visual-references/A-RESERVE/R-ARCH.jpg",
+        "StudioStudies/Cinema/Ice/production/visual-references/A-RESERVE-ART/R-ARCH.jpg"
+      ]
+    },
+    {
+      "title": "Denim Fabric",
+      "source": "https://polyhaven.com/a/denim_fabric",
+      "download": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/denim_fabric/denim_fabric_diff_1k.jpg",
+      "original": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/denim_fabric/denim_fabric_diff_1k.jpg",
+      "creator": "Rob Tuytel",
+      "license": "CC0 1.0",
+      "license_url": "https://polyhaven.com/license",
+      "file_status": "source original; repository preview resized/re-encoded, metadata stripped, no crop or content edit",
+      "apply": "fiber-scale detail and photographic texture for editorial scenes",
+      "id": "R-DENIM",
+      "file": "R-DENIM.jpg",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 396958,
+      "sha256": "776d149e4109cdad75760ca94040fbcd44defae2528208fc664c730f439f1400",
+      "usage": "visual reference only; separate clearance needed for production use",
+      "downloaded_sha256": "d6d0254e2c90768482b0be8cfdc16e18117acc92bad00d406fd4b9be24facdec",
+      "downloaded_dimensions": [
+        1024,
+        1024
+      ],
+      "git_blob_sha": "795729e2f800d872c633988210a8214f0908575b",
+      "project_paths": [
+        "StudioStudies/production/visual-references/E-PHOTO/R-DENIM.jpg"
+      ]
+    },
+    {
+      "title": "Six coloured dice.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Six_coloured_dice.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Six_coloured_dice.jpg/1280px-Six_coloured_dice.jpg",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/d/dc/Six_coloured_dice.jpg",
+      "creator": "Emanuel Jöbstl und Martin Thoma",
+      "license": "CC0",
+      "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "file_status": "provider-hosted preview (resized by source; original available at item page)",
+      "apply": "Transparent resin and refracted color; compare real material edges.",
+      "id": "R-DICE",
+      "file": "R-DICE.jpg",
+      "width": 1280,
+      "height": 853,
+      "bytes": 133259,
+      "sha256": "fa78b071a080287740650c978c7ffa745e55b9e53b116e982cc5c8bf7a07d296",
+      "usage": "visual reference only; separate clearance needed for production use",
+      "downloaded_sha256": "fa78b071a080287740650c978c7ffa745e55b9e53b116e982cc5c8bf7a07d296",
+      "downloaded_dimensions": [
+        1280,
+        853
+      ],
+      "git_blob_sha": "bf99725281d00c2b5da2db262a9686210ae1680e",
+      "project_paths": [
+        "StudioStudies/Cinema/Continuum/production/visual-references/A-DIE/R-DICE.jpg",
+        "StudioStudies/Cinema/Focus/production/visual-references/A-DIE/R-DICE.jpg"
+      ]
+    },
+    {
+      "title": "Animal Locomotion.  An Electro-Photographic Investigation... of Animal Movements.  Commenced 1872 - Completed 1885.  Volume VII, Men and Woman (Draped) Miscellaneous Subjects",
+      "source": "https://www.metmuseum.org/art/collection/search/266437",
+      "download": "https://images.metmuseum.org/CRDImages/ph/original/DP275123.jpg",
+      "original": "https://images.metmuseum.org/CRDImages/ph/original/DP275123.jpg",
+      "creator": "Eadweard Muybridge",
+      "license": "CC0 1.0",
+      "license_url": "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access",
+      "file_status": "source original; repository preview resized/re-encoded, metadata stripped, no crop or content edit",
+      "apply": "motion contact-sheet progression and photographic framing",
+      "id": "R-MUYBRIDGE",
+      "file": "R-MUYBRIDGE.jpg",
+      "width": 1200,
+      "height": 1600,
+      "bytes": 328718,
+      "sha256": "2b1378c0a5d1fadc89fdcd1ece22a7c4637f561c77c5678e2d4a218e5729109c",
+      "usage": "visual reference only; separate clearance needed for production use",
+      "downloaded_sha256": "92ce62da7502fd851f4274c2f864c65035c509484840e761fdf512d4270ff6ec",
+      "downloaded_dimensions": [
+        3000,
+        4000
+      ],
+      "git_blob_sha": "428e66395819c1adae88c66a79aa13d546ec670e",
+      "project_paths": [
+        "StudioStudies/Cinema/Continuum/production/visual-references/A-GATE/R-MUYBRIDGE.jpg",
+        "StudioStudies/Cinema/Focus/production/visual-references/A-GATE/R-MUYBRIDGE.jpg",
+        "StudioStudies/production/visual-references/E-ANALOG/R-MUYBRIDGE.jpg",
+        "StudioStudies/production/visual-references/E-PARALLEL/R-MUYBRIDGE.jpg",
+        "StudioStudies/production/visual-references/E-TIME/R-MUYBRIDGE.jpg"
+      ]
+    },
+    {
+      "title": "Paper 001 — source color map",
+      "source": "https://ambientcg.com/view?id=Paper001",
+      "download": "https://ambientcg.com/get?file=Paper001_1K-JPG.zip",
+      "original": "https://ambientcg.com/get?file=Paper001_1K-JPG.zip",
+      "creator": "Lennart Demes / ambientCG",
+      "license": "CC0 1.0",
+      "license_url": "https://docs.ambientcg.com/license/",
+      "file_status": "original JPG from source ZIP: Paper001_1K-JPG_Color.jpg",
+      "apply": "Matte paper fiber and soft texture; not a currency design.",
+      "id": "R-PAPER",
+      "file": "R-PAPER.jpg",
+      "width": 1024,
+      "height": 600,
+      "bytes": 398173,
+      "sha256": "e8db6f5b91f7882f4711ab5b2dc5c2e91f822d4f80a7d0081991532cf5cd9b9a",
+      "usage": "visual reference only; separate clearance needed for production use",
+      "downloaded_sha256": "e8db6f5b91f7882f4711ab5b2dc5c2e91f822d4f80a7d0081991532cf5cd9b9a",
+      "downloaded_dimensions": [
+        1024,
+        600
+      ],
+      "git_blob_sha": "e163278881bc0fb3daa84885b57ad0673b9c3d1e",
+      "project_paths": [
+        "StudioStudies/Cinema/Continuum/production/visual-references/A-PRESS/R-PAPER.jpg",
+        "StudioStudies/Cinema/Continuum/production/visual-references/A-RESERVE/R-PAPER.jpg",
+        "StudioStudies/Cinema/Focus/production/visual-references/A-PRESS/R-PAPER.jpg",
+        "StudioStudies/Cinema/Focus/production/visual-references/A-RESERVE/R-PAPER.jpg",
+        "StudioStudies/Cinema/Ice/production/visual-references/A-RESERVE-ART/R-PAPER.jpg",
+        "StudioStudies/production/visual-references/E-PRESS/R-PAPER.jpg",
+        "AMGL-Vol1/production/visual-references/AMGL-003/R-PAPER.jpg"
+      ]
+    },
+    {
+      "title": "Pocket watch",
+      "source": "https://www.metmuseum.org/art/collection/search/199408",
+      "download": "https://images.metmuseum.org/CRDImages/es/original/DP336529.jpg",
+      "original": "https://images.metmuseum.org/CRDImages/es/original/DP336529.jpg",
+      "creator": "Robert Roskell",
+      "license": "CC0 1.0",
+      "license_url": "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access",
+      "file_status": "source original; repository preview resized/re-encoded, metadata stripped, no crop or content edit",
+      "apply": "historical metal case, dial, hands and movement precision",
+      "id": "R-WATCH",
+      "file": "R-WATCH.jpg",
+      "width": 1600,
+      "height": 1493,
+      "bytes": 231506,
+      "sha256": "983f80d846767bcf51aa6d97e5a1fb03516ddff57ccda0f9c3b3bce27650eb29",
+      "usage": "visual reference only; separate clearance needed for production use",
+      "downloaded_sha256": "9b1c24822c97d38971eeab34078ad9a3ed3b70242425fde2caf966ba206bc089",
+      "downloaded_dimensions": [
+        4000,
+        3733
+      ],
+      "git_blob_sha": "e5cbf5c9cf63e14a52da9a69f15ec6e8419e1ed1",
+      "project_paths": [
+        "StudioStudies/Cinema/Continuum/production/visual-references/A-TIME/R-WATCH.jpg",
+        "StudioStudies/Cinema/Focus/production/visual-references/A-TIME/R-WATCH.jpg",
+        "StudioStudies/Cinema/Ice/production/visual-references/A-TIME-BODY/R-WATCH.jpg",
+        "StudioStudies/Cinema/Ice/production/visual-references/A-TIME-DIAL/R-WATCH.jpg"
+      ]
+    },
+    {
+      "title": "Wood Table Worn",
+      "source": "https://polyhaven.com/a/wood_table_worn",
+      "download": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/wood_table_worn/wood_table_worn_diff_1k.jpg",
+      "original": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/wood_table_worn/wood_table_worn_diff_1k.jpg",
+      "creator": "Dimitrios Savva, Rico Cilliers",
+      "license": "CC0 1.0",
+      "license_url": "https://polyhaven.com/license",
+      "file_status": "source original; repository preview resized/re-encoded, metadata stripped, no crop or content edit",
+      "apply": "worn real material and color reference for editorial environments",
+      "id": "R-WOOD",
+      "file": "R-WOOD.jpg",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 197117,
+      "sha256": "38178e28c1846fafb0b5f394edc8c10f2683cc8dd6d382d897db466a66603000",
+      "usage": "visual reference only; separate clearance needed for production use",
+      "downloaded_sha256": "092ab3465a6a24b24d092ea86865f332c3bd239b8eb2fd664b70357082031a3f",
+      "downloaded_dimensions": [
+        1024,
+        1024
+      ],
+      "git_blob_sha": "35c9698f5c809de66449599a4e0205006bc61bf6",
+      "project_paths": [
+        "StudioStudies/production/visual-references/E-PHOTO/R-WOOD.jpg"
+      ]
+    },
+    {
+      "title": "Old school camera.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Old_school_camera.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Old_school_camera.jpg/1280px-Old_school_camera.jpg",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/b/b4/Old_school_camera.jpg",
+      "creator": "Swanie227",
+      "license": "CC0",
+      "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "file_status": "provider-hosted preview (resized by source; original available at item page)",
+      "apply": "Vintage camera body, lens and hardware.",
+      "id": "V-CAMERA",
+      "file": "V-CAMERA.jpg",
+      "width": 1280,
+      "height": 960,
+      "bytes": 422695,
+      "sha256": "db8c5e740c68482792acec360a616c13fa5faadeb444daa9045d78565f92d5d1",
+      "usage": "visual reference only; separate clearance needed for production use",
+      "downloaded_sha256": "db8c5e740c68482792acec360a616c13fa5faadeb444daa9045d78565f92d5d1",
+      "downloaded_dimensions": [
+        1280,
+        960
+      ],
+      "git_blob_sha": "93fac79fd42b2ed5b510cadcac9dcc4a302e4788",
+      "project_paths": [
+        "StudioStudies/production/visual-references/E-PHOTO/V-CAMERA.jpg",
+        "AMGL-Vol1/production/visual-references/AMGL-003/V-CAMERA.jpg"
+      ]
+    },
+    {
+      "title": "Kon-Tiki film camera.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Kon-Tiki_film_camera.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Kon-Tiki_film_camera.jpg/1280px-Kon-Tiki_film_camera.jpg",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/7/71/Kon-Tiki_film_camera.jpg",
+      "creator": "Vassia Atanassova - Spiritia",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0",
+      "file_status": "provider-hosted preview (resized by source; original available at item page)",
+      "apply": "Historical 16 mm camera body and mechanical lens assembly.",
+      "id": "V-CAMERA-16",
+      "file": "V-CAMERA-16.jpg",
+      "width": 1280,
+      "height": 960,
+      "bytes": 269193,
+      "sha256": "117a8b00e1c011a3d37893c653e747f9822c620ff8a22d2a37fea3f068d6aa83",
+      "usage": "visual reference only; separate clearance needed for production use",
+      "downloaded_sha256": "117a8b00e1c011a3d37893c653e747f9822c620ff8a22d2a37fea3f068d6aa83",
+      "downloaded_dimensions": [
+        1280,
+        960
+      ],
+      "git_blob_sha": "dbaf66c211f34dcd1d1ac7a407a58f3f31b8722c",
+      "project_paths": [
+        "StudioStudies/production/visual-references/E-PHOTO/V-CAMERA-16.jpg"
+      ]
+    },
+    {
+      "title": "Contact print.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Contact_print.jpg",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/a/a5/Contact_print.jpg",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/a/a5/Contact_print.jpg",
+      "creator": "User:きたし",
+      "license": "CC BY 2.5",
+      "license_url": "https://creativecommons.org/licenses/by/2.5",
+      "file_status": "source original",
+      "apply": "Printed photographic contact sheet layout and frame boundaries.",
+      "id": "V-CONTACT",
+      "file": "V-CONTACT.jpg",
+      "width": 740,
+      "height": 592,
+      "bytes": 75437,
+      "sha256": "a0862750e2ebc3c9f7b1a9bcc72c794be76259e2dbeb7dd919f5bb76376a7785",
+      "usage": "visual reference only; separate clearance needed for production use",
+      "downloaded_sha256": "a0862750e2ebc3c9f7b1a9bcc72c794be76259e2dbeb7dd919f5bb76376a7785",
+      "downloaded_dimensions": [
+        740,
+        592
+      ],
+      "git_blob_sha": "35cf29e73ed42a9bafab405db538e53a39bcf60d",
+      "project_paths": [
+        "StudioStudies/Cinema/Continuum/production/visual-references/A-GATE/V-CONTACT.jpg",
+        "StudioStudies/Cinema/Focus/production/visual-references/A-GATE/V-CONTACT.jpg",
+        "StudioStudies/Cinema/Ice/production/visual-references/A-TIME-PORTAL/V-CONTACT.jpg",
+        "StudioStudies/production/visual-references/E-ANALOG/V-CONTACT.jpg",
+        "StudioStudies/production/visual-references/E-PARALLEL/V-CONTACT.jpg",
+        "StudioStudies/production/visual-references/E-TIME/V-CONTACT.jpg",
+        "AMGL-Vol1/production/visual-references/AMGL-003/V-CONTACT.jpg"
+      ]
+    },
+    {
+      "title": "HK YTM 油尖旺 Yau Tsim Mong 旺角道 MongKok Road JCG Building OCBC Bank paper money counter machine August 2024 R12S 06.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:HK_YTM_%E6%B2%B9%E5%B0%96%E6%97%BA_Yau_Tsim_Mong_%E6%97%BA%E8%A7%92%E9%81%93_MongKok_Road_JCG_Building_OCBC_Bank_paper_money_counter_machine_August_2024_R12S_06.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/HK_YTM_%E6%B2%B9%E5%B0%96%E6%97%BA_Yau_Tsim_Mong_%E6%97%BA%E8%A7%92%E9%81%93_MongKok_Road_JCG_Building_OCBC_Bank_paper_money_counter_machine_August_2024_R12S_06.jpg/1280px-HK_YTM_%E6%B2%B9%E5%B0%96%E6%97%BA_Yau_Tsim_Mong_%E6%97%BA%E8%A7%92%E9%81%93_MongKok_Road_JCG_Building_OCBC_Bank_paper_money_counter_machine_August_2024_R12S_06.jpg",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/8/8d/HK_YTM_%E6%B2%B9%E5%B0%96%E6%97%BA_Yau_Tsim_Mong_%E6%97%BA%E8%A7%92%E9%81%93_MongKok_Road_JCG_Building_OCBC_Bank_paper_money_counter_machine_August_2024_R12S_06.jpg",
+      "creator": "MONLKDWOEA oilsa",
+      "license": "CC0",
+      "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "file_status": "provider-hosted preview (resized by source; original available at item page); repository preview resized/re-encoded, metadata stripped, no crop or content edit",
+      "apply": "Second actual machine view; inspect mechanical shape and surface.",
+      "id": "V-COUNTER-ANGLE",
+      "file": "V-COUNTER-ANGLE.jpg",
+      "width": 1200,
+      "height": 1600,
+      "bytes": 410159,
+      "sha256": "b3f9c8632020db8fa33fef0cc657812d91eb869e0bbe566fd5aff6fc9f7f6e67",
+      "usage": "visual reference only; separate clearance needed for production use",
+      "downloaded_sha256": "373a4d1423aabe691bebc69b8cc6bc4f98062148250e60f51c9be7c8f144f94b",
+      "downloaded_dimensions": [
+        1280,
+        1707
+      ],
+      "git_blob_sha": "1e746f3b32891262ec239c1e094b19a033c4acb1",
+      "project_paths": [
+        "StudioStudies/Cinema/Continuum/production/visual-references/A-RESERVE/V-COUNTER-ANGLE.jpg",
+        "StudioStudies/Cinema/Focus/production/visual-references/A-RESERVE/V-COUNTER-ANGLE.jpg"
+      ]
+    },
+    {
+      "title": "Banknote Counter.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Banknote_Counter.jpg",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/9/9e/Banknote_Counter.jpg",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/9/9e/Banknote_Counter.jpg",
+      "creator": "user:AppleMan1",
+      "license": "CC BY-SA 2.5",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.5",
+      "file_status": "source original",
+      "apply": "Clear hardware view: hopper, feed pathway, output tray; only machine silhouette and movement reference, not a note design.",
+      "id": "V-COUNTER-CLEAR",
+      "file": "V-COUNTER-CLEAR.jpg",
+      "width": 450,
+      "height": 425,
+      "bytes": 89308,
+      "sha256": "85b2a4081cb4add708c1bea92e82aff96478054a380553df76763d593fe65a1a",
+      "usage": "visual reference only; separate clearance needed for production use",
+      "downloaded_sha256": "85b2a4081cb4add708c1bea92e82aff96478054a380553df76763d593fe65a1a",
+      "downloaded_dimensions": [
+        450,
+        425
+      ],
+      "git_blob_sha": "d7c05e2096a1cc89b5dcb8a5ba960c1c8fa40005",
+      "project_paths": [
+        "StudioStudies/Cinema/Continuum/production/visual-references/A-RESERVE/V-COUNTER-CLEAR.jpg",
+        "StudioStudies/Cinema/Focus/production/visual-references/A-RESERVE/V-COUNTER-CLEAR.jpg",
+        "StudioStudies/Cinema/Ice/production/visual-references/A-RESERVE-ART/V-COUNTER-CLEAR.jpg"
+      ]
+    },
+    {
+      "title": "HK YTM 油尖旺 Yau Tsim Mong 旺角道 MongKok Road JCG Building OCBC Bank paper money counter machine August 2024 R12S 01.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:HK_YTM_%E6%B2%B9%E5%B0%96%E6%97%BA_Yau_Tsim_Mong_%E6%97%BA%E8%A7%92%E9%81%93_MongKok_Road_JCG_Building_OCBC_Bank_paper_money_counter_machine_August_2024_R12S_01.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/HK_YTM_%E6%B2%B9%E5%B0%96%E6%97%BA_Yau_Tsim_Mong_%E6%97%BA%E8%A7%92%E9%81%93_MongKok_Road_JCG_Building_OCBC_Bank_paper_money_counter_machine_August_2024_R12S_01.jpg/1280px-HK_YTM_%E6%B2%B9%E5%B0%96%E6%97%BA_Yau_Tsim_Mong_%E6%97%BA%E8%A7%92%E9%81%93_MongKok_Road_JCG_Building_OCBC_Bank_paper_money_counter_machine_August_2024_R12S_01.jpg",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/9/98/HK_YTM_%E6%B2%B9%E5%B0%96%E6%97%BA_Yau_Tsim_Mong_%E6%97%BA%E8%A7%92%E9%81%93_MongKok_Road_JCG_Building_OCBC_Bank_paper_money_counter_machine_August_2024_R12S_01.jpg",
+      "creator": "MONLKDWOEA oilsa",
+      "license": "CC0",
+      "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "file_status": "provider-hosted preview (resized by source; original available at item page); repository preview resized/re-encoded, metadata stripped, no crop or content edit",
+      "apply": "Real counting machine housing, feed and tray; no real-currency artwork or copied brand.",
+      "id": "V-COUNTER-FRONT",
+      "file": "V-COUNTER-FRONT.jpg",
+      "width": 1200,
+      "height": 1600,
+      "bytes": 423140,
+      "sha256": "ba469d7ca85cc08cbebef198e65a1a66d2894604b5835a8b46eb27fd599349f4",
+      "usage": "visual reference only; separate clearance needed for production use",
+      "downloaded_sha256": "3ffafbba91298a28344a0df0aa3a07b2f11cbc315042887b5c154fe1e782a997",
+      "downloaded_dimensions": [
+        1280,
+        1707
+      ],
+      "git_blob_sha": "67d50b9b9f2e9774fc4193017229d8460bfa062e",
+      "project_paths": [
+        "StudioStudies/Cinema/Continuum/production/visual-references/A-RESERVE/V-COUNTER-FRONT.jpg",
+        "StudioStudies/Cinema/Focus/production/visual-references/A-RESERVE/V-COUNTER-FRONT.jpg"
+      ]
+    },
+    {
+      "title": "Smartphone (screen off).jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Smartphone_(screen_off).jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Smartphone_%28screen_off%29.jpg/1280px-Smartphone_%28screen_off%29.jpg",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/d/d8/Smartphone_%28screen_off%29.jpg",
+      "creator": "彭嘉傑",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "file_status": "provider-hosted preview (resized by source; original available at item page)",
+      "apply": "Real glass display edge and reflections; do not copy proprietary UI or device markings.",
+      "id": "V-DEVICE",
+      "file": "V-DEVICE.jpg",
+      "width": 1280,
+      "height": 960,
+      "bytes": 188084,
+      "sha256": "393cb0fec804ca0633d50dbafb2b4ad548382c31a25ab9416b1c2241b2036533",
+      "usage": "visual reference only; separate clearance needed for production use",
+      "downloaded_sha256": "393cb0fec804ca0633d50dbafb2b4ad548382c31a25ab9416b1c2241b2036533",
+      "downloaded_dimensions": [
+        1280,
+        960
+      ],
+      "git_blob_sha": "7a8393cfbc70f76d1ff646c6be3e713abb8965bb",
+      "project_paths": [
+        "StudioStudies/Cinema/Continuum/production/visual-references/A-CARD/V-DEVICE.jpg",
+        "StudioStudies/Cinema/Focus/production/visual-references/A-CARD/V-DEVICE.jpg"
+      ]
+    },
+    {
+      "title": "Red Casino-Style Die.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Red_Casino-Style_Die.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Red_Casino-Style_Die.jpg/1280px-Red_Casino-Style_Die.jpg",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/1/1f/Red_Casino-Style_Die.jpg",
+      "creator": "Anemonemma",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "file_status": "provider-hosted preview (resized by source; original available at item page)",
+      "apply": "Three visible faces; red translucent resin, light transmission, pip depth.",
+      "id": "V-DIE-RED",
+      "file": "V-DIE-RED.jpg",
+      "width": 1280,
+      "height": 853,
+      "bytes": 116480,
+      "sha256": "94e66e939ad67e6e88ecf2f5511809e1356920397067c6da18913c839f12d69d",
+      "usage": "visual reference only; separate clearance needed for production use",
+      "downloaded_sha256": "94e66e939ad67e6e88ecf2f5511809e1356920397067c6da18913c839f12d69d",
+      "downloaded_dimensions": [
+        1280,
+        853
+      ],
+      "git_blob_sha": "b931bd7dde04dad697bc5f23d8246756732b6257",
+      "project_paths": [
+        "StudioStudies/Cinema/Continuum/production/visual-references/A-DIE/V-DIE-RED.jpg",
+        "StudioStudies/Cinema/Focus/production/visual-references/A-DIE/V-DIE-RED.jpg"
+      ]
+    },
+    {
+      "title": "Portrait of Pietro Aretino",
+      "source": "https://www.metmuseum.org/art/collection/search/390224",
+      "download": "https://images.metmuseum.org/CRDImages/dp/web-large/DP880408.jpg",
+      "original": "https://images.metmuseum.org/CRDImages/dp/original/DP880408.jpg",
+      "creator": "Cornelis Van Dalen, the Younger",
+      "license": "CC0 / The Met Open Access",
+      "license_url": "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access",
+      "file_status": "source-provided small image",
+      "apply": "Historic engraved portrait line/hatching and contour only; design an original portrait from authorized artist footage, never use as currency artwork.",
+      "id": "V-ENGRAVING",
+      "file": "V-ENGRAVING.jpg",
+      "width": 440,
+      "height": 624,
+      "bytes": 155642,
+      "sha256": "cdb0b10c107a474f01e0c343b5320b6460eb0626ee14e89e202623bc1947aabd",
+      "usage": "visual reference only; separate clearance needed for production use",
+      "downloaded_sha256": "cdb0b10c107a474f01e0c343b5320b6460eb0626ee14e89e202623bc1947aabd",
+      "downloaded_dimensions": [
+        440,
+        624
+      ],
+      "git_blob_sha": "a3b4fcbe36436329f0d2342bcca9c4f10e38675a",
+      "project_paths": [
+        "StudioStudies/Cinema/Continuum/production/visual-references/A-RESERVE/V-ENGRAVING.jpg",
+        "StudioStudies/Cinema/Focus/production/visual-references/A-RESERVE/V-ENGRAVING.jpg",
+        "StudioStudies/Cinema/Ice/production/visual-references/A-TIME-DIAL/V-ENGRAVING.jpg",
+        "StudioStudies/Cinema/Ice/production/visual-references/A-RESERVE-ART/V-ENGRAVING.jpg"
+      ]
+    },
+    {
+      "title": "Gaumont Kalee Model 21.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Gaumont_Kalee_Model_21.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Gaumont_Kalee_Model_21.jpg/1280px-Gaumont_Kalee_Model_21.jpg",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/5/56/Gaumont_Kalee_Model_21.jpg",
+      "creator": "Chemical Engineer",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "file_status": "provider-hosted preview (resized by source; original available at item page)",
+      "apply": "35 mm machine shape and film transport details.",
+      "id": "V-FILM-GATE",
+      "file": "V-FILM-GATE.jpg",
+      "width": 1280,
+      "height": 1901,
+      "bytes": 371336,
+      "sha256": "1d553041bf2d22e73ae4279bd5999cccbb5f57b7db70dd8465fb7c6204b767a0",
+      "usage": "visual reference only; separate clearance needed for production use",
+      "downloaded_sha256": "1d553041bf2d22e73ae4279bd5999cccbb5f57b7db70dd8465fb7c6204b767a0",
+      "downloaded_dimensions": [
+        1280,
+        1901
+      ],
+      "git_blob_sha": "4c0cccb6fa29cf097eb4bbba7e86b00f618ddbd2",
+      "project_paths": [
+        "StudioStudies/Cinema/Continuum/production/visual-references/A-GATE/V-FILM-GATE.jpg",
+        "StudioStudies/Cinema/Focus/production/visual-references/A-GATE/V-FILM-GATE.jpg"
+      ]
+    },
+    {
+      "title": "Filmperforation.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Filmperforation.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Filmperforation.jpg/1280px-Filmperforation.jpg",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/4/44/Filmperforation.jpg",
+      "creator": "Sandra Becker 01",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "file_status": "provider-hosted preview (resized by source; original available at item page)",
+      "apply": "Film sprockets, edges and surface/contact geometry.",
+      "id": "V-FILM-PERF",
+      "file": "V-FILM-PERF.jpg",
+      "width": 1280,
+      "height": 960,
+      "bytes": 278448,
+      "sha256": "7fa4f8877030177d7aa9a8bd18c6fca6afaa85b3a1c01cfb932542a41d8d88dc",
+      "usage": "visual reference only; separate clearance needed for production use",
+      "downloaded_sha256": "7fa4f8877030177d7aa9a8bd18c6fca6afaa85b3a1c01cfb932542a41d8d88dc",
+      "downloaded_dimensions": [
+        1280,
+        960
+      ],
+      "git_blob_sha": "a4e862cc0fbae9437d67764ac06995de1c0c9333",
+      "project_paths": [
+        "StudioStudies/Cinema/Continuum/production/visual-references/A-GATE/V-FILM-PERF.jpg",
+        "StudioStudies/Cinema/Focus/production/visual-references/A-GATE/V-FILM-PERF.jpg",
+        "StudioStudies/production/visual-references/E-ANALOG/V-FILM-PERF.jpg"
+      ]
+    },
+    {
+      "title": "Regent Hokitika Interior MRD 06.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Regent_Hokitika_Interior_MRD_06.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Regent_Hokitika_Interior_MRD_06.jpg/1280px-Regent_Hokitika_Interior_MRD_06.jpg",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/b/b0/Regent_Hokitika_Interior_MRD_06.jpg",
+      "creator": "Mike Dickison",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0",
+      "file_status": "provider-hosted preview (resized by source; original available at item page)",
+      "apply": "Vintage projector lamp assembly and physical light source.",
+      "id": "V-FILM-PROJECTOR",
+      "file": "V-FILM-PROJECTOR.jpg",
+      "width": 1280,
+      "height": 960,
+      "bytes": 222077,
+      "sha256": "450e89757d02e01deb80570e99693f5531164669da1084cad79a302957acf526",
+      "usage": "visual reference only; separate clearance needed for production use",
+      "downloaded_sha256": "450e89757d02e01deb80570e99693f5531164669da1084cad79a302957acf526",
+      "downloaded_dimensions": [
+        1280,
+        960
+      ],
+      "git_blob_sha": "13047a4b43e1bb8901cbd8705e6e3cef65bf26d0",
+      "project_paths": [
+        "StudioStudies/Cinema/Continuum/production/visual-references/A-GATE/V-FILM-PROJECTOR.jpg",
+        "StudioStudies/Cinema/Focus/production/visual-references/A-GATE/V-FILM-PROJECTOR.jpg",
+        "StudioStudies/production/visual-references/E-ANALOG/V-FILM-PROJECTOR.jpg",
+        "StudioStudies/production/visual-references/E-LIGHT/V-FILM-PROJECTOR.jpg"
+      ]
+    },
+    {
+      "title": "Color print film strip 01 - negative.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Color_print_film_strip_01_-_negative.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Color_print_film_strip_01_-_negative.jpg/1280px-Color_print_film_strip_01_-_negative.jpg",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/6/61/Color_print_film_strip_01_-_negative.jpg",
+      "creator": "LoMit",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0",
+      "file_status": "provider-hosted preview (resized by source; original available at item page)",
+      "apply": "Actual backlit film strip and physical bend, edge and transparency.",
+      "id": "V-FILM-STRIP",
+      "file": "V-FILM-STRIP.jpg",
+      "width": 1280,
+      "height": 771,
+      "bytes": 118837,
+      "sha256": "21d34a52778784e417f763e5acb115a8a7f6a0b684fbba7028d34f4f39853210",
+      "usage": "visual reference only; separate clearance needed for production use",
+      "downloaded_sha256": "21d34a52778784e417f763e5acb115a8a7f6a0b684fbba7028d34f4f39853210",
+      "downloaded_dimensions": [
+        1280,
+        771
+      ],
+      "git_blob_sha": "a4e9d9ff1ca8f769fde7bd569f9147b6171b19be",
+      "project_paths": [
+        "StudioStudies/Cinema/Continuum/production/visual-references/A-GATE/V-FILM-STRIP.jpg",
+        "StudioStudies/Cinema/Focus/production/visual-references/A-GATE/V-FILM-STRIP.jpg",
+        "StudioStudies/Cinema/Ice/production/visual-references/A-TIME-PORTAL/V-FILM-STRIP.jpg",
+        "StudioStudies/production/visual-references/E-ANALOG/V-FILM-STRIP.jpg",
+        "StudioStudies/production/visual-references/E-TIME/V-FILM-STRIP.jpg"
+      ]
+    },
+    {
+      "title": "Example of glitched image October 2016.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Example_of_glitched_image_October_2016.jpg",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/c/c7/Example_of_glitched_image_October_2016.jpg",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/c/c7/Example_of_glitched_image_October_2016.jpg",
+      "creator": "nesnad",
+      "license": "CC0",
+      "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "file_status": "source original",
+      "apply": "Reference for digital displacement texture/fragmentation only; animation still requires motion study.",
+      "id": "V-GLITCH",
+      "file": "V-GLITCH.jpg",
+      "width": 1024,
+      "height": 1024,
+      "bytes": 353991,
+      "sha256": "22af37853db48d7e74d673da931bec682f85194e515986bf99d7f6ba2187bfca",
+      "usage": "visual reference only; separate clearance needed for production use",
+      "downloaded_sha256": "22af37853db48d7e74d673da931bec682f85194e515986bf99d7f6ba2187bfca",
+      "downloaded_dimensions": [
+        1024,
+        1024
+      ],
+      "git_blob_sha": "4b942280ae788b14be9742ff5627bc5f2e7c1d24",
+      "project_paths": [
+        "StudioStudies/production/visual-references/E-GLITCH/V-GLITCH.jpg",
+        "AMGL-Vol1/production/visual-references/AMGL-002/V-GLITCH.jpg"
+      ]
+    },
+    {
+      "title": "Making a solitaire ring.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Making_a_solitaire_ring.jpg",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/f/f4/Making_a_solitaire_ring.jpg",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/f/f4/Making_a_solitaire_ring.jpg",
+      "creator": "Mauro Cateb",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "file_status": "source original",
+      "apply": "Physical prong construction and proportion; method reference for gem setting.",
+      "id": "V-JEWEL-SETTING",
+      "file": "V-JEWEL-SETTING.jpg",
+      "width": 1045,
+      "height": 1184,
+      "bytes": 168519,
+      "sha256": "960cba176112d252a475c7d49ebcfb0f63099f01b7df58f90549b4e79441cfa4",
+      "usage": "visual reference only; separate clearance needed for production use",
+      "downloaded_sha256": "960cba176112d252a475c7d49ebcfb0f63099f01b7df58f90549b4e79441cfa4",
+      "downloaded_dimensions": [
+        1045,
+        1184
+      ],
+      "git_blob_sha": "8c2c9aff0fb5fe28a90158ae8a3596466e5973ea",
+      "project_paths": [
+        "StudioStudies/Cinema/Continuum/production/visual-references/A-TIME/V-JEWEL-SETTING.jpg",
+        "StudioStudies/Cinema/Focus/production/visual-references/A-TIME/V-JEWEL-SETTING.jpg",
+        "StudioStudies/Cinema/Ice/production/visual-references/A-TIME-BODY/V-JEWEL-SETTING.jpg",
+        "StudioStudies/Cinema/Ice/production/visual-references/A-TIME-MATERIAL/V-JEWEL-SETTING.jpg"
+      ]
+    },
+    {
+      "title": "Microphone électrostatique.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Microphone_%C3%A9lectrostatique.jpg",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/c/c0/Microphone_%C3%A9lectrostatique.jpg",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/c/c0/Microphone_%C3%A9lectrostatique.jpg",
+      "creator": "Éric Chassaing at French Wikipedia",
+      "license": "Public domain",
+      "license_url": "https://commons.wikimedia.org/wiki/Commons:Public_domain",
+      "file_status": "source original",
+      "apply": "Live studio microphone/pop-filter form, not a model of the artist’s exact microphone.",
+      "id": "V-MIC",
+      "file": "V-MIC.jpg",
+      "width": 1234,
+      "height": 1146,
+      "bytes": 76324,
+      "sha256": "83aba0a9351320570e9bb758708cfa8109e9415ea0ac108f78e8f2448361303f",
+      "usage": "visual reference only; separate clearance needed for production use",
+      "downloaded_sha256": "83aba0a9351320570e9bb758708cfa8109e9415ea0ac108f78e8f2448361303f",
+      "downloaded_dimensions": [
+        1234,
+        1146
+      ],
+      "git_blob_sha": "fe2dc88aa678e707a0d2ee6aed001c2ddd0a529c",
+      "project_paths": [
+        "StudioStudies/Cinema/Continuum/production/visual-references/A-PLATE/V-MIC.jpg",
+        "StudioStudies/Cinema/Focus/production/visual-references/A-PLATE/V-MIC.jpg"
+      ]
+    },
+    {
+      "title": "New York Times - 1919-05-04 - 8.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:New_York_Times_-_1919-05-04_-_8.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/New_York_Times_-_1919-05-04_-_8.jpg/1280px-New_York_Times_-_1919-05-04_-_8.jpg",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/2/2e/New_York_Times_-_1919-05-04_-_8.jpg",
+      "creator": "The New York Times",
+      "license": "Public domain",
+      "license_url": "https://commons.wikimedia.org/wiki/Commons:Public_domain",
+      "file_status": "provider-hosted preview (resized by source; original available at item page); repository preview resized/re-encoded, metadata stripped, no crop or content edit",
+      "apply": "Historic editorial columns/photo proportions and typography.",
+      "id": "V-NEWS-EDITORIAL",
+      "file": "V-NEWS-EDITORIAL.jpg",
+      "width": 1000,
+      "height": 1600,
+      "bytes": 454722,
+      "sha256": "107f894cea2b00135f668c4b0cc43f22033b179dcf0beb8a7432cafb70e5be88",
+      "usage": "visual reference only; separate clearance needed for production use",
+      "downloaded_sha256": "8238fd7733a3be886d7b9293b0c9bd8404bf13f7c2b29ba425b662965ce57b6d",
+      "downloaded_dimensions": [
+        1280,
+        2048
+      ],
+      "git_blob_sha": "95114bf564cee19f4ee932def92222f018bf6540",
+      "project_paths": [
+        "StudioStudies/Cinema/Continuum/production/visual-references/A-PRESS/V-NEWS-EDITORIAL.jpg",
+        "StudioStudies/Cinema/Focus/production/visual-references/A-PRESS/V-NEWS-EDITORIAL.jpg",
+        "StudioStudies/production/visual-references/E-TYPE/V-NEWS-EDITORIAL.jpg",
+        "StudioStudies/production/visual-references/E-PRESS/V-NEWS-EDITORIAL.jpg",
+        "AMGL-Vol1/production/visual-references/AMGL-001/V-NEWS-EDITORIAL.jpg",
+        "AMGL-Vol1/production/visual-references/AMGL-003/V-NEWS-EDITORIAL.jpg"
+      ]
+    },
+    {
+      "title": "Chicago Tribune Jun 8 1920 page 1.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Chicago_Tribune_Jun_8_1920_page_1.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Chicago_Tribune_Jun_8_1920_page_1.jpg/1280px-Chicago_Tribune_Jun_8_1920_page_1.jpg",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/b/be/Chicago_Tribune_Jun_8_1920_page_1.jpg",
+      "creator": "Chicago Tribune",
+      "license": "Public domain",
+      "license_url": "https://commons.wikimedia.org/wiki/Commons:Public_domain",
+      "file_status": "provider-hosted preview (resized by source; original available at item page); repository preview resized/re-encoded, metadata stripped, no crop or content edit",
+      "apply": "Historic newspaper hierarchy and grid. Use original masthead/copy.",
+      "id": "V-NEWS-LAYOUT",
+      "file": "V-NEWS-LAYOUT.jpg",
+      "width": 1280,
+      "height": 1568,
+      "bytes": 416538,
+      "sha256": "0543cad5098a4602df89dc78977e60feca0917765f20e91fab8dc0f41df15a5e",
+      "usage": "visual reference only; separate clearance needed for production use",
+      "downloaded_sha256": "69c62ff6b6758f34ab0f6560afe445fcebff805d51bc8fd51e2fe5be51f15874",
+      "downloaded_dimensions": [
+        1280,
+        1568
+      ],
+      "git_blob_sha": "cb996dfb8559774c30ee30eba5ead0b065cd228f",
+      "project_paths": [
+        "StudioStudies/Cinema/Continuum/production/visual-references/A-CARD/V-NEWS-LAYOUT.jpg",
+        "StudioStudies/Cinema/Continuum/production/visual-references/A-PRESS/V-NEWS-LAYOUT.jpg",
+        "StudioStudies/Cinema/Focus/production/visual-references/A-CARD/V-NEWS-LAYOUT.jpg",
+        "StudioStudies/Cinema/Focus/production/visual-references/A-PRESS/V-NEWS-LAYOUT.jpg",
+        "StudioStudies/production/visual-references/E-TYPE/V-NEWS-LAYOUT.jpg",
+        "StudioStudies/production/visual-references/E-PRESS/V-NEWS-LAYOUT.jpg",
+        "AMGL-Vol1/production/visual-references/AMGL-001/V-NEWS-LAYOUT.jpg",
+        "AMGL-Vol1/production/visual-references/AMGL-002/V-NEWS-LAYOUT.jpg",
+        "AMGL-Vol1/production/visual-references/AMGL-003/V-NEWS-LAYOUT.jpg"
+      ]
+    },
+    {
+      "title": "JournalDechire.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:JournalDechire.jpg",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/f/f4/JournalDechire.jpg",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/f/f4/JournalDechire.jpg",
+      "creator": "Liliane Tardio-Brise",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0",
+      "file_status": "source original",
+      "apply": "Torn paper edge; fiber strands and edge irregularity.",
+      "id": "V-PAPER-EDGE",
+      "file": "V-PAPER-EDGE.jpg",
+      "width": 200,
+      "height": 160,
+      "bytes": 57807,
+      "sha256": "f5dc01550ed1d4df2bf53ad28514ec7e4acc4baf08dd1fd678697ac80fdfef14",
+      "usage": "visual reference only; separate clearance needed for production use",
+      "downloaded_sha256": "f5dc01550ed1d4df2bf53ad28514ec7e4acc4baf08dd1fd678697ac80fdfef14",
+      "downloaded_dimensions": [
+        200,
+        160
+      ],
+      "git_blob_sha": "395102c79224dc00f28aa51a7f58ca602f3ee866",
+      "project_paths": [
+        "StudioStudies/Cinema/Continuum/production/visual-references/A-PRESS/V-PAPER-EDGE.jpg",
+        "StudioStudies/Cinema/Continuum/production/visual-references/A-RESERVE/V-PAPER-EDGE.jpg",
+        "StudioStudies/Cinema/Focus/production/visual-references/A-PRESS/V-PAPER-EDGE.jpg",
+        "StudioStudies/Cinema/Focus/production/visual-references/A-RESERVE/V-PAPER-EDGE.jpg",
+        "StudioStudies/production/visual-references/E-PRESS/V-PAPER-EDGE.jpg",
+        "AMGL-Vol1/production/visual-references/AMGL-003/V-PAPER-EDGE.jpg"
+      ]
+    },
+    {
+      "title": "Paper. Magnification power 2000x. 01.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Paper._Magnification_power_2000x._01.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Paper._Magnification_power_2000x._01.jpg/1280px-Paper._Magnification_power_2000x._01.jpg",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/a/a0/Paper._Magnification_power_2000x._01.jpg",
+      "creator": "Nobody16w",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "file_status": "provider-hosted preview (resized by source; original available at item page)",
+      "apply": "Actual cellulose fibers at microscopic scale; visual study not intended for banknote reproduction.",
+      "id": "V-PAPER-FIBER",
+      "file": "V-PAPER-FIBER.jpg",
+      "width": 1280,
+      "height": 1707,
+      "bytes": 179845,
+      "sha256": "c9eb69fe4c4a6cd8be3474503153478938e52a6231aea9b957b9e810a1dbe88c",
+      "usage": "visual reference only; separate clearance needed for production use",
+      "downloaded_sha256": "c9eb69fe4c4a6cd8be3474503153478938e52a6231aea9b957b9e810a1dbe88c",
+      "downloaded_dimensions": [
+        1280,
+        1707
+      ],
+      "git_blob_sha": "1697d06ea41896684efd4466b213605749b6e0af",
+      "project_paths": [
+        "StudioStudies/Cinema/Continuum/production/visual-references/A-RESERVE/V-PAPER-FIBER.jpg",
+        "StudioStudies/Cinema/Focus/production/visual-references/A-RESERVE/V-PAPER-FIBER.jpg",
+        "StudioStudies/Cinema/Ice/production/visual-references/A-RESERVE-ART/V-PAPER-FIBER.jpg"
+      ]
+    },
+    {
+      "title": "Split screen.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Split_screen.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Split_screen.jpg/1280px-Split_screen.jpg",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/a/ac/Split_screen.jpg",
+      "creator": "Exey Panteleev",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "file_status": "provider-hosted preview (resized by source; original available at item page)",
+      "apply": "General adjacent-panel composition and spacing; no copied visual sequence.",
+      "id": "V-PARALLEL",
+      "file": "V-PARALLEL.jpg",
+      "width": 1280,
+      "height": 854,
+      "bytes": 183704,
+      "sha256": "64363ceccfe7c2eeaf8adc9bcf59483d50450ccbdca260586480cc5019e40240",
+      "usage": "visual reference only; separate clearance needed for production use",
+      "downloaded_sha256": "64363ceccfe7c2eeaf8adc9bcf59483d50450ccbdca260586480cc5019e40240",
+      "downloaded_dimensions": [
+        1280,
+        854
+      ],
+      "git_blob_sha": "5bc3d04cdf4abc60d36ccbbf141e71c185f23f6d",
+      "project_paths": [
+        "StudioStudies/Cinema/Continuum/production/visual-references/A-CARD/V-PARALLEL.jpg",
+        "StudioStudies/Cinema/Focus/production/visual-references/A-CARD/V-PARALLEL.jpg",
+        "StudioStudies/production/visual-references/E-PARALLEL/V-PARALLEL.jpg",
+        "AMGL-Vol1/production/visual-references/AMGL-002/V-PARALLEL.jpg"
+      ]
+    },
+    {
+      "title": "Halftone screen.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Halftone_screen.jpg",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/a/af/Halftone_screen.jpg",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/a/af/Halftone_screen.jpg",
+      "creator": "Magica",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "file_status": "source original",
+      "apply": "Photographic print dot structure and ink registration; no copied art.",
+      "id": "V-PRINT-HALFTONE",
+      "file": "V-PRINT-HALFTONE.jpg",
+      "width": 1282,
+      "height": 1396,
+      "bytes": 391306,
+      "sha256": "0d7a47d324b0aae3234ad9e5159f2071f4ab1142d909d6d361c3ab2c743f4f57",
+      "usage": "visual reference only; separate clearance needed for production use",
+      "downloaded_sha256": "0d7a47d324b0aae3234ad9e5159f2071f4ab1142d909d6d361c3ab2c743f4f57",
+      "downloaded_dimensions": [
+        1282,
+        1396
+      ],
+      "git_blob_sha": "d7bec1892b4a6a218007a91f806c1e7d5fe7040d",
+      "project_paths": [
+        "StudioStudies/Cinema/Continuum/production/visual-references/A-PRESS/V-PRINT-HALFTONE.jpg",
+        "StudioStudies/Cinema/Focus/production/visual-references/A-PRESS/V-PRINT-HALFTONE.jpg",
+        "StudioStudies/Cinema/Ice/production/visual-references/A-RESERVE-ART/V-PRINT-HALFTONE.jpg",
+        "StudioStudies/production/visual-references/E-PRESS/V-PRINT-HALFTONE.jpg",
+        "AMGL-Vol1/production/visual-references/AMGL-003/V-PRINT-HALFTONE.jpg"
+      ]
+    },
+    {
+      "title": "Typical Flexo Printing example.JPG",
+      "source": "https://commons.wikimedia.org/wiki/File:Typical_Flexo_Printing_example.JPG",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/3/3e/Typical_Flexo_Printing_example.JPG",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/3/3e/Typical_Flexo_Printing_example.JPG",
+      "creator": "Inkman",
+      "license": "CC0",
+      "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "file_status": "source original",
+      "apply": "Ink edge behavior in letterpress/flexographic printing.",
+      "id": "V-PRINT-INK",
+      "file": "V-PRINT-INK.jpg",
+      "width": 653,
+      "height": 439,
+      "bytes": 215163,
+      "sha256": "c82a7c96e9ad405d1bbb26d2a7c4eccd3c986572ce3c0c0e080bc30e908dacbc",
+      "usage": "visual reference only; separate clearance needed for production use",
+      "downloaded_sha256": "c82a7c96e9ad405d1bbb26d2a7c4eccd3c986572ce3c0c0e080bc30e908dacbc",
+      "downloaded_dimensions": [
+        653,
+        439
+      ],
+      "git_blob_sha": "12a00f3c8d7b716fb9f33a249acd888ddc13f640",
+      "project_paths": [
+        "StudioStudies/Cinema/Continuum/production/visual-references/A-PRESS/V-PRINT-INK.jpg",
+        "StudioStudies/Cinema/Continuum/production/visual-references/A-RESERVE/V-PRINT-INK.jpg",
+        "StudioStudies/Cinema/Focus/production/visual-references/A-PRESS/V-PRINT-INK.jpg",
+        "StudioStudies/Cinema/Focus/production/visual-references/A-RESERVE/V-PRINT-INK.jpg",
+        "StudioStudies/Cinema/Ice/production/visual-references/A-RESERVE-ART/V-PRINT-INK.jpg",
+        "StudioStudies/production/visual-references/E-TYPE/V-PRINT-INK.jpg",
+        "AMGL-Vol1/production/visual-references/AMGL-001/V-PRINT-INK.jpg"
+      ]
+    },
+    {
+      "title": "Prisms.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Prisms.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Prisms.jpg/1280px-Prisms.jpg",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/7/75/Prisms.jpg",
+      "creator": "Sobolishko",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0",
+      "file_status": "provider-hosted preview (resized by source; original available at item page)",
+      "apply": "Photographic color separation/refraction for optical transitions.",
+      "id": "V-PRISM",
+      "file": "V-PRISM.jpg",
+      "width": 1280,
+      "height": 853,
+      "bytes": 86683,
+      "sha256": "6fb83c069e67558c4f80ba1966307888540c3008fa186f8434e4e7b50575a1b5",
+      "usage": "visual reference only; separate clearance needed for production use",
+      "downloaded_sha256": "6fb83c069e67558c4f80ba1966307888540c3008fa186f8434e4e7b50575a1b5",
+      "downloaded_dimensions": [
+        1280,
+        853
+      ],
+      "git_blob_sha": "4274d41860d5c2a5018c5609195500249996a7cc",
+      "project_paths": [
+        "StudioStudies/Cinema/Continuum/production/visual-references/A-DIE/V-PRISM.jpg",
+        "StudioStudies/Cinema/Focus/production/visual-references/A-DIE/V-PRISM.jpg",
+        "StudioStudies/Cinema/Ice/production/visual-references/A-TIME-MATERIAL/V-PRISM.jpg",
+        "StudioStudies/Cinema/Ice/production/visual-references/A-TIME-PORTAL/V-PRISM.jpg",
+        "StudioStudies/production/visual-references/E-GLITCH/V-PRISM.jpg",
+        "StudioStudies/production/visual-references/E-LIGHT/V-PRISM.jpg"
+      ]
+    },
+    {
+      "title": "PhotoSEL LS21E52 Softbox Studio Lighting Kit (2).jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:PhotoSEL_LS21E52_Softbox_Studio_Lighting_Kit_(2).jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/PhotoSEL_LS21E52_Softbox_Studio_Lighting_Kit_%282%29.jpg/1280px-PhotoSEL_LS21E52_Softbox_Studio_Lighting_Kit_%282%29.jpg",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/6/6b/PhotoSEL_LS21E52_Softbox_Studio_Lighting_Kit_%282%29.jpg",
+      "creator": "Katie Chan",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "file_status": "provider-hosted preview (resized by source; original available at item page)",
+      "apply": "Actual softbox light geometry and soft directional reflection.",
+      "id": "V-STUDIO-LIGHT",
+      "file": "V-STUDIO-LIGHT.jpg",
+      "width": 1280,
+      "height": 853,
+      "bytes": 170914,
+      "sha256": "72302cb3e771beb9d5726bb6d37f9a29437152183a37fab56922f695a89bea57",
+      "usage": "visual reference only; separate clearance needed for production use",
+      "downloaded_sha256": "72302cb3e771beb9d5726bb6d37f9a29437152183a37fab56922f695a89bea57",
+      "downloaded_dimensions": [
+        1280,
+        853
+      ],
+      "git_blob_sha": "94b3def1c9738680f2427b857c5e1df4c0c6bc26",
+      "project_paths": [
+        "StudioStudies/Cinema/Continuum/production/visual-references/A-PLATE/V-STUDIO-LIGHT.jpg",
+        "StudioStudies/Cinema/Continuum/production/visual-references/A-CARD/V-STUDIO-LIGHT.jpg",
+        "StudioStudies/Cinema/Continuum/production/visual-references/A-DIE/V-STUDIO-LIGHT.jpg",
+        "StudioStudies/Cinema/Continuum/production/visual-references/A-TIME/V-STUDIO-LIGHT.jpg",
+        "StudioStudies/Cinema/Continuum/production/visual-references/A-RESERVE/V-STUDIO-LIGHT.jpg",
+        "StudioStudies/Cinema/Focus/production/visual-references/A-PLATE/V-STUDIO-LIGHT.jpg",
+        "StudioStudies/Cinema/Focus/production/visual-references/A-CARD/V-STUDIO-LIGHT.jpg",
+        "StudioStudies/Cinema/Focus/production/visual-references/A-DIE/V-STUDIO-LIGHT.jpg",
+        "StudioStudies/Cinema/Focus/production/visual-references/A-TIME/V-STUDIO-LIGHT.jpg",
+        "StudioStudies/Cinema/Focus/production/visual-references/A-RESERVE/V-STUDIO-LIGHT.jpg",
+        "StudioStudies/Cinema/Ice/production/visual-references/A-TIME-MATERIAL/V-STUDIO-LIGHT.jpg",
+        "StudioStudies/Cinema/Ice/production/visual-references/A-TIME-PORTAL/V-STUDIO-LIGHT.jpg",
+        "StudioStudies/production/visual-references/E-PHOTO/V-STUDIO-LIGHT.jpg",
+        "StudioStudies/production/visual-references/E-LIGHT/V-STUDIO-LIGHT.jpg"
+      ]
+    },
+    {
+      "title": "Studiovocalist.JPG",
+      "source": "https://commons.wikimedia.org/wiki/File:Studiovocalist.JPG",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/3/3f/Studiovocalist.JPG",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/3/3f/Studiovocalist.JPG",
+      "creator": "Neilius at English Wikipedia",
+      "license": "Public domain",
+      "license_url": "https://commons.wikimedia.org/wiki/Commons:Public_domain",
+      "file_status": "source original",
+      "apply": "Performance framing and subject/mic spacing; not artist likeness reference.",
+      "id": "V-VOCALIST",
+      "file": "V-VOCALIST.jpg",
+      "width": 720,
+      "height": 1072,
+      "bytes": 327004,
+      "sha256": "43e5e972970f99dbbc21321a7a0e746e1cdd4b03278d5c02a6b46a9b4502f3ef",
+      "usage": "visual reference only; separate clearance needed for production use",
+      "downloaded_sha256": "43e5e972970f99dbbc21321a7a0e746e1cdd4b03278d5c02a6b46a9b4502f3ef",
+      "downloaded_dimensions": [
+        720,
+        1072
+      ],
+      "git_blob_sha": "d293e983c7bdb1fa8a1b75c4c373c322d46b374c",
+      "project_paths": [
+        "StudioStudies/Cinema/Continuum/production/visual-references/A-PLATE/V-VOCALIST.jpg",
+        "StudioStudies/Cinema/Focus/production/visual-references/A-PLATE/V-VOCALIST.jpg"
+      ]
+    },
+    {
+      "title": "Rolex Datejust 16200.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Rolex_Datejust_16200.jpg",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/3/3b/Rolex_Datejust_16200.jpg",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/3/3b/Rolex_Datejust_16200.jpg",
+      "creator": "gabihil",
+      "license": "Author-declared Public Domain Mark (Commons-reviewed)",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "file_status": "source original",
+      "apply": "Detailed gem-setting and watch face proportions; never copy branding or exact watch design.",
+      "id": "V-WATCH-BEZEL",
+      "file": "V-WATCH-BEZEL.jpg",
+      "width": 1080,
+      "height": 1080,
+      "bytes": 140090,
+      "sha256": "07a7ea9e68cd10d9c3f001e9b13cef47459fe06f473668117cababf68f44b0bf",
+      "usage": "visual reference only; separate clearance needed for production use",
+      "downloaded_sha256": "07a7ea9e68cd10d9c3f001e9b13cef47459fe06f473668117cababf68f44b0bf",
+      "downloaded_dimensions": [
+        1080,
+        1080
+      ],
+      "git_blob_sha": "394465f9aa33156dd5306da4c0ae1ab8d3f19e38",
+      "project_paths": [
+        "StudioStudies/Cinema/Continuum/production/visual-references/A-TIME/V-WATCH-BEZEL.jpg",
+        "StudioStudies/Cinema/Focus/production/visual-references/A-TIME/V-WATCH-BEZEL.jpg",
+        "StudioStudies/Cinema/Ice/production/visual-references/A-TIME-BODY/V-WATCH-BEZEL.jpg",
+        "StudioStudies/Cinema/Ice/production/visual-references/A-TIME-MATERIAL/V-WATCH-BEZEL.jpg",
+        "StudioStudies/Cinema/Ice/production/visual-references/A-TIME-DIAL/V-WATCH-BEZEL.jpg",
+        "StudioStudies/Cinema/Ice/production/visual-references/A-TIME-PORTAL/V-WATCH-BEZEL.jpg"
+      ]
+    },
+    {
+      "title": "Watch with diamonds.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Watch_with_diamonds.jpg",
+      "download": "https://upload.wikimedia.org/wikipedia/commons/5/58/Watch_with_diamonds.jpg",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/5/58/Watch_with_diamonds.jpg",
+      "creator": "User:Miss mikey 23",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "file_status": "source original; repository preview resized/re-encoded, metadata stripped, no crop or content edit",
+      "apply": "Gem-set metal and wristwatch silhouette; do not copy brand markings.",
+      "id": "V-WATCH-DIAMOND",
+      "file": "V-WATCH-DIAMOND.jpg",
+      "width": 570,
+      "height": 1600,
+      "bytes": 134932,
+      "sha256": "942d084ca9bc86239ca4741b02a0a70b48ea083d3a080e9bd5d74204335ebce5",
+      "usage": "visual reference only; separate clearance needed for production use",
+      "downloaded_sha256": "d65c3eeb73ec620f2342406f10a958f552ef216371cbb2077937b8414c6d269b",
+      "downloaded_dimensions": [
+        729,
+        2048
+      ],
+      "git_blob_sha": "8221ecfc992730b13413987a0d84f7897d17de57",
+      "project_paths": [
+        "StudioStudies/Cinema/Continuum/production/visual-references/A-TIME/V-WATCH-DIAMOND.jpg",
+        "StudioStudies/Cinema/Focus/production/visual-references/A-TIME/V-WATCH-DIAMOND.jpg",
+        "StudioStudies/Cinema/Ice/production/visual-references/A-TIME-BODY/V-WATCH-DIAMOND.jpg"
+      ]
+    },
+    {
+      "title": "Buren 1000 watch movement.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Buren_1000_watch_movement.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Buren_1000_watch_movement.jpg/1280px-Buren_1000_watch_movement.jpg",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/c/cc/Buren_1000_watch_movement.jpg",
+      "creator": "Raminagrobis",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "file_status": "provider-hosted preview (resized by source; original available at item page)",
+      "apply": "Mechanical watch internals, gears, brushed vs polished construction.",
+      "id": "V-WATCH-MOVEMENT",
+      "file": "V-WATCH-MOVEMENT.jpg",
+      "width": 1280,
+      "height": 853,
+      "bytes": 202499,
+      "sha256": "b1521ca94aacddbd164e8d7486fb3c0add157d8eee7dbebf0f241975b2364f79",
+      "usage": "visual reference only; separate clearance needed for production use",
+      "downloaded_sha256": "b1521ca94aacddbd164e8d7486fb3c0add157d8eee7dbebf0f241975b2364f79",
+      "downloaded_dimensions": [
+        1280,
+        853
+      ],
+      "git_blob_sha": "958dfabbf273e2fcd73beb5711b98c6e0c19cd31",
+      "project_paths": [
+        "StudioStudies/Cinema/Continuum/production/visual-references/A-TIME/V-WATCH-MOVEMENT.jpg",
+        "StudioStudies/Cinema/Focus/production/visual-references/A-TIME/V-WATCH-MOVEMENT.jpg",
+        "StudioStudies/Cinema/Ice/production/visual-references/A-TIME-BODY/V-WATCH-MOVEMENT.jpg",
+        "StudioStudies/Cinema/Ice/production/visual-references/A-TIME-MATERIAL/V-WATCH-MOVEMENT.jpg",
+        "StudioStudies/Cinema/Ice/production/visual-references/A-TIME-DIAL/V-WATCH-MOVEMENT.jpg"
+      ]
+    },
+    {
+      "title": "Wood letterpress type.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Wood_letterpress_type.jpg",
+      "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Wood_letterpress_type.jpg/1280px-Wood_letterpress_type.jpg",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/8/87/Wood_letterpress_type.jpg",
+      "creator": "Michellecornelison",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "file_status": "provider-hosted preview (resized by source; original available at item page)",
+      "apply": "Physical display lettering blocks, printing form and material texture.",
+      "id": "V-WOOD-TYPE",
+      "file": "V-WOOD-TYPE.jpg",
+      "width": 1280,
+      "height": 960,
+      "bytes": 317140,
+      "sha256": "5567c6f0304919458b57bb07d89f192f9d87b20e60680d8d7596513d1e0643ae",
+      "usage": "visual reference only; separate clearance needed for production use",
+      "downloaded_sha256": "5567c6f0304919458b57bb07d89f192f9d87b20e60680d8d7596513d1e0643ae",
+      "downloaded_dimensions": [
+        1280,
+        960
+      ],
+      "git_blob_sha": "177325443b34f04c97ffc37587952fe2b69daf5d",
+      "project_paths": [
+        "StudioStudies/Cinema/Continuum/production/visual-references/A-CARD/V-WOOD-TYPE.jpg",
+        "StudioStudies/Cinema/Continuum/production/visual-references/A-PRESS/V-WOOD-TYPE.jpg",
+        "StudioStudies/Cinema/Focus/production/visual-references/A-CARD/V-WOOD-TYPE.jpg",
+        "StudioStudies/Cinema/Focus/production/visual-references/A-PRESS/V-WOOD-TYPE.jpg",
+        "StudioStudies/production/visual-references/E-TYPE/V-WOOD-TYPE.jpg",
+        "StudioStudies/production/visual-references/E-PRESS/V-WOOD-TYPE.jpg",
+        "AMGL-Vol1/production/visual-references/AMGL-001/V-WOOD-TYPE.jpg",
+        "AMGL-Vol1/production/visual-references/AMGL-002/V-WOOD-TYPE.jpg"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,256 @@
+{
+  "schema_version": 1,
+  "project": "StudioStudies",
+  "groups": 8,
+  "image_placements": 31,
+  "references": [
+    {
+      "asset_id": "E-TYPE",
+      "reference_id": "V-WOOD-TYPE",
+      "path": "E-TYPE/V-WOOD-TYPE.jpg",
+      "sha256": "5567c6f0304919458b57bb07d89f192f9d87b20e60680d8d7596513d1e0643ae",
+      "source": "https://commons.wikimedia.org/wiki/File:Wood_letterpress_type.jpg",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "asset_id": "E-TYPE",
+      "reference_id": "V-NEWS-LAYOUT",
+      "path": "E-TYPE/V-NEWS-LAYOUT.jpg",
+      "sha256": "0543cad5098a4602df89dc78977e60feca0917765f20e91fab8dc0f41df15a5e",
+      "source": "https://commons.wikimedia.org/wiki/File:Chicago_Tribune_Jun_8_1920_page_1.jpg",
+      "license": "Public domain"
+    },
+    {
+      "asset_id": "E-TYPE",
+      "reference_id": "V-NEWS-EDITORIAL",
+      "path": "E-TYPE/V-NEWS-EDITORIAL.jpg",
+      "sha256": "107f894cea2b00135f668c4b0cc43f22033b179dcf0beb8a7432cafb70e5be88",
+      "source": "https://commons.wikimedia.org/wiki/File:New_York_Times_-_1919-05-04_-_8.jpg",
+      "license": "Public domain"
+    },
+    {
+      "asset_id": "E-TYPE",
+      "reference_id": "V-PRINT-INK",
+      "path": "E-TYPE/V-PRINT-INK.jpg",
+      "sha256": "c82a7c96e9ad405d1bbb26d2a7c4eccd3c986572ce3c0c0e080bc30e908dacbc",
+      "source": "https://commons.wikimedia.org/wiki/File:Typical_Flexo_Printing_example.JPG",
+      "license": "CC0"
+    },
+    {
+      "asset_id": "E-PHOTO",
+      "reference_id": "V-CAMERA",
+      "path": "E-PHOTO/V-CAMERA.jpg",
+      "sha256": "db8c5e740c68482792acec360a616c13fa5faadeb444daa9045d78565f92d5d1",
+      "source": "https://commons.wikimedia.org/wiki/File:Old_school_camera.jpg",
+      "license": "CC0"
+    },
+    {
+      "asset_id": "E-PHOTO",
+      "reference_id": "V-CAMERA-16",
+      "path": "E-PHOTO/V-CAMERA-16.jpg",
+      "sha256": "117a8b00e1c011a3d37893c653e747f9822c620ff8a22d2a37fea3f068d6aa83",
+      "source": "https://commons.wikimedia.org/wiki/File:Kon-Tiki_film_camera.jpg",
+      "license": "CC BY 3.0"
+    },
+    {
+      "asset_id": "E-PHOTO",
+      "reference_id": "R-WOOD",
+      "path": "E-PHOTO/R-WOOD.jpg",
+      "sha256": "38178e28c1846fafb0b5f394edc8c10f2683cc8dd6d382d897db466a66603000",
+      "source": "https://polyhaven.com/a/wood_table_worn",
+      "license": "CC0 1.0"
+    },
+    {
+      "asset_id": "E-PHOTO",
+      "reference_id": "R-DENIM",
+      "path": "E-PHOTO/R-DENIM.jpg",
+      "sha256": "776d149e4109cdad75760ca94040fbcd44defae2528208fc664c730f439f1400",
+      "source": "https://polyhaven.com/a/denim_fabric",
+      "license": "CC0 1.0"
+    },
+    {
+      "asset_id": "E-PHOTO",
+      "reference_id": "V-STUDIO-LIGHT",
+      "path": "E-PHOTO/V-STUDIO-LIGHT.jpg",
+      "sha256": "72302cb3e771beb9d5726bb6d37f9a29437152183a37fab56922f695a89bea57",
+      "source": "https://commons.wikimedia.org/wiki/File:PhotoSEL_LS21E52_Softbox_Studio_Lighting_Kit_(2).jpg",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "asset_id": "E-PRESS",
+      "reference_id": "V-NEWS-LAYOUT",
+      "path": "E-PRESS/V-NEWS-LAYOUT.jpg",
+      "sha256": "0543cad5098a4602df89dc78977e60feca0917765f20e91fab8dc0f41df15a5e",
+      "source": "https://commons.wikimedia.org/wiki/File:Chicago_Tribune_Jun_8_1920_page_1.jpg",
+      "license": "Public domain"
+    },
+    {
+      "asset_id": "E-PRESS",
+      "reference_id": "V-NEWS-EDITORIAL",
+      "path": "E-PRESS/V-NEWS-EDITORIAL.jpg",
+      "sha256": "107f894cea2b00135f668c4b0cc43f22033b179dcf0beb8a7432cafb70e5be88",
+      "source": "https://commons.wikimedia.org/wiki/File:New_York_Times_-_1919-05-04_-_8.jpg",
+      "license": "Public domain"
+    },
+    {
+      "asset_id": "E-PRESS",
+      "reference_id": "R-PAPER",
+      "path": "E-PRESS/R-PAPER.jpg",
+      "sha256": "e8db6f5b91f7882f4711ab5b2dc5c2e91f822d4f80a7d0081991532cf5cd9b9a",
+      "source": "https://ambientcg.com/view?id=Paper001",
+      "license": "CC0 1.0"
+    },
+    {
+      "asset_id": "E-PRESS",
+      "reference_id": "V-PRINT-HALFTONE",
+      "path": "E-PRESS/V-PRINT-HALFTONE.jpg",
+      "sha256": "0d7a47d324b0aae3234ad9e5159f2071f4ab1142d909d6d361c3ab2c743f4f57",
+      "source": "https://commons.wikimedia.org/wiki/File:Halftone_screen.jpg",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "asset_id": "E-PRESS",
+      "reference_id": "V-PAPER-EDGE",
+      "path": "E-PRESS/V-PAPER-EDGE.jpg",
+      "sha256": "f5dc01550ed1d4df2bf53ad28514ec7e4acc4baf08dd1fd678697ac80fdfef14",
+      "source": "https://commons.wikimedia.org/wiki/File:JournalDechire.jpg",
+      "license": "CC BY 3.0"
+    },
+    {
+      "asset_id": "E-PRESS",
+      "reference_id": "V-WOOD-TYPE",
+      "path": "E-PRESS/V-WOOD-TYPE.jpg",
+      "sha256": "5567c6f0304919458b57bb07d89f192f9d87b20e60680d8d7596513d1e0643ae",
+      "source": "https://commons.wikimedia.org/wiki/File:Wood_letterpress_type.jpg",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "asset_id": "E-ANALOG",
+      "reference_id": "V-CONTACT",
+      "path": "E-ANALOG/V-CONTACT.jpg",
+      "sha256": "a0862750e2ebc3c9f7b1a9bcc72c794be76259e2dbeb7dd919f5bb76376a7785",
+      "source": "https://commons.wikimedia.org/wiki/File:Contact_print.jpg",
+      "license": "CC BY 2.5"
+    },
+    {
+      "asset_id": "E-ANALOG",
+      "reference_id": "V-FILM-STRIP",
+      "path": "E-ANALOG/V-FILM-STRIP.jpg",
+      "sha256": "21d34a52778784e417f763e5acb115a8a7f6a0b684fbba7028d34f4f39853210",
+      "source": "https://commons.wikimedia.org/wiki/File:Color_print_film_strip_01_-_negative.jpg",
+      "license": "CC BY 4.0"
+    },
+    {
+      "asset_id": "E-ANALOG",
+      "reference_id": "V-FILM-PERF",
+      "path": "E-ANALOG/V-FILM-PERF.jpg",
+      "sha256": "7fa4f8877030177d7aa9a8bd18c6fca6afaa85b3a1c01cfb932542a41d8d88dc",
+      "source": "https://commons.wikimedia.org/wiki/File:Filmperforation.jpg",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "asset_id": "E-ANALOG",
+      "reference_id": "V-FILM-PROJECTOR",
+      "path": "E-ANALOG/V-FILM-PROJECTOR.jpg",
+      "sha256": "450e89757d02e01deb80570e99693f5531164669da1084cad79a302957acf526",
+      "source": "https://commons.wikimedia.org/wiki/File:Regent_Hokitika_Interior_MRD_06.jpg",
+      "license": "CC BY 4.0"
+    },
+    {
+      "asset_id": "E-ANALOG",
+      "reference_id": "R-MUYBRIDGE",
+      "path": "E-ANALOG/R-MUYBRIDGE.jpg",
+      "sha256": "2b1378c0a5d1fadc89fdcd1ece22a7c4637f561c77c5678e2d4a218e5729109c",
+      "source": "https://www.metmuseum.org/art/collection/search/266437",
+      "license": "CC0 1.0"
+    },
+    {
+      "asset_id": "E-PARALLEL",
+      "reference_id": "V-PARALLEL",
+      "path": "E-PARALLEL/V-PARALLEL.jpg",
+      "sha256": "64363ceccfe7c2eeaf8adc9bcf59483d50450ccbdca260586480cc5019e40240",
+      "source": "https://commons.wikimedia.org/wiki/File:Split_screen.jpg",
+      "license": "CC BY 2.0"
+    },
+    {
+      "asset_id": "E-PARALLEL",
+      "reference_id": "V-CONTACT",
+      "path": "E-PARALLEL/V-CONTACT.jpg",
+      "sha256": "a0862750e2ebc3c9f7b1a9bcc72c794be76259e2dbeb7dd919f5bb76376a7785",
+      "source": "https://commons.wikimedia.org/wiki/File:Contact_print.jpg",
+      "license": "CC BY 2.5"
+    },
+    {
+      "asset_id": "E-PARALLEL",
+      "reference_id": "R-MUYBRIDGE",
+      "path": "E-PARALLEL/R-MUYBRIDGE.jpg",
+      "sha256": "2b1378c0a5d1fadc89fdcd1ece22a7c4637f561c77c5678e2d4a218e5729109c",
+      "source": "https://www.metmuseum.org/art/collection/search/266437",
+      "license": "CC0 1.0"
+    },
+    {
+      "asset_id": "E-TIME",
+      "reference_id": "R-MUYBRIDGE",
+      "path": "E-TIME/R-MUYBRIDGE.jpg",
+      "sha256": "2b1378c0a5d1fadc89fdcd1ece22a7c4637f561c77c5678e2d4a218e5729109c",
+      "source": "https://www.metmuseum.org/art/collection/search/266437",
+      "license": "CC0 1.0"
+    },
+    {
+      "asset_id": "E-TIME",
+      "reference_id": "V-CONTACT",
+      "path": "E-TIME/V-CONTACT.jpg",
+      "sha256": "a0862750e2ebc3c9f7b1a9bcc72c794be76259e2dbeb7dd919f5bb76376a7785",
+      "source": "https://commons.wikimedia.org/wiki/File:Contact_print.jpg",
+      "license": "CC BY 2.5"
+    },
+    {
+      "asset_id": "E-TIME",
+      "reference_id": "V-FILM-STRIP",
+      "path": "E-TIME/V-FILM-STRIP.jpg",
+      "sha256": "21d34a52778784e417f763e5acb115a8a7f6a0b684fbba7028d34f4f39853210",
+      "source": "https://commons.wikimedia.org/wiki/File:Color_print_film_strip_01_-_negative.jpg",
+      "license": "CC BY 4.0"
+    },
+    {
+      "asset_id": "E-GLITCH",
+      "reference_id": "V-GLITCH",
+      "path": "E-GLITCH/V-GLITCH.jpg",
+      "sha256": "22af37853db48d7e74d673da931bec682f85194e515986bf99d7f6ba2187bfca",
+      "source": "https://commons.wikimedia.org/wiki/File:Example_of_glitched_image_October_2016.jpg",
+      "license": "CC0"
+    },
+    {
+      "asset_id": "E-GLITCH",
+      "reference_id": "V-PRISM",
+      "path": "E-GLITCH/V-PRISM.jpg",
+      "sha256": "6fb83c069e67558c4f80ba1966307888540c3008fa186f8434e4e7b50575a1b5",
+      "source": "https://commons.wikimedia.org/wiki/File:Prisms.jpg",
+      "license": "CC BY 4.0"
+    },
+    {
+      "asset_id": "E-LIGHT",
+      "reference_id": "V-PRISM",
+      "path": "E-LIGHT/V-PRISM.jpg",
+      "sha256": "6fb83c069e67558c4f80ba1966307888540c3008fa186f8434e4e7b50575a1b5",
+      "source": "https://commons.wikimedia.org/wiki/File:Prisms.jpg",
+      "license": "CC BY 4.0"
+    },
+    {
+      "asset_id": "E-LIGHT",
+      "reference_id": "V-FILM-PROJECTOR",
+      "path": "E-LIGHT/V-FILM-PROJECTOR.jpg",
+      "sha256": "450e89757d02e01deb80570e99693f5531164669da1084cad79a302957acf526",
+      "source": "https://commons.wikimedia.org/wiki/File:Regent_Hokitika_Interior_MRD_06.jpg",
+      "license": "CC BY 4.0"
+    },
+    {
+      "asset_id": "E-LIGHT",
+      "reference_id": "V-STUDIO-LIGHT",
+      "path": "E-LIGHT/V-STUDIO-LIGHT.jpg",
+      "sha256": "72302cb3e771beb9d5726bb6d37f9a29437152183a37fab56922f695a89bea57",
+      "source": "https://commons.wikimedia.org/wiki/File:PhotoSEL_LS21E52_Softbox_Studio_Lighting_Kit_(2).jpg",
+      "license": "CC BY-SA 3.0"
+    }
+  ]
+}

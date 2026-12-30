@@ -1,0 +1,336 @@
+{
+  "schema_version": 1,
+  "project": "StudioStudies/Cinema/Focus",
+  "groups": 7,
+  "image_placements": 41,
+  "references": [
+    {
+      "asset_id": "A-PLATE",
+      "reference_id": "V-VOCALIST",
+      "path": "A-PLATE/V-VOCALIST.jpg",
+      "sha256": "43e5e972970f99dbbc21321a7a0e746e1cdd4b03278d5c02a6b46a9b4502f3ef",
+      "source": "https://commons.wikimedia.org/wiki/File:Studiovocalist.JPG",
+      "license": "Public domain"
+    },
+    {
+      "asset_id": "A-PLATE",
+      "reference_id": "V-MIC",
+      "path": "A-PLATE/V-MIC.jpg",
+      "sha256": "83aba0a9351320570e9bb758708cfa8109e9415ea0ac108f78e8f2448361303f",
+      "source": "https://commons.wikimedia.org/wiki/File:Microphone_%C3%A9lectrostatique.jpg",
+      "license": "Public domain"
+    },
+    {
+      "asset_id": "A-PLATE",
+      "reference_id": "V-STUDIO-LIGHT",
+      "path": "A-PLATE/V-STUDIO-LIGHT.jpg",
+      "sha256": "72302cb3e771beb9d5726bb6d37f9a29437152183a37fab56922f695a89bea57",
+      "source": "https://commons.wikimedia.org/wiki/File:PhotoSEL_LS21E52_Softbox_Studio_Lighting_Kit_(2).jpg",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "asset_id": "A-CARD",
+      "reference_id": "V-DEVICE",
+      "path": "A-CARD/V-DEVICE.jpg",
+      "sha256": "393cb0fec804ca0633d50dbafb2b4ad548382c31a25ab9416b1c2241b2036533",
+      "source": "https://commons.wikimedia.org/wiki/File:Smartphone_(screen_off).jpg",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "asset_id": "A-CARD",
+      "reference_id": "V-PARALLEL",
+      "path": "A-CARD/V-PARALLEL.jpg",
+      "sha256": "64363ceccfe7c2eeaf8adc9bcf59483d50450ccbdca260586480cc5019e40240",
+      "source": "https://commons.wikimedia.org/wiki/File:Split_screen.jpg",
+      "license": "CC BY 2.0"
+    },
+    {
+      "asset_id": "A-CARD",
+      "reference_id": "V-WOOD-TYPE",
+      "path": "A-CARD/V-WOOD-TYPE.jpg",
+      "sha256": "5567c6f0304919458b57bb07d89f192f9d87b20e60680d8d7596513d1e0643ae",
+      "source": "https://commons.wikimedia.org/wiki/File:Wood_letterpress_type.jpg",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "asset_id": "A-CARD",
+      "reference_id": "V-NEWS-LAYOUT",
+      "path": "A-CARD/V-NEWS-LAYOUT.jpg",
+      "sha256": "0543cad5098a4602df89dc78977e60feca0917765f20e91fab8dc0f41df15a5e",
+      "source": "https://commons.wikimedia.org/wiki/File:Chicago_Tribune_Jun_8_1920_page_1.jpg",
+      "license": "Public domain"
+    },
+    {
+      "asset_id": "A-CARD",
+      "reference_id": "V-STUDIO-LIGHT",
+      "path": "A-CARD/V-STUDIO-LIGHT.jpg",
+      "sha256": "72302cb3e771beb9d5726bb6d37f9a29437152183a37fab56922f695a89bea57",
+      "source": "https://commons.wikimedia.org/wiki/File:PhotoSEL_LS21E52_Softbox_Studio_Lighting_Kit_(2).jpg",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "asset_id": "A-DIE",
+      "reference_id": "V-DIE-RED",
+      "path": "A-DIE/V-DIE-RED.jpg",
+      "sha256": "94e66e939ad67e6e88ecf2f5511809e1356920397067c6da18913c839f12d69d",
+      "source": "https://commons.wikimedia.org/wiki/File:Red_Casino-Style_Die.jpg",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "asset_id": "A-DIE",
+      "reference_id": "R-DICE",
+      "path": "A-DIE/R-DICE.jpg",
+      "sha256": "fa78b071a080287740650c978c7ffa745e55b9e53b116e982cc5c8bf7a07d296",
+      "source": "https://commons.wikimedia.org/wiki/File:Six_coloured_dice.jpg",
+      "license": "CC0"
+    },
+    {
+      "asset_id": "A-DIE",
+      "reference_id": "V-PRISM",
+      "path": "A-DIE/V-PRISM.jpg",
+      "sha256": "6fb83c069e67558c4f80ba1966307888540c3008fa186f8434e4e7b50575a1b5",
+      "source": "https://commons.wikimedia.org/wiki/File:Prisms.jpg",
+      "license": "CC BY 4.0"
+    },
+    {
+      "asset_id": "A-DIE",
+      "reference_id": "V-STUDIO-LIGHT",
+      "path": "A-DIE/V-STUDIO-LIGHT.jpg",
+      "sha256": "72302cb3e771beb9d5726bb6d37f9a29437152183a37fab56922f695a89bea57",
+      "source": "https://commons.wikimedia.org/wiki/File:PhotoSEL_LS21E52_Softbox_Studio_Lighting_Kit_(2).jpg",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "asset_id": "A-TIME",
+      "reference_id": "V-WATCH-BEZEL",
+      "path": "A-TIME/V-WATCH-BEZEL.jpg",
+      "sha256": "07a7ea9e68cd10d9c3f001e9b13cef47459fe06f473668117cababf68f44b0bf",
+      "source": "https://commons.wikimedia.org/wiki/File:Rolex_Datejust_16200.jpg",
+      "license": "Author-declared Public Domain Mark (Commons-reviewed)"
+    },
+    {
+      "asset_id": "A-TIME",
+      "reference_id": "V-WATCH-DIAMOND",
+      "path": "A-TIME/V-WATCH-DIAMOND.jpg",
+      "sha256": "942d084ca9bc86239ca4741b02a0a70b48ea083d3a080e9bd5d74204335ebce5",
+      "source": "https://commons.wikimedia.org/wiki/File:Watch_with_diamonds.jpg",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "asset_id": "A-TIME",
+      "reference_id": "V-WATCH-MOVEMENT",
+      "path": "A-TIME/V-WATCH-MOVEMENT.jpg",
+      "sha256": "b1521ca94aacddbd164e8d7486fb3c0add157d8eee7dbebf0f241975b2364f79",
+      "source": "https://commons.wikimedia.org/wiki/File:Buren_1000_watch_movement.jpg",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "asset_id": "A-TIME",
+      "reference_id": "R-WATCH",
+      "path": "A-TIME/R-WATCH.jpg",
+      "sha256": "983f80d846767bcf51aa6d97e5a1fb03516ddff57ccda0f9c3b3bce27650eb29",
+      "source": "https://www.metmuseum.org/art/collection/search/199408",
+      "license": "CC0 1.0"
+    },
+    {
+      "asset_id": "A-TIME",
+      "reference_id": "V-JEWEL-SETTING",
+      "path": "A-TIME/V-JEWEL-SETTING.jpg",
+      "sha256": "960cba176112d252a475c7d49ebcfb0f63099f01b7df58f90549b4e79441cfa4",
+      "source": "https://commons.wikimedia.org/wiki/File:Making_a_solitaire_ring.jpg",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "asset_id": "A-TIME",
+      "reference_id": "V-STUDIO-LIGHT",
+      "path": "A-TIME/V-STUDIO-LIGHT.jpg",
+      "sha256": "72302cb3e771beb9d5726bb6d37f9a29437152183a37fab56922f695a89bea57",
+      "source": "https://commons.wikimedia.org/wiki/File:PhotoSEL_LS21E52_Softbox_Studio_Lighting_Kit_(2).jpg",
+      "license": "CC BY-SA 3.0"
+    },
+    {
+      "asset_id": "A-PRESS",
+      "reference_id": "V-NEWS-LAYOUT",
+      "path": "A-PRESS/V-NEWS-LAYOUT.jpg",
+      "sha256": "0543cad5098a4602df89dc78977e60feca0917765f20e91fab8dc0f41df15a5e",
+      "source": "https://commons.wikimedia.org/wiki/File:Chicago_Tribune_Jun_8_1920_page_1.jpg",
+      "license": "Public domain"
+    },
+    {
+      "asset_id": "A-PRESS",
+      "reference_id": "V-NEWS-EDITORIAL",
+      "path": "A-PRESS/V-NEWS-EDITORIAL.jpg",
+      "sha256": "107f894cea2b00135f668c4b0cc43f22033b179dcf0beb8a7432cafb70e5be88",
+      "source": "https://commons.wikimedia.org/wiki/File:New_York_Times_-_1919-05-04_-_8.jpg",
+      "license": "Public domain"
+    },
+    {
+      "asset_id": "A-PRESS",
+      "reference_id": "R-PAPER",
+      "path": "A-PRESS/R-PAPER.jpg",
+      "sha256": "e8db6f5b91f7882f4711ab5b2dc5c2e91f822d4f80a7d0081991532cf5cd9b9a",
+      "source": "https://ambientcg.com/view?id=Paper001",
+      "license": "CC0 1.0"
+    },
+    {
+      "asset_id": "A-PRESS",
+      "reference_id": "V-PAPER-EDGE",
+      "path": "A-PRESS/V-PAPER-EDGE.jpg",
+      "sha256": "f5dc01550ed1d4df2bf53ad28514ec7e4acc4baf08dd1fd678697ac80fdfef14",
+      "source": "https://commons.wikimedia.org/wiki/File:JournalDechire.jpg",
+      "license": "CC BY 3.0"
+    },
+    {
+      "asset_id": "A-PRESS",
+      "reference_id": "V-PRINT-HALFTONE",
+      "path": "A-PRESS/V-PRINT-HALFTONE.jpg",
+      "sha256": "0d7a47d324b0aae3234ad9e5159f2071f4ab1142d909d6d361c3ab2c743f4f57",
+      "source": "https://commons.wikimedia.org/wiki/File:Halftone_screen.jpg",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "asset_id": "A-PRESS",
+      "reference_id": "V-PRINT-INK",
+      "path": "A-PRESS/V-PRINT-INK.jpg",
+      "sha256": "c82a7c96e9ad405d1bbb26d2a7c4eccd3c986572ce3c0c0e080bc30e908dacbc",
+      "source": "https://commons.wikimedia.org/wiki/File:Typical_Flexo_Printing_example.JPG",
+      "license": "CC0"
+    },
+    {
+      "asset_id": "A-PRESS",
+      "reference_id": "V-WOOD-TYPE",
+      "path": "A-PRESS/V-WOOD-TYPE.jpg",
+      "sha256": "5567c6f0304919458b57bb07d89f192f9d87b20e60680d8d7596513d1e0643ae",
+      "source": "https://commons.wikimedia.org/wiki/File:Wood_letterpress_type.jpg",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "asset_id": "A-GATE",
+      "reference_id": "V-FILM-PERF",
+      "path": "A-GATE/V-FILM-PERF.jpg",
+      "sha256": "7fa4f8877030177d7aa9a8bd18c6fca6afaa85b3a1c01cfb932542a41d8d88dc",
+      "source": "https://commons.wikimedia.org/wiki/File:Filmperforation.jpg",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "asset_id": "A-GATE",
+      "reference_id": "V-FILM-STRIP",
+      "path": "A-GATE/V-FILM-STRIP.jpg",
+      "sha256": "21d34a52778784e417f763e5acb115a8a7f6a0b684fbba7028d34f4f39853210",
+      "source": "https://commons.wikimedia.org/wiki/File:Color_print_film_strip_01_-_negative.jpg",
+      "license": "CC BY 4.0"
+    },
+    {
+      "asset_id": "A-GATE",
+      "reference_id": "V-FILM-GATE",
+      "path": "A-GATE/V-FILM-GATE.jpg",
+      "sha256": "1d553041bf2d22e73ae4279bd5999cccbb5f57b7db70dd8465fb7c6204b767a0",
+      "source": "https://commons.wikimedia.org/wiki/File:Gaumont_Kalee_Model_21.jpg",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "asset_id": "A-GATE",
+      "reference_id": "V-FILM-PROJECTOR",
+      "path": "A-GATE/V-FILM-PROJECTOR.jpg",
+      "sha256": "450e89757d02e01deb80570e99693f5531164669da1084cad79a302957acf526",
+      "source": "https://commons.wikimedia.org/wiki/File:Regent_Hokitika_Interior_MRD_06.jpg",
+      "license": "CC BY 4.0"
+    },
+    {
+      "asset_id": "A-GATE",
+      "reference_id": "V-CONTACT",
+      "path": "A-GATE/V-CONTACT.jpg",
+      "sha256": "a0862750e2ebc3c9f7b1a9bcc72c794be76259e2dbeb7dd919f5bb76376a7785",
+      "source": "https://commons.wikimedia.org/wiki/File:Contact_print.jpg",
+      "license": "CC BY 2.5"
+    },
+    {
+      "asset_id": "A-GATE",
+      "reference_id": "R-MUYBRIDGE",
+      "path": "A-GATE/R-MUYBRIDGE.jpg",
+      "sha256": "2b1378c0a5d1fadc89fdcd1ece22a7c4637f561c77c5678e2d4a218e5729109c",
+      "source": "https://www.metmuseum.org/art/collection/search/266437",
+      "license": "CC0 1.0"
+    },
+    {
+      "asset_id": "A-RESERVE",
+      "reference_id": "V-COUNTER-CLEAR",
+      "path": "A-RESERVE/V-COUNTER-CLEAR.jpg",
+      "sha256": "85b2a4081cb4add708c1bea92e82aff96478054a380553df76763d593fe65a1a",
+      "source": "https://commons.wikimedia.org/wiki/File:Banknote_Counter.jpg",
+      "license": "CC BY-SA 2.5"
+    },
+    {
+      "asset_id": "A-RESERVE",
+      "reference_id": "V-COUNTER-FRONT",
+      "path": "A-RESERVE/V-COUNTER-FRONT.jpg",
+      "sha256": "ba469d7ca85cc08cbebef198e65a1a66d2894604b5835a8b46eb27fd599349f4",
+      "source": "https://commons.wikimedia.org/wiki/File:HK_YTM_%E6%B2%B9%E5%B0%96%E6%97%BA_Yau_Tsim_Mong_%E6%97%BA%E8%A7%92%E9%81%93_MongKok_Road_JCG_Building_OCBC_Bank_paper_money_counter_machine_August_2024_R12S_01.jpg",
+      "license": "CC0"
+    },
+    {
+      "asset_id": "A-RESERVE",
+      "reference_id": "V-COUNTER-ANGLE",
+      "path": "A-RESERVE/V-COUNTER-ANGLE.jpg",
+      "sha256": "b3f9c8632020db8fa33fef0cc657812d91eb869e0bbe566fd5aff6fc9f7f6e67",
+      "source": "https://commons.wikimedia.org/wiki/File:HK_YTM_%E6%B2%B9%E5%B0%96%E6%97%BA_Yau_Tsim_Mong_%E6%97%BA%E8%A7%92%E9%81%93_MongKok_Road_JCG_Building_OCBC_Bank_paper_money_counter_machine_August_2024_R12S_06.jpg",
+      "license": "CC0"
+    },
+    {
+      "asset_id": "A-RESERVE",
+      "reference_id": "R-PAPER",
+      "path": "A-RESERVE/R-PAPER.jpg",
+      "sha256": "e8db6f5b91f7882f4711ab5b2dc5c2e91f822d4f80a7d0081991532cf5cd9b9a",
+      "source": "https://ambientcg.com/view?id=Paper001",
+      "license": "CC0 1.0"
+    },
+    {
+      "asset_id": "A-RESERVE",
+      "reference_id": "V-PAPER-FIBER",
+      "path": "A-RESERVE/V-PAPER-FIBER.jpg",
+      "sha256": "c9eb69fe4c4a6cd8be3474503153478938e52a6231aea9b957b9e810a1dbe88c",
+      "source": "https://commons.wikimedia.org/wiki/File:Paper._Magnification_power_2000x._01.jpg",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "asset_id": "A-RESERVE",
+      "reference_id": "V-PAPER-EDGE",
+      "path": "A-RESERVE/V-PAPER-EDGE.jpg",
+      "sha256": "f5dc01550ed1d4df2bf53ad28514ec7e4acc4baf08dd1fd678697ac80fdfef14",
+      "source": "https://commons.wikimedia.org/wiki/File:JournalDechire.jpg",
+      "license": "CC BY 3.0"
+    },
+    {
+      "asset_id": "A-RESERVE",
+      "reference_id": "V-ENGRAVING",
+      "path": "A-RESERVE/V-ENGRAVING.jpg",
+      "sha256": "cdb0b10c107a474f01e0c343b5320b6460eb0626ee14e89e202623bc1947aabd",
+      "source": "https://www.metmuseum.org/art/collection/search/390224",
+      "license": "CC0 / The Met Open Access"
+    },
+    {
+      "asset_id": "A-RESERVE",
+      "reference_id": "V-PRINT-INK",
+      "path": "A-RESERVE/V-PRINT-INK.jpg",
+      "sha256": "c82a7c96e9ad405d1bbb26d2a7c4eccd3c986572ce3c0c0e080bc30e908dacbc",
+      "source": "https://commons.wikimedia.org/wiki/File:Typical_Flexo_Printing_example.JPG",
+      "license": "CC0"
+    },
+    {
+      "asset_id": "A-RESERVE",
+      "reference_id": "R-ARCH",
+      "path": "A-RESERVE/R-ARCH.jpg",
+      "sha256": "72c93c0719d2d71ea8bbc1c39a56a1abc19b2cafa164fa00b5dad46554b3db82",
+      "source": "https://www.metmuseum.org/art/collection/search/264863",
+      "license": "CC0 1.0"
+    },
+    {
+      "asset_id": "A-RESERVE",
+      "reference_id": "V-STUDIO-LIGHT",
+      "path": "A-RESERVE/V-STUDIO-LIGHT.jpg",
+      "sha256": "72302cb3e771beb9d5726bb6d37f9a29437152183a37fab56922f695a89bea57",
+      "source": "https://commons.wikimedia.org/wiki/File:PhotoSEL_LS21E52_Softbox_Studio_Lighting_Kit_(2).jpg",
+      "license": "CC BY-SA 3.0"
+    }
+  ]
+}

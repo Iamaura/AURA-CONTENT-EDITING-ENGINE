@@ -16,3 +16,13 @@ Shared assets are reusable, not tied to a single timeline; consuming projects mu
 For any new preset: reference-board approval, 9:16 and intended alternative layout tests, control map, sample clip and A/B; document which features remain compatible with installed Resolve Free.
 
 Before production, attach actual source refs and approved local previews, exact timecode/frame cues if applicable, owner/reviewer and status. All existing baseline claims must be rechecked on actual local media. Apply [asset template](../../Production/templates/ASSET_BRIEF.md) per major asset and [quality gates](../../Production/QUALITY_GATES.md).
+
+## Tangible asset reference galleries
+- [E-TYPE — Editorial type hierarchy / print and physical lettering](visual-references/E-TYPE/README.md)
+- [E-PHOTO — Photographic cutouts / camera hardware and real materials](visual-references/E-PHOTO/README.md)
+- [E-PRESS — Editorial print / masthead grid and tactile detail](visual-references/E-PRESS/README.md)
+- [E-ANALOG — Analog film / contact sheet, gate and negative](visual-references/E-ANALOG/README.md)
+- [E-PARALLEL — Parallel composition / adjacent panels and independent motion studies](visual-references/E-PARALLEL/README.md)
+- [E-TIME — Temporal sequencing / frame-to-frame photography](visual-references/E-TIME/README.md)
+- [E-GLITCH — Digital distortion / still reference](visual-references/E-GLITCH/README.md)
+- [E-LIGHT — Optical color / light transitions and studio reflections](visual-references/E-LIGHT/README.md)

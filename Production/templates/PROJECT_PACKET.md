@@ -25,3 +25,7 @@ Include one visual of the real object and at least one detail/alternate angle or
 {"schema_version":1,"project":"NewProject","reference_ids":["R-PAPER"]}
 ```
 Use catalog IDs in Production/references/catalog.json; add source-verified items where necessary. Only the explicit licensed stills flagged by catalog can be downloaded by the helper; rights are checked again before use. Use references-for-assets/ for actual local files and notes.
+
+
+## Visual gallery folder
+Create `production/visual-references/<asset-id>/README.md` with actual approved downloadable reference files (at least two complementary views or detail/lighting studies per major asset) and a per-project manifest containing exact local path, source URL, creator, license, SHA-256 and intended inspection detail. Check in only explicitly authorized, openly licensed public references; other samples remain under ignored references-for-assets/. Read the [existing visual index](../references/visual-reference-index.md). Keep motion/video links separate.

@@ -13,3 +13,7 @@ Timecode/frame range verified against source, lyric cue, entrance/hold/exit, tra
 
 ## Approval and delivery
 G1 reference sign-off; G2 full image and macro crop comparison; G3 short motion proof; G4 source + render passes; G5 composite A/B; G6 whole-film QC. Include current versions, proof paths, license records, actual test evidence and blockers. Artist approves hero look before final render. No production asset may be tagged approved solely because a prompt or model produced it.
+
+
+## Actual visual evidence
+Point directly to the asset's `production/visual-references/<asset-id>/` gallery. Inspect the downloaded images in it; annotate local paths, specific evidence, what must remain original and any missing physical angles. Check source/creator/license and hashes. A link list alone is insufficient for asset lookdev. Never copy reference artwork; only separate approved production assets may be used in final shots.

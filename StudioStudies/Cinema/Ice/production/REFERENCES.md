@@ -1,6 +1,6 @@
 # Ice / watch and moving portrait study — visual research board
 
-These are tangible, specific external sources plus the original production baselines; the images and videos are not bundled into this public repository. Actual stills from the CC0 sources can be materialized locally, other pages must be opened manually. For every new build, add locally approved front/three-quarter/detail image notes or personally captured photos, and log observed video in/out points. Links were selected for technical/art direction; no timestamp review or asset approval has occurred here. Use [catalog](../../../../Production/references/catalog.json) and [source ledger](../../../../StudioStudies/assets/registry.json).
+**Start with [the actual downloaded asset galleries](visual-references/README.md)**. The repository includes the selected openly licensed reference stills, grouped by asset, with per-file attribution. Other third-party product imagery and videos are link-only. For every new build, add locally approved front/three-quarter/detail image notes or personally captured photos, and log observed video in/out points. Links were selected for technical/art direction; no timestamp review or asset approval has occurred here. Use [catalog](../../../../Production/references/catalog.json) and [source ledger](../../../../StudioStudies/assets/registry.json).
 
 | ID | Exact visual source | Inspect / adapt | Avoid | Local acquisition |
 |---|---|---|---|---|
@@ -17,3 +17,7 @@ These are tangible, specific external sources plus the original production basel
 
 ## Reference review record (fill locally)
 Reference ID • viewed date • exact image/angle or timestamp in–out • specific detail observed • target asset/shot • proposed interpretation • rights status • actual local file/hash if authorized • art director decision. If a reference is unavailable, mark blocked; obtain an approved substitute before building. Keep visual media local and do not copy external artwork or audio.
+
+
+## Downloaded visual references
+Open [the asset-organized visual galleries](visual-references/README.md) and [local path / hash manifest](visual-references/manifest.json) before creating any asset. The original source board below/above remains useful for complementary motion/brand-context research. Do not treat a reference image as a production-ready texture unless separately cleared.

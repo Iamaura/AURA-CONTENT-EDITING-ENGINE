@@ -14,7 +14,7 @@ Run from repo root:
 python3 Production/materialize_references.py StudioStudies/production/references.json --dry-run
 python3 Production/materialize_references.py StudioStudies/production/references.json
 ```
-Review actual local downloaded stills plus linked exact source pages. For motion references, watch official sources and log observed timestamps/technique without downloading audio or video. Confirm multiple physical reference views for each hero asset or record what's missing. Create approved local contact sheet and original style frame with reference IDs. Do not create a hero asset before G1 reference review.
+First open [the downloaded visual reference galleries](visual-references/README.md) and inspect actual local images in the specific asset folder (not only the URLs). Confirm their hashes against [the project manifest](visual-references/manifest.json). The helper above is optional for downloading original CC0 sources to ignored local storage. Review linked exact source pages for supplemental references. For motion references, watch official sources and log observed timestamps/technique without downloading audio or video. Confirm multiple physical reference views for each hero asset or record what's missing. Create approved local contact sheet and original style frame with reference IDs. Do not create a hero asset before G1 reference review.
 
 ## Build sequence
 Build one approved editorial preset study at a time; keep source graphs editable and preserve existing project references. Demonstrate meaningful lyric placement with original or authorized sample text; no imported music or copied visual graphics.
@@ -27,3 +27,7 @@ Use Blender for physically motivated geometry/materials/camera/rig and Resolve F
 3. Editable source changes and render/composite paths, technical settings and actual test results.
 4. QC report for G0–G6 with blockers, failures and any untested local Resolve/Blender features.
 5. Request IAMAURA's approval of significant new aesthetic/creative directions; don't manufacture approval.
+
+
+## Required visual evidence
+Start with [visual-references/README.md](visual-references/README.md). In the G1/G2 record, list the local image paths inspected and what each demonstrates; compare the original lookdev against those actual files before animation or rendering. Do not re-download or overwrite the versioned reference images.

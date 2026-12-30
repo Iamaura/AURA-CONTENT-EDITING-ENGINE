@@ -23,7 +23,7 @@ Start from [project packet](templates/PROJECT_PACKET.md) and [asset brief](templ
 | AMGL Vol. 1 | [Prompt](../AMGL-Vol1/production/AGENT_PROMPT.md) | [Board](../AMGL-Vol1/production/REFERENCES.md) | [Preset plan](../AMGL-Vol1/production/SHOTS_AND_ASSETS.md) |
 
 ## Tangible reference workflow
-A reference is evidence, not a mood adjective. Open the exact source item; for physical objects capture/collect approved front, side, macro detail and lighting angle; for motion note exact in/out time and behavior (not guessed); for print note hierarchy, material and texture. Pair each reference with a specific asset or shot, what to borrow at a technique level, and what not to copy. Put only cleared or approved local samples under each project's `references-for-assets/<reference-id>/` (ignored by Git). The shared catalog is public metadata with exact links; the downloader only materializes flagged CC0 stills and records hashes under that local folder. Never scrape music videos or download product art automatically. For unavailable assets, request user-provided files or license before proceeding; never silently replace.
+A reference is evidence, not a mood adjective. Open the exact source item; for physical objects capture/collect approved front, side, macro detail and lighting angle; for motion note exact in/out time and behavior (not guessed); for print note hierarchy, material and texture. Pair each reference with a specific asset or shot, what to borrow at a technique level, and what not to copy. First open the [downloaded visual reference index](references/visual-reference-index.md); curated openly licensed images are checked into each project's `production/visual-references/<asset-id>/` with attribution and hashes. For additional references, put cleared or approved local samples under `references-for-assets/<reference-id>/` (ignored by Git). The separate optional downloader only materializes flagged CC0 original stills and records hashes under that local folder. Never scrape music videos or download product art automatically. For unavailable assets, request user-provided files or license before proceeding; never silently replace.
 
 From repository root, run e.g.:
 ```sh
@@ -37,3 +37,7 @@ Resolve Free is the editorial master; Fusion for edit-ready comps, mask/planar t
 
 ## Current pilot
 Continuum/World Shift upgrade: preserve the performance and existing sequence; first approve a single hero asset—[Aura Reserve moving portrait counter](../StudioStudies/Cinema/Continuum/production/assets/AURA-RESERVE.md)—before expensive work on other shots. Existing shots, timings and outputs are baselines to inspect, not automatically signed-off finals. Focus is a later variant; do not mix the exported Continuum timing and Focus frame map without verification.
+
+
+## Required actual reference files
+The initial five projects now have asset-specific [downloaded image galleries](references/visual-reference-index.md). Artists must first inspect the actual files, log local image paths and visible detail, compare original lookdev in the relevant asset brief, and preserve license/attribution; use external linked videos for motion research only.

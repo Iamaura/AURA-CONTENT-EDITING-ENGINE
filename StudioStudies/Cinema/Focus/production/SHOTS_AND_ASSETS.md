@@ -16,3 +16,12 @@ Use existing Focus README frame range (252 frames, 30 fps, 1080×1920, original 
 Do not copy social platform interfaces or use unlicensed screenshot crops. Existing control fixtures need clearance and original equivalents where necessary. Compare actual decoded count/counter data and A/V sync; don't represent the fictional counts as real analytics.
 
 Before production, attach actual source refs and approved local previews, exact timecode/frame cues if applicable, owner/reviewer and status. All existing baseline claims must be rechecked on actual local media. Apply [asset template](../../../../Production/templates/ASSET_BRIEF.md) per major asset and [quality gates](../../../../Production/QUALITY_GATES.md).
+
+## Tangible asset reference galleries
+- [A-PLATE — Studio performance / microphone and light](visual-references/A-PLATE/README.md)
+- [A-CARD — Fictional engagement card / physical display and editorial hierarchy](visual-references/A-CARD/README.md)
+- [A-DIE — Red translucent die / material, faces and optics](visual-references/A-DIE/README.md)
+- [A-TIME — Luxury watch / original gem-set moving dial](visual-references/A-TIME/README.md)
+- [A-PRESS — The Aura Times / print, paper and photo layout](visual-references/A-PRESS/README.md)
+- [A-GATE — Optical film / transport, gate and contact sheets](visual-references/A-GATE/README.md)
+- [A-RESERVE — Aura Reserve / fictional note portrait and counting mechanism](visual-references/A-RESERVE/README.md)
