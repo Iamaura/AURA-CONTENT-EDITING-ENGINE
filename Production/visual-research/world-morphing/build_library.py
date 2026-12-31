@@ -120,7 +120,7 @@ def breakdown(key, data, systems, frames):
                 f"- **Likely method:** {q['method']}", f"- **Confidence in method:** {q['method_confidence']}",
                 f"- **What we would need:** {s['need']}",
                 f"- **Our system:** [{s['name']}](FUSION_GUIDE.md#{s['name'].lower().replace(' ', '-')}), with Resolve, Fusion and Blender steps",
-                f"- **IAMAURA version:** {q['adaptation']}", f"- **Complexity:** {q['complexity']}", ""]
+                f"- **IAMAURA version:** {q['adaptation']}", f"- **Words in our version:** {s['words']}", f"- **Complexity:** {q['complexity']}", ""]
     return "\n".join(out)
 
 
@@ -131,7 +131,7 @@ def generated(systems, data):
     for k, s in systems.items():
         used = [f"{i} {n}" for i, n in names.items() if next(q for q in data["sequences"] if q["id"] == i)["system"] == k]
         parts += [f"## {s['name']}", "", f"{s['idea']} Family: {s['engine']}.", "", f"- **Resolve Edit page:** {s['resolve']}",
-                  f"- **Fusion:** {s['fusion']}", f"- **Blender or other route:** {s['alt']}", f"- **Plan before the shoot:** {s['need']}",
+                  f"- **Words:** {s['words']}", f"- **Fusion:** {s['fusion']}", f"- **Blender or other route:** {s['alt']}", f"- **Plan before the shoot:** {s['need']}",
                   f"- **On footage we have:** {s['on_existing']}", f"- **Seen in:** {'; '.join(used)}", ""]
     rows = []
     for k, s in systems.items():
@@ -156,7 +156,7 @@ def page(data, systems, frames):
         imgs = "".join(f'<figure><img loading="lazy" src="../{html.escape(x["file"])}" alt="{x["state"]}">'
                        f'<figcaption><a href="{html.escape(x["source_url"])}">{x["timestamp"]}</a> {x["state"]}</figcaption></figure>' for x in f)
         rows = "".join(f"<p><b>{a}:</b> {html.escape(b)}</p>" for a, b in
-                       (("Strength", q["strength"]), ("Change", q["change"]), ("Camera", q["camera"]), ("Likely method", q["method"]), ("IAMAURA version", q["adaptation"])))
+                       (("Strength", q["strength"]), ("Change", q["change"]), ("Camera", q["camera"]), ("Likely method", q["method"]), ("IAMAURA version", q["adaptation"]), ("Words in our version", systems[q["system"]]["words"])))
         cards.append(f'<article data-v="{q["id"][:2]}" data-s="{html.escape(q["section"])}" data-y="{q["system"]}"><h2>{q["id"]} {html.escape(q["name"])}</h2>'
                      f'<small>{html.escape(v["title"])} | {html.escape(q["category"])} | {systems[q["system"]]["name"]} | method confidence: {q["method_confidence"]}</small><div class="row">{imgs}</div>{rows}</article>')
     def select(k, label, items):
@@ -192,6 +192,7 @@ def build(lib, data, systems):
         (lib / folder).mkdir(parents=True, exist_ok=True)
         text = (HERE / name).read_text().replace("](FUSION_GUIDE.md", "](../04-Fusion-Implementation/FUSION_GUIDE.md")
         text = text.replace("[Director's Room](../../DIRECTOR_ROOM.md)", "Director's Room (in the repository)")
+        text = text.replace("[Words and worlds move as one](../../EDITOR_PLAYBOOK.md#words-and-worlds-move-as-one)", "Words and worlds move as one (editor playbook, in the repository)")
         (lib / folder / name).write_text(text)
     for name in ("manifest.json", "sequences.json", "systems.json"):
         shutil.copyfile(HERE / name, lib / name)
@@ -204,6 +205,7 @@ def check(lib, data, systems):
         if [x["state"] for x in f] != list(STATES.values()): errors.append(f"{q['id']}: needs three states")
         if [x["timestamp_s"] for x in f] != sorted(x["timestamp_s"] for x in f): errors.append(f"{q['id']}: times out of order")
         if q["system"] not in systems: errors.append(f"{q['id']}: unknown system")
+        elif not systems[q["system"]].get("words"): errors.append(f"{q['system']}: no word move")
     for f in (x for v in frames.values() for x in v):
         p = lib / f["file"]
         if not p.is_file() or digest(p) != f["sha256"]: errors.append(f"{f['reference_id']}: missing or changed still")

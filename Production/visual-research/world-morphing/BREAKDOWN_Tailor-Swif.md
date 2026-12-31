@@ -22,6 +22,7 @@ Director: Vania Heymann & Gal Muggia. Source: [official video](https://www.youtu
 - **What we would need:** Clean plate for every setup, grey and chrome ball or a phone HDRI, lens and height notes, tracking marks if the camera moves.
 - **Our system:** [Quiet Impossible](FUSION_GUIDE.md#quiet-impossible), with Resolve, Fusion and Blender steps
 - **IAMAURA version:** A huge light rises behind plain houses while the artist keeps talking.
+- **Words in our version:** The word is a real thing in the street: a shop sign, a shadow, tape on the road. It changes quietly and nobody reacts.
 - **Complexity:** High
 
 ## TS_S02: Toilet cabin falls from the sky
@@ -40,6 +41,7 @@ Director: Vania Heymann & Gal Muggia. Source: [official video](https://www.youtu
 - **What we would need:** Clean plate for every setup, grey and chrome ball or a phone HDRI, lens and height notes, tracking marks if the camera moves.
 - **Our system:** [Quiet Impossible](FUSION_GUIDE.md#quiet-impossible), with Resolve, Fusion and Blender steps
 - **IAMAURA version:** Something heavy is dropped and left behind.
+- **Words in our version:** The word is a real thing in the street: a shop sign, a shadow, tape on the road. It changes quietly and nobody reacts.
 - **Complexity:** High
 
 ## TS_S03: Man in the floor
@@ -58,6 +60,7 @@ Director: Vania Heymann & Gal Muggia. Source: [official video](https://www.youtu
 - **What we would need:** Clean plate for every setup, grey and chrome ball or a phone HDRI, lens and height notes, tracking marks if the camera moves.
 - **Our system:** [Quiet Impossible](FUSION_GUIDE.md#quiet-impossible), with Resolve, Fusion and Blender steps
 - **IAMAURA version:** The artist works from inside the foundation of the house.
+- **Words in our version:** The word is a real thing in the street: a shop sign, a shadow, tape on the road. It changes quietly and nobody reacts.
 - **Complexity:** Medium
 
 ## TS_S04: Folded into the cabinet
@@ -76,6 +79,7 @@ Director: Vania Heymann & Gal Muggia. Source: [official video](https://www.youtu
 - **What we would need:** Clean plate for every setup, grey and chrome ball or a phone HDRI, lens and height notes, tracking marks if the camera moves.
 - **Our system:** [Quiet Impossible](FUSION_GUIDE.md#quiet-impossible), with Resolve, Fusion and Blender steps
 - **IAMAURA version:** The artist as a figure on the family shelf, then steps out.
+- **Words in our version:** The word is a real thing in the street: a shop sign, a shadow, tape on the road. It changes quietly and nobody reacts.
 - **Complexity:** Medium
 
 ## TS_S05: Fridge computer
@@ -94,6 +98,7 @@ Director: Vania Heymann & Gal Muggia. Source: [official video](https://www.youtu
 - **What we would need:** Clean plate for every setup, grey and chrome ball or a phone HDRI, lens and height notes, tracking marks if the camera moves.
 - **Our system:** [Quiet Impossible](FUSION_GUIDE.md#quiet-impossible), with Resolve, Fusion and Blender steps
 - **IAMAURA version:** A studio console built into a kitchen: daily bread.
+- **Words in our version:** The word is a real thing in the street: a shop sign, a shadow, tape on the road. It changes quietly and nobody reacts.
 - **Complexity:** Low
 
 ## TS_S06: Street whip chain
@@ -112,6 +117,7 @@ Director: Vania Heymann & Gal Muggia. Source: [official video](https://www.youtu
 - **What we would need:** Pan out of and into every setup in the same direction, at 180 degrees shutter.
 - **Our system:** [Whip Chain](FUSION_GUIDE.md#whip-chain), with Resolve, Fusion and Blender steps
 - **IAMAURA version:** A walk through the neighbourhood where each turn holds a testimony.
+- **Words in our version:** The word stretches along the whip and snaps back to normal width as the camera lands. Keep it to one short word.
 - **Complexity:** Low
 
 ## TS_S07: Calm on a burning couch
@@ -130,6 +136,7 @@ Director: Vania Heymann & Gal Muggia. Source: [official video](https://www.youtu
 - **What we would need:** Clean plate for every setup, grey and chrome ball or a phone HDRI, lens and height notes, tracking marks if the camera moves.
 - **Our system:** [Quiet Impossible](FUSION_GUIDE.md#quiet-impossible), with Resolve, Fusion and Blender steps
 - **IAMAURA version:** Peace inside the fire. Do this digitally or with a stunt team only.
+- **Words in our version:** The word is a real thing in the street: a shop sign, a shadow, tape on the road. It changes quietly and nobody reacts.
 - **Complexity:** Medium
 
 ## TS_S08: Down the building
@@ -148,4 +155,5 @@ Director: Vania Heymann & Gal Muggia. Source: [official video](https://www.youtu
 - **What we would need:** Clean plate for every setup, grey and chrome ball or a phone HDRI, lens and height notes, tracking marks if the camera moves.
 - **Our system:** [Quiet Impossible](FUSION_GUIDE.md#quiet-impossible), with Resolve, Fusion and Blender steps
 - **IAMAURA version:** Empty clothes left behind: transformation, not injury.
+- **Words in our version:** The word is a real thing in the street: a shop sign, a shadow, tape on the road. It changes quietly and nobody reacts.
 - **Complexity:** High

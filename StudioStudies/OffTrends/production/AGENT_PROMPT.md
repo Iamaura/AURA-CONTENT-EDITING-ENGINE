@@ -14,4 +14,6 @@ First response to artist: actual project inventory + existing frame critique + t
 
 ## Current revision — Proof 02 target-match correction
 
+**Added direction from IAMAURA, 2026-12-31:** kinetic typography returns alongside the morph. Proof 03 was paused before type was added, so it is not complete. Pitch the [word moves](SHOT_DECISIONS.md#words-in-this-song) for the cassette and speaker first, and wait for IAMAURA's go-ahead before rendering.
+
 The artist requests a one-pass polish against the original Signal to Sovereignty visual storyboard. For the existing sh-010/sh-020 pilot use [Proof 02 one-pass correction](reviews/PROOF_02_TARGET_MATCH.md). Preserve the current proof, inspect the actual private target and contact sheet, use the same source performance and timing, correct only the observed mismatches, produce Proof 03 comparisons and motion evidence for artist review. Do not begin later shots or restart concepts to avoid this correction; other production approvals remain unaffected. No new music or fabricated source angles.

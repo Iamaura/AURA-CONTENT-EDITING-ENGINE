@@ -22,6 +22,7 @@ Director: Shomi Patwary. Source: [official video](https://www.youtube.com/watch?
 - **What we would need:** Strong directional movement in the incoming shot, saturated flat colour in the outgoing one, and high shutter speed for clean vectors.
 - **Our system:** [Motion Mosh](FUSION_GUIDE.md#motion-mosh), with Resolve, Fusion and Blender steps
 - **IAMAURA version:** A solo voice carried by a crowd of witnesses.
+- **Words in our version:** The word is smeared by the artist's gesture in the same direction as the picture, then settles sharp in the new world. Read it before and after, not during.
 - **Complexity:** High
 
 ## YH_S02: Robes to blue crowd
@@ -40,6 +41,7 @@ Director: Shomi Patwary. Source: [official video](https://www.youtube.com/watch?
 - **What we would need:** Strong directional movement in the incoming shot, saturated flat colour in the outgoing one, and high shutter speed for clean vectors.
 - **Our system:** [Motion Mosh](FUSION_GUIDE.md#motion-mosh), with Resolve, Fusion and Blender steps
 - **IAMAURA version:** A golden garment that remains when the setting changes.
+- **Words in our version:** The word is smeared by the artist's gesture in the same direction as the picture, then settles sharp in the new world. Read it before and after, not during.
 - **Complexity:** High
 
 ## YH_S03: Crowd builds a new body
@@ -58,6 +60,7 @@ Director: Shomi Patwary. Source: [official video](https://www.youtube.com/watch?
 - **What we would need:** Strong directional movement in the incoming shot, saturated flat colour in the outgoing one, and high shutter speed for clean vectors.
 - **Our system:** [Motion Mosh](FUSION_GUIDE.md#motion-mosh), with Resolve, Fusion and Blender steps
 - **IAMAURA version:** A person called together out of scattered pieces.
+- **Words in our version:** The word is smeared by the artist's gesture in the same direction as the picture, then settles sharp in the new world. Read it before and after, not during.
 - **Complexity:** High
 
 ## YH_S04: Dancer bursts into the road
@@ -76,6 +79,7 @@ Director: Shomi Patwary. Source: [official video](https://www.youtube.com/watch?
 - **What we would need:** Strong directional movement in the incoming shot, saturated flat colour in the outgoing one, and high shutter speed for clean vectors.
 - **Our system:** [Motion Mosh](FUSION_GUIDE.md#motion-mosh), with Resolve, Fusion and Blender steps
 - **IAMAURA version:** The past stretches behind as the road opens.
+- **Words in our version:** The word is smeared by the artist's gesture in the same direction as the picture, then settles sharp in the new world. Read it before and after, not during.
 - **Complexity:** High
 
 ## YH_S05: Robe colour cycle
@@ -94,6 +98,7 @@ Director: Shomi Patwary. Source: [official video](https://www.youtube.com/watch?
 - **What we would need:** Locked camera, clean plate of the empty set, even edge light on the artist, 5-10 seconds of controlled stillness.
 - **Our system:** [Still Point](FUSION_GUIDE.md#still-point), with Resolve, Fusion and Blender steps
 - **IAMAURA version:** One robe through seven colours, ending in white.
+- **Words in our version:** Two versions: the word holds still with the artist while worlds change behind it, or the word changes with every world and stops when the voice stops.
 - **Complexity:** Medium
 
 ## YH_S06: Paint storm to portrait
@@ -112,4 +117,5 @@ Director: Shomi Patwary. Source: [official video](https://www.youtube.com/watch?
 - **What we would need:** Strong directional movement in the incoming shot, saturated flat colour in the outgoing one, and high shutter speed for clean vectors.
 - **Our system:** [Motion Mosh](FUSION_GUIDE.md#motion-mosh), with Resolve, Fusion and Blender steps
 - **IAMAURA version:** Unseen to seen: the figure was there all along.
+- **Words in our version:** The word is smeared by the artist's gesture in the same direction as the picture, then settles sharp in the new world. Read it before and after, not during.
 - **Complexity:** High

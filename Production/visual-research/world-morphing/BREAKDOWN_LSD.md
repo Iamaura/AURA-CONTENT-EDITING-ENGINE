@@ -22,6 +22,7 @@ Director: Dexter Navy. Source: [official video](https://www.youtube.com/watch?v=
 - **What we would need:** Optional macro insert: oil and water on glass, lit from below, locked camera, 60 fps or higher.
 - **Our system:** [Fluid Aperture](FUSION_GUIDE.md#fluid-aperture), with Resolve, Fusion and Blender steps
 - **IAMAURA version:** Water in a glass takes on colour as the prayer begins.
+- **Words in our version:** The openings start inside the letters. The word is read first, its edges soften, the letters join, and the new world shows through them.
 - **Complexity:** Medium
 
 ## LD_S02: Oil blobs open a new room
@@ -40,6 +41,7 @@ Director: Dexter Navy. Source: [official video](https://www.youtube.com/watch?v=
 - **What we would need:** Optional macro insert: oil and water on glass, lit from below, locked camera, 60 fps or higher.
 - **Our system:** [Fluid Aperture](FUSION_GUIDE.md#fluid-aperture), with Resolve, Fusion and Blender steps
 - **IAMAURA version:** Light breaks through a closed mind in drops, then all at once.
+- **Words in our version:** The openings start inside the letters. The word is read first, its edges soften, the letters join, and the new world shows through them.
 - **Complexity:** High
 
 ## LD_S03: Upside-down lounge
@@ -58,6 +60,7 @@ Director: Dexter Navy. Source: [official video](https://www.youtube.com/watch?v=
 - **What we would need:** For a full orbit: overhead arm or weighted pole rig, 24-28 mm lens, ground texture with no crew in the arc, same start and stop marks in every location.
 - **Our system:** [Gravity Orbit](FUSION_GUIDE.md#gravity-orbit), with Resolve, Fusion and Blender steps
 - **IAMAURA version:** The kingdom turned the right way up; everyone else looks upside down.
+- **Words in our version:** The word is laid on the ground of the first world. As the camera rolls over, it turns with the ground, and lands upright as a skyline or wall sign in the next.
 - **Complexity:** Low
 
 ## LD_S04: Inversion to mirror
@@ -76,6 +79,7 @@ Director: Dexter Navy. Source: [official video](https://www.youtube.com/watch?v=
 - **What we would need:** For a full orbit: overhead arm or weighted pole rig, 24-28 mm lens, ground texture with no crew in the arc, same start and stop marks in every location.
 - **Our system:** [Gravity Orbit](FUSION_GUIDE.md#gravity-orbit), with Resolve, Fusion and Blender steps
 - **IAMAURA version:** Looking down at himself, then seeing himself as he is seen.
+- **Words in our version:** The word is laid on the ground of the first world. As the camera rolls over, it turns with the ground, and lands upright as a skyline or wall sign in the next.
 - **Complexity:** Medium
 
 ## LD_S05: Face to silhouette on a screen
@@ -94,6 +98,7 @@ Director: Dexter Navy. Source: [official video](https://www.youtube.com/watch?v=
 - **What we would need:** Shoot World B with the object facing the lens, held steady, with a matte dark or tracking-marked surface. Shoot World A wide enough to survive the crop; 4K helps.
 - **Our system:** [Frame Portal](FUSION_GUIDE.md#frame-portal), with Resolve, Fusion and Blender steps
 - **IAMAURA version:** A wall of light is revealed as one window in a dark city.
+- **Words in our version:** The word is the frame. Push through the hole in an O, A or D and the next world is inside it. On a pull-back, the world we were in turns out to be the inside of a letter.
 - **Complexity:** Medium
 
 ## LD_S06: Street melts to foil
@@ -112,4 +117,5 @@ Director: Dexter Navy. Source: [official video](https://www.youtube.com/watch?v=
 - **What we would need:** Optional macro insert: oil and water on glass, lit from below, locked camera, 60 fps or higher.
 - **Our system:** [Fluid Aperture](FUSION_GUIDE.md#fluid-aperture), with Resolve, Fusion and Blender steps
 - **IAMAURA version:** Touching the veil.
+- **Words in our version:** The openings start inside the letters. The word is read first, its edges soften, the letters join, and the new world shows through them.
 - **Complexity:** Medium

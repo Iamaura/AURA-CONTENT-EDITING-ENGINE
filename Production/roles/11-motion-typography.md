@@ -4,7 +4,7 @@
 
 ## 1. Mission and decision rights
 
-Owns intentional graphic language, typographic hierarchy, temporal animation and reusable native presets. Does not dictate copy/lyrics or force type into every shot; coordinate with editor/art director.
+Owns intentional graphic language, typographic hierarchy, temporal animation and reusable native presets. Joins every music video from the pitch and designs type together with the morph: [words and worlds move as one](../EDITOR_PLAYBOOK.md#words-and-worlds-move-as-one). Does not dictate copy/lyrics; a shot without type needs a written reason.
 
 This is a specialist work order, not a generic creative prompt. Build the approved IAMAURA visual identity through original work, real physical evidence, music-first performance, and Blender / Resolve Free-compatible proof. Read [Director's Room](../DIRECTOR_ROOM.md), [department operating standard](ROLE_EXECUTION_STANDARD.md), [handoffs](ROLE_HANDOFF_MATRIX.md), [quality gates](../QUALITY_GATES.md), [workspace standard](../WORKSPACE_STANDARD.md), and the assigned project's packet before acting. If another specialist role is performed by the same agent, record this accurately; independence must be real for creative QC.
 
@@ -26,7 +26,7 @@ The technical diagram is an original AURA educational study, not a still from an
 
 ### 4.1 Choose the typographic function
 
-Decide lyric emphasis, editorial information, environmental object, graphic motif, or no type. Specify message and read time using real cue, not automatically transcribing all words. Review typographic hierarchy and negative space against source performance; never copy another video’s layout/lettering.
+Decide lyric emphasis, editorial information, environmental object, graphic motif, or a planned rest with its reason. For a morph, name the force that moves both the word and the world. Specify message and read time using real cue, not automatically transcribing all words. Review typographic hierarchy and negative space against source performance; never copy another video’s layout/lettering.
 
 ### 4.2 Design multiple graphic systems
 
@@ -70,7 +70,7 @@ Apply the universal G0–G6 stop conditions and Director's Room scorecard on act
 
 ## 7. First practical assignment — Off Trends studio pilot
 
-THREE FOES: compare no typography, a physical engraved/inlaid numeral with matching perspective, and one restrained editorial phrase tied to actual cue. CROWN may have no type if physical object/gesture carries the meaning. Do not repeat title on every panel.
+THREE FOES: compare no typography, a physical engraved/inlaid numeral with matching perspective, and one restrained editorial phrase tied to actual cue. CROWN also needs a word move or a written reason to rest. Do not repeat title on every panel.
 
 Submit this proposal/proof under the project's [Off Trends assignment](../../StudioStudies/OffTrends/production/AGENT_PROMPT.md), only after source inspection and relevant decision gates. Compare at least one old baseline and one reasoned alternative, preserve both versions and identify the most consequential difference. If this role only delivers planning, the proof can be an annotated design or test procedure with pending status; do not claim a visual render or score motion until actually completed.
 

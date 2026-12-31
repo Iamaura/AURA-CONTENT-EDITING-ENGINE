@@ -24,7 +24,7 @@ Proposed, not approved. Score = value (1-5) x 2, minus effort (1-5), plus 2 if i
 This follows the score, except where one piece unlocks others or serves the recommended first concept.
 
 1. **Artist matte and clean plate (shared base).** Hand-made matte of the booth take, plus a clean curtain plate. Still Point, Motion Mosh and Fluid Aperture all need it. Done when edges hold on hair, cap and mic at full speed on a phone.
-2. **Fluid Aperture.** Fusion macro with controls for progress, shape size, refraction, rim colour and a face-protect matte. Done when one curtain fold opens for two seconds without touching the face.
+2. **Fluid Aperture.** Fusion macro with controls for progress, shape size, refraction, rim colour and a face-protect matte. Letters act as the first openings, on the same progress control. Done when one letter in the curtain opens for two seconds, the word reads on a phone and the face is untouched.
 3. **Occlusion Handoff.** Fusion macro with edge angle, softness and blur. Done when a viewer cannot point to the cut on first watch.
 4. **Frame Portal.** Fusion macro with four corner points, screen texture, reflection and pull-back curve, nesting up to three levels.
 5. **Still Point.** Lua script that steps background worlds on beat markers under the matte.
@@ -32,7 +32,7 @@ This follows the score, except where one piece unlocks others or serves the reco
 7. **Motion Mosh.** Our own plate generator, so it is repeatable and can protect the face.
 8. **Room Train, Twin Worlds, Gravity Orbit, Quiet Impossible.** Wait for connector shots or a new shoot.
 
-A system joins the published library only after IAMAURA approves the motion, it reopens cleanly from a saved file, and it comes with a preview, version and notes.
+Each system is built with its word move from the start, not added later. A system joins the published library only after IAMAURA approves the motion, it reopens cleanly from a saved file, and it comes with a preview, version and notes.
 
 ## The five AURA engines
 The names in the brief describe families, not separate programs to build.

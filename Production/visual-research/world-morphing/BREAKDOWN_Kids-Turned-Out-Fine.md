@@ -22,6 +22,7 @@ Director: Dexter Navy. Source: [official video](https://www.youtube.com/watch?v=
 - **What we would need:** Slider or dolly at one marked speed, one height, one focal length, same subject distance. End every take on a wall, tree or door edge. Overshoot both ends by 2 seconds.
 - **Our system:** [Room Train](FUSION_GUIDE.md#room-train), with Resolve, Fusion and Blender steps
 - **IAMAURA version:** From the booth, through the wall, into the home the song is about.
+- **Words in our version:** Each room has its own word on a wall, painted, lit or carved. The wall edge that hides the join also wipes one word into the next.
 - **Complexity:** High
 
 ## KT_S02: Blue kitchen to red washroom
@@ -40,6 +41,7 @@ Director: Dexter Navy. Source: [official video](https://www.youtube.com/watch?v=
 - **What we would need:** Slider or dolly at one marked speed, one height, one focal length, same subject distance. End every take on a wall, tree or door edge. Overshoot both ends by 2 seconds.
 - **Our system:** [Room Train](FUSION_GUIDE.md#room-train), with Resolve, Fusion and Blender steps
 - **IAMAURA version:** One lamp shared by two rooms: light that stays through both.
+- **Words in our version:** Each room has its own word on a wall, painted, lit or carved. The wall edge that hides the join also wipes one word into the next.
 - **Complexity:** High
 
 ## KT_S03: Lens edge to daylight
@@ -58,6 +60,7 @@ Director: Dexter Navy. Source: [official video](https://www.youtube.com/watch?v=
 - **What we would need:** Pass a sleeve, mic, door edge or tree within 10 cm of the lens. Hold the same direction and speed in both locations.
 - **Our system:** [Occlusion Handoff](FUSION_GUIDE.md#occlusion-handoff), with Resolve, Fusion and Blender steps
 - **IAMAURA version:** Out of the tunnel into the field, with the fringe as first light.
+- **Words in our version:** A single oversized letter is the thing that passes the lens. World A is on one side of its stroke, world B on the other. The full word is read once it has moved away.
 - **Complexity:** Medium
 
 ## KT_S04: Tree trunk pass
@@ -76,6 +79,7 @@ Director: Dexter Navy. Source: [official video](https://www.youtube.com/watch?v=
 - **What we would need:** Pass a sleeve, mic, door edge or tree within 10 cm of the lens. Hold the same direction and speed in both locations.
 - **Our system:** [Occlusion Handoff](FUSION_GUIDE.md#occlusion-handoff), with Resolve, Fusion and Blender steps
 - **IAMAURA version:** A tree as the hinge between two seasons.
+- **Words in our version:** A single oversized letter is the thing that passes the lens. World A is on one side of its stroke, world B on the other. The full word is read once it has moved away.
 - **Complexity:** Low
 
 ## KT_S05: Lawn to line-up
@@ -94,6 +98,7 @@ Director: Dexter Navy. Source: [official video](https://www.youtube.com/watch?v=
 - **What we would need:** Slider or dolly at one marked speed, one height, one focal length, same subject distance. End every take on a wall, tree or door edge. Overshoot both ends by 2 seconds.
 - **Our system:** [Room Train](FUSION_GUIDE.md#room-train), with Resolve, Fusion and Blender steps
 - **IAMAURA version:** The label that was given, then the name that was called.
+- **Words in our version:** Each room has its own word on a wall, painted, lit or carved. The wall edge that hides the join also wipes one word into the next.
 - **Complexity:** Medium
 
 ## KT_S06: Night street to red room
@@ -112,6 +117,7 @@ Director: Dexter Navy. Source: [official video](https://www.youtube.com/watch?v=
 - **What we would need:** Slider or dolly at one marked speed, one height, one focal length, same subject distance. End every take on a wall, tree or door edge. Overshoot both ends by 2 seconds.
 - **Our system:** [Room Train](FUSION_GUIDE.md#room-train), with Resolve, Fusion and Blender steps
 - **IAMAURA version:** Street at night to a prayer room.
+- **Words in our version:** Each room has its own word on a wall, painted, lit or carved. The wall edge that hides the join also wipes one word into the next.
 - **Complexity:** Medium
 
 ## KT_S07: Shot becomes film strip
@@ -130,6 +136,7 @@ Director: Dexter Navy. Source: [official video](https://www.youtube.com/watch?v=
 - **What we would need:** Several short performance angles, all with the head at the same height in frame.
 - **Our system:** [Living Contact Sheet](FUSION_GUIDE.md#living-contact-sheet), with Resolve, Fusion and Blender steps
 - **IAMAURA version:** One verse shown as every take it needed.
+- **Words in our version:** Each small frame holds one letter or one word. Pulling back lets the line be read; pushing into a frame makes that word the next world.
 - **Complexity:** Medium
 
 ## KT_S08: Strip opens into fog
@@ -148,4 +155,5 @@ Director: Dexter Navy. Source: [official video](https://www.youtube.com/watch?v=
 - **What we would need:** Several short performance angles, all with the head at the same height in frame.
 - **Our system:** [Living Contact Sheet](FUSION_GUIDE.md#living-contact-sheet), with Resolve, Fusion and Blender steps
 - **IAMAURA version:** Out of the archive and into the presence.
+- **Words in our version:** Each small frame holds one letter or one word. Pulling back lets the line be read; pushing into a frame makes that word the next world.
 - **Complexity:** Medium

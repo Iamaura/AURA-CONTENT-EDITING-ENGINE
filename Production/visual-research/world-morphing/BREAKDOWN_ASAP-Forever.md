@@ -22,6 +22,7 @@ Director: Dexter Navy. Source: [official video](https://www.youtube.com/watch?v=
 - **What we would need:** For a full orbit: overhead arm or weighted pole rig, 24-28 mm lens, ground texture with no crew in the arc, same start and stop marks in every location.
 - **Our system:** [Gravity Orbit](FUSION_GUIDE.md#gravity-orbit), with Resolve, Fusion and Blender steps
 - **IAMAURA version:** Begin above an open Bible or lyric sheet on a floor and rise into the place the words describe.
+- **Words in our version:** The word is laid on the ground of the first world. As the camera rolls over, it turns with the ground, and lands upright as a skyline or wall sign in the next.
 - **Complexity:** High
 
 ## AF_S02: Ground becomes sky
@@ -40,6 +41,7 @@ Director: Dexter Navy. Source: [official video](https://www.youtube.com/watch?v=
 - **What we would need:** For a full orbit: overhead arm or weighted pole rig, 24-28 mm lens, ground texture with no crew in the arc, same start and stop marks in every location.
 - **Our system:** [Gravity Orbit](FUSION_GUIDE.md#gravity-orbit), with Resolve, Fusion and Blender steps
 - **IAMAURA version:** The world inverts at the moment of surrender; the artist stays centred.
+- **Words in our version:** The word is laid on the ground of the first world. As the camera rolls over, it turns with the ground, and lands upright as a skyline or wall sign in the next.
 - **Complexity:** High
 
 ## AF_S03: Night room to riverside through a TV
@@ -58,6 +60,7 @@ Director: Dexter Navy. Source: [official video](https://www.youtube.com/watch?v=
 - **What we would need:** Shoot World B with the object facing the lens, held steady, with a matte dark or tracking-marked surface. Shoot World A wide enough to survive the crop; 4K helps.
 - **Our system:** [Frame Portal](FUSION_GUIDE.md#frame-portal), with Resolve, Fusion and Blender steps
 - **IAMAURA version:** A small light in a dark booth holds a sunrise, and we go in.
+- **Words in our version:** The word is the frame. Push through the hole in an O, A or D and the next world is inside it. On a pull-back, the world we were in turns out to be the inside of a letter.
 - **Complexity:** Medium
 
 ## AF_S04: Portrait becomes a street sign
@@ -76,6 +79,7 @@ Director: Dexter Navy. Source: [official video](https://www.youtube.com/watch?v=
 - **What we would need:** Shoot World B with the object facing the lens, held steady, with a matte dark or tracking-marked surface. Shoot World A wide enough to survive the crop; 4K helps.
 - **Our system:** [Frame Portal](FUSION_GUIDE.md#frame-portal), with Resolve, Fusion and Blender steps
 - **IAMAURA version:** The performance ends up as a notice on the studio door.
+- **Words in our version:** The word is the frame. Push through the hole in an O, A or D and the next world is inside it. On a pull-back, the world we were in turns out to be the inside of a letter.
 - **Complexity:** Medium
 
 ## AF_S05: Poster chain
@@ -94,6 +98,7 @@ Director: Dexter Navy. Source: [official video](https://www.youtube.com/watch?v=
 - **What we would need:** Shoot World B with the object facing the lens, held steady, with a matte dark or tracking-marked surface. Shoot World A wide enough to survive the crop; 4K helps.
 - **Our system:** [Frame Portal](FUSION_GUIDE.md#frame-portal), with Resolve, Fusion and Blender steps
 - **IAMAURA version:** Family photo inside a home inside a bigger house: legacy.
+- **Words in our version:** The word is the frame. Push through the hole in an O, A or D and the next world is inside it. On a pull-back, the world we were in turns out to be the inside of a letter.
 - **Complexity:** Medium
 
 ## AF_S06: One room, two colours, one TV
@@ -112,6 +117,7 @@ Director: Dexter Navy. Source: [official video](https://www.youtube.com/watch?v=
 - **What we would need:** Shoot World B with the object facing the lens, held steady, with a matte dark or tracking-marked surface. Shoot World A wide enough to survive the crop; 4K helps.
 - **Our system:** [Frame Portal](FUSION_GUIDE.md#frame-portal), with Resolve, Fusion and Blender steps
 - **IAMAURA version:** Same booth, three colours: doubt, prayer, answer.
+- **Words in our version:** The word is the frame. Push through the hole in an O, A or D and the next world is inside it. On a pull-back, the world we were in turns out to be the inside of a letter.
 - **Complexity:** Medium
 
 ## AF_S07: Through the eye
@@ -130,6 +136,7 @@ Director: Dexter Navy. Source: [official video](https://www.youtube.com/watch?v=
 - **What we would need:** Shoot World B with the object facing the lens, held steady, with a matte dark or tracking-marked surface. Shoot World A wide enough to survive the crop; 4K helps.
 - **Our system:** [Frame Portal](FUSION_GUIDE.md#frame-portal), with Resolve, Fusion and Blender steps
 - **IAMAURA version:** An unseen place reflected in the eye before the artist describes it.
+- **Words in our version:** The word is the frame. Push through the hole in an O, A or D and the next world is inside it. On a pull-back, the world we were in turns out to be the inside of a letter.
 - **Complexity:** High
 
 ## AF_S08: Body dissolves into the city
@@ -148,4 +155,5 @@ Director: Dexter Navy. Source: [official video](https://www.youtube.com/watch?v=
 - **What we would need:** Strong directional movement in the incoming shot, saturated flat colour in the outgoing one, and high shutter speed for clean vectors.
 - **Our system:** [Motion Mosh](FUSION_GUIDE.md#motion-mosh), with Resolve, Fusion and Blender steps
 - **IAMAURA version:** The coat becomes the road already walked.
+- **Words in our version:** The word is smeared by the artist's gesture in the same direction as the picture, then settles sharp in the new world. Read it before and after, not during.
 - **Complexity:** Very high

@@ -19,6 +19,7 @@ Apply [Director's Room](DIRECTOR_ROOM.md) to cinematic sequences in addition to 
 Consult [department playbook acceptance and rejection criteria](roles/README.md) before each role's handoff. Require the [role-specific work order](roles/role-work-order.template.json), gallery observations, relevant actual evidence and receiving department check. The [role matrix](roles/ROLE_HANDOFF_MATRIX.md) defines exact inputs/outputs; role specialization complements (never replaces) the common G0–G6 gate logic.
 
 ## Acceptance checklist
+- **Continuity:** compared with the last version and the [creative decisions](CREATIVE_DECISIONS.md), nothing approved has disappeared without IAMAURA's agreement. Kinetic typography and world morphing are both present and moved by the same force.
 - **Narrative:** a viewer understands what the effect means; performance visible at selected beats; text legible at the target phone size. No effect solely for spectacle.
 - **Object:** silhouette and construction believable against real photos; photographic material texture, correct scale relationships, appropriate bevels, roughness, contact shadows and reflection. No flat stock sticker, generic icons, oversized cartoon bevel or artificial glow unless deliberately authorized.
 - **Motion:** mass, inertia, deformations, collision and frame progression coherent. No jumps, lip-sync slips, stretching, reverse playback unless requested, or clipping.

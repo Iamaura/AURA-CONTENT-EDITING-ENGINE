@@ -21,6 +21,10 @@ Breakdowns: [A$AP Forever](BREAKDOWN_ASAP-Forever.md), [Tailor Swif](BREAKDOWN_T
 5. **Restraint sells the impossible.** In "Tailor Swif" nobody reacts to what happens.
 6. **Freezing time is rare here.** We found no clear frozen world. The nearest is one "Sundress" scene, where a woman holds her place while the room changes. That leaves IAMAURA room to own it.
 
+7. **Words can be part of the change.** Several videos already do this: the "Fukk Sleep" title melts into liquid, "NIGHT" and "DRESS" are drawn over a changing room in "Sundress", a road sign swallows a scene in "A$AP Forever", and "Praise the Lord" labels its two matched cities.
+
+**For IAMAURA, words and worlds always move together.** Every system and concept here has a word move, built on the same control as the world. See [Words and worlds move as one](../../EDITOR_PLAYBOOK.md#words-and-worlds-move-as-one).
+
 Each sequence is rated by what its stills prove: clear transformation, effect or reveal inside one scene, or weak as a transition. Weak ones stay in the library for composition and staging.
 
 ## Where the pictures are

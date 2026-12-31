@@ -6,6 +6,16 @@ This repository is IAMAURA's content editing engine. Preserve its music-first ar
 
 At the start of a cinematic job, apply the [artist’s direction](Production/EDITOR_PLAYBOOK.md#directing-a-transformation) and [director protocol](Production/DIRECTOR_ROOM.md) to the latest artist brief. Distinguish a lesson, a pitch, permission for one motion proof and permission for production. For [Off Trends](StudioStudies/OffTrends/production/AGENT_PROMPT.md), consult the private decision record first. If selection or motion approval is missing, work only up to that decision. Never infer consent from a reference image, score, populated folder or previous study.
 
+## Creative continuity: nothing approved disappears
+
+IAMAURA's direction: **world morphing includes kinetic typography every time.** They are one move, designed together from the first sketch. Follow [Words and worlds move as one](Production/EDITOR_PLAYBOOK.md#words-and-worlds-move-as-one).
+
+- **New direction adds.** It replaces earlier direction only when IAMAURA says so. An element missing from a new reference image is not a decision to drop it.
+- **A rejection is specific.** Record exactly what was rejected and keep the technique behind it. Rejecting childish graphics or oversized captions does not reject typography.
+- **Five pillars run through every music video:** kinetic typography, world morphing, photographic realism, experimental camera and editing, and musical storytelling. A single shot may rest one only with a written reason in the shot plan. The whole edit may not.
+- **Check for losses before showing a revision.** Compare with the last version and the [creative decisions](Production/CREATIVE_DECISIONS.md): what improved, what disappeared, and who approved the removal. Restore anything lost without approval, or tell IAMAURA plainly before they watch.
+- **Role 11 (typography) joins every music video from the pitch,** including shots that are mostly CG.
+
 ## Mandatory before building ANY video, preset, or asset
 
 **Workspace discipline (first priority):** read [Production Workspace Standard](Production/WORKSPACE_STANDARD.md), [production evolution roadmap](Production/PRODUCTION_EVOLUTION.md), and [machine-readable layout](Production/workspace/layout.json). Media lives on IAMAURA's external drive: confirm it with `python3 Production/workspace.py storage` first, and stop if it is not connected. Initialize `Private/` project workspaces with `python3 Production/workspace.py init` and audit local media with `python3 Production/workspace.py inventory` before writing any new private asset or render. Classify physical inputs, assign stable IDs, use the centralized local library and project/shot hierarchy for new work. Preserve legacy sources and known-good application links. Only copy reviewed, hashed mappings; verify backups and relink in duplicate Resolve/Blender projects before cutting over. Never rename, move or delete originals without the owner's separate approval.

@@ -8,6 +8,18 @@ If the titles disappear, can the viewer still see a voice becoming a physical fo
 
 The artist’s private board gives direction on material and depth. Indigo and dark chrome carry the opening. An amber grazing light moves between recessed surfaces. The board inherits the reflected arc and the fabric absorbs it. Keep the singer’s skin natural. These choices belong to this song. Reuse the method on other releases while designing new imagery for each.
 
+## Words in this song
+
+IAMAURA asked for kinetic typography to return on 2026-12-31, after seeing it missing from the cinematic proofs. It belongs in the sequence alongside the morphs. The ideas below were offered in that conversation and are **proposed, not approved**.
+
+| Moment | Proposed word move |
+|---|---|
+| Cassette | Lettering printed under the scratched glass, moving with the reels |
+| Sound | "SOUND" as solid lettering around the cone, pushed by the voice |
+| Three Foes | Large lettering standing in the chess set, with pieces passing in front |
+| Crown | Metal lettering found by a reflection and a focus change |
+| Denim | Words become stitched thread that follows the cloth |
+
 ## Three routes for the same take
 
 | Route | Camera and physical rule | Proposed first proof | Reject if |
@@ -32,7 +44,7 @@ For each route compare with the uninterrupted take. Show the face, breath and mi
 
 1. Roles 01 and 02 compare the routes and constraints with 03, 04, 05 and 09. Role 10 challenges the actual reference and proposal pages. IAMAURA selects treatment and shot. The role numbers denote functions, not staff count.
 2. On the selected proof, 09 verifies the cue by playback. 04 sets blocking and light. 03 and 06 verify material, scale, construction, branding and rights. 05 locks the camera, coordinates, occlusion and pass plan. Document additional capture needs before building.
-3. After look approval, 07 animates the physical event. 11 proposes lettering only where useful. 08 integrates the real plate in Fusion. 12 matches source light and applies one output transform. 13 records settings, frame ranges, dependencies, hashes, audio comparison and reopen evidence. Role 02 owns integration.
+3. After look approval, 07 animates the physical event. 11 designs the lettering with 07 so one force moves both. 08 integrates the real plate in Fusion. 12 matches source light and applies one output transform. 13 records settings, frame ranges, dependencies, hashes, audio comparison and reopen evidence. Role 02 owns integration.
 4. First revision proves silhouette, camera geography and timing. Second changes the weakest decision and compares the result against the first. Supply a full event in motion, at least 12–30 frames or longer as needed. Review the clean take, CG, occlusion matte and composite separately. Show glass enabled and disabled for route A.
 5. Role 10 reviews before the maker explains. Apply the [quality gates](../../../Production/QUALITY_GATES.md). Record defects and recheck the specific version after revision. Never extrapolate a motion score from these boards. IAMAURA approves the pilot, then the chain, then the finished cut separately.
 

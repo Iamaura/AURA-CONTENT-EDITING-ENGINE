@@ -11,16 +11,29 @@ How IAMAURA wants an editor to work. Read this first, then the [production frame
 
 ## The signature: world morphing
 
-The target is World Shift taken as far as it can go. The performance keeps moving while the world around the artist changes.
+The target is World Shift taken as far as it can go. The performance keeps moving while the world around the artist changes, and the words change with it.
 
 - One continuous idea: each object becomes the next (post, die, watch dial, press, film gate, moving portrait, booth). Prefer a transformation to a plain cut or a stock transition.
 - The artist stays present. The live performance should live inside the objects, and the sequence should return to it.
 - Match shape, movement, light and lens across each change so the join is hard to find.
 - Land changes on the music and the words.
 - Every effect serves a morph, a lyric or the performance. Leave moments of rest.
-- Avoid posters. IAMAURA rejected the first Off Trends board as too basic: the same crop with big captions in five settings. Use camera travel, real depth, physical objects and a shape that carries each shot into the next.
+- Avoid posters. IAMAURA rejected the first Off Trends board as too basic: the same crop with big captions in five settings. That rejected the poster layout, not typography. Use camera travel, real depth, physical objects and a shape that carries each shot into the next.
 - Do not settle for the first working version. Follow the [Director's Room](DIRECTOR_ROOM.md): three truly different concepts, IAMAURA picks one, then prove the hardest shot in motion before building the rest.
 - [Off Trends](../StudioStudies/OffTrends/production/DIRECTOR_TREATMENT.md) is the current pilot brief. Its Concept A is proposed, not approved.
+
+### Words and worlds move as one
+
+IAMAURA expects kinetic typography in world morphing every time. It was once dropped while chasing realism; do not repeat that.
+
+1. **One force moves both.** Whatever changes the world also moves the word: the same push, melt, light or gravity, at the same speed and direction.
+2. **Give the word a job in the change.** It can open the next world (through the hole in an O), hide the join (a letter passes the lens), hold steady while everything else changes, or turn into an object in the new world.
+3. **One clock.** The word lands on the sung word. Let it be read before or after the join, never inside the blur.
+4. **The word lives in the scene.** Same lens, light, shadow, focus and grain. Objects and the artist can pass in front of it.
+5. **Take turns.** World, word or face leads at any moment; the other two support. Keep eyes and lips clear.
+6. **Choose few words, and change their behaviour with each world.** Metal, thread, smoke and print should not move alike. Do not caption every lyric.
+
+Plan each change as one line: *sung word, force, what the world does, what the word does, when it is read, what stays the same.* A shot without type needs a written reason. Each of the 12 [morphing systems](visual-research/world-morphing/FUSION_GUIDE.md) has a matching word move.
 
 ### Reference library
 
@@ -28,12 +41,12 @@ The [World Morphing research](visual-research/world-morphing/README.md) breaks d
 
 ## Directing a transformation
 
-Give the viewer one thing to follow. For every change, write down whose action starts it, the musical event it serves, what crosses the cut and where the eye lands. If removing all lettering breaks the story, restage it before designing type. A clean stretch of the performance is a valid choice.
+Give the viewer one thing to follow. For every change, write down whose action starts it, the musical event it serves, what crosses the cut and where the eye lands. If removing all lettering breaks the story, restage it before designing type. The words then make a clear action stronger. A clean stretch of the performance is a valid rest inside an edit that carries type.
 
 1. **Read the take.** Observe breath, posture, gaze, mouth, mic position and hands. Separate measured source frames from proposed onsets. Lock the original audio. A reference cannot supply an unseen body angle, interaction or missing performance.
 2. **Draw the set.** Block foreground, artist and rear plane. Decide where the lens begins, what hides a scale change, which surface catches the light, where focus lands and how the camera exits. Stage a compelling event in the opening three seconds without moving a later lyric.
 3. **Give the world a physical rule.** Trace one change in pressure, tension, light or matter through the shot. Identify a rigid part and a moving part. Specify what casts a contact shadow, reflects or deforms. A downloaded model can lack the necessary internal geometry.
-4. **Choreograph the words.** Pick the few words whose behavior changes the action. A strike can expose lettering, a reflection can complete a word, a shadow can erase it. Test both with and without type at phone size. Keep type editable when the shot permits.
+4. **Choreograph the words with the move, from the first sketch.** Pick the few words whose behavior changes the action. A strike can expose lettering, a reflection can complete a word, a shadow can erase it. Compare with and without type at phone size to check that both the action and the words earn their place; the version without type is a test, not the default. Keep type editable when the shot permits.
 5. **Finish around the artist.** Match light direction, skin, grain and contrast to the take. Keep reflections off eyes and lips at the critical moment. Use a single output transform. Reject light leaks, distortion or glitch without a physical or editorial cause.
 
 ### From a lesson to a shot
@@ -125,3 +138,5 @@ This is planned, not started. Begin it only when IAMAURA says so.
 | 2026-12-31 | Studio model: shared library, one production per video, reusable signature pieces, improvement order |
 | 2026-12-31 | Director’s Room V2. Direct transformations from performance, physics and camera position. Require independent review and one approved motion proof before scaling. |
 | 2026-12-31 | World Morphing research library added: hide the join, keep the motion going, hold one thing constant |
+| 2026-12-31 | World morphing includes kinetic typography every time. New direction adds to approved direction; it does not silently replace it |
+| 2026-12-31 | Speed matters. Group fixes into one meaningful pass and stop when changes no longer help the viewer |

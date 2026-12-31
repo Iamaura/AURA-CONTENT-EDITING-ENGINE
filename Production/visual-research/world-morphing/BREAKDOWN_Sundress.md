@@ -22,6 +22,7 @@ Director: Frank Lebon. Source: [official video](https://www.youtube.com/watch?v=
 - **What we would need:** Shoot World B with the object facing the lens, held steady, with a matte dark or tracking-marked surface. Shoot World A wide enough to survive the crop; 4K helps.
 - **Our system:** [Frame Portal](FUSION_GUIDE.md#frame-portal), with Resolve, Fusion and Blender steps
 - **IAMAURA version:** One point of light opens into a gathering.
+- **Words in our version:** The word is the frame. Push through the hole in an O, A or D and the next world is inside it. On a pull-back, the world we were in turns out to be the inside of a letter.
 - **Complexity:** Low
 
 ## SD_S02: Rolling over the wall
@@ -40,6 +41,7 @@ Director: Frank Lebon. Source: [official video](https://www.youtube.com/watch?v=
 - **What we would need:** For a full orbit: overhead arm or weighted pole rig, 24-28 mm lens, ground texture with no crew in the arc, same start and stop marks in every location.
 - **Our system:** [Gravity Orbit](FUSION_GUIDE.md#gravity-orbit), with Resolve, Fusion and Blender steps
 - **IAMAURA version:** A dizzy turn that ends steady, eye to eye.
+- **Words in our version:** The word is laid on the ground of the first world. As the camera rolls over, it turns with the ground, and lands upright as a skyline or wall sign in the next.
 - **Complexity:** Low
 
 ## SD_S03: Memory is on a phone
@@ -58,6 +60,7 @@ Director: Frank Lebon. Source: [official video](https://www.youtube.com/watch?v=
 - **What we would need:** Shoot World B with the object facing the lens, held steady, with a matte dark or tracking-marked surface. Shoot World A wide enough to survive the crop; 4K helps.
 - **Our system:** [Frame Portal](FUSION_GUIDE.md#frame-portal), with Resolve, Fusion and Blender steps
 - **IAMAURA version:** A testimony is being watched by the person who needed it.
+- **Words in our version:** The word is the frame. Push through the hole in an O, A or D and the next world is inside it. On a pull-back, the world we were in turns out to be the inside of a letter.
 - **Complexity:** Medium
 
 ## SD_S04: Room keeps moving around her
@@ -76,4 +79,5 @@ Director: Frank Lebon. Source: [official video](https://www.youtube.com/watch?v=
 - **What we would need:** Locked camera, clean plate of the empty set, even edge light on the artist, 5-10 seconds of controlled stillness.
 - **Our system:** [Still Point](FUSION_GUIDE.md#still-point), with Resolve, Fusion and Blender steps
 - **IAMAURA version:** Everything said against him moves around the artist, who stands still.
+- **Words in our version:** Two versions: the word holds still with the artist while worlds change behind it, or the word changes with every world and stops when the voice stops.
 - **Complexity:** High

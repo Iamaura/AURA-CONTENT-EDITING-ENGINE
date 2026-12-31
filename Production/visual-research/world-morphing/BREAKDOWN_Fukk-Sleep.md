@@ -22,6 +22,7 @@ Director: Diana Kunst. Source: [official video](https://www.youtube.com/watch?v=
 - **What we would need:** The real prop filmed on black, turning slowly, lit by one hard source.
 - **Our system:** [Melt to Object](FUSION_GUIDE.md#melt-to-object), with Resolve, Fusion and Blender steps
 - **IAMAURA version:** A price is melted down; what is left is a seed, not a coin.
+- **Words in our version:** The word is cast in the same material as the object. Both soften together, and the letters pour into the new shape.
 - **Complexity:** Medium
 
 ## FS_S02: Glass skin
@@ -40,6 +41,7 @@ Director: Diana Kunst. Source: [official video](https://www.youtube.com/watch?v=
 - **What we would need:** The real prop filmed on black, turning slowly, lit by one hard source.
 - **Our system:** [Melt to Object](FUSION_GUIDE.md#melt-to-object), with Resolve, Fusion and Blender steps
 - **IAMAURA version:** Tears become points of light on another face.
+- **Words in our version:** The word is cast in the same material as the object. Both soften together, and the letters pour into the new shape.
 - **Complexity:** Medium
 
 ## FS_S03: Mask to laser street
@@ -58,6 +60,7 @@ Director: Diana Kunst. Source: [official video](https://www.youtube.com/watch?v=
 - **What we would need:** Pass a sleeve, mic, door edge or tree within 10 cm of the lens. Hold the same direction and speed in both locations.
 - **Our system:** [Occlusion Handoff](FUSION_GUIDE.md#occlusion-handoff), with Resolve, Fusion and Blender steps
 - **IAMAURA version:** A hand over the lens; the next world is lit by one beam.
+- **Words in our version:** A single oversized letter is the thing that passes the lens. World A is on one side of its stroke, world B on the other. The full word is read once it has moved away.
 - **Complexity:** Low
 
 ## FS_S04: Light melts to creatures
@@ -76,4 +79,5 @@ Director: Diana Kunst. Source: [official video](https://www.youtube.com/watch?v=
 - **What we would need:** Optional macro insert: oil and water on glass, lit from below, locked camera, 60 fps or higher.
 - **Our system:** [Fluid Aperture](FUSION_GUIDE.md#fluid-aperture), with Resolve, Fusion and Blender steps
 - **IAMAURA version:** A beam of light becomes handwriting.
+- **Words in our version:** The openings start inside the letters. The word is read first, its edges soften, the letters join, and the new world shows through them.
 - **Complexity:** High

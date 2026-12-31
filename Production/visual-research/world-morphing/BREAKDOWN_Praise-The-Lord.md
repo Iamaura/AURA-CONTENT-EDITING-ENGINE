@@ -22,6 +22,7 @@ Director: Dexter Navy. Source: [official video](https://www.youtube.com/watch?v=
 - **What we would need:** Same lens, height, horizon line and action in both places. A vertical object (pole, door frame) at the join.
 - **Our system:** [Twin Worlds](FUSION_GUIDE.md#twin-worlds), with Resolve, Fusion and Blender steps
 - **IAMAURA version:** Two hands, two cities, the same offering.
+- **Words in our version:** One word spans the dividing line, half in each world and in each world's material. When the line fades the word becomes whole.
 - **Complexity:** Low
 
 ## PL_S02: Sliding divider
@@ -40,6 +41,7 @@ Director: Dexter Navy. Source: [official video](https://www.youtube.com/watch?v=
 - **What we would need:** Same lens, height, horizon line and action in both places. A vertical object (pole, door frame) at the join.
 - **Our system:** [Twin Worlds](FUSION_GUIDE.md#twin-worlds), with Resolve, Fusion and Blender steps
 - **IAMAURA version:** Home slides in beside the stage.
+- **Words in our version:** One word spans the dividing line, half in each world and in each world's material. When the line fades the word becomes whole.
 - **Complexity:** Low
 
 ## PL_S03: One dance, two cities
@@ -58,6 +60,7 @@ Director: Dexter Navy. Source: [official video](https://www.youtube.com/watch?v=
 - **What we would need:** Same lens, height, horizon line and action in both places. A vertical object (pole, door frame) at the join.
 - **Our system:** [Twin Worlds](FUSION_GUIDE.md#twin-worlds), with Resolve, Fusion and Blender steps
 - **IAMAURA version:** The same worship move in two places.
+- **Words in our version:** One word spans the dividing line, half in each world and in each world's material. When the line fades the word becomes whole.
 - **Complexity:** Medium
 
 ## PL_S04: Ceiling opens to the city
@@ -76,4 +79,5 @@ Director: Dexter Navy. Source: [official video](https://www.youtube.com/watch?v=
 - **What we would need:** Same lens, height, horizon line and action in both places. A vertical object (pole, door frame) at the join.
 - **Our system:** [Twin Worlds](FUSION_GUIDE.md#twin-worlds), with Resolve, Fusion and Blender steps
 - **IAMAURA version:** The roof opens and there is sky behind it.
+- **Words in our version:** One word spans the dividing line, half in each world and in each world's material. When the line fades the word becomes whole.
 - **Complexity:** Medium
