@@ -2,7 +2,9 @@
 """AURA local production workspace: scaffold, audit, and verified copy-only migration.
 
 No automatic moves, deletion, application changes, media uploads, or source edits.
-All generated folders/reports are inside Git-ignored Private/.
+Paths are written as Private/... everywhere. Media folders (Library, Projects, Cache,
+Archive) live on the configured external drive; Admin and Upstream stay in Git-ignored
+Private/ on this computer. A missing drive stops the command; there is no fallback.
 """
 import argparse
 from collections import Counter, defaultdict
@@ -16,10 +18,14 @@ import shutil
 import stat
 import subprocess
 import sys
+import uuid
 
 ROOT = Path(__file__).resolve().parent.parent
 PRIVATE = ROOT / "Private"
 LAYOUT = ROOT / "Production" / "workspace" / "layout.json"
+CONFIG = PRIVATE / "Admin" / "LocalConfig" / "storage.json"
+MARKER = ".aura-media.json"
+MEDIA_DIRS = ("Library", "Projects", "Cache", "Archive")
 ID = re.compile(r"[a-z0-9][a-z0-9-]{0,63}")
 SKIP_DIRS = {".git", ".venv", "node_modules", "__pycache__", ".Spotlight-V100",
              ".Trashes", ".fseventsd", "$RECYCLE.BIN", "System Volume Information"}
@@ -46,6 +52,26 @@ def sha256(path):
             digest.update(chunk)
     return digest.hexdigest()
 
+def media_root():
+    """Return the external media folder, or stop if it is unset, missing or the wrong drive."""
+    if not CONFIG.is_file():
+        raise ValueError("Media storage is not set. Run: workspace.py storage --set <folder on the external drive>")
+    config = json.loads(CONFIG.read_text(encoding="utf-8"))
+    root = Path(config["media_root"])
+    marker = root / MARKER
+    if not marker.is_file():
+        raise ValueError(f"External media drive not found at {root}. Connect it and retry. Nothing was written.")
+    if json.loads(marker.read_text(encoding="utf-8")).get("id") != config["id"]:
+        raise ValueError(f"{root} is not the registered AURA media folder. Nothing was written.")
+    return root
+
+def logical(path):
+    """Portable Private/... name for a physical workspace path."""
+    try:
+        return path.relative_to(ROOT).as_posix()
+    except ValueError:
+        return (PurePosixPath("Private") / path.relative_to(media_root()).as_posix()).as_posix()
+
 def safe_local(relative):
     if not isinstance(relative, str) or "\\" in relative or ":" in relative:
         raise ValueError(f"Invalid forward-slash workspace path: {relative!r}")
@@ -54,7 +80,12 @@ def safe_local(relative):
         raise ValueError(f"Unsafe workspace path: {relative!r}")
     if not p.parts or p.parts[0] != "Private":
         raise ValueError("Workspace writes must begin with Private/")
-    candidate = ROOT.joinpath(*p.parts)
+    if len(p.parts) > 1 and p.parts[1].casefold() in {d.casefold() for d in MEDIA_DIRS}:
+        if p.parts[1] not in MEDIA_DIRS:
+            raise ValueError(f"Use the exact folder name from the layout: {relative!r}")
+        candidate = media_root().joinpath(*p.parts[1:])
+    else:
+        candidate = ROOT.joinpath(*p.parts)
     if candidate.resolve() != candidate:
         raise ValueError(f"Refusing symlink or redirected path: {candidate}")
     return candidate
@@ -91,6 +122,34 @@ def report(folder, name, data):
     print(f"Local report: {path.relative_to(ROOT).as_posix()}")
     return path
 
+def storage(args):
+    if args.set:
+        require_ignored()
+        root = Path(args.set).expanduser()
+        if not root.is_absolute() or not root.is_dir() or root.resolve() != root:
+            raise ValueError("Choose an existing real folder by its full path.")
+        if root.is_relative_to(ROOT) or ROOT.is_relative_to(root):
+            raise ValueError("Media storage must be separate from the repository.")
+        marker = root / MARKER
+        if marker.exists():
+            ident = json.loads(marker.read_text(encoding="utf-8"))["id"]
+        else:
+            ident = str(uuid.uuid4())
+            with marker.open("x", encoding="utf-8") as handle:
+                json.dump({"schema_version": 1, "id": ident, "purpose": "AURA media storage"}, handle)
+        CONFIG.parent.mkdir(parents=True, exist_ok=True)
+        temp = CONFIG.with_suffix(".tmp")
+        temp.write_text(json.dumps({"schema_version": 1, "media_root": str(root), "id": ident}, indent=2) + "\n",
+                        encoding="utf-8")
+        temp.replace(CONFIG)
+    root = media_root()
+    print(f"Media storage: {root} | {shutil.disk_usage(root).free / 1e9:.0f} GB free")
+    return 0
+
+def where(args):
+    print(safe_local(args.path))
+    return 0
+
 def init(args):
     spec = layout()
     ids = list(dict.fromkeys(args.project or [p["id"] for p in spec["projects"]]))
@@ -108,7 +167,7 @@ def init(args):
     dirs += [f"Private/Projects/{p}/04_Shots/{s}/{d}" for p, s in shots for d in spec["shot_dirs"]]
     paths = [safe_local(d) for d in dirs]
     if args.dry_run:
-        print("\n".join(str(p.relative_to(ROOT)) for p in paths))
+        print("\n".join(logical(p) for p in paths))
         print(f"Planned {len(paths)} directory slots. No writes.")
         return 0
     require_ignored()
@@ -124,7 +183,7 @@ def git_tracked():
 
 def canonical(path):
     try:
-        rel = path.relative_to(PRIVATE)
+        rel = path.relative_to(media_root())
     except ValueError:
         return False
     return bool(rel.parts and rel.parts[0] in ("Projects", "Library", "Archive"))
@@ -132,13 +191,13 @@ def canonical(path):
 def inventory(args):
     require_ignored()
     tracked = git_tracked()
-    scan_roots = [ROOT] + [Path(p).expanduser().resolve() for p in args.scan_root]
+    scan_roots = [ROOT, media_root()] + [Path(p).expanduser().resolve() for p in args.scan_root]
     errors = []
     entries = []
     seen = set()
     counts = Counter()
     skipped = Counter()
-    excludes = {PRIVATE / d for d in ("Admin", "Upstream", "Cache")}
+    excludes = {PRIVATE / d for d in ("Admin", "Upstream", "Cache")} | {media_root() / "Cache"}
 
     def onerror(err):
         errors.append({"path": str(getattr(err, "filename", "")), "error": str(err)})
@@ -182,6 +241,9 @@ def inventory(args):
                     dirs.remove(name)
                     add(path, "resolve_archive_directory_manual_review", directory=True)
             for name in sorted(files):
+                if name.startswith("._"):  # macOS metadata sidecar on ExFAT, not media
+                    skipped["macos_sidecar"] += 1
+                    continue
                 path = base / name
                 kind = BY_EXT.get(path.suffix.lower())
                 if not kind:
@@ -225,7 +287,7 @@ def copy_plan(args):
             raise ValueError(f"Only regular files can be copied. Archive directories require manual review: {source}")
         dest_rel = f["destination"]
         dest = safe_local(dest_rel)
-        rel = dest.relative_to(PRIVATE)
+        rel = PurePosixPath(dest_rel).relative_to("Private")
         if len(rel.parts) < 3 or rel.parts[0] not in ("Library", "Projects"):
             raise ValueError(f"Copy only into Library/ or Projects/ production paths: {dest_rel}")
         ident = str(dest).casefold()
@@ -247,18 +309,18 @@ def copy_plan(args):
             state = "pending"
             total += source.stat().st_size
         rows.append((source, dest, digest, state))
-    free = shutil.disk_usage(ROOT).free
+    free = shutil.disk_usage(media_root()).free
     if total > free:
-        raise ValueError("Insufficient free bytes on the workspace volume for this copy.")
-    print(f"Preflight: {len(rows)} verified mappings, {total} new bytes, workspace volume free {free} bytes.")
+        raise ValueError("Insufficient free bytes on the media drive for this copy.")
+    print(f"Preflight: {len(rows)} verified mappings, {total} new bytes, media drive free {free} bytes.")
     for source, dest, _, state in rows:
-        print(f"{state}: {source} -> {dest.relative_to(ROOT)}")
+        print(f"{state}: {source} -> {logical(dest)}")
     if not args.apply:
         print("Dry-run only. Nothing copied. Review per-volume free space and all mappings before --apply.")
         return 0
     results = []
     for source, dest, digest, state in rows:
-        row = {"source": str(source), "destination": dest.relative_to(ROOT).as_posix(), "sha256": digest, "state": state}
+        row = {"source": str(source), "destination": logical(dest), "sha256": digest, "state": state}
         created = False
         try:
             safe_local(row["destination"])
@@ -297,7 +359,7 @@ def copy_plan(args):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     sub = p.add_subparsers(dest="command", required=True)
-    a = sub.add_parser("init", help="Create the canonical ignored folder structure")
+    a = sub.add_parser("init", help="Create the folder structure on the media drive")
     a.add_argument("--project", action="append", help="Project ID; repeat to select. Default: all known projects.")
     a.add_argument("--shot", action="append", default=[], help="project-id:shot-id; repeat after confirming shot IDs")
     a.add_argument("--dry-run", action="store_true")
@@ -310,6 +372,12 @@ def main():
     c.add_argument("--plan", required=True)
     c.add_argument("--apply", action="store_true")
     c.set_defaults(fn=copy_plan)
+    d = sub.add_parser("storage", help="Show or set the external media folder for this computer")
+    d.add_argument("--set", metavar="FOLDER", help="Existing folder on the external drive")
+    d.set_defaults(fn=storage)
+    e = sub.add_parser("where", help="Print the real location of a Private/... path")
+    e.add_argument("path")
+    e.set_defaults(fn=where)
     args = p.parse_args()
     try:
         return args.fn(args)

@@ -7,6 +7,8 @@ from pathlib import Path
 import re
 import sys
 
+from workspace import safe_local
+
 ROOT = Path(__file__).resolve().parents[1]
 STAGES = ("pitch", "lookdev", "motion", "delivery")
 CRITERIA = ("narrative", "performance", "art_direction", "composition",
@@ -14,6 +16,11 @@ CRITERIA = ("narrative", "performance", "art_direction", "composition",
             "musical_timing", "originality_reuse")
 HARD_STOPS = ("authorized_source_rights", "identity_integrity", "technical_integrity",
               "verified_timing_and_host", "preserved_approved_work", "actual_review")
+
+
+def locate(root, relative):
+    # The live repository keeps Private/Projects on the external media drive.
+    return safe_local(relative) if root == ROOT else (root / relative).resolve()
 
 
 def validate(packet, root=ROOT):
@@ -47,7 +54,7 @@ def validate(packet, root=ROOT):
     stage = packet.get("stage")
     if not need(stage in STAGES, "unknown stage"):
         return errors
-    canonical = (root / "Private" / "Projects" / project).resolve()
+    canonical = locate(root, f"Private/Projects/{project}")
 
     def artifact(value, label):
         entry = obj(value)
@@ -57,7 +64,11 @@ def validate(packet, root=ROOT):
                     ".." not in Path(relative).parts and "\\" not in relative,
                     f"{label}: repo-relative path required"):
             return
-        path = (root / relative).resolve()
+        try:
+            path = locate(root, relative)
+        except ValueError as exc:
+            errors.append(f"{label}: {exc}")
+            return
         # Review evidence remains in the canonical private workspace.
         if not need(path.is_relative_to(canonical) and path.is_file(),
                     f"{label}: missing or outside private project: {relative}"):

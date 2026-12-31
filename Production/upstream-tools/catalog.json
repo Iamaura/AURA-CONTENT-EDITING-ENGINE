@@ -22,7 +22,7 @@
       "default_branch": "main",
       "use": "Reusable procedural compositor node groups; test original optical, distortion and image treatments on a Blender proof scene.",
       "review_gate": "Verify release and node-group asset license; choose a compatible Blender major; inspect .blend dependencies and disable auto-run.",
-      "status": "candidate_not_installed"
+      "status": "source_fetched"
     },
     {
       "id": "reactor",
@@ -36,7 +36,7 @@
       "default_branch": null,
       "use": "Discover compatible Fusion macros, tools, effects and Fuses; evaluate one at a time.",
       "review_gate": "Check package license, third-party dependencies, package installer and installed Resolve Free version; do not execute installer without approval.",
-      "status": "candidate_not_installed"
+      "status": "source_fetched"
     },
     {
       "id": "fusion-title-macros",
@@ -50,7 +50,7 @@
       "default_branch": "main",
       "use": "Study TextSlam and TextWaveReveal controls and macro structure; author original typography templates.",
       "review_gate": "Reference/inspection only until explicit file-level license is verified; never copy unlicensed source into AURA.",
-      "status": "candidate_not_installed"
+      "status": "source_fetched"
     },
     {
       "id": "shaderfuse",
@@ -78,7 +78,7 @@
       "default_branch": "main",
       "use": "Native Asset Browser workflow for realistic CC0 models, materials and lighting assets.",
       "review_gate": "Add-on code is GPL; individual asset files CC0 per source. Inspect add-on and obtain install approval; avoid indiscriminate bulk downloads.",
-      "status": "candidate_not_installed"
+      "status": "source_fetched"
     },
     {
       "id": "blender-mcp",
@@ -92,7 +92,7 @@
       "default_branch": "main",
       "use": "Evaluate controlled agent interaction with local Blender, scene construction and asset search.",
       "review_gate": "Inspect code and tool permissions, local-only connection, no arbitrary remote or untrusted code, no API keys exposed; confirm Astra compatibility and obtain install/run approval.",
-      "status": "candidate_not_installed"
+      "status": "source_fetched"
     },
     {
       "id": "blenderproc",
@@ -120,7 +120,7 @@
       "default_branch": "master",
       "use": "Discover source asset metadata and official downloadable files programmatically for our local catalog.",
       "review_gate": "Distinguish AGPL server code from API service terms and CC0 assets. Read live API terms; send project User-Agent and include required Powered by Poly Haven credit.",
-      "status": "candidate_not_installed"
+      "status": "source_fetched"
     },
     {
       "id": "sam2",
@@ -232,7 +232,7 @@
       "default_branch": "main",
       "use": "Acquire licensed type families selectively for original kinetic typography, editorial type and print assets.",
       "review_gate": "Inspect license of each family (OFL/other, attribution/reserved names); never bulk fetch huge library or redistribute font binaries without review.",
-      "status": "candidate_not_installed"
+      "status": "source_fetched"
     },
     {
       "id": "blender-studio-tools",

@@ -4,6 +4,8 @@
 
 IAMAURA has directed the engine to give Astra access to all 18 external repositories in the [resource catalog](upstream-tools/catalog.json). Every project agent must review applicable candidates before reinventing tooling. Source inspection and local acquisition of public repositories for review are authorized; actual eligible CC0 production assets may be downloaded and imported under [Blender asset acquisition](BLENDER_ASSET_ACQUISITION.md). These are upstream candidates rather than bundled dependencies or production clearance. Existing artist approval, security, rights, and versioned-work gates remain in effect.
 
+For which tool serves which effect, see the [editor playbook](EDITOR_PLAYBOOK.md).
+
 ## Curated registry (18 upstreams)
 
 - **[MP Comp](https://github.com/MomoPTFL/mp_comp)** (`mp-comp`, phase 1, vfx): Reusable procedural compositor node groups; test original optical, distortion and image treatments on a Blender proof scene. Review: Verify release and node-group asset license; choose a compatible Blender major; inspect .blend dependencies and disable auto-run.

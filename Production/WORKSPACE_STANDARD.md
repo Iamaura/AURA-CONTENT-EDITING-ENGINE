@@ -1,6 +1,6 @@
 # AURA Production Workspace Standard v1.0
 
-**Owner:** IAMAURA · **Applies to:** all current and future videos, studio studies, assets and preset library work. · **Decision:** keep the Git source tree stable; consolidate private production files into one canonical, Git-ignored workspace.
+**Owner:** IAMAURA · **Applies to:** all current and future videos, studio studies, assets and preset library work. · **Decision:** keep the Git source tree stable; consolidate private production files into one canonical workspace, with media on IAMAURA's external drive (approved 2026-12-31).
 
 ## 1. Why this change is required
 
@@ -19,7 +19,19 @@ The old code contains hard-coded filenames and relative paths (and some Resolve 
 
 ## 2. One canonical workspace, three data classes
 
-Use the AURA Git checkout as source and `Private/` as managed local data. If source media lives on another owned drive, record it as an explicitly authorized external location; do not silently move it. A common storage root can be considered after the first migration; no symlink or drive remapping without documented approval.
+The AURA Git checkout holds the source. **The external drive is the official home for media.** `Private/...` stays the portable name for every private path, but it now covers two places:
+
+| Logical path | Real location |
+|---|---|
+| `Private/Library`, `Private/Projects`, `Private/Cache`, `Private/Archive` | The registered media folder on the external drive |
+| `Private/Admin`, `Private/Upstream` | Git-ignored `Private/` on the computer |
+
+- Each computer registers its folder once with `python3 Production/workspace.py storage --set "<folder on the drive>"`. The location is saved in ignored `Private/Admin/LocalConfig/storage.json`; never commit a real drive path.
+- `python3 Production/workspace.py where Private/Projects/off-trends` prints the real location. Use it for Blender, Resolve, FFmpeg and any script that opens files directly. Do not create `Private/Projects`, `Library`, `Cache` or `Archive` by hand inside the repository.
+- The tools check a marker file on the drive. If the drive is missing or is not the registered one, stop and ask for it. Never fall back to the internal disk.
+- Do not use symlinks. Eject the drive before unplugging; ExFAT has no journaling.
+- The drive is the working copy, not a backup. Keep a second copy of originals and masters elsewhere.
+- Existing folders on the drive stay put: `Cinema/` holds earlier World Shift and Off Trends work, and `Library/BlenderAssets/` is the existing CC0 asset library. Treat both as legacy locations to use and reference, not to move.
 
 ```text
 AURA-CONTENT-EDITING-ENGINE/
@@ -31,7 +43,7 @@ AURA-CONTENT-EDITING-ENGINE/
 │       ├── Ice/
 │       └── src/
 ├── AMGL-Vol1/                        # existing tracked title source + generator
-└── Private/                         # ignored on every workstation; NEVER commit
+└── Private/                         # logical name; media folders resolve to the external drive; NEVER commit
     ├── Admin/
     │   ├── Inventory/                # local media inventory and duplicate candidates
     │   ├── Migration/                # reviewed mapping, receipts, relink/rollback
@@ -150,10 +162,13 @@ Use [local manifest templates](workspace/) for media, assets, projects and expli
 From the AURA Git checkout (on Windows substitute `py -3` if appropriate):
 
 ```sh
+# Once per computer, with the external drive connected:
+python3 Production/workspace.py storage --set "/path/to/media-folder"
+
 # No filesystem changes:
 python3 Production/workspace.py init --dry-run
 
-# Create the ignored directory structure for all six logical workspaces:
+# Create the directory structure for all registered projects on the drive:
 python3 Production/workspace.py init
 
 # Create only a selected project and confirmed shot ID:
@@ -171,7 +186,7 @@ python3 Production/workspace.py copy --plan Private/Admin/Migration/focus-plan.j
 python3 Production/workspace.py copy --plan Private/Admin/Migration/focus-plan.json --apply
 ```
 
-The last command copies only explicitly named regular files with expected SHA-256 into Library/Projects, validates output bytes, refuses conflicting destinations, records a receipt and retains originals. It requires `reviewed_for_copy: true` in the plan. Nothing automatically categorizes, moves, deletes, updates a project, opens an attachment, or executes an upstream package. Never apply an unreviewed plan. Inventory excludes tracked files, third-party checkout cache, admin outputs, transient root cache and symlink dirs; reports recognized media candidates (extension hints, not source-ownership classification). A `.dra` directory is flagged for manual review; packaged projects/card structures need complete mapping, not partial copying. Full hashes can take substantial time; run non-hash first and hash candidate sources before copying. It does not recursively scan unspecified volumes, inspect Resolve databases, detect all formats, decode stream properties, or determine approval. Use installed ffprobe/Resolve/Blender manually for stream/property validation. Copy preflight checks workspace-volume free space; separately verify each destination mounted volume/drive, backup capacity and concurrent writers. Do not run while original files are changing. Treat duplicate hashes as review candidates, never permission to delete.
+The last command copies only explicitly named regular files with expected SHA-256 into Library/Projects, validates output bytes, refuses conflicting destinations, records a receipt and retains originals. It requires `reviewed_for_copy: true` in the plan. Nothing automatically categorizes, moves, deletes, updates a project, opens an attachment, or executes an upstream package. Never apply an unreviewed plan. Inventory excludes tracked files, third-party checkout cache, admin outputs, transient root cache and symlink dirs; reports recognized media candidates (extension hints, not source-ownership classification). A `.dra` directory is flagged for manual review; packaged projects/card structures need complete mapping, not partial copying. Full hashes can take substantial time; run non-hash first and hash candidate sources before copying. It does not recursively scan unspecified volumes, inspect Resolve databases, detect all formats, decode stream properties, or determine approval. Use installed ffprobe/Resolve/Blender manually for stream/property validation. Copy preflight checks free space on the media drive; separately verify backup capacity and concurrent writers. Do not run while original files are changing. Treat duplicate hashes as review candidates, never permission to delete.
 
 ## 5. Migration & validation gates (Astra)
 

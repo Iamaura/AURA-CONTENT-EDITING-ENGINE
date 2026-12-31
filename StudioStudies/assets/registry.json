@@ -289,5 +289,303 @@
     "file": "../AMGL-Vol1/Private/Period/digital_wrist_watch/product.png",
     "sha256": "23b35652f10b4fb0c7bdfffafc62f7828f701881dbfc85d56069c4b21208fa68",
     "use": "Choose Pace"
+  },
+  {
+    "item": "Paper001",
+    "creator": "ambientCG / Lennart Demes",
+    "url": "https://ambientcg.com/view?id=Paper001",
+    "download": "https://ambientcg.com/get?file=Paper001_4K-PNG.zip",
+    "file": "Private/BlenderAssets/Paper001/Paper001_4K-PNG.zip",
+    "sha256": "f1c3622364dbcedd794b3e119c40c4b5aaa98679f836be5c1e8bee38fac52028",
+    "files": [
+      {
+        "file": "Paper001/Paper001_4K-PNG.zip",
+        "sha256": "f1c3622364dbcedd794b3e119c40c4b5aaa98679f836be5c1e8bee38fac52028",
+        "bytes": 24627033,
+        "verified": "matching API size and all ZIP CRCs",
+        "members": [
+          "Paper001_4K-PNG.usdc",
+          "Paper001_4K-PNG_Color.png",
+          "Paper001_4K-PNG_Displacement.png",
+          "Paper001_4K-PNG_NormalDX.png",
+          "Paper001_4K-PNG_NormalGL.png",
+          "Paper001_4K-PNG_Roughness.png",
+          "Paper001_4K-PNG.blend",
+          "Paper001_4K-PNG.mtlx",
+          "Paper001_4K-PNG.tres",
+          "Paper001.png"
+        ]
+      },
+      {
+        "file": "Paper001/Paper001_4K-PNG_Color.png",
+        "sha256": "fb7ee129871adad0af1f7dcbffc3c21c673bf4a8c2b720a22c119991d566fb0f",
+        "bytes": 2823993,
+        "dimensions": [
+          2725,
+          1598
+        ],
+        "encoding": "RGB"
+      },
+      {
+        "file": "Paper001/Paper001_4K-PNG_NormalGL.png",
+        "sha256": "805f49bbd156d842c09052bc090598cf9be03377857ca94cd019afac2780fcd5",
+        "bytes": 8184421,
+        "dimensions": [
+          2725,
+          1598
+        ],
+        "encoding": "RGB"
+      },
+      {
+        "file": "Paper001/Paper001_4K-PNG_Roughness.png",
+        "sha256": "d4aee313f325358e538dd46ef53688480def5a051c3b78eb4906d8102d721191",
+        "bytes": 2128199,
+        "dimensions": [
+          2725,
+          1598
+        ],
+        "encoding": "L"
+      },
+      {
+        "file": "Paper001/Paper001_4K-PNG_Displacement.png",
+        "sha256": "803ed43e06af1e4e72323e5bf4d9b6c1c6efabf43f4168f93063b8563e7c90a6",
+        "bytes": 1990235,
+        "dimensions": [
+          2725,
+          1598
+        ],
+        "encoding": "L"
+      }
+    ],
+    "license": "CC0 1.0",
+    "evidence": "https://docs.ambientcg.com/license/",
+    "license_copy": "evidence/ambientlicense",
+    "license_sha256": "86d690c1384e979c84fcb607c66dcd4802ff75f917a2fbef1658add632d1b11b",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "format": "4K-PNG",
+    "date": "2026-12-30",
+    "attribution": "voluntary",
+    "commercial": true,
+    "redistribution": "CC0 permits, private cache only",
+    "use": "Continuum C07 A-RESERVE v002",
+    "rights": "Surface, environment or set dressing only. No signage or endorsement. Studio lighting used for reflections.",
+    "status": "Acquired, verified and opened in Blender 5.3.1. C07 still tests only. Artist approval pending.",
+    "cache": "C07_Reserve_v002/Private/BlenderAssets",
+    "proof": [
+      "proof/beauty.png",
+      "proof/night.png",
+      "proof/detail.png",
+      "proof/set.png"
+    ],
+    "scenes": [
+      "Reserve_v002.blend",
+      "Reserve_v002_Night.blend"
+    ],
+    "derivative": "Asymmetric studio prop, linked GL normal, roughness, color and height. Nominal 4K, actual 2725 × 1598."
+  },
+  {
+    "item": "Plastic012B",
+    "creator": "ambientCG / Lennart Demes",
+    "url": "https://ambientcg.com/view?id=Plastic012B",
+    "download": "https://ambientcg.com/get?file=Plastic012B_2K-PNG.zip",
+    "file": "Private/BlenderAssets/Plastic012B/Plastic012B_2K-PNG.zip",
+    "sha256": "4208d858102928b74109e4d668c757229022449a479446ec77e868b015623883",
+    "files": [
+      {
+        "file": "Plastic012B/Plastic012B_2K-PNG.zip",
+        "sha256": "4208d858102928b74109e4d668c757229022449a479446ec77e868b015623883",
+        "bytes": 60887238,
+        "verified": "matching API size and all ZIP CRCs",
+        "members": [
+          "Plastic012B_2K-PNG.usdc",
+          "Plastic012B_2K-PNG_Color.png",
+          "Plastic012B_2K-PNG_Displacement.png",
+          "Plastic012B_2K-PNG_NormalDX.png",
+          "Plastic012B_2K-PNG_NormalGL.png",
+          "Plastic012B_2K-PNG_Roughness.png",
+          "Plastic012B_2K-PNG.blend",
+          "Plastic012B_2K-PNG.mtlx",
+          "Plastic012B_2K-PNG.tres",
+          "Plastic012B.png"
+        ]
+      },
+      {
+        "file": "Plastic012B/Plastic012B_2K-PNG_Color.png",
+        "sha256": "31f225ea95b415219de7c592c57b078d0832c0c69c16e5586f0f8bd54db22507",
+        "bytes": 2743614,
+        "dimensions": [
+          2048,
+          2048
+        ],
+        "encoding": "P"
+      },
+      {
+        "file": "Plastic012B/Plastic012B_2K-PNG_NormalGL.png",
+        "sha256": "bda98d2626aae2653fb76d359e47d007384169a2d0f19df7fc55c6b4e7543c58",
+        "bytes": 23082628,
+        "dimensions": [
+          2048,
+          2048
+        ],
+        "encoding": "RGB"
+      },
+      {
+        "file": "Plastic012B/Plastic012B_2K-PNG_Roughness.png",
+        "sha256": "fd894ebcb11c9bd20638df3035f3a6904b561c46271a639b47f6eb19abea04f6",
+        "bytes": 2587975,
+        "dimensions": [
+          2048,
+          2048
+        ],
+        "encoding": "L"
+      },
+      {
+        "file": "Plastic012B/Plastic012B_2K-PNG_Displacement.png",
+        "sha256": "c91e8d77889d8e577609726df2903d6dacd6ccddfb3e8091733834c0a694b7cb",
+        "bytes": 8014790,
+        "dimensions": [
+          2048,
+          2048
+        ],
+        "encoding": "I;16"
+      }
+    ],
+    "license": "CC0 1.0",
+    "evidence": "https://docs.ambientcg.com/license/",
+    "license_copy": "evidence/ambientlicense",
+    "license_sha256": "86d690c1384e979c84fcb607c66dcd4802ff75f917a2fbef1658add632d1b11b",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "format": "2K-PNG",
+    "date": "2026-12-30",
+    "attribution": "voluntary",
+    "commercial": true,
+    "redistribution": "CC0 permits, private cache only",
+    "use": "Continuum C07 A-RESERVE v002",
+    "rights": "Surface, environment or set dressing only. No signage or endorsement. Studio lighting used for reflections.",
+    "status": "Acquired, verified and opened in Blender 5.3.1. C07 still tests only. Artist approval pending.",
+    "cache": "C07_Reserve_v002/Private/BlenderAssets",
+    "proof": [
+      "proof/beauty.png",
+      "proof/night.png",
+      "proof/detail.png",
+      "proof/set.png"
+    ],
+    "scenes": [
+      "Reserve_v002.blend",
+      "Reserve_v002_Night.blend"
+    ],
+    "derivative": "Molded housing, tray and grip ribs. 2K, box mapping at 180 mm per tile on main parts."
+  },
+  {
+    "item": "metal_office_desk",
+    "creator": "Ulan Cabanilla",
+    "url": "https://polyhaven.com/a/metal_office_desk",
+    "download": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/2k/metal_office_desk/metal_office_desk_2k.gltf",
+    "file": "Private/BlenderAssets/metal_office_desk/metal_office_desk_2k.gltf",
+    "sha256": "4323f2e6cae9abb82146449b45445ee9446068c5a9b2ca23e018503b3b0af035",
+    "files": [
+      {
+        "file": "metal_office_desk/metal_office_desk_2k.gltf",
+        "sha256": "4323f2e6cae9abb82146449b45445ee9446068c5a9b2ca23e018503b3b0af035",
+        "bytes": 13510,
+        "provider_md5": "f8b7985eb522e5c3508ccff43c05d922",
+        "download": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/2k/metal_office_desk/metal_office_desk_2k.gltf"
+      },
+      {
+        "file": "metal_office_desk/textures/metal_office_desk_nor_gl_2k.jpg",
+        "sha256": "25392e7682c43ca07abbbbe717388b9e6d40bbca663836916204f99ac0378d34",
+        "bytes": 490814,
+        "provider_md5": "b4bd4cd202f44d16a26e70c3fb6e611c",
+        "download": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/metal_office_desk/metal_office_desk_nor_gl_2k.jpg"
+      },
+      {
+        "file": "metal_office_desk/textures/metal_office_desk_diff_2k.jpg",
+        "sha256": "3f5854edc8a7979ed4576b914c184bda64d7e6ee9969357738703be49118da30",
+        "bytes": 1787420,
+        "provider_md5": "62e40035b94716516bd932f83e76ba0c",
+        "download": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/metal_office_desk/metal_office_desk_diff_2k.jpg"
+      },
+      {
+        "file": "metal_office_desk/textures/metal_office_desk_arm_2k.jpg",
+        "sha256": "23c94b99aec8c9b105ff4d843ac41f229b0effb97abe921f0f8b506ccfd76952",
+        "bytes": 2724325,
+        "provider_md5": "69cfca0d98399bbc5dc62c007f1f2a4a",
+        "download": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/metal_office_desk/metal_office_desk_arm_2k.jpg"
+      },
+      {
+        "file": "metal_office_desk/metal_office_desk.bin",
+        "sha256": "65b558f41a75ad4822e31cc2a97eb34ed359199279a6bfbd650deb27cef78767",
+        "bytes": 229700,
+        "provider_md5": "96f258b9a64d36ca011f44de23da7c65",
+        "download": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/metal_office_desk/metal_office_desk.bin"
+      }
+    ],
+    "license": "CC0 1.0",
+    "evidence": "https://polyhaven.com/license",
+    "license_copy": "evidence/phlicense",
+    "license_sha256": "736dccd809c9995e8f677eb0bd25726e0e11bd9e74ec82377299a4b23e9d9f2a",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "format": "2k glTF",
+    "date": "2026-12-30",
+    "attribution": "voluntary",
+    "commercial": true,
+    "redistribution": "CC0 permits, private cache only",
+    "use": "Continuum C07 A-RESERVE v002",
+    "rights": "Surface, environment or set dressing only. No signage or endorsement. Studio lighting used for reflections.",
+    "status": "Acquired, verified and opened in Blender 5.3.1. C07 still tests only. Artist approval pending.",
+    "cache": "C07_Reserve_v002/Private/BlenderAssets",
+    "proof": [
+      "proof/beauty.png",
+      "proof/night.png",
+      "proof/detail.png",
+      "proof/set.png"
+    ],
+    "scenes": [
+      "Reserve_v002.blend",
+      "Reserve_v002_Night.blend"
+    ],
+    "derivative": "Set and contact surface under counter, nine original glTF meshes at authored dimensions."
+  },
+  {
+    "item": "studio_small_03",
+    "creator": "Greg Zaal",
+    "url": "https://polyhaven.com/a/studio_small_03",
+    "download": "https://dl.polyhaven.org/file/ph-assets/HDRIs/exr/2k/studio_small_03_2k.exr",
+    "file": "Private/BlenderAssets/studio_small_03/studio_small_03_2k.exr",
+    "sha256": "f544f5ee195ad311abd5f3f7d3e9cb13363ecb95bbdd9ef2886f037bc456f494",
+    "files": [
+      {
+        "file": "studio_small_03/studio_small_03_2k.exr",
+        "sha256": "f544f5ee195ad311abd5f3f7d3e9cb13363ecb95bbdd9ef2886f037bc456f494",
+        "bytes": 5664960,
+        "provider_md5": "084dd67224063bfafee0928bf5b224c5",
+        "download": "https://dl.polyhaven.org/file/ph-assets/HDRIs/exr/2k/studio_small_03_2k.exr"
+      }
+    ],
+    "license": "CC0 1.0",
+    "evidence": "https://polyhaven.com/license",
+    "license_copy": "evidence/phlicense",
+    "license_sha256": "736dccd809c9995e8f677eb0bd25726e0e11bd9e74ec82377299a4b23e9d9f2a",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "format": "2k EXR",
+    "date": "2026-12-30",
+    "attribution": "voluntary",
+    "commercial": true,
+    "redistribution": "CC0 permits, private cache only",
+    "use": "Continuum C07 A-RESERVE v002",
+    "rights": "Surface, environment or set dressing only. No signage or endorsement. Studio lighting used for reflections.",
+    "status": "Acquired, verified and opened in Blender 5.3.1. C07 still tests only. Artist approval pending.",
+    "cache": "C07_Reserve_v002/Private/BlenderAssets",
+    "proof": [
+      "proof/beauty.png",
+      "proof/night.png",
+      "proof/detail.png",
+      "proof/set.png"
+    ],
+    "scenes": [
+      "Reserve_v002.blend",
+      "Reserve_v002_Night.blend"
+    ],
+    "derivative": "World fill and specular reflections. Linear 2K EXR."
   }
 ]

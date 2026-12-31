@@ -8,7 +8,7 @@ from pathlib import Path
 import sys
 import urllib.request
 from datetime import datetime, timezone
-from workspace import require_ignored, safe_local, valid_id
+from workspace import logical, require_ignored, safe_local, valid_id
 
 ROOT = Path(__file__).resolve().parents[1]
 CATALOG = ROOT / "Production/references/catalog.json"
@@ -129,7 +129,7 @@ def main():
         receipt = safe_local(f"{dest_rel}/manifest-{stamp}.json")
         with receipt.open("x", encoding="utf-8") as out:
             out.write(json.dumps({"status":"reference-only; inspect and separately clear before production","items":records}, indent=2)+"\n")
-        print(f"Reference receipt: {receipt.relative_to(ROOT)}")
+        print(f"Reference receipt: {logical(receipt)}")
     return 1 if errors else 0
 
 if __name__ == "__main__":

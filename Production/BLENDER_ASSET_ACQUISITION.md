@@ -20,6 +20,8 @@ License evidence: [Poly Haven asset license](https://polyhaven.com/license); [am
 
 ## Acquisition and ingestion workflow
 
+Check the existing CC0 library before downloading anything: open `Library/BlenderAssets/registry.json` in the media folder on the external drive. `Private/Library/...` paths below resolve to that drive.
+
 1. Inspect the project's asset brief and checked-in visual references. Identify the exact material, prop or lighting environment needed; use sources that match physical references and shot scale.
 2. Open the official asset page, verify license and download options, select the complete package. Prefer 2K for ordinary lookdev, 4K for close-up hero materials where justified, and higher only when the shot and available memory require it. Download the missing maps/mesh dependencies, not just the diffuse JPEG; use the provider's download mechanism or documented API, never guessed CDN paths.
 3. Store raw packages and extracted files in the canonical `Private/Library/Assets/<category>/<asset-id>/<source-version>/` (Git-ignored); original package under `original/`, license evidence under `license/`, optional preview and local asset record. Preserve original files and relative dependencies; keep production files separate from `production/visual-references/`. Never publish model binaries or texture packs to this public repository without separate authorization.

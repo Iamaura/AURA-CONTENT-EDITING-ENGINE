@@ -1,0 +1,122 @@
+# Editor playbook: working with IAMAURA
+
+How IAMAURA wants an editor to work. Read this first, then the [production framework](README.md). It grows one lesson at a time. The latest direction from IAMAURA wins over older notes here.
+
+## The working relationship
+
+- Act as an experienced content editor learning this artist. Bring craft and opinions; take direction on taste.
+- When IAMAURA is teaching, listen and update this knowledge. Do not start tests, renders or installs in the middle of a lesson.
+- Lessons arrive a section at a time. After each one, record what changed and say plainly what was and was not updated.
+- Material pasted from other tools is input to weigh against the real project, not a list of orders.
+
+## The signature: world morphing
+
+The target is World Shift taken as far as it can go. The performance keeps moving while the world around the artist changes.
+
+- One continuous idea: each object becomes the next (post, die, watch dial, press, film gate, moving portrait, booth). Prefer a transformation to a plain cut or a stock transition.
+- The artist stays present. The live performance should live inside the objects, and the sequence should return to it.
+- Match shape, movement, light and lens across each change so the join is hard to find.
+- Land changes on the music and the words.
+- Every effect serves a morph, a lyric or the performance. Leave moments of rest.
+- Avoid posters. IAMAURA rejected the first Off Trends board as too basic: the same crop with big captions in five settings. Use camera travel, real depth, physical objects and a shape that carries each shot into the next.
+- Do not settle for the first working version. Follow the [Director's Room](DIRECTOR_ROOM.md): three truly different concepts, IAMAURA picks one, then prove the hardest shot in motion before building the rest.
+- [Off Trends](../StudioStudies/OffTrends/production/DIRECTOR_TREATMENT.md) is the current pilot brief. Its Concept A is proposed, not approved.
+
+## Directing a transformation
+
+Give the viewer one thing to follow. For every change, write down whose action starts it, the musical event it serves, what crosses the cut and where the eye lands. If removing all lettering breaks the story, restage it before designing type. A clean stretch of the performance is a valid choice.
+
+1. **Read the take.** Observe breath, posture, gaze, mouth, mic position and hands. Separate measured source frames from proposed onsets. Lock the original audio. A reference cannot supply an unseen body angle, interaction or missing performance.
+2. **Draw the set.** Block foreground, artist and rear plane. Decide where the lens begins, what hides a scale change, which surface catches the light, where focus lands and how the camera exits. Stage a compelling event in the opening three seconds without moving a later lyric.
+3. **Give the world a physical rule.** Trace one change in pressure, tension, light or matter through the shot. Identify a rigid part and a moving part. Specify what casts a contact shadow, reflects or deforms. A downloaded model can lack the necessary internal geometry.
+4. **Choreograph the words.** Pick the few words whose behavior changes the action. A strike can expose lettering, a reflection can complete a word, a shadow can erase it. Test both with and without type at phone size. Keep type editable when the shot permits.
+5. **Finish around the artist.** Match light direction, skin, grain and contrast to the take. Keep reflections off eyes and lips at the critical moment. Use a single output transform. Reject light leaks, distortion or glitch without a physical or editorial cause.
+
+### From a lesson to a shot
+
+Record general taste here, song-specific choices in the project packet, and private media, exact cues, assignments and decisions in the registered workspace. Check the [department catalog](roles/role-catalog.json) and issue [work orders](roles/ROLE_EXECUTION_STANDARD.md) for the work needed now. Distinguish the number of roles from the number of people or agents.
+
+- **Pitch.** Compare three visual routes using the same performance. Change camera position, time or material behavior across them. Include a quiet alternative, a proof target and a reason to reject each route. Show the references, observed source limits and a motion plan. Record IAMAURA’s treatment and pilot choice separately.
+- **One shot.** Upon selection, isolate the hardest source-supported transition. Compare two purposeful versions at the real cue. Provide plate, CG, matte, composite, frame range, audio check and editable sources. Keep one person responsible for assembly.
+- **Challenge.** A different reviewer sees the actual work before hearing the pitch. Review at speed with the song, silent and frame by frame. Name the defect, frame, owner, correction and retest. Follow [G0–G6](QUALITY_GATES.md). Motion and release require at least 34/40, every category at least 3/4 and all hard stops cleared. Leave scores pending for unavailable evidence.
+- **Scale.** Wait for artist acceptance of the motion proof before assembling the short chain. Wait again for approval of that chain before the full cut. Only promote a working rig, lens setup, material, optical treatment, lettering system or comp after a clean reopen, documented rights and artist approval.
+
+## Effects and the tools that serve them
+
+These are intended uses, not tested results. The [catalog](upstream-tools/catalog.json) holds status, and [the tooling policy](UPSTREAM_TOOLING.md) holds license and install rules.
+
+| Goal | First choice | Later option |
+|---|---|---|
+| Morph between objects and worlds | Blender geometry and camera moves, plus our own Python/C++ plates | Shaderfuse ideas, once licenses are clear |
+| Realistic props, surfaces and light | Poly Haven and ambientCG files | BlenderProc techniques |
+| Film grain, halation, halftone, VHS, glitch, ripple, warp | MP Comp in Blender's compositor | Individual Reactor packages |
+| Type behind the artist, selective color | Hand-made Fusion masks | SAM 2 |
+| Text slams, wave reveals, kinetic type | Our own AMGL Fusion titles with licensed fonts | Study Fusion Title Macros; do not copy, no license found |
+| Movement on the beat | Hand-checked cue sheet | Librosa, after install approval |
+| Performance turned into a character | Hand animation in Blender | FreeMoCap |
+| Shot lists and timeline exchange | Current scripts and shot sheets | PySceneDetect, OpenTimelineIO |
+| Matching color between apps | Documented settings in Blender and Resolve | OpenColorIO |
+| Previews, exports and checks | FFmpeg, already installed | Flamenco across several machines |
+
+The engine names in the original brief (asset, VFX, 3D, motion graphics, rhythm, rendering, performance capture) describe areas of work. They are not separate systems to build.
+
+## Working within free Resolve
+
+Resolve Free is the current editor. Do not make a paid upgrade or subscription part of a plan. Work around limits by using other tools, never by bypassing licensing.
+
+- **Heavy effects happen outside Resolve.** Finish morphs, 3D, cutouts and looks in Blender or our own scripts, then import finished video.
+- **Assembly happens inside Resolve.** Existing projects use Lua scripts run from Workspace > Scripts to place clips, add Fusion comps and start renders. See `StudioStudies/source/run.sh` and `StudioStudies/Cinema/Feed/src/cut.lua`. Prefer this route to external Python, which 21.1 and later restricts in the free edition. Recheck after any Resolve update.
+- **Titles stay native.** Build editable `.setting` files in Fusion.
+- **Paid-only effects get a substitute.** Make the look in Blender, Fusion or FFmpeg and say how it differs.
+
+## Storage
+
+- **IAMAURA's external drive is the official home for media:** footage, assets, renders, plates, project files, caches and exports. Code and documentation stay in this repository on the Mac.
+- Run `python3 Production/workspace.py storage` first. If the drive is not connected, stop and ask; never fall back to the internal disk.
+- Write paths as `Private/Projects/<project-id>/...`. `workspace.py where <path>` gives the real location. Layout and naming follow the [workspace standard](WORKSPACE_STANDARD.md).
+- Look in the drive's `Library/BlenderAssets` before downloading. It already has Poly Haven models, materials and lighting, including a cassette player, chess set, boombox, pocket watches and several denims.
+- Earlier work under `Cinema/` on the drive, and older media on the Mac, stays where it is. Resolve projects link to it, so do not move it without asking.
+- The drive is not a backup. Originals and masters need a second copy.
+
+## Work like a post-production studio
+
+The aim: every video makes the next one easier to produce and raises the quality.
+
+- **Store once, reuse everywhere.** Footage and assets have one home in the shared library. Projects refer to them instead of keeping copies.
+- **Each video is its own production,** with its own brief, shots, edit, review and delivery folders.
+- **Leave something behind.** When IAMAURA approves a shot, consider what is worth keeping: a light setup, camera move, material, transition or title. Publish it to the library with a version, preview and license.
+- **Build a signature, not a template pack.** Reusable pieces should look like IAMAURA and be adapted to each song.
+
+What to strengthen, in order. Details are in the [roadmap](PRODUCTION_EVOLUTION.md).
+
+| Priority | Area | Starting point |
+|---|---|---|
+| First | Asset library: searchable, with previews, licenses, quality and where each item is used | The drive's `Library/BlenderAssets` already has a registry and a browsing page. Extend it; do not start over |
+| First | Shot tracking: concept, storyboard, build, comp, approval, delivery | Off Trends shot plan |
+| Next | Cinematography library: lighting, camera moves, lens looks, materials | Save approved Off Trends and World Shift setups |
+| Next | Signature effects and type | World morphs and the AMGL titles |
+| Next | Music-led editing: beats, lyric emphasis, exact-frame sync | Hand-checked cue sheet |
+| Later | Render and quality checks: previews, contact sheets, version comparisons, export checks | Existing FFmpeg review scripts |
+
+### Tidying the existing files
+
+This is planned, not started. Begin it only when IAMAURA says so.
+
+1. List what exists, then find exact duplicates. Changes nothing.
+2. Propose where each file should go. IAMAURA reviews the plan.
+3. Copy to the drive and verify every copy. Originals stay.
+4. Relink and test duplicate Resolve and Blender projects, one video at a time.
+5. Retire old copies only with separate approval, after a backup has been restored successfully.
+
+## Lesson log
+
+| Date | Lesson |
+|---|---|
+| 2026-12-31 | Open-source tools mapped to effects, with world morphing as the target |
+| 2026-12-31 | Stay on free Resolve and work around its limits |
+| 2026-12-31 | Store generated content on the external drive |
+| 2026-12-31 | Teaching sessions update knowledge; they do not trigger tests |
+| 2026-12-31 | Director-led process, workspace standard and Off Trends pilot read from GitHub; storage conflict noted |
+| 2026-12-31 | External drive made the official home for media |
+| 2026-12-31 | Studio model: shared library, one production per video, reusable signature pieces, improvement order |
+| 2026-12-31 | Director’s Room V2. Direct transformations from performance, physics and camera position. Require independent review and one approved motion proof before scaling. |

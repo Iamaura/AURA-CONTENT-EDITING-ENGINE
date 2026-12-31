@@ -3,6 +3,8 @@
 Artist and final creative approval: IAMAURA. This is a production operating system, not a replacement for the current source tree. The goal is major-label-level intentionality and craftsmanship with a small, repeatable independent pipeline.
 
 ## Creative doctrine
+Start with the [editor playbook](EDITOR_PLAYBOOK.md): IAMAURA's direct guidance, the world-morphing target, free Resolve workflow and storage rules.
+
 Performance and message first. Use high-fashion editorial composition, documentary intimacy, experimental transitions, truthful materials and purposeful symbolism. The artist's faith and personal world inform metaphors where the lyric motivates them. AURA Press, Reserve, Time, Archives, Dimensions and Transcendence are recurring original visual identities, not mandatory effects. Keep moments of visual rest. Reference other artists for principles, never their expression, exact assets or shot sequences.
 
 ## Director's Room (mandatory for cinematic sequences)
@@ -42,7 +44,11 @@ Open the generated local manifest and actual image files. For references that ar
 ## Software and handoff
 Resolve Free is the editorial master; Fusion for edit-ready comps, mask/planar tracking, layered typography and composites; Blender for geometry, materials, physically motivated animation and renders. Where feasible export transparent or multilayer EXR, mattes, depth and motion vectors or documented equivalent, then grade in a consistent color pipeline. Keep project-specific format/timebase; don't bake in grain or a look twice. Use working copies, deterministic render versioning and explicit source paths. Optional paid software is a proposal, not a dependency.
 
-## Current pilot
+## Director’s Room pilot
+
+[Off Trends](../StudioStudies/OffTrends/production/AGENT_PROMPT.md) is the departmental pilot. The [editor playbook](EDITOR_PLAYBOOK.md#directing-a-transformation) defines what a transformation must communicate. See the [shot decisions](../StudioStudies/OffTrends/production/SHOT_DECISIONS.md) before choosing a proof. The following Continuum workstream retains its own approval history.
+
+## Continuum pilot
 Continuum/World Shift upgrade: preserve the performance and existing sequence; first approve a single hero asset—[Aura Reserve moving portrait counter](../StudioStudies/Cinema/Continuum/production/assets/AURA-RESERVE.md)—before expensive work on other shots. Existing shots, timings and outputs are baselines to inspect, not automatically signed-off finals. Focus is a later variant; do not mix the exported Continuum timing and Focus frame map without verification.
 
 
