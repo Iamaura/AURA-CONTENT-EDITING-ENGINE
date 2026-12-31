@@ -51,7 +51,7 @@ On Windows, use the installed Python 3 launcher (e.g. `py -3`) in place of `pyth
 ### Additional asset endpoints
 
 - [Poly Haven assets](https://polyhaven.com/) · [asset license](https://polyhaven.com/license) · [API](https://api.polyhaven.com) · [API/service terms and docs](https://github.com/Poly-Haven/Public-API). Use the documented project User-Agent, required API credit, and official returned download URLs; not guessed file endpoints. Download selected maps/models/HDRIs locally using Blender asset acquisition.
-- [ambientCG assets](https://ambientcg.com/) · [license documentation](https://docs.ambientcg.com/license/) · [API documentation](https://docs.ambientcg.com/api/v3/assets/). It is an additional asset service, not a 19th Git repository. Verify item-specific current licensing and package contents; download eligible production files locally under Private/BlenderAssets.
+- [ambientCG assets](https://ambientcg.com/) · [license documentation](https://docs.ambientcg.com/license/) · [API documentation](https://docs.ambientcg.com/api/v3/assets/). It is an additional asset service, not a 19th Git repository. Verify item-specific current licensing and package contents; download eligible production files locally under `Private/Library/Assets/<category>/<asset-id>/<source-version>/` per [workspace standard](WORKSPACE_STANDARD.md).
 - [Blender Studio pipeline documentation](https://studio.blender.org/tools/studio-setup/repository), [Flamenco development guide](https://flamenco.blender.org/development/getting-started/), [Reactor usage guide](https://gitlab.com/WeSuckLess/Reactor/-/blob/master/Docs/Using-Reactor.md).
 
 ## Integration sequence

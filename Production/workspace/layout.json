@@ -1,0 +1,146 @@
+{
+  "schema_version": 1,
+  "workspace": "Private",
+  "global_dirs": [
+    "Admin/Inventory",
+    "Admin/Migration",
+    "Admin/LocalConfig",
+    "Library/Media/Footage",
+    "Library/Media/Audio",
+    "Library/Media/Stills",
+    "Library/Assets/3D-Models",
+    "Library/Assets/Materials",
+    "Library/Assets/HDRI",
+    "Library/Assets/Textures",
+    "Library/Assets/Photography",
+    "Library/Assets/Illustration",
+    "Library/Assets/Fonts",
+    "Library/Assets/Motion-Elements",
+    "Library/Assets/LUTs",
+    "Library/Published/Blender",
+    "Library/Published/Fusion",
+    "Library/Published/Resolve",
+    "Library/Published/Graphics",
+    "Library/Published/Presets",
+    "Projects",
+    "Upstream",
+    "Cache",
+    "Archive"
+  ],
+  "project_dirs": [
+    "00_Admin",
+    "01_Preproduction/Briefs",
+    "01_Preproduction/References",
+    "01_Preproduction/Storyboards",
+    "01_Preproduction/Shot-Plan",
+    "02_Media/Links",
+    "02_Media/Proxies",
+    "02_Media/Selects",
+    "02_Media/Working-Audio",
+    "03_Assets/Custom",
+    "03_Assets/Derived",
+    "03_Assets/Links",
+    "04_Shots",
+    "05_Edit/Resolve/Project-Exports",
+    "05_Edit/Resolve/Timeline-Exports",
+    "05_Edit/Fusion",
+    "05_Edit/Graphics",
+    "05_Edit/Color",
+    "05_Edit/Audio",
+    "06_Review/Lookdev",
+    "06_Review/Previews",
+    "06_Review/Contacts",
+    "06_Review/QA",
+    "07_Delivery/Masters",
+    "07_Delivery/Social",
+    "07_Delivery/Stills",
+    "07_Delivery/Checksums",
+    "08_Backup"
+  ],
+  "shot_dirs": [
+    "01_Input",
+    "02_Blender",
+    "03_Fusion",
+    "04_Plates",
+    "05_Passes",
+    "06_Composite",
+    "07_QA"
+  ],
+  "projects": [
+    {
+      "id": "world-shift-focus",
+      "source": "StudioStudies/Cinema/Focus",
+      "kind": "cinematic edit",
+      "source_dependencies": [
+        "../AMGL-Vol1/Private/Studio-clean.mp4 (from StudioStudies)",
+        "StudioStudies/assets",
+        "StudioStudies/worlds",
+        "StudioStudies/Cinema/Continuum/die",
+        "StudioStudies/Cinema/Focus/ui",
+        "StudioStudies/renders",
+        "Video.mp4 at repository root"
+      ],
+      "note": "Latest Focus opening; do not assume other variants' timing."
+    },
+    {
+      "id": "world-shift-continuum",
+      "source": "StudioStudies/Cinema/Continuum",
+      "kind": "cinematic edit",
+      "source_dependencies": [
+        "Video.mp4 at repository root",
+        "StudioStudies/renders/Continuum.mp4",
+        "StudioStudies/Cinema/Continuum/die",
+        "StudioStudies/Cinema/Continuum/plates"
+      ],
+      "note": "Continuum variant and moving portrait asset proof."
+    },
+    {
+      "id": "world-shift-ice",
+      "source": "StudioStudies/Cinema/Ice",
+      "kind": "cinematic edit",
+      "source_dependencies": [
+        "StudioStudies/Cinema/Ice/plates",
+        "StudioStudies/Cinema/plates",
+        "StudioStudies/renders/IceCut.mp4",
+        "StudioStudies/Cinema/Ice/World-Shift-Ice.drp"
+      ],
+      "note": "Ice version; preserve its shot timing, archive and source media."
+    },
+    {
+      "id": "world-shift-shared",
+      "source": "StudioStudies/Cinema/src",
+      "kind": "shared cinematic production dependency",
+      "source_dependencies": [
+        "StudioStudies/Cinema/plates",
+        "StudioStudies/renders",
+        "StudioStudies/worlds"
+      ],
+      "note": "Shared outputs are not a fourth independent timeline; promote approved reusable assets to Library/Published."
+    },
+    {
+      "id": "studio-studies",
+      "source": "StudioStudies",
+      "kind": "editorial studies",
+      "source_dependencies": [
+        "StudioStudies/assets/registry.json",
+        "StudioStudies/worlds",
+        "StudioStudies/renders",
+        "AMGL-Vol1/Private/Period"
+      ],
+      "note": "Shared studies, asset records and editable scene generators."
+    },
+    {
+      "id": "amgl-vol1",
+      "source": "AMGL-Vol1",
+      "kind": "motion graphics library",
+      "source_dependencies": [
+        "AMGL-Vol1/Private",
+        "AMGL-Vol1/Source",
+        "AMGL-Vol1/Titles",
+        "AMGL-Vol1/Build"
+      ],
+      "note": "Versioned native title sources remain checked in, only approved local builds/previews/assets move into workspace."
+    }
+  ],
+  "local_data_rule": "All Private/ content is ignored and remains local. Source dependencies listed here are legacy path hints only, not verified workstation files. Do not move originals or alter paths until copy/verify/relink/approve."
+}

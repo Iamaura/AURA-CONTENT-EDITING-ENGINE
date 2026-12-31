@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "reviewed_for_copy": false,
+  "comment": "Template only; replace paths and SHA-256 with actual inventory evidence. Do not apply this example. Map all dependencies in packages.",
+  "files": [
+    {
+      "source": "/absolute/path/to/authorized/original.mov",
+      "destination": "Private/Library/Media/Footage/med-000001/original/original.mov",
+      "sha256": "REPLACE_WITH_VERIFIED_SHA256"
+    }
+  ]
+}

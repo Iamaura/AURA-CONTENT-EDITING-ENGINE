@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "project_id": "project-slug",
+  "source_repo_path": null,
+  "creative_status": "unapproved",
+  "source_media_ids": [],
+  "asset_versions": [],
+  "baseline": {
+    "working_project_export_relative_path": null,
+    "baseline_review_relative_path": null,
+    "approved_timeline_name": null,
+    "timebase": null,
+    "source_frame_offset": null,
+    "actual_resolution": null,
+    "audio_excerpt": null
+  },
+  "shots": [
+    {
+      "shot_id": null,
+      "legacy_shot_name": null,
+      "frame_range_inclusive": null,
+      "source_media_ids": [],
+      "asset_version_ids": [],
+      "working_scene_relative_path": null,
+      "comp_relative_path": null,
+      "plate_relative_path": null,
+      "published_relative_path": null,
+      "qa_status": "pending",
+      "approved_version": null
+    }
+  ],
+  "last_copy_receipt": null,
+  "backup_restore_status": "pending",
+  "relink_status": "pending",
+  "notes": "Local only; no absolute paths or private details in Git. Preserve baseline/edit timing."
+}

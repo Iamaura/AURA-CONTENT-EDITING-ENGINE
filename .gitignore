@@ -49,6 +49,27 @@ die/
 dial/
 print/
 
+### Extra private cameras, geometry, plates and backups (defense in depth; Private/ is the canonical location)
+*.[mM][xX][fF]
+*.[bB][rR][aA][wW]
+*.[rR]3[dD]
+*.[mM][tT][sS]
+*.[mM]2[tT][sS]
+*.[dD][nN][gG]
+*.[cC][rR]2
+*.[cC][rR]3
+*.[nN][eE][fF]
+*.[aA][rR][wW]
+*.[pP][sS][dD]
+*.[dD][pP][xX]
+*.[hH][dD][rR]
+*.[fF][bB][xX]
+*.[aA][bB][cC]
+*.[dD][rR][tT]
+*.[dD][rR][bB]
+*.[rR][aA][rR]
+*.7z
+
 # Narrow exception: approved, attributed public visual-reference boards only.
 !**/production/visual-references/**/*.jpg
 !**/production/visual-references/**/*.jpeg

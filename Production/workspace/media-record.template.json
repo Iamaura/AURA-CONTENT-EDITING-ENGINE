@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "media_id": "med-000000",
+  "status": "unclassified",
+  "original_filename": null,
+  "canonical_relative_path": null,
+  "authorized_external_location_id": null,
+  "source_type": null,
+  "sha256": null,
+  "bytes": null,
+  "streams": {
+    "video_codec": null,
+    "width": null,
+    "height": null,
+    "fps_numerator": null,
+    "fps_denominator": null,
+    "frame_count": null,
+    "timecode_start": null,
+    "color_primaries": null,
+    "transfer": null,
+    "matrix": null,
+    "audio_codec": null,
+    "audio_sample_rate": null,
+    "audio_bit_depth": null,
+    "audio_channels": null,
+    "duration_seconds": null
+  },
+  "source_owner": null,
+  "rights_evidence_local": null,
+  "project_ids": [],
+  "sidecar_paths": [],
+  "notes": "Local use only. Preserve original name and card structure. Null means not verified."
+}

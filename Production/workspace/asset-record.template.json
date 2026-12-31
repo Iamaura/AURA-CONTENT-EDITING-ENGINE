@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "asset_id": "ast-provider-item",
+  "category": null,
+  "source_url": null,
+  "creator": null,
+  "source_version": null,
+  "acquired_utc": null,
+  "license": null,
+  "license_url": null,
+  "license_evidence_relative_path": null,
+  "attribution": null,
+  "production_clearance": "pending",
+  "branding_likeness_review": "pending",
+  "package_relative_path": null,
+  "files": [
+    {
+      "relative_path": null,
+      "sha256": null,
+      "bytes": null,
+      "role": null
+    }
+  ],
+  "technical": {
+    "resolution": null,
+    "unit_scale": null,
+    "color_space": null,
+    "format": null,
+    "normal_convention": null,
+    "app_version": null
+  },
+  "published_versions": [],
+  "project_usage": [],
+  "dependencies": [],
+  "preview_relative_path": null,
+  "notes": "Store this record beside the local asset package. Populate actual files/hashes and rights."
+}
