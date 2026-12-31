@@ -1,0 +1,912 @@
+{
+  "schema_version": 1,
+  "version": "2.0",
+  "note": "Role discovery and work-order routing. Does not schedule/spawn agents or approve creative work. Canonical photographic refs remain in authorized existing project galleries; all role illustrations are original explanatory studies.",
+  "roles": [
+    {
+      "id": "01-creative-director",
+      "title": "Creative Director / Artist Liaison",
+      "department": "Creative leadership",
+      "playbook": "Production/roles/01-creative-director.md",
+      "gallery": "Production/roles/visual-references/01-creative-director/README.md",
+      "technical_study": "Production/roles/visual-references/01-creative-director/technical-study.svg",
+      "gates": "G0–G1; creative review at G2/G3/G6",
+      "required_inputs": "Actual source performance, artist intent and existing cut, lyric/beat observations, audience/output constraints, project reference ledger.",
+      "required_deliverables": "Creative thesis and exclusion list; concept A/B/C packets with independent authorship or honest sequential record; reference analysis and comparative contact sheets; artist decision record; selected treatment/shot objectives; creative revision notes on actual proof.",
+      "reference_ids": [
+        "V-CONTACT",
+        "R-ARCH",
+        "V-WOOD-TYPE",
+        "OT-DENIM"
+      ],
+      "reference_files": [
+        {
+          "id": "V-CONTACT",
+          "path": "StudioStudies/Cinema/Continuum/production/visual-references/A-GATE/V-CONTACT.jpg",
+          "sha256": "a0862750e2ebc3c9f7b1a9bcc72c794be76259e2dbeb7dd919f5bb76376a7785",
+          "source": "https://commons.wikimedia.org/wiki/File:Contact_print.jpg",
+          "creator": "User:きたし",
+          "license": "CC BY 2.5",
+          "license_url": "https://creativecommons.org/licenses/by/2.5",
+          "observe": "Use the contact sheet for deliberate shot progression; not a decorative board."
+        },
+        {
+          "id": "R-ARCH",
+          "path": "StudioStudies/Cinema/Continuum/production/visual-references/A-RESERVE/R-ARCH.jpg",
+          "sha256": "72c93c0719d2d71ea8bbc1c39a56a1abc19b2cafa164fa00b5dad46554b3db82",
+          "source": "https://www.metmuseum.org/art/collection/search/264863",
+          "creator": "Charles Marville",
+          "license": "CC0 1.0",
+          "license_url": "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access",
+          "observe": "Study lighting, photographic composition and depth; derive an original palette."
+        },
+        {
+          "id": "V-WOOD-TYPE",
+          "path": "StudioStudies/Cinema/Continuum/production/visual-references/A-CARD/V-WOOD-TYPE.jpg",
+          "sha256": "5567c6f0304919458b57bb07d89f192f9d87b20e60680d8d7596513d1e0643ae",
+          "source": "https://commons.wikimedia.org/wiki/File:Wood_letterpress_type.jpg",
+          "creator": "Michellecornelison",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "observe": "Evaluate typography as a physical object rather than default subtitle."
+        },
+        {
+          "id": "OT-DENIM",
+          "path": "StudioStudies/OffTrends/production/visual-references/RETURN/OT-DENIM.jpg",
+          "sha256": "92f485d0f9930d8d8c79785835b60397d3d7d231fc9f5e5b20577da57c3ffed6",
+          "source": "https://commons.wikimedia.org/wiki/File:Close-up_of_Denim_Fabric.jpg",
+          "creator": "Andreiflorea993",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "observe": "Inspect fabric as a recurring material motif, not a flat filter."
+        }
+      ],
+      "review": "IAMAURA chooses treatment; director/producer tests feasibility; independent QC assesses actual visual evidence. A pitch can be visually strong but must remain pending until user approval.",
+      "hard_stops": "Moodboard alone; giant words standing in for staging; generic stock visuals; unsupported facial/body angle; copied reference shot; same styleframe with cosmetic variations; user approval invented.",
+      "first_pilot_assignment": "For Off Trends, propose tape-to-thread as physical transformation, not repeated cutout placement. Compare a coherent macro lens journey, parallel editorial narrative, and woven-print story; require a 2–4 panel motion concept per treatment if source supports it. Prioritize performance readability and a matchable transition."
+    },
+    {
+      "id": "02-director-producer",
+      "title": "Music Video Director / Producer",
+      "department": "Production leadership",
+      "playbook": "Production/roles/02-director-producer.md",
+      "gallery": "Production/roles/visual-references/02-director-producer/README.md",
+      "technical_study": "Production/roles/visual-references/02-director-producer/technical-study.svg",
+      "gates": "G0–G6; stage approval coordinator",
+      "required_inputs": "Creative brief, actual local source inventory, verified master clock, project packet, source versions, available host/tool capabilities, artist-approved scope.",
+      "required_deliverables": "Source ledger; schedule and dependency board; typed work orders; gate and approval ledger; shot turnover manifests; revision/change control; consolidated pilot review; release candidate and rollback map.",
+      "reference_ids": [
+        "V-CONTACT",
+        "V-PARALLEL",
+        "OT-CASSETTE",
+        "OT-KING"
+      ],
+      "reference_files": [
+        {
+          "id": "V-CONTACT",
+          "path": "StudioStudies/Cinema/Continuum/production/visual-references/A-GATE/V-CONTACT.jpg",
+          "sha256": "a0862750e2ebc3c9f7b1a9bcc72c794be76259e2dbeb7dd919f5bb76376a7785",
+          "source": "https://commons.wikimedia.org/wiki/File:Contact_print.jpg",
+          "creator": "User:きたし",
+          "license": "CC BY 2.5",
+          "license_url": "https://creativecommons.org/licenses/by/2.5",
+          "observe": "Use sequential frame rows to structure concept/dailies review."
+        },
+        {
+          "id": "V-PARALLEL",
+          "path": "StudioStudies/Cinema/Continuum/production/visual-references/A-CARD/V-PARALLEL.jpg",
+          "sha256": "64363ceccfe7c2eeaf8adc9bcf59483d50450ccbdca260586480cc5019e40240",
+          "source": "https://commons.wikimedia.org/wiki/File:Split_screen.jpg",
+          "creator": "Exey Panteleev",
+          "license": "CC BY 2.0",
+          "license_url": "https://creativecommons.org/licenses/by/2.0",
+          "observe": "Study separate visual lanes vs final integrated sequence."
+        },
+        {
+          "id": "OT-CASSETTE",
+          "path": "StudioStudies/OffTrends/production/visual-references/PLAY/OT-CASSETTE.jpg",
+          "sha256": "7b8bd5372304a48205eba30a60aa1c857baabf0d89cee858799a64310f11d49d",
+          "source": "https://commons.wikimedia.org/wiki/File:1980s_Sanyo_MGP_27_portable_personal_cassette_player.jpg",
+          "creator": "R. Henrik Nilsson",
+          "license": "CC BY 4.0",
+          "license_url": "https://creativecommons.org/licenses/by/4.0",
+          "observe": "Physical prop must have one specific owner and build/test evidence."
+        },
+        {
+          "id": "OT-KING",
+          "path": "StudioStudies/OffTrends/production/visual-references/CROWN/OT-KING.jpg",
+          "sha256": "16af323e0175de068751aea660e86728b39871e452577888559c9b6dd6e61281",
+          "source": "https://commons.wikimedia.org/wiki/File:Chess_king_and_pawns.jpg",
+          "creator": "Flickr.com user \"Lukas\"",
+          "license": "CC BY 2.0",
+          "license_url": "https://creativecommons.org/licenses/by/2.0",
+          "observe": "High-risk prop interaction needs a dedicated feasibility work order."
+        }
+      ],
+      "review": "Artist final authority; post supervisor watches delivery dependencies and QC independently checks release. Lead integration owner is explicit. No self-approved gate substitution.",
+      "hard_stops": "Parallel work on same timeline; linearly building all shots before pilot; undocumented changes; claiming subagents exist when host does not; source/output path collision; approval bypass.",
+      "first_pilot_assignment": "For Off Trends, inventory actual source, ask editorial to mark verified cues, issue separate physical-reference and feasibility packets, set pilot as cassette-to-speaker or grip based on source, and stop at approved motion before committing to all five shots."
+    },
+    {
+      "id": "03-art-director-research",
+      "title": "Production Designer / Art Director / Reference Researcher",
+      "department": "Art department",
+      "playbook": "Production/roles/03-art-director-research.md",
+      "gallery": "Production/roles/visual-references/03-art-director-research/README.md",
+      "technical_study": "Production/roles/visual-references/03-art-director-research/technical-study.svg",
+      "gates": "G1–G2; art continuity at G3/G5",
+      "required_inputs": "Selected visual thesis, artistic constraints, source wardrobe/plate, shot scale and angles, rights policy, exact asset and reference IDs.",
+      "required_deliverables": "World/prop bible; reference contact sheets with per-file attribution/observations; exact production-asset candidate/acquisition receipts; material boards, scale sketches, texture/style specs; approved variant IDs; art review notes.",
+      "reference_ids": [
+        "OT-CASSETTE",
+        "OT-SPEAKER-DETAIL",
+        "OT-CHESS",
+        "OT-DENIM",
+        "V-PRINT-INK",
+        "V-NEWS-EDITORIAL"
+      ],
+      "reference_files": [
+        {
+          "id": "OT-CASSETTE",
+          "path": "StudioStudies/OffTrends/production/visual-references/PLAY/OT-CASSETTE.jpg",
+          "sha256": "7b8bd5372304a48205eba30a60aa1c857baabf0d89cee858799a64310f11d49d",
+          "source": "https://commons.wikimedia.org/wiki/File:1980s_Sanyo_MGP_27_portable_personal_cassette_player.jpg",
+          "creator": "R. Henrik Nilsson",
+          "license": "CC BY 4.0",
+          "license_url": "https://creativecommons.org/licenses/by/4.0",
+          "observe": "Read hardware morphology, recess depth, buttons and casting details."
+        },
+        {
+          "id": "OT-SPEAKER-DETAIL",
+          "path": "StudioStudies/OffTrends/production/visual-references/SOUND/OT-SPEAKER-DETAIL.jpg",
+          "sha256": "47d5a77e2a710a79c796bcbd706480ad0654f83a17cea87d01d7c3c9d57fe41e",
+          "source": "https://commons.wikimedia.org/wiki/File:Loudspeaker-driver-tweeter-closeup.jpg",
+          "creator": "Adamantios",
+          "license": "CC BY-SA 3.0",
+          "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+          "observe": "Inspect concentric horn and surround construction."
+        },
+        {
+          "id": "OT-CHESS",
+          "path": "StudioStudies/OffTrends/production/visual-references/THREE-FOES/OT-CHESS.jpg",
+          "sha256": "08a1f1961bb3509966b3d0bf61f7bdfe0e591373e77f77e197446e6b09f1f06f",
+          "source": "https://commons.wikimedia.org/wiki/File:Marble_chess_pieces.jpg",
+          "creator": "adh (talk) A. D. Haver",
+          "license": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+          "observe": "Compare proportion and polished stone surface."
+        },
+        {
+          "id": "OT-DENIM",
+          "path": "StudioStudies/OffTrends/production/visual-references/RETURN/OT-DENIM.jpg",
+          "sha256": "92f485d0f9930d8d8c79785835b60397d3d7d231fc9f5e5b20577da57c3ffed6",
+          "source": "https://commons.wikimedia.org/wiki/File:Close-up_of_Denim_Fabric.jpg",
+          "creator": "Andreiflorea993",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "observe": "Study weave, scale and fiber direction."
+        },
+        {
+          "id": "V-PRINT-INK",
+          "path": "StudioStudies/Cinema/Continuum/production/visual-references/A-PRESS/V-PRINT-INK.jpg",
+          "sha256": "c82a7c96e9ad405d1bbb26d2a7c4eccd3c986572ce3c0c0e080bc30e908dacbc",
+          "source": "https://commons.wikimedia.org/wiki/File:Typical_Flexo_Printing_example.JPG",
+          "creator": "Inkman",
+          "license": "CC0",
+          "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+          "observe": "Study substrate/ink edge behavior for integrated print."
+        },
+        {
+          "id": "V-NEWS-EDITORIAL",
+          "path": "StudioStudies/Cinema/Continuum/production/visual-references/A-PRESS/V-NEWS-EDITORIAL.jpg",
+          "sha256": "107f894cea2b00135f668c4b0cc43f22033b179dcf0beb8a7432cafb70e5be88",
+          "source": "https://commons.wikimedia.org/wiki/File:New_York_Times_-_1919-05-04_-_8.jpg",
+          "creator": "The New York Times",
+          "license": "Public domain",
+          "license_url": "https://commons.wikimedia.org/wiki/Commons:Public_domain",
+          "observe": "Study hierarchy and whitespace, not copied newspaper artwork."
+        }
+      ],
+      "review": "Creative director checks originality, DP checks lighting/framing, VFX/CG checks feasibility; post/QC checks rights. Asset approval is not a license release.",
+      "hard_stops": "Low-poly childish substitute where realism required; missing source details; all-over scratches/no scale; generic color instead of plausible material; logos/trade dress copied; preview JPEG mistaken for PBR assets.",
+      "first_pilot_assignment": "For Off Trends use actual cassette and loudspeaker photos, black/white chess material, weave close-up. For cassette, verify seams, reels, glass, switch and real-scale wear; for crown, inspect king silhouette and materials, and for denim define twill density, warp/weft and fold lighting."
+    },
+    {
+      "id": "04-cinematographer",
+      "title": "Director of Photography / Camera / Lighting",
+      "department": "Cinematography",
+      "playbook": "Production/roles/04-cinematographer.md",
+      "gallery": "Production/roles/visual-references/04-cinematographer/README.md",
+      "technical_study": "Production/roles/visual-references/04-cinematographer/technical-study.svg",
+      "gates": "G1, G2, G3; plate/CG matching at G5",
+      "required_inputs": "Approved treatment, source plate resolution/metadata/observed perspective, actual subject position, set plan, reference images, shot IDs and cue map.",
+      "required_deliverables": "Frame/composition comparisons; top-view and side-view camera/light plan; source matching annotations; Blender camera rig and light rig; lens/sensor assumptions; focal targets and movement curves; in-motion preview.",
+      "reference_ids": [
+        "V-STUDIO-LIGHT",
+        "V-VOCALIST",
+        "V-CAMERA-16",
+        "V-PRISM",
+        "OT-SPEAKER"
+      ],
+      "reference_files": [
+        {
+          "id": "V-STUDIO-LIGHT",
+          "path": "StudioStudies/Cinema/Continuum/production/visual-references/A-PLATE/V-STUDIO-LIGHT.jpg",
+          "sha256": "72302cb3e771beb9d5726bb6d37f9a29437152183a37fab56922f695a89bea57",
+          "source": "https://commons.wikimedia.org/wiki/File:PhotoSEL_LS21E52_Softbox_Studio_Lighting_Kit_(2).jpg",
+          "creator": "Katie Chan",
+          "license": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+          "observe": "Recognize physical softbox shape and how reflection size changes."
+        },
+        {
+          "id": "V-VOCALIST",
+          "path": "StudioStudies/Cinema/Continuum/production/visual-references/A-PLATE/V-VOCALIST.jpg",
+          "sha256": "43e5e972970f99dbbc21321a7a0e746e1cdd4b03278d5c02a6b46a9b4502f3ef",
+          "source": "https://commons.wikimedia.org/wiki/File:Studiovocalist.JPG",
+          "creator": "Neilius at English Wikipedia",
+          "license": "Public domain",
+          "license_url": "https://commons.wikimedia.org/wiki/Commons:Public_domain",
+          "observe": "Study artist-to-mic geometry and natural performance composition; not likeness."
+        },
+        {
+          "id": "V-CAMERA-16",
+          "path": "StudioStudies/production/visual-references/E-PHOTO/V-CAMERA-16.jpg",
+          "sha256": "117a8b00e1c011a3d37893c653e747f9822c620ff8a22d2a37fea3f068d6aa83",
+          "source": "https://commons.wikimedia.org/wiki/File:Kon-Tiki_film_camera.jpg",
+          "creator": "Vassia Atanassova - Spiritia",
+          "license": "CC BY 3.0",
+          "license_url": "https://creativecommons.org/licenses/by/3.0",
+          "observe": "Inspect analog lens body; camera settings remain source-specific."
+        },
+        {
+          "id": "V-PRISM",
+          "path": "StudioStudies/Cinema/Continuum/production/visual-references/A-DIE/V-PRISM.jpg",
+          "sha256": "6fb83c069e67558c4f80ba1966307888540c3008fa186f8434e4e7b50575a1b5",
+          "source": "https://commons.wikimedia.org/wiki/File:Prisms.jpg",
+          "creator": "Sobolishko",
+          "license": "CC BY 4.0",
+          "license_url": "https://creativecommons.org/licenses/by/4.0",
+          "observe": "Study optical refraction, not digital RGB outline."
+        },
+        {
+          "id": "OT-SPEAKER",
+          "path": "StudioStudies/OffTrends/production/visual-references/SOUND/OT-SPEAKER.jpg",
+          "sha256": "3348ddd5b276488a1994ff25cd0486241efb5c25fd56e821c009974961341cf8",
+          "source": "https://commons.wikimedia.org/wiki/File:A_loud_speaker.jpg",
+          "creator": "Knites",
+          "license": "CC0",
+          "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+          "observe": "Use concentric silhouette as framing anchor."
+        }
+      ],
+      "review": "Director judges meaning/continuity; VFX verifies matching; editor judges cue rhythm. Independent QC inspects actual motion for drift, blur, unstable crops and lighting mismatch.",
+      "hard_stops": "Faux zoom marketed as 3D move; no focal plane; lens/perspective mismatch; hard edge on soft-lit source; skin unnaturally dark/bright; no frame-safe facial performance; impossible extra source angles.",
+      "first_pilot_assignment": "Cassette macro: model camera skimming weave with large softbox/negative fill, physical reflections, focus rack into reel, cut by circular match. Speaker: use a stable tracked or framed source aperture; ensure foreground grille changes perspective relative to background."
+    },
+    {
+      "id": "05-vfx-supervisor",
+      "title": "VFX Supervisor / CG Supervisor / Matchmove",
+      "department": "Visual effects",
+      "playbook": "Production/roles/05-vfx-supervisor.md",
+      "gallery": "Production/roles/visual-references/05-vfx-supervisor/README.md",
+      "technical_study": "Production/roles/visual-references/05-vfx-supervisor/technical-study.svg",
+      "gates": "G2–G5, verify G6 defects",
+      "required_inputs": "Actual plate and lens assumptions, director/editor cue map, camera plan, asset model/rights, lookdev target, installed Blender/Fusion versions.",
+      "required_deliverables": "Shot breakdown; method decision and proof; lens/track data and overlay; coordinate/pass contract; test renders/metrics; render settings and manifests; scoped fallback and dependencies.",
+      "reference_ids": [
+        "OT-CASSETTE-ALT",
+        "OT-SPEAKER-DETAIL",
+        "OT-KING",
+        "V-PRISM"
+      ],
+      "reference_files": [
+        {
+          "id": "OT-CASSETTE-ALT",
+          "path": "StudioStudies/OffTrends/production/visual-references/PLAY/OT-CASSETTE-ALT.jpg",
+          "sha256": "3e540064f1caeceb664b33ac019776027caeb89cf01ed0c31b0660c904c50dbf",
+          "source": "https://commons.wikimedia.org/wiki/File:Sony_Walkman_WM-EX116_cassette_player.jpg",
+          "creator": "Lankyrider",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "observe": "Glass, housing and recessed face imply different layers."
+        },
+        {
+          "id": "OT-SPEAKER-DETAIL",
+          "path": "StudioStudies/OffTrends/production/visual-references/SOUND/OT-SPEAKER-DETAIL.jpg",
+          "sha256": "47d5a77e2a710a79c796bcbd706480ad0654f83a17cea87d01d7c3c9d57fe41e",
+          "source": "https://commons.wikimedia.org/wiki/File:Loudspeaker-driver-tweeter-closeup.jpg",
+          "creator": "Adamantios",
+          "license": "CC BY-SA 3.0",
+          "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+          "observe": "Plan grille/cone as spatially separate geometry."
+        },
+        {
+          "id": "OT-KING",
+          "path": "StudioStudies/OffTrends/production/visual-references/CROWN/OT-KING.jpg",
+          "sha256": "16af323e0175de068751aea660e86728b39871e452577888559c9b6dd6e61281",
+          "source": "https://commons.wikimedia.org/wiki/File:Chess_king_and_pawns.jpg",
+          "creator": "Flickr.com user \"Lukas\"",
+          "license": "CC BY 2.0",
+          "license_url": "https://creativecommons.org/licenses/by/2.0",
+          "observe": "Separate grip contact and correct piece scale."
+        },
+        {
+          "id": "V-PRISM",
+          "path": "StudioStudies/Cinema/Continuum/production/visual-references/A-DIE/V-PRISM.jpg",
+          "sha256": "6fb83c069e67558c4f80ba1966307888540c3008fa186f8434e4e7b50575a1b5",
+          "source": "https://commons.wikimedia.org/wiki/File:Prisms.jpg",
+          "creator": "Sobolishko",
+          "license": "CC BY 4.0",
+          "license_url": "https://creativecommons.org/licenses/by/4.0",
+          "observe": "Distortion/transmission reference for optical comps."
+        }
+      ],
+      "review": "DP verifies geometry/light, compositor verifies clean import and edge/depth, director evaluates choreography, independent QC checks actual proof. If solve fails, request change rather than invent data.",
+      "hard_stops": "No actual camera solve; no contact or matte data; proxy rendered as finished asset; full clip rendered before test; wrong scale/orientation; mismatched alpha or double display transform; Studio feature presented as Free.",
+      "first_pilot_assignment": "Cassette/speaker ring: construct matched ring geometry, translation and focus tests; separate transparent cover, inner performance plane, reflection, mask and exterior. Crown: grip matte/rig only when source has evidence; else director-approved separate physical insert."
+    },
+    {
+      "id": "06-asset-lookdev",
+      "title": "3D Modeler / Texture / Look Development Artist",
+      "department": "CG asset creation",
+      "playbook": "Production/roles/06-asset-lookdev.md",
+      "gallery": "Production/roles/visual-references/06-asset-lookdev/README.md",
+      "technical_study": "Production/roles/visual-references/06-asset-lookdev/technical-study.svg",
+      "gates": "G2, G4; asset reapproval after breaking changes",
+      "required_inputs": "Asset ID, physical refs, world bible, camera distances, animation needs, rig/pass contracts, license and storage policy.",
+      "required_deliverables": "Asset brief and license receipt; editable .blend; textures map manifest; neutral and shot-lit turntable/crop; material node/UV diagrams; rigs/pivots; render tests and reopen proof; reusable asset version if approved.",
+      "reference_ids": [
+        "OT-CASSETTE",
+        "OT-CHESS",
+        "OT-DENIM",
+        "R-DENIM",
+        "V-WATCH-MOVEMENT",
+        "R-DICE"
+      ],
+      "reference_files": [
+        {
+          "id": "OT-CASSETTE",
+          "path": "StudioStudies/OffTrends/production/visual-references/PLAY/OT-CASSETTE.jpg",
+          "sha256": "7b8bd5372304a48205eba30a60aa1c857baabf0d89cee858799a64310f11d49d",
+          "source": "https://commons.wikimedia.org/wiki/File:1980s_Sanyo_MGP_27_portable_personal_cassette_player.jpg",
+          "creator": "R. Henrik Nilsson",
+          "license": "CC BY 4.0",
+          "license_url": "https://creativecommons.org/licenses/by/4.0",
+          "observe": "Match overall mechanism; no logos or exact branded design."
+        },
+        {
+          "id": "OT-CHESS",
+          "path": "StudioStudies/OffTrends/production/visual-references/THREE-FOES/OT-CHESS.jpg",
+          "sha256": "08a1f1961bb3509966b3d0bf61f7bdfe0e591373e77f77e197446e6b09f1f06f",
+          "source": "https://commons.wikimedia.org/wiki/File:Marble_chess_pieces.jpg",
+          "creator": "adh (talk) A. D. Haver",
+          "license": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+          "observe": "Study polished marble and edge treatment."
+        },
+        {
+          "id": "OT-DENIM",
+          "path": "StudioStudies/OffTrends/production/visual-references/RETURN/OT-DENIM.jpg",
+          "sha256": "92f485d0f9930d8d8c79785835b60397d3d7d231fc9f5e5b20577da57c3ffed6",
+          "source": "https://commons.wikimedia.org/wiki/File:Close-up_of_Denim_Fabric.jpg",
+          "creator": "Andreiflorea993",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "observe": "Check twill density and tangible texture."
+        },
+        {
+          "id": "R-DENIM",
+          "path": "StudioStudies/production/visual-references/E-PHOTO/R-DENIM.jpg",
+          "sha256": "776d149e4109cdad75760ca94040fbcd44defae2528208fc664c730f439f1400",
+          "source": "https://polyhaven.com/a/denim_fabric",
+          "creator": "Rob Tuytel",
+          "license": "CC0 1.0",
+          "license_url": "https://polyhaven.com/license",
+          "observe": "Actual PBR color preview; acquire full texture maps separately."
+        },
+        {
+          "id": "V-WATCH-MOVEMENT",
+          "path": "StudioStudies/Cinema/Continuum/production/visual-references/A-TIME/V-WATCH-MOVEMENT.jpg",
+          "sha256": "b1521ca94aacddbd164e8d7486fb3c0add157d8eee7dbebf0f241975b2364f79",
+          "source": "https://commons.wikimedia.org/wiki/File:Buren_1000_watch_movement.jpg",
+          "creator": "Raminagrobis",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "observe": "Inspect scale, fine mechanisms and adjacent metals."
+        },
+        {
+          "id": "R-DICE",
+          "path": "StudioStudies/Cinema/Continuum/production/visual-references/A-DIE/R-DICE.jpg",
+          "sha256": "fa78b071a080287740650c978c7ffa745e55b9e53b116e982cc5c8bf7a07d296",
+          "source": "https://commons.wikimedia.org/wiki/File:Six_coloured_dice.jpg",
+          "creator": "Emanuel Jöbstl und Martin Thoma",
+          "license": "CC0",
+          "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+          "observe": "Study transparent material thickness and color transmission."
+        }
+      ],
+      "review": "Art director verifies actual physical evidence; VFX checks scale/passes; animator checks motion controls; independent QC assesses in-shot integration.",
+      "hard_stops": "Single roughness everywhere; floating contact; plastic metal; huge scratches; arbitrary density; no actual front/detail comparison; missing resource; no moving parts pivot; branded design or counterfeit currency.",
+      "first_pilot_assignment": "Inspect Poly Haven cassette/chess candidates and denim maps; verify actual geometry. Build spinner/reel and layered glass, correct cone/surround, marble chess pieces, and fabric UV following folds. Compare with actual photos; do not convert reference photo into an online texture without clearance."
+    },
+    {
+      "id": "07-animation-fx",
+      "title": "Animation / Simulation & Procedural FX Artist",
+      "department": "Motion and physical effects",
+      "playbook": "Production/roles/07-animation-fx.md",
+      "gallery": "Production/roles/visual-references/07-animation-fx/README.md",
+      "technical_study": "Production/roles/visual-references/07-animation-fx/technical-study.svg",
+      "gates": "G3–G4; integration review G5",
+      "required_inputs": "Approved scene and hero asset rig version, cue map, camera path and transition geometry, source constraints, performance and compute budget.",
+      "required_deliverables": "Timing/motion map; blocking and curve proof; editable rig/FX source; cache/settings/seed; before/after versions; full transition motion test; measured runtime and limitations.",
+      "reference_ids": [
+        "R-MUYBRIDGE",
+        "V-WATCH-MOVEMENT",
+        "OT-SPEAKER-DETAIL",
+        "OT-CHESS"
+      ],
+      "reference_files": [
+        {
+          "id": "R-MUYBRIDGE",
+          "path": "StudioStudies/Cinema/Continuum/production/visual-references/A-GATE/R-MUYBRIDGE.jpg",
+          "sha256": "2b1378c0a5d1fadc89fdcd1ece22a7c4637f561c77c5678e2d4a218e5729109c",
+          "source": "https://www.metmuseum.org/art/collection/search/266437",
+          "creator": "Eadweard Muybridge",
+          "license": "CC0 1.0",
+          "license_url": "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access",
+          "observe": "Use consecutive images to examine phase/pose progression."
+        },
+        {
+          "id": "V-WATCH-MOVEMENT",
+          "path": "StudioStudies/Cinema/Continuum/production/visual-references/A-TIME/V-WATCH-MOVEMENT.jpg",
+          "sha256": "b1521ca94aacddbd164e8d7486fb3c0add157d8eee7dbebf0f241975b2364f79",
+          "source": "https://commons.wikimedia.org/wiki/File:Buren_1000_watch_movement.jpg",
+          "creator": "Raminagrobis",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "observe": "Observe mechanical parts and axes/gear detail."
+        },
+        {
+          "id": "OT-SPEAKER-DETAIL",
+          "path": "StudioStudies/OffTrends/production/visual-references/SOUND/OT-SPEAKER-DETAIL.jpg",
+          "sha256": "47d5a77e2a710a79c796bcbd706480ad0654f83a17cea87d01d7c3c9d57fe41e",
+          "source": "https://commons.wikimedia.org/wiki/File:Loudspeaker-driver-tweeter-closeup.jpg",
+          "creator": "Adamantios",
+          "license": "CC BY-SA 3.0",
+          "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+          "observe": "Understand real loudspeaker suspension and geometry."
+        },
+        {
+          "id": "OT-CHESS",
+          "path": "StudioStudies/OffTrends/production/visual-references/THREE-FOES/OT-CHESS.jpg",
+          "sha256": "08a1f1961bb3509966b3d0bf61f7bdfe0e591373e77f77e197446e6b09f1f06f",
+          "source": "https://commons.wikimedia.org/wiki/File:Marble_chess_pieces.jpg",
+          "creator": "adh (talk) A. D. Haver",
+          "license": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+          "observe": "Read mass and contact of a chess piece; choose appropriate ease."
+        }
+      ],
+      "review": "Editor confirms rhythm; DP verifies camera; VFX reviews collision/physical integration; independent QC observes motion in context.",
+      "hard_stops": "Beat-locked everything; fake physical movement; arbitrary bounce/shake; overshoot causes penetration; uncacheable nondeterminism; actor distorted or audio modified; one still presented as motion proof.",
+      "first_pilot_assignment": "Spin cassette reels plausibly, modulate speaker cone subtly from actual cue, move chess pieces with weight and contact, animate denim folds with stable print UV, and match geometric arcs rather than slider wipes."
+    },
+    {
+      "id": "08-compositor",
+      "title": "Compositor / Rotoscoping / Paint Artist",
+      "department": "Visual effects integration",
+      "playbook": "Production/roles/08-compositor.md",
+      "gallery": "Production/roles/visual-references/08-compositor/README.md",
+      "technical_study": "Production/roles/visual-references/08-compositor/technical-study.svg",
+      "gates": "G3 proof, G5 composite gate, G6 spot checks",
+      "required_inputs": "Verified plate, source timebase/handles, matched camera and tracking, rendered passes, matte IDs, color/alpha/linear agreement, approved look and cue map.",
+      "required_deliverables": "Editable graph and dependencies; source/CG/matte/final comparison; tracking verification and contact/edge closeups; color/alpha notes; actual video proof; pass ledger and reopen results.",
+      "reference_ids": [
+        "OT-CASSETTE",
+        "V-DEVICE",
+        "V-PRISM",
+        "OT-KING"
+      ],
+      "reference_files": [
+        {
+          "id": "OT-CASSETTE",
+          "path": "StudioStudies/OffTrends/production/visual-references/PLAY/OT-CASSETTE.jpg",
+          "sha256": "7b8bd5372304a48205eba30a60aa1c857baabf0d89cee858799a64310f11d49d",
+          "source": "https://commons.wikimedia.org/wiki/File:1980s_Sanyo_MGP_27_portable_personal_cassette_player.jpg",
+          "creator": "R. Henrik Nilsson",
+          "license": "CC BY 4.0",
+          "license_url": "https://creativecommons.org/licenses/by/4.0",
+          "observe": "Analyze depth of visible window, reflections and inside/outside surfaces."
+        },
+        {
+          "id": "V-DEVICE",
+          "path": "StudioStudies/Cinema/Continuum/production/visual-references/A-CARD/V-DEVICE.jpg",
+          "sha256": "393cb0fec804ca0633d50dbafb2b4ad548382c31a25ab9416b1c2241b2036533",
+          "source": "https://commons.wikimedia.org/wiki/File:Smartphone_(screen_off).jpg",
+          "creator": "彭嘉傑",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "observe": "Inspect edge reflections across actual glass geometry."
+        },
+        {
+          "id": "V-PRISM",
+          "path": "StudioStudies/Cinema/Continuum/production/visual-references/A-DIE/V-PRISM.jpg",
+          "sha256": "6fb83c069e67558c4f80ba1966307888540c3008fa186f8434e4e7b50575a1b5",
+          "source": "https://commons.wikimedia.org/wiki/File:Prisms.jpg",
+          "creator": "Sobolishko",
+          "license": "CC BY 4.0",
+          "license_url": "https://creativecommons.org/licenses/by/4.0",
+          "observe": "Compare real light refraction and highlight behavior."
+        },
+        {
+          "id": "OT-KING",
+          "path": "StudioStudies/OffTrends/production/visual-references/CROWN/OT-KING.jpg",
+          "sha256": "16af323e0175de068751aea660e86728b39871e452577888559c9b6dd6e61281",
+          "source": "https://commons.wikimedia.org/wiki/File:Chess_king_and_pawns.jpg",
+          "creator": "Flickr.com user \"Lukas\"",
+          "license": "CC BY 2.0",
+          "license_url": "https://creativecommons.org/licenses/by/2.0",
+          "observe": "Understand silhouette and contact area for occlusion."
+        }
+      ],
+      "review": "VFX verifies layer/track data; DP checks light/focus; colorist checks working space; independent QC plays normal speed and frame-steps actual composite.",
+      "hard_stops": "Floating props; halos from wrong alpha; visible pasted portrait; slipping track; fake hand grip; depth-matte discontinuity; mismatched grain/lighting or duplicated grade; missing frame.",
+      "first_pilot_assignment": "CROWN: split foreground finger matte, underlying real grip plate, CG king, contact shadow and source background. If original pose cannot grip object, stop and use approved stationary/insert alternate. PLAY: artist is inside recessed aperture, not on front surface of glass."
+    },
+    {
+      "id": "09-editor-colorist",
+      "title": "Performance Editor / Music Video Editor",
+      "department": "Editorial",
+      "playbook": "Production/roles/09-editor-colorist.md",
+      "gallery": "Production/roles/visual-references/09-editor-colorist/README.md",
+      "technical_study": "Production/roles/visual-references/09-editor-colorist/technical-study.svg",
+      "gates": "G0, G1, G3, G6; editorial turnover G4/G5",
+      "required_inputs": "Authorized source clip/audio, verified original media/timeline version, actual treatment and cue map, shot board, preview renders and artist decisions.",
+      "required_deliverables": "Source/timeline manifest, actual marker/cue table, performance-only baseline and 2 cut alternates, shot turnover with handles, conformed timeline and lock decision, sync/audio comparison evidence.",
+      "reference_ids": [
+        "V-CONTACT",
+        "R-MUYBRIDGE",
+        "V-PARALLEL",
+        "V-FILM-STRIP"
+      ],
+      "reference_files": [
+        {
+          "id": "V-CONTACT",
+          "path": "StudioStudies/Cinema/Continuum/production/visual-references/A-GATE/V-CONTACT.jpg",
+          "sha256": "a0862750e2ebc3c9f7b1a9bcc72c794be76259e2dbeb7dd919f5bb76376a7785",
+          "source": "https://commons.wikimedia.org/wiki/File:Contact_print.jpg",
+          "creator": "User:きたし",
+          "license": "CC BY 2.5",
+          "license_url": "https://creativecommons.org/licenses/by/2.5",
+          "observe": "Contact sheet for continuity and comparing shot silhouettes."
+        },
+        {
+          "id": "R-MUYBRIDGE",
+          "path": "StudioStudies/Cinema/Continuum/production/visual-references/A-GATE/R-MUYBRIDGE.jpg",
+          "sha256": "2b1378c0a5d1fadc89fdcd1ece22a7c4637f561c77c5678e2d4a218e5729109c",
+          "source": "https://www.metmuseum.org/art/collection/search/266437",
+          "creator": "Eadweard Muybridge",
+          "license": "CC0 1.0",
+          "license_url": "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access",
+          "observe": "Understand temporal phase and action continuity."
+        },
+        {
+          "id": "V-PARALLEL",
+          "path": "StudioStudies/Cinema/Continuum/production/visual-references/A-CARD/V-PARALLEL.jpg",
+          "sha256": "64363ceccfe7c2eeaf8adc9bcf59483d50450ccbdca260586480cc5019e40240",
+          "source": "https://commons.wikimedia.org/wiki/File:Split_screen.jpg",
+          "creator": "Exey Panteleev",
+          "license": "CC BY 2.0",
+          "license_url": "https://creativecommons.org/licenses/by/2.0",
+          "observe": "Study simultaneous editorial panels, not copied scene."
+        },
+        {
+          "id": "V-FILM-STRIP",
+          "path": "StudioStudies/Cinema/Continuum/production/visual-references/A-GATE/V-FILM-STRIP.jpg",
+          "sha256": "21d34a52778784e417f763e5acb115a8a7f6a0b684fbba7028d34f4f39853210",
+          "source": "https://commons.wikimedia.org/wiki/File:Color_print_film_strip_01_-_negative.jpg",
+          "creator": "LoMit",
+          "license": "CC BY 4.0",
+          "license_url": "https://creativecommons.org/licenses/by/4.0",
+          "observe": "Physical frame boundaries inspire intentional analog edits."
+        }
+      ],
+      "review": "Director approves pacing, VFX and post supervisor verify turnovers; QC watches full speed and compares source audio. Only artist approves final cut.",
+      "hard_stops": "Unverified timing, lip-sync drift, repeated or missing frames, overwritten master, default transition on all cuts, accidental audio processing, misleading clip lengths.",
+      "first_pilot_assignment": "Off Trends storyboard's 41 seconds/24 proposed beats are not verified timing. Establish actual source and mark words/gestures; assign five transitions only where performance supports them. Consider match-cut shape over giant synchronized text; compare a less-effect-heavy version."
+    },
+    {
+      "id": "10-quality-supervisor",
+      "title": "Independent Creative Quality Supervisor / Asset Rights",
+      "department": "Quality control and rights",
+      "playbook": "Production/roles/10-quality-supervisor.md",
+      "gallery": "Production/roles/visual-references/10-quality-supervisor/README.md",
+      "technical_study": "Production/roles/visual-references/10-quality-supervisor/technical-study.svg",
+      "gates": "Independent G0–G6, with formal G5/G6 rubric",
+      "required_inputs": "Actual artist brief/selection, baseline/raw plate, lookdev/motion proof, versioned files, source and asset rights, planned gate and its evidence.",
+      "required_deliverables": "Frame-annotated defect register; honest rubric and hard-stop evidence; rights ledger; source/audio/format checks; retest notes; reviewed review packet and recommendation, not artist approval.",
+      "reference_ids": [
+        "V-CONTACT",
+        "V-PAPER-FIBER",
+        "OT-CASSETTE",
+        "OT-CHESS",
+        "V-PRINT-HALFTONE"
+      ],
+      "reference_files": [
+        {
+          "id": "V-CONTACT",
+          "path": "StudioStudies/Cinema/Continuum/production/visual-references/A-GATE/V-CONTACT.jpg",
+          "sha256": "a0862750e2ebc3c9f7b1a9bcc72c794be76259e2dbeb7dd919f5bb76376a7785",
+          "source": "https://commons.wikimedia.org/wiki/File:Contact_print.jpg",
+          "creator": "User:きたし",
+          "license": "CC BY 2.5",
+          "license_url": "https://creativecommons.org/licenses/by/2.5",
+          "observe": "Frame-by-frame contact sheet pattern for spotting continuity."
+        },
+        {
+          "id": "V-PAPER-FIBER",
+          "path": "StudioStudies/Cinema/Continuum/production/visual-references/A-RESERVE/V-PAPER-FIBER.jpg",
+          "sha256": "c9eb69fe4c4a6cd8be3474503153478938e52a6231aea9b957b9e810a1dbe88c",
+          "source": "https://commons.wikimedia.org/wiki/File:Paper._Magnification_power_2000x._01.jpg",
+          "creator": "Nobody16w",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "observe": "Physical texture reference for macro fidelity."
+        },
+        {
+          "id": "OT-CASSETTE",
+          "path": "StudioStudies/OffTrends/production/visual-references/PLAY/OT-CASSETTE.jpg",
+          "sha256": "7b8bd5372304a48205eba30a60aa1c857baabf0d89cee858799a64310f11d49d",
+          "source": "https://commons.wikimedia.org/wiki/File:1980s_Sanyo_MGP_27_portable_personal_cassette_player.jpg",
+          "creator": "R. Henrik Nilsson",
+          "license": "CC BY 4.0",
+          "license_url": "https://creativecommons.org/licenses/by/4.0",
+          "observe": "Reality check against prop silhouette and material."
+        },
+        {
+          "id": "OT-CHESS",
+          "path": "StudioStudies/OffTrends/production/visual-references/THREE-FOES/OT-CHESS.jpg",
+          "sha256": "08a1f1961bb3509966b3d0bf61f7bdfe0e591373e77f77e197446e6b09f1f06f",
+          "source": "https://commons.wikimedia.org/wiki/File:Marble_chess_pieces.jpg",
+          "creator": "adh (talk) A. D. Haver",
+          "license": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+          "observe": "Compare real physical pieces to generated/rendered ones."
+        },
+        {
+          "id": "V-PRINT-HALFTONE",
+          "path": "StudioStudies/Cinema/Continuum/production/visual-references/A-PRESS/V-PRINT-HALFTONE.jpg",
+          "sha256": "0d7a47d324b0aae3234ad9e5159f2071f4ab1142d909d6d361c3ab2c743f4f57",
+          "source": "https://commons.wikimedia.org/wiki/File:Halftone_screen.jpg",
+          "creator": "Magica",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "observe": "Recognize intentional print texture vs uncontrolled artifacts."
+        }
+      ],
+      "review": "Independent reviewer cannot be the builder; post supervisor and artist receive findings. If independent review unavailable, gate pending. Structural validator checks packet shape and hashes, not human judgement.",
+      "hard_stops": "Self-review; scoring based on images only; false approvals; licensing missing; invalid source; watermark/Studio feature; slipped track; audio mismatch; invented engagement values; no reproducibility.",
+      "first_pilot_assignment": "Compare the rejected Off Trends storyboard with actual approved new visual proof and source. If cassette portrait still reads as a flat sticker or crown grip floats, block shot. If score threshold met but source/rights/audio unverified, remain blocked."
+    },
+    {
+      "id": "11-motion-typography",
+      "title": "Motion Graphics / Kinetic Typography Designer",
+      "department": "Graphic design and motion",
+      "playbook": "Production/roles/11-motion-typography.md",
+      "gallery": "Production/roles/visual-references/11-motion-typography/README.md",
+      "technical_study": "Production/roles/visual-references/11-motion-typography/technical-study.svg",
+      "gates": "G1, G2, G3, G5, G6; preset reuse gate",
+      "required_inputs": "Actual approved lyric/copy and cues, creative thesis, safe areas, font/license receipts, plate and camera plan, type-free baseline, AMGL source.",
+      "required_deliverables": "Type/art-direction board, cue/read-time plan, 3 distinct graphic/motion tests plus no-type baseline, native Fusion setting/source or Blender physical type, controls docs and compatibility proof; preview and versioned library receipt.",
+      "reference_ids": [
+        "V-WOOD-TYPE",
+        "V-NEWS-EDITORIAL",
+        "V-PRINT-HALFTONE",
+        "V-PRINT-INK",
+        "V-PAPER-EDGE",
+        "V-PARALLEL"
+      ],
+      "reference_files": [
+        {
+          "id": "V-WOOD-TYPE",
+          "path": "StudioStudies/Cinema/Continuum/production/visual-references/A-CARD/V-WOOD-TYPE.jpg",
+          "sha256": "5567c6f0304919458b57bb07d89f192f9d87b20e60680d8d7596513d1e0643ae",
+          "source": "https://commons.wikimedia.org/wiki/File:Wood_letterpress_type.jpg",
+          "creator": "Michellecornelison",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "observe": "Real type thickness and material; study physical typography."
+        },
+        {
+          "id": "V-NEWS-EDITORIAL",
+          "path": "StudioStudies/Cinema/Continuum/production/visual-references/A-PRESS/V-NEWS-EDITORIAL.jpg",
+          "sha256": "107f894cea2b00135f668c4b0cc43f22033b179dcf0beb8a7432cafb70e5be88",
+          "source": "https://commons.wikimedia.org/wiki/File:New_York_Times_-_1919-05-04_-_8.jpg",
+          "creator": "The New York Times",
+          "license": "Public domain",
+          "license_url": "https://commons.wikimedia.org/wiki/Commons:Public_domain",
+          "observe": "Hierarchy and proportion, not content reproduction."
+        },
+        {
+          "id": "V-PRINT-HALFTONE",
+          "path": "StudioStudies/Cinema/Continuum/production/visual-references/A-PRESS/V-PRINT-HALFTONE.jpg",
+          "sha256": "0d7a47d324b0aae3234ad9e5159f2071f4ab1142d909d6d361c3ab2c743f4f57",
+          "source": "https://commons.wikimedia.org/wiki/File:Halftone_screen.jpg",
+          "creator": "Magica",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "observe": "Control dots and print texture; avoid ornamental abuse."
+        },
+        {
+          "id": "V-PRINT-INK",
+          "path": "StudioStudies/Cinema/Continuum/production/visual-references/A-PRESS/V-PRINT-INK.jpg",
+          "sha256": "c82a7c96e9ad405d1bbb26d2a7c4eccd3c986572ce3c0c0e080bc30e908dacbc",
+          "source": "https://commons.wikimedia.org/wiki/File:Typical_Flexo_Printing_example.JPG",
+          "creator": "Inkman",
+          "license": "CC0",
+          "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+          "observe": "Intended ink/substrate edges."
+        },
+        {
+          "id": "V-PAPER-EDGE",
+          "path": "StudioStudies/Cinema/Continuum/production/visual-references/A-PRESS/V-PAPER-EDGE.jpg",
+          "sha256": "f5dc01550ed1d4df2bf53ad28514ec7e4acc4baf08dd1fd678697ac80fdfef14",
+          "source": "https://commons.wikimedia.org/wiki/File:JournalDechire.jpg",
+          "creator": "Liliane Tardio-Brise",
+          "license": "CC BY 3.0",
+          "license_url": "https://creativecommons.org/licenses/by/3.0",
+          "observe": "Tangible cut edge and layered print."
+        },
+        {
+          "id": "V-PARALLEL",
+          "path": "StudioStudies/Cinema/Continuum/production/visual-references/A-CARD/V-PARALLEL.jpg",
+          "sha256": "64363ceccfe7c2eeaf8adc9bcf59483d50450ccbdca260586480cc5019e40240",
+          "source": "https://commons.wikimedia.org/wiki/File:Split_screen.jpg",
+          "creator": "Exey Panteleev",
+          "license": "CC BY 2.0",
+          "license_url": "https://creativecommons.org/licenses/by/2.0",
+          "observe": "Spatial division and panel hierarchy."
+        }
+      ],
+      "review": "Creative director confirms message, editor verifies timing/readability, compositor validates integration, QC tests type variations and Free reopen.",
+      "hard_stops": "Giant text replacing shot action; unreadable/overlapped words; font license missing; text too close to interface crop; unsupported effects/watermark; every preset looks identical; fake text floating behind artist.",
+      "first_pilot_assignment": "THREE FOES: compare no typography, a physical engraved/inlaid numeral with matching perspective, and one restrained editorial phrase tied to actual cue. CROWN may have no type if physical object/gesture carries the meaning. Do not repeat title on every panel."
+    },
+    {
+      "id": "12-color-finishing",
+      "title": "Colorist / Online Finishing Artist",
+      "department": "Color and finishing",
+      "playbook": "Production/roles/12-color-finishing.md",
+      "gallery": "Production/roles/visual-references/12-color-finishing/README.md",
+      "technical_study": "Production/roles/visual-references/12-color-finishing/technical-study.svg",
+      "gates": "G2 lookdev guidance, G5 match, G6 finishing",
+      "required_inputs": "Locked approved cut/version, source camera/grade metadata or labeled unknown, CG color/pass manifest, approved look refs, output/platform and review spec.",
+      "required_deliverables": "Color flow diagram and input assumptions; neutral/approved look stills; shot match notes/scopes; editable grades; master/social render specs; conform/export comparisons; version/metadata and reopen evidence.",
+      "reference_ids": [
+        "R-ARCH",
+        "V-STUDIO-LIGHT",
+        "OT-DENIM",
+        "OT-CHESS",
+        "OT-SPEAKER"
+      ],
+      "reference_files": [
+        {
+          "id": "R-ARCH",
+          "path": "StudioStudies/Cinema/Continuum/production/visual-references/A-RESERVE/R-ARCH.jpg",
+          "sha256": "72c93c0719d2d71ea8bbc1c39a56a1abc19b2cafa164fa00b5dad46554b3db82",
+          "source": "https://www.metmuseum.org/art/collection/search/264863",
+          "creator": "Charles Marville",
+          "license": "CC0 1.0",
+          "license_url": "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access",
+          "observe": "Observe tonal separation and deep foreground/background in photography."
+        },
+        {
+          "id": "V-STUDIO-LIGHT",
+          "path": "StudioStudies/Cinema/Continuum/production/visual-references/A-PLATE/V-STUDIO-LIGHT.jpg",
+          "sha256": "72302cb3e771beb9d5726bb6d37f9a29437152183a37fab56922f695a89bea57",
+          "source": "https://commons.wikimedia.org/wiki/File:PhotoSEL_LS21E52_Softbox_Studio_Lighting_Kit_(2).jpg",
+          "creator": "Katie Chan",
+          "license": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+          "observe": "Softness and color of physical source, use as light cue."
+        },
+        {
+          "id": "OT-DENIM",
+          "path": "StudioStudies/OffTrends/production/visual-references/RETURN/OT-DENIM.jpg",
+          "sha256": "92f485d0f9930d8d8c79785835b60397d3d7d231fc9f5e5b20577da57c3ffed6",
+          "source": "https://commons.wikimedia.org/wiki/File:Close-up_of_Denim_Fabric.jpg",
+          "creator": "Andreiflorea993",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "observe": "Check natural indigo and texture in low light."
+        },
+        {
+          "id": "OT-CHESS",
+          "path": "StudioStudies/OffTrends/production/visual-references/THREE-FOES/OT-CHESS.jpg",
+          "sha256": "08a1f1961bb3509966b3d0bf61f7bdfe0e591373e77f77e197446e6b09f1f06f",
+          "source": "https://commons.wikimedia.org/wiki/File:Marble_chess_pieces.jpg",
+          "creator": "adh (talk) A. D. Haver",
+          "license": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+          "observe": "Separate cool neutral marble and highlights."
+        },
+        {
+          "id": "OT-SPEAKER",
+          "path": "StudioStudies/OffTrends/production/visual-references/SOUND/OT-SPEAKER.jpg",
+          "sha256": "3348ddd5b276488a1994ff25cd0486241efb5c25fd56e821c009974961341cf8",
+          "source": "https://commons.wikimedia.org/wiki/File:A_loud_speaker.jpg",
+          "creator": "Knites",
+          "license": "CC0",
+          "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+          "observe": "Observe material tonal contrast rather than generic LUT."
+        }
+      ],
+      "review": "DP reviews light intent, compositor reviews CG match, creative director and IAMAURA approve look; independent QC verifies export/duration/audio and visual integrity.",
+      "hard_stops": "Unknown source transform assumed; double view transform/LUT; crushed blacks and over-sharpening; skin hue contamination; over-processed AI look; missing tag; social proxy used as master; Studio-only noise reduction required.",
+      "first_pilot_assignment": "Preserve natural performance complexion; distinguish indigo denim, warm acoustic metal and neutral ivory/marble with shared contrast/reference white. Match source lighting before applying sequence look. Compare neutral vs one motivated look and verify actual inter-shot transitions."
+    },
+    {
+      "id": "13-post-supervisor",
+      "title": "Post-production Supervisor / Pipeline & Delivery Manager",
+      "department": "Post and pipeline operations",
+      "playbook": "Production/roles/13-post-supervisor.md",
+      "gallery": "Production/roles/visual-references/13-post-supervisor/README.md",
+      "technical_study": "Production/roles/visual-references/13-post-supervisor/technical-study.svg",
+      "gates": "G0–G6; M0–M6 workspace compliance and release readiness",
+      "required_inputs": "Project workspace, source and asset registry, shot file and version manifests, host capabilities, render/delivery targets, review decisions.",
+      "required_deliverables": "Canonical inventory and migration status; work-order and dependency register; versioned turnover/receipt; actual render/resource logs; master delivery manifest and checksums; reopen/rollback proof; private archive/reuse decision.",
+      "reference_ids": [
+        "V-CONTACT",
+        "V-FILM-GATE",
+        "V-FILM-STRIP",
+        "OT-CASSETTE"
+      ],
+      "reference_files": [
+        {
+          "id": "V-CONTACT",
+          "path": "StudioStudies/Cinema/Continuum/production/visual-references/A-GATE/V-CONTACT.jpg",
+          "sha256": "a0862750e2ebc3c9f7b1a9bcc72c794be76259e2dbeb7dd919f5bb76376a7785",
+          "source": "https://commons.wikimedia.org/wiki/File:Contact_print.jpg",
+          "creator": "User:きたし",
+          "license": "CC BY 2.5",
+          "license_url": "https://creativecommons.org/licenses/by/2.5",
+          "observe": "Use organized sequential frames for dailies and artifact IDs."
+        },
+        {
+          "id": "V-FILM-GATE",
+          "path": "StudioStudies/Cinema/Continuum/production/visual-references/A-GATE/V-FILM-GATE.jpg",
+          "sha256": "1d553041bf2d22e73ae4279bd5999cccbb5f57b7db70dd8465fb7c6204b767a0",
+          "source": "https://commons.wikimedia.org/wiki/File:Gaumont_Kalee_Model_21.jpg",
+          "creator": "Chemical Engineer",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "observe": "Hardware sequence illustrates deterministic frame transport; not a production asset."
+        },
+        {
+          "id": "V-FILM-STRIP",
+          "path": "StudioStudies/Cinema/Continuum/production/visual-references/A-GATE/V-FILM-STRIP.jpg",
+          "sha256": "21d34a52778784e417f763e5acb115a8a7f6a0b684fbba7028d34f4f39853210",
+          "source": "https://commons.wikimedia.org/wiki/File:Color_print_film_strip_01_-_negative.jpg",
+          "creator": "LoMit",
+          "license": "CC BY 4.0",
+          "license_url": "https://creativecommons.org/licenses/by/4.0",
+          "observe": "Frame numbering and boundaries for sequence turnover."
+        },
+        {
+          "id": "OT-CASSETTE",
+          "path": "StudioStudies/OffTrends/production/visual-references/PLAY/OT-CASSETTE.jpg",
+          "sha256": "7b8bd5372304a48205eba30a60aa1c857baabf0d89cee858799a64310f11d49d",
+          "source": "https://commons.wikimedia.org/wiki/File:1980s_Sanyo_MGP_27_portable_personal_cassette_player.jpg",
+          "creator": "R. Henrik Nilsson",
+          "license": "CC BY 4.0",
+          "license_url": "https://creativecommons.org/licenses/by/4.0",
+          "observe": "Reference ID, hash and shot dependency traceability."
+        }
+      ],
+      "review": "Director oversees scope, independent QC independently tests actual release, artist approves; post supervisor verifies artifacts and evidence, not subjective approval.",
+      "hard_stops": "Files scattered with ambiguous latest; duplicate/missing source IDs; moved original or broken links; unapproved cloud uploads, installs or purchases; no checksum; stale proof; shared file-write collision; delivery without review.",
+      "first_pilot_assignment": "Register Off Trends canonical paths, inspect previous cut and current source, use shot-specific subfolders and isolate rendered proofs; require actual asset/download/license manifests, editable comp/scene and review before any library promotion."
+    }
+  ]
+}

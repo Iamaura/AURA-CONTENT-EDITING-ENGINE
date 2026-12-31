@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "project_id": "",
+  "run_id": "",
+  "task_id": "",
+  "parent_task_id": "",
+  "role_id": "",
+  "assigned_agent_id": "",
+  "assignment_execution": "pending",
+  "reviewer_id": "",
+  "scope": {
+    "concept_id": "",
+    "shot_id": "",
+    "asset_id": "",
+    "version": 1,
+    "gate": "",
+    "objective": ""
+  },
+  "role_materials": {
+    "playbook": "",
+    "gallery": "",
+    "technical_study": "",
+    "reference_ids": [],
+    "reference_observations": []
+  },
+  "inputs": [],
+  "source_contract": {
+    "source_media_id": "",
+    "source_sha256": "",
+    "source_timebase": "",
+    "timeline_timebase": "",
+    "frame_range": null,
+    "handles": null,
+    "resolution": null,
+    "color_alpha_contract": "",
+    "coordinate_contract": "",
+    "verified_cue_map_private_path": ""
+  },
+  "tool_checks": [],
+  "constraints": [],
+  "acceptance_checks": [],
+  "outputs": [],
+  "handoff": {
+    "to_roles": [],
+    "status": "pending",
+    "review_record_path": "",
+    "defect_ids": [],
+    "approvals": []
+  },
+  "status": "pending",
+  "blockers": [],
+  "next_action": ""
+}

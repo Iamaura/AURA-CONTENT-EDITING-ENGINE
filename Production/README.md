@@ -9,6 +9,8 @@ Performance and message first. Use high-fashion editorial composition, documenta
 
 Use the [multi-agent production protocol](DIRECTOR_ROOM.md) for divergent concepts, independent specialist role assignments, proof-first motion tests and adversarial review. It complements, never replaces, artist approval and G0–G6. Use the Off Trends pilot to validate the workflow before broad rollout.
 
+**Studio departments v2:** the [13 detailed role playbooks](roles/README.md), [role catalog](roles/role-catalog.json), and role-specific [visual reference curriculum](roles/visual-references/README.md) are now mandatory for delegated work. Use the [execution standard](roles/ROLE_EXECUTION_STANDARD.md) and [handoff matrix](roles/ROLE_HANDOFF_MATRIX.md). Each role has distinct decision authority, source inputs, technical procedure, exact physical image paths, actual evidence and reject conditions. The operating system is a documented framework, not an autonomous agent scheduler.
+
 ## The production package
 Every video, standalone preset and hero prop lives with a production folder and a clear owner. Source code remains in the existing project directories. Each packet contains:
 - AGENT_PROMPT.md — executable assignment with roles, objective, constraints, file map and evidence.

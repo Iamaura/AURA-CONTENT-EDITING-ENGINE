@@ -1,5 +1,7 @@
 # Downloaded visual reference index
 
+**Department curriculum:** [13 role-specific visual galleries](../roles/visual-references/README.md) embed 27 of the existing canonical photographic references across 61 department-specific curated placements; they also include 13 original technical studies. No duplicate photographic binaries are required. See [Off Trends's seven-photo library](../../StudioStudies/OffTrends/production/visual-references/README.md) for the separate project-specific gallery. The counts below refer to the original five project areas.
+
 37 unique licensed raster reference images, 154 image placements, 30 asset groups, five project areas. Original-source photographs and scans were downloaded and decoded as images. Some images are source-hosted previews or resized/re-encoded reference copies (no crop or art changes); original-source links remain available. The manifest stores creator, source, license, exact dimensions, bytes, original/downloaded hash, repository hash, and each file path. All imagery is reference-only, pending any separate clearance for use in finished edits.
 
 | Project | Asset folders | Image placements |
