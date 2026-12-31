@@ -34,3 +34,7 @@ License evidence: [Poly Haven asset license](https://polyhaven.com/license); [am
 - CC0 production assets are distinct from the reference-only galleries. Copyright clearance for a mesh or photo is not automatic clearance for an identifiable person, trademark, product trade dress, or real currency reproduction. Follow the existing original-design and fictional-film-prop specifications.
 - Preserve the artist's audio and source media; retain the approved visual direction, versioned working copies, and review/QA requirements. Download files locally; commit documentation and provenance metadata only unless separate permission allows more.
 - Report actual downloads/imports/render results, not just links or intentions. If network or software access prevents ingestion, report the exact blocker and an actionable handoff.
+
+## Supporting upstream tooling
+
+Consult [AURA Open-Source Production Infrastructure](UPSTREAM_TOOLING.md) and the [18-repository catalog](upstream-tools/catalog.json) for Poly Haven's official Asset Browser add-on/API, Blender MCP, BlenderProc, compositor tools, and production pipeline candidates. Actual eligible CC0 asset acquisition remains authorized. Source review/fetch does not authorize add-on installation or external code execution: use existing tools or request approval for new integrations. Store source repositories under ignored `Private/Upstream/`, production asset files under ignored `Private/BlenderAssets/`.

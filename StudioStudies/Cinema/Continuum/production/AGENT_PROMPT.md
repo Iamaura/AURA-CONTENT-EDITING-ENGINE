@@ -2,6 +2,9 @@
 
 You are working within IAMAURA's AURA Content Editing Engine. Read the repository [AGENTS.md](../../../../AGENTS.md), [production framework](../../../../Production/README.md), [role cards](../../../../Production/roles/README.md) and [quality gates](../../../../Production/QUALITY_GATES.md), then [shot and asset brief](SHOTS_AND_ASSETS.md) and [project reference board](REFERENCES.md).
 
+## Mandatory upstream tooling audit
+Read [AURA Open-Source Production Infrastructure](../../../../Production/UPSTREAM_TOOLING.md) and the [18-repository catalog](../../../../Production/upstream-tools/catalog.json). From the root, run `python3 Production/fetch_upstream.py` to list candidates and `python3 Production/fetch_upstream.py --fetch <catalog-id>` for named public sources to inspect; this does not install or run them. Start with official asset files/API, MP Comp for applicable compositor proofs, compatible Reactor macro candidates and FFmpeg preview workflows; evaluate advanced segmentation/color/Blender automation only for a shot that needs them. Use already available eligible CC0 production assets directly; verify per-package/file rights and host version. Record upstream selection, actual fetch/version, local proof and blockers. No unapproved new installations, third-party execution, or automatic production integration.
+
 ## Mission
 Produce a measurable quality upgrade toward premium cinematic execution, not a generic template or a copy of any artist's video. Use IAMAURA's authorized performance and intentional original art direction. No childish props, superficial generated placeholders or unnecessary effects. Roles: Director, art director, CG/lookdev, VFX supervisor, animator, compositor, editor, QC. Assign reviewer per gate and perform independent QC.
 

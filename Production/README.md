@@ -45,3 +45,7 @@ The initial five projects now have asset-specific [downloaded image galleries](r
 ## Production asset acquisition (Blender)
 
 Agents are expected to download and use actual cleared PBR material sets, HDRIs and 3D assets when they improve quality or efficiency, not just open linked previews. Read the [Blender asset acquisition policy](BLENDER_ASSET_ACQUISITION.md) before every asset build. This is separate from the reference-only galleries and their JPEG helper. Eligible free CC0 downloads do not require individual purchase or acquisition approval; all production and lookdev gates still apply.
+
+## Upstream production infrastructure
+
+Read the [open-source tooling policy](UPSTREAM_TOOLING.md) and [machine-readable 18-repository catalog](upstream-tools/catalog.json) before any new shot, effect, preset or pipeline implementation. Astra may select and fetch named public upstream sources for inspection into `Private/Upstream/` with `python3 Production/fetch_upstream.py --fetch <catalog-id>` (no installation or code execution). Consult the project use map, verify licenses and installed host compatibility, and document the proof or blocker. Preserve the production-ready CC0 download permission; keep third-party source and binaries out of public AURA Git history.

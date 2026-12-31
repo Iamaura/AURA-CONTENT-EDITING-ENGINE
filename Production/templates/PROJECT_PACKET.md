@@ -4,7 +4,7 @@ Copy the following as three project-local files and a references.json manifest; 
 
 ## AGENT_PROMPT.md
 Project / artist / outcome / owner / reviewer:
-Read AGENTS.md, Production/README.md and role docs. Inspect current source and authorized local assets, identify baseline and working copy. Deliver one approved treatment, shot plan and tangible reference board before building. Provide a still and short animated comparison before production. Build Resolve Free/Fusion and Blender-compatible outputs, preserve audio and media. Pause if evidence/rights/assets are missing. Do not overwrite approved material. Provide QA and handoff evidence at every gate.
+Read AGENTS.md, Production/README.md, Production/UPSTREAM_TOOLING.md, its 18-source catalog at Production/upstream-tools/catalog.json, and role docs. Shortlist relevant upstreams before inventing tools; fetch named sources locally for inspection as needed, and verify applicable licenses, host compatibility and proof. Do not install or execute new third-party code without approval. Inspect current source and authorized local assets, identify baseline and working copy. Deliver one approved treatment, shot plan and tangible reference board before building. Provide a still and short animated comparison before production. Build Resolve Free/Fusion and Blender-compatible outputs, preserve audio and media. Pause if evidence/rights/assets are missing. Do not overwrite approved material. Provide QA and handoff evidence at every gate.
 List specific roles, exact files to inspect, ordered deliverables, no-go constraints, format and approval decisions.
 
 ## SHOTS_AND_ASSETS.md
