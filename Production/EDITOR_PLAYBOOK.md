@@ -22,6 +22,10 @@ The target is World Shift taken as far as it can go. The performance keeps movin
 - Do not settle for the first working version. Follow the [Director's Room](DIRECTOR_ROOM.md): three truly different concepts, IAMAURA picks one, then prove the hardest shot in motion before building the rest.
 - [Off Trends](../StudioStudies/OffTrends/production/DIRECTOR_TREATMENT.md) is the current pilot brief. Its Concept A is proposed, not approved.
 
+### Reference library
+
+The [World Morphing research](visual-research/world-morphing/README.md) breaks down 48 transformations from eight music videos, with 12 reusable systems, 10 proposed IAMAURA concepts and a ranked build list. Use it to choose a principle, then design our own scene. The stills are on the media drive for internal study only.
+
 ## Directing a transformation
 
 Give the viewer one thing to follow. For every change, write down whose action starts it, the musical event it serves, what crosses the cut and where the eye lands. If removing all lettering breaks the story, restage it before designing type. A clean stretch of the performance is a valid choice.
@@ -120,3 +124,4 @@ This is planned, not started. Begin it only when IAMAURA says so.
 | 2026-12-31 | External drive made the official home for media |
 | 2026-12-31 | Studio model: shared library, one production per video, reusable signature pieces, improvement order |
 | 2026-12-31 | Director’s Room V2. Direct transformations from performance, physics and camera position. Require independent review and one approved motion proof before scaling. |
+| 2026-12-31 | World Morphing research library added: hide the join, keep the motion going, hold one thing constant |

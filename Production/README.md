@@ -44,6 +44,10 @@ Open the generated local manifest and actual image files. For references that ar
 ## Software and handoff
 Resolve Free is the editorial master; Fusion for edit-ready comps, mask/planar tracking, layered typography and composites; Blender for geometry, materials, physically motivated animation and renders. Where feasible export transparent or multilayer EXR, mattes, depth and motion vectors or documented equivalent, then grade in a consistent color pipeline. Keep project-specific format/timebase; don't bake in grain or a look twice. Use working copies, deterministic render versioning and explicit source paths. Optional paid software is a proposal, not a dependency.
 
+## Visual research
+
+Start world-morphing work from the [World Morphing library](visual-research/world-morphing/README.md): sequence breakdowns, Fusion guide, concepts, shoot list and backlog.
+
 ## Director’s Room pilot
 
 [Off Trends](../StudioStudies/OffTrends/production/AGENT_PROMPT.md) is the departmental pilot. The [editor playbook](EDITOR_PLAYBOOK.md#directing-a-transformation) defines what a transformation must communicate. See the [shot decisions](../StudioStudies/OffTrends/production/SHOT_DECISIONS.md) before choosing a proof. The following Continuum workstream retains its own approval history.
