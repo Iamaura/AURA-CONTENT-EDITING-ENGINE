@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "project": "OffTrends",
+  "reference_ids": [
+    "R-POTATO",
+    "R-PRAISE",
+    "R-DMB",
+    "R-FOREVER",
+    "R-FOREVER-BTS",
+    "R-YAMBO",
+    "R-TAILOR-BTS",
+    "R-DENIM",
+    "R-STUDIO",
+    "R-FILM"
+  ]
+}

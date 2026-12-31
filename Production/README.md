@@ -5,6 +5,10 @@ Artist and final creative approval: IAMAURA. This is a production operating syst
 ## Creative doctrine
 Performance and message first. Use high-fashion editorial composition, documentary intimacy, experimental transitions, truthful materials and purposeful symbolism. The artist's faith and personal world inform metaphors where the lyric motivates them. AURA Press, Reserve, Time, Archives, Dimensions and Transcendence are recurring original visual identities, not mandatory effects. Keep moments of visual rest. Reference other artists for principles, never their expression, exact assets or shot sequences.
 
+## Director's Room (mandatory for cinematic sequences)
+
+Use the [multi-agent production protocol](DIRECTOR_ROOM.md) for divergent concepts, independent specialist role assignments, proof-first motion tests and adversarial review. It complements, never replaces, artist approval and G0–G6. Use the Off Trends pilot to validate the workflow before broad rollout.
+
 ## The production package
 Every video, standalone preset and hero prop lives with a production folder and a clear owner. Source code remains in the existing project directories. Each packet contains:
 - AGENT_PROMPT.md — executable assignment with roles, objective, constraints, file map and evidence.
@@ -19,6 +23,7 @@ Start from [project packet](templates/PROJECT_PACKET.md) and [asset brief](templ
 | Focus (current World Shift opening) | [Prompt](../StudioStudies/Cinema/Focus/production/AGENT_PROMPT.md) | [Board](../StudioStudies/Cinema/Focus/production/REFERENCES.md) | [Plan](../StudioStudies/Cinema/Focus/production/SHOTS_AND_ASSETS.md) |
 | Continuum (full cinematic study) | [Prompt](../StudioStudies/Cinema/Continuum/production/AGENT_PROMPT.md) | [Board](../StudioStudies/Cinema/Continuum/production/REFERENCES.md) | [Plan](../StudioStudies/Cinema/Continuum/production/SHOTS_AND_ASSETS.md) |
 | Ice (watch / projection / Reserve artwork) | [Prompt](../StudioStudies/Cinema/Ice/production/AGENT_PROMPT.md) | [Board](../StudioStudies/Cinema/Ice/production/REFERENCES.md) | [Plan](../StudioStudies/Cinema/Ice/production/SHOTS_AND_ASSETS.md) |
+| Off Trends (director-room pilot) | [Prompt](../StudioStudies/OffTrends/production/AGENT_PROMPT.md) | [Board](../StudioStudies/OffTrends/production/REFERENCES.md) | [Plan](../StudioStudies/OffTrends/production/SHOTS_AND_ASSETS.md) |
 | Shared editorial studies | [Prompt](../StudioStudies/production/AGENT_PROMPT.md) | [Board](../StudioStudies/production/REFERENCES.md) | [Plan](../StudioStudies/production/SHOTS_AND_ASSETS.md) |
 | AMGL Vol. 1 | [Prompt](../AMGL-Vol1/production/AGENT_PROMPT.md) | [Board](../AMGL-Vol1/production/REFERENCES.md) | [Preset plan](../AMGL-Vol1/production/SHOTS_AND_ASSETS.md) |
 

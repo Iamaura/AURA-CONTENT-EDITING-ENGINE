@@ -50,3 +50,7 @@ Pick the currently active edit from the actual local Resolve project (Focus is t
 - Export audio sync and frame-count/FPS/aspect/codec metadata, visual review failures, backup restore test and rollback status.
 
 Do not invent target numbers or savings before measuring the workstation. Record actual baseline and subsequent improvement, and only declare "organized" when physical files, app links and source/registry agree.
+
+## Director-led creative redesign
+
+Use [Director's Room](DIRECTOR_ROOM.md) for the Off Trends pilot and future cinematic sequences. Three distinct treatments, independent role work orders, artist selection, source-based pilot proof and adversarial review before scaling. Expand library components only after actual shot-level visual approval, proof, reopen and provenance.

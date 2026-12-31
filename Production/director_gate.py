@@ -1,0 +1,175 @@
+#!/usr/bin/env python3
+"""Structural (not creative or rights) validation of a private director-room packet."""
+import argparse
+import hashlib
+import json
+from pathlib import Path
+import re
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+STAGES = ("pitch", "lookdev", "motion", "delivery")
+CRITERIA = ("narrative", "performance", "art_direction", "composition",
+            "light_material", "motion_transition", "typography", "integration",
+            "musical_timing", "originality_reuse")
+HARD_STOPS = ("authorized_source_rights", "identity_integrity", "technical_integrity",
+              "verified_timing_and_host", "preserved_approved_work", "actual_review")
+
+
+def validate(packet, root=ROOT):
+    errors = []
+
+    def need(condition, message):
+        if not condition:
+            errors.append(message)
+        return condition
+
+    def nonempty(value):
+        return isinstance(value, str) and bool(value.strip())
+
+    def obj(value):
+        return value if isinstance(value, dict) else {}
+
+    def seq(value):
+        return value if isinstance(value, list) else []
+
+    def digest(path):
+        h = hashlib.sha256()
+        with path.open("rb") as handle:
+            for block in iter(lambda: handle.read(1024 * 1024), b""):
+                h.update(block)
+        return h.hexdigest()
+
+    project = packet.get("project_id")
+    if not need(isinstance(project, str) and re.fullmatch(r"[a-z0-9][a-z0-9-]*", project),
+                "valid project_id required"):
+        return errors
+    stage = packet.get("stage")
+    if not need(stage in STAGES, "unknown stage"):
+        return errors
+    canonical = (root / "Private" / "Projects" / project).resolve()
+
+    def artifact(value, label):
+        entry = obj(value)
+        relative = entry.get("path")
+        expected = entry.get("sha256")
+        if not need(nonempty(relative) and not Path(relative).is_absolute() and
+                    ".." not in Path(relative).parts and "\\" not in relative,
+                    f"{label}: repo-relative path required"):
+            return
+        path = (root / relative).resolve()
+        # Review evidence remains in the canonical private workspace.
+        if not need(path.is_relative_to(canonical) and path.is_file(),
+                    f"{label}: missing or outside private project: {relative}"):
+            return
+        if need(isinstance(expected, str) and re.fullmatch(r"[0-9a-f]{64}", expected),
+                f"{label}: invalid sha256"):
+            try:
+                need(digest(path) == expected, f"{label}: file digest mismatch")
+            except OSError as exc:
+                errors.append(f"{label}: cannot read {exc}")
+
+    need(packet.get("schema_version") == 1, "schema_version must be 1")
+    need(nonempty(packet.get("run_id")), "run_id required")
+    artifact(packet.get("baseline"), "baseline")
+    artifact(packet.get("source_inspection"), "source inspection")
+    mode = packet.get("concept_mode")
+    need(mode in ("parallel", "sequential"), "concept_mode required")
+    entries = seq(packet.get("concepts"))
+    need(len(entries) >= 3, "three concept proposals required")
+    ids, authors = [], []
+    for i, value in enumerate(entries):
+        item = obj(value)
+        ids.append(item.get("id"))
+        authors.append(item.get("author_id"))
+        for key in ("id", "author_id", "thesis", "motion_grammar"):
+            need(nonempty(item.get(key)), f"concept {i}: {key} required")
+        panels = seq(item.get("visuals"))
+        need(len(panels) >= 2, f"concept {i}: two visual artifacts required")
+        for j, visual in enumerate(panels):
+            artifact(visual, f"concept {i} visual {j}")
+        panel_paths = [obj(v).get("path") for v in panels]
+        need(len(set(str(p) for p in panel_paths)) == len(panel_paths),
+             f"concept {i}: distinct visual paths required")
+    need(len(set(str(x) for x in ids)) == len(ids), "concept IDs must be unique")
+    if mode == "parallel":
+        need(len(set(str(x) for x in authors)) == len(authors),
+             "parallel proposals require distinct author IDs")
+    if stage == "pitch":
+        return errors
+
+    approval = obj(packet.get("treatment_approval"))
+    need(approval.get("status") == "approved" and approval.get("selected_concept") in ids
+         and nonempty(approval.get("artist_decision_id")),
+         "recorded artist treatment selection required")
+    artifact(approval.get("record"), "treatment approval record")
+
+    planned = seq(packet.get("planned_shot_ids"))
+    need(bool(planned) and all(nonempty(x) for x in planned)
+         and len(set(str(x) for x in planned)) == len(planned), "unique planned shot IDs required")
+    shots = seq(packet.get("shots"))
+    need(bool(shots), "at least one shot proof required")
+    shot_ids = []
+    for i, value in enumerate(shots):
+        shot = obj(value)
+        sid = shot.get("shot_id")
+        shot_ids.append(sid)
+        need(sid in planned and nonempty(sid), f"shot {i}: unknown shot ID")
+        for key in ("builder_id", "entry_peak_exit", "material_camera_plan"):
+            need(nonempty(shot.get(key)), f"shot {i}: {key} required")
+        artifact(shot.get("reference_notes"), f"shot {i}: reference notes")
+        for key in ("entry_still", "peak_still", "exit_still"):
+            artifact(shot.get(key), f"shot {i}: {key}")
+        if stage in ("motion", "delivery"):
+            artifact(shot.get("motion_proof"), f"shot {i}: motion proof")
+            artifact(shot.get("cue_map"), f"shot {i}: actual timing map")
+            artifact(shot.get("comparison"), f"shot {i}: comparison/matte evidence")
+            reviewer = obj(shot.get("independent_review"))
+            need(nonempty(reviewer.get("reviewer_id")) and
+                 reviewer.get("reviewer_id") != shot.get("builder_id"),
+                 f"shot {i}: distinct actual reviewer ID required")
+            need(reviewer.get("decision") == "accept", f"shot {i}: review not accepted")
+            artifact(reviewer.get("record"), f"shot {i}: review evidence")
+            scores = obj(reviewer.get("scores"))
+            valid = all(type(scores.get(key)) is int and 3 <= scores[key] <= 4
+                        for key in CRITERIA)
+            need(valid and sum(scores[key] for key in CRITERIA) >= 34,
+                 f"shot {i}: rubric needs >=34/40, no score <3")
+            stops = obj(reviewer.get("hard_stops_passed"))
+            need(all(stops.get(key) is True for key in HARD_STOPS),
+                 f"shot {i}: unresolved hard stop")
+    need(len(set(str(x) for x in shot_ids)) == len(shot_ids), "duplicate shot proof IDs")
+
+    if stage == "delivery":
+        need(set(str(x) for x in planned) == set(str(x) for x in shot_ids),
+             "delivery requires evidence for every planned shot")
+        for key in ("master", "editable_project_manifest", "source_audio_check",
+                    "release_review", "artist_delivery_approval"):
+            artifact(packet.get(key), key)
+        need(packet.get("artist_delivery_status") == "approved",
+             "actual artist delivery approval required")
+    return errors
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("packet", type=Path)
+    args = parser.parse_args()
+    try:
+        data = json.loads(args.packet.read_text(encoding="utf-8"))
+        if not isinstance(data, dict):
+            raise ValueError("packet must be a JSON object")
+        errors = validate(data)
+    except (ValueError, OSError, TypeError) as exc:
+        errors = [str(exc)]
+    if errors:
+        print("BLOCKED — structural checks failed:")
+        for error in errors:
+            print("-", error)
+        return 1
+    print("STRUCTURE PASS — verify actual visuals, rights, identity, timing and human approval separately.")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

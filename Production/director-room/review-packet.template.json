@@ -1,0 +1,166 @@
+{
+  "schema_version": 1,
+  "project_id": "off-trends",
+  "run_id": "",
+  "stage": "pitch",
+  "concept_mode": "sequential",
+  "baseline": {
+    "path": "",
+    "sha256": ""
+  },
+  "source_inspection": {
+    "path": "",
+    "sha256": ""
+  },
+  "concepts": [
+    {
+      "id": "concept-a",
+      "author_id": "",
+      "thesis": "",
+      "motion_grammar": "",
+      "visuals": [
+        {
+          "path": "",
+          "sha256": ""
+        },
+        {
+          "path": "",
+          "sha256": ""
+        }
+      ]
+    },
+    {
+      "id": "concept-b",
+      "author_id": "",
+      "thesis": "",
+      "motion_grammar": "",
+      "visuals": [
+        {
+          "path": "",
+          "sha256": ""
+        },
+        {
+          "path": "",
+          "sha256": ""
+        }
+      ]
+    },
+    {
+      "id": "concept-c",
+      "author_id": "",
+      "thesis": "",
+      "motion_grammar": "",
+      "visuals": [
+        {
+          "path": "",
+          "sha256": ""
+        },
+        {
+          "path": "",
+          "sha256": ""
+        }
+      ]
+    }
+  ],
+  "treatment_approval": {
+    "status": "pending",
+    "selected_concept": "",
+    "artist_decision_id": "",
+    "record": {
+      "path": "",
+      "sha256": ""
+    }
+  },
+  "planned_shot_ids": [
+    "sh-010",
+    "sh-020",
+    "sh-030",
+    "sh-040",
+    "sh-050"
+  ],
+  "shots": [
+    {
+      "shot_id": "sh-010",
+      "builder_id": "",
+      "entry_peak_exit": "",
+      "material_camera_plan": "",
+      "reference_notes": {
+        "path": "",
+        "sha256": ""
+      },
+      "entry_still": {
+        "path": "",
+        "sha256": ""
+      },
+      "peak_still": {
+        "path": "",
+        "sha256": ""
+      },
+      "exit_still": {
+        "path": "",
+        "sha256": ""
+      },
+      "motion_proof": {
+        "path": "",
+        "sha256": ""
+      },
+      "cue_map": {
+        "path": "",
+        "sha256": ""
+      },
+      "comparison": {
+        "path": "",
+        "sha256": ""
+      },
+      "independent_review": {
+        "reviewer_id": "",
+        "decision": "pending",
+        "record": {
+          "path": "",
+          "sha256": ""
+        },
+        "scores": {
+          "narrative": null,
+          "performance": null,
+          "art_direction": null,
+          "composition": null,
+          "light_material": null,
+          "motion_transition": null,
+          "typography": null,
+          "integration": null,
+          "musical_timing": null,
+          "originality_reuse": null
+        },
+        "hard_stops_passed": {
+          "authorized_source_rights": null,
+          "identity_integrity": null,
+          "technical_integrity": null,
+          "verified_timing_and_host": null,
+          "preserved_approved_work": null,
+          "actual_review": null
+        }
+      }
+    }
+  ],
+  "master": {
+    "path": "",
+    "sha256": ""
+  },
+  "editable_project_manifest": {
+    "path": "",
+    "sha256": ""
+  },
+  "source_audio_check": {
+    "path": "",
+    "sha256": ""
+  },
+  "release_review": {
+    "path": "",
+    "sha256": ""
+  },
+  "artist_delivery_status": "pending",
+  "artist_delivery_approval": {
+    "path": "",
+    "sha256": ""
+  }
+}

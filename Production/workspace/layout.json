@@ -140,6 +140,13 @@
         "AMGL-Vol1/Build"
       ],
       "note": "Versioned native title sources remain checked in, only approved local builds/previews/assets move into workspace."
+    },
+    {
+      "id": "off-trends",
+      "source": "StudioStudies/OffTrends",
+      "kind": "cinematic edit / director-room pilot",
+      "source_dependencies": [],
+      "note": "Locate actual Off Trends source/Resolve project via inventory; no assumed timing or media path. Preserve earlier storyboard, source and output; new versioned private proof."
     }
   ],
   "local_data_rule": "All Private/ content is ignored and remains local. Source dependencies listed here are legacy path hints only, not verified workstation files. Do not move originals or alter paths until copy/verify/relink/approve."

@@ -37,3 +37,5 @@ Use Blender for physically motivated geometry/materials/camera/rig and Resolve F
 
 ## Required visual evidence
 Start with [visual-references/README.md](visual-references/README.md). In the G1/G2 record, list the local image paths inspected and what each demonstrates; compare the original lookdev against those actual files before animation or rendering. Do not re-download or overwrite the versioned reference images.
+
+For the Off Trends director-room pilot, use [Off Trends project assignment](../OffTrends/production/AGENT_PROMPT.md) rather than reusing an unrelated World Shift timing/shot plan.

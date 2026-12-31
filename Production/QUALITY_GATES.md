@@ -12,6 +12,10 @@
 
 All seven gates are pass/fail, not a single average score. Artist explicitly approves treatment and important visual looks; mark pending rather than guessing. Work on one shot/hero asset at a time until approved. Render a representative crop and short motion proof before committing full render resources.
 
+## Director-room creative gates
+
+Apply [Director's Room](DIRECTOR_ROOM.md) to cinematic sequences in addition to G0–G6. G1 requires three genuinely distinct visual concepts and recorded artist selection; G2/G3 require source-supported comparative visual and motion proof with explicit entry/peak/exit; G5/G6 require independent review with observed defects and rubric >=34/40, no dimension below 3, no hard-stop failure, plus the ordinary gate evidence. Use the structural packet validator; it cannot score visuals or authenticate approvals. A gate cannot pass through self-scoring alone. Keep creative tests versioned and private.
+
 ## Acceptance checklist
 - **Narrative:** a viewer understands what the effect means; performance visible at selected beats; text legible at the target phone size. No effect solely for spectacle.
 - **Object:** silhouette and construction believable against real photos; photographic material texture, correct scale relationships, appropriate bevels, roughness, contact shadows and reflection. No flat stock sticker, generic icons, oversized cartoon bevel or artificial glow unless deliberately authorized.

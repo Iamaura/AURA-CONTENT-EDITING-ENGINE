@@ -14,3 +14,5 @@ The following responsibilities mirror a small film production, not a claim that 
 - [Post-production Supervisor / QC & Asset Rights](10-quality-supervisor.md)
 
 Use the common G0–G6 [gate system](../QUALITY_GATES.md). Every specialist must carry the same reference and asset IDs into handoffs.
+
+For cinematic sequences, issue the discrete work orders and evidence/review responsibilities in [Director's Room](../DIRECTOR_ROOM.md). Independent creative QC must be a separate reviewer (agent or human); document a sequential role pass honestly if no subagents are available.
