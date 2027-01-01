@@ -22,7 +22,7 @@
       "default_branch": "main",
       "use": "Reusable procedural compositor node groups; test original optical, distortion and image treatments on a Blender proof scene.",
       "review_gate": "Verify release and node-group asset license; choose a compatible Blender major; inspect .blend dependencies and disable auto-run.",
-      "status": "source_fetched"
+      "status": "tested"
     },
     {
       "id": "reactor",
@@ -174,9 +174,9 @@
       "license_hint": "ISC",
       "verified_via": "GitHub repository metadata, 2026-12-30",
       "default_branch": "main",
-      "use": "Estimate beats/onsets on IAMAURA-owned audio to create a reviewable frame-accurate cue sheet.",
+      "use": "Estimate beats/onsets on IAMAURA-owned audio to create a reviewable frame-accurate cue sheet. Result 2026-12-31: gives a beat grid; vocal hits on Different were no better than chance, so words are marked by hand.",
       "review_gate": "Preserve source audio; manually validate cues and timebase. No additional dependency install without approval.",
-      "status": "candidate_not_installed"
+      "status": "tested"
     },
     {
       "id": "pyscenedetect",
@@ -261,6 +261,132 @@
       "use": "Evaluate distributed render scheduling across owned Windows/macOS systems.",
       "review_gate": "Test same Blender build, plugins, path mapping, shared assets and local-network security; obtain approval before services or network configuration.",
       "status": "candidate_not_installed"
+    },
+    {
+      "id": "depth-anything-v2",
+      "name": "Depth Anything V2 Small",
+      "group": "protocol-research",
+      "phase": "1",
+      "url": "https://github.com/DepthAnything/Depth-Anything-V2",
+      "clone_url": "https://github.com/DepthAnything/Depth-Anything-V2.git",
+      "license_hint": "Apache-2.0 (Small model only)",
+      "verified_via": "GitHub repository metadata, 2026-12-31",
+      "default_branch": "see upstream",
+      "use": "Near-to-far map from ordinary footage for haze, background blur and layering. Runs here through Apple's Core ML version and depth.swift, about 1.4 s a frame.",
+      "review_gate": "Larger models are not licensed for commercial use. Each frame is judged alone: check for pumping.",
+      "status": "tested"
+    },
+    {
+      "id": "opencv",
+      "name": "OpenCV",
+      "group": "protocol-research",
+      "phase": "1",
+      "url": "https://github.com/opencv/opencv",
+      "clone_url": "https://github.com/opencv/opencv.git",
+      "license_hint": "Apache-2.0",
+      "verified_via": "GitHub repository metadata, 2026-12-31",
+      "default_branch": "see upstream",
+      "use": "Motion, masks and picture maths behind looks.py and worldbreak.py.",
+      "review_gate": "Installed on the media drive only.",
+      "status": "tested"
+    },
+    {
+      "id": "raft",
+      "name": "RAFT optical flow",
+      "group": "protocol-research",
+      "phase": "2",
+      "url": "https://github.com/princeton-vl/RAFT",
+      "clone_url": "https://github.com/princeton-vl/RAFT.git",
+      "license_hint": "BSD-3-Clause",
+      "verified_via": "GitHub repository metadata, 2026-12-31",
+      "default_branch": "see upstream",
+      "use": "Finer motion tracking than OpenCV for datamosh and slow motion.",
+      "review_gate": "Needs PyTorch, which is heavy for 8 GB of memory. OpenCV motion already drives the world break. Try only if its motion is visibly the weak point.",
+      "status": "candidate_not_installed"
+    },
+    {
+      "id": "fspy",
+      "name": "fSpy",
+      "group": "protocol-research",
+      "phase": "2",
+      "url": "https://github.com/stuffmatic/fSpy",
+      "clone_url": "https://github.com/stuffmatic/fSpy.git",
+      "license_hint": "GPL-3.0",
+      "verified_via": "GitHub repository metadata, 2026-12-31",
+      "default_branch": "see upstream",
+      "use": "Reads the camera angle from one photo so Blender sets line up with footage.",
+      "review_gate": "Last release 2019, built for Intel Macs. The repository now redirects to a different owner (perarnia): confirm who publishes it before downloading. Needs IAMAURA's yes to install.",
+      "status": "candidate_not_installed"
+    },
+    {
+      "id": "colmap",
+      "name": "COLMAP",
+      "group": "protocol-research",
+      "phase": "3",
+      "url": "https://github.com/colmap/colmap",
+      "clone_url": "https://github.com/colmap/colmap.git",
+      "license_hint": "See upstream COPYING",
+      "verified_via": "GitHub repository metadata, 2026-12-31",
+      "default_branch": "see upstream",
+      "use": "Rebuilds a real place and camera path from many photos or a moving shot.",
+      "review_gate": "Dense rebuilding needs an NVIDIA card, which this Mac lacks; camera solving does not. No use on the locked-off booth take. Revisit after a shoot with a moving camera.",
+      "status": "candidate_not_installed"
+    },
+    {
+      "id": "openexr",
+      "name": "OpenEXR",
+      "group": "protocol-research",
+      "phase": "1",
+      "url": "https://github.com/AcademySoftwareFoundation/openexr",
+      "clone_url": "https://github.com/AcademySoftwareFoundation/openexr.git",
+      "license_hint": "BSD-3-Clause",
+      "verified_via": "GitHub repository metadata, 2026-12-31",
+      "default_branch": "see upstream",
+      "use": "High-range picture files that keep highlights between Blender and Resolve.",
+      "review_gate": "Nothing to install: Blender and Resolve read and write it.",
+      "status": "built_into_host"
+    },
+    {
+      "id": "gl-transitions",
+      "name": "GL Transitions",
+      "group": "vfx",
+      "phase": "1",
+      "url": "https://github.com/gl-transitions/gl-transitions",
+      "clone_url": "https://github.com/gl-transitions/gl-transitions.git",
+      "license_hint": "MIT",
+      "verified_via": "GitHub repository metadata, 2026-12-31",
+      "default_branch": "see upstream",
+      "use": "501 open transitions, run by transition.py.",
+      "review_gate": "499 draw correctly here; two need an extra picture. Used at commit 938f483816ad.",
+      "status": "tested"
+    },
+    {
+      "id": "moderngl",
+      "name": "ModernGL",
+      "group": "vfx",
+      "phase": "1",
+      "url": "https://github.com/moderngl/moderngl",
+      "clone_url": "https://github.com/moderngl/moderngl.git",
+      "license_hint": "MIT",
+      "verified_via": "GitHub repository metadata, 2026-12-31",
+      "default_branch": "see upstream",
+      "use": "Runs the transitions on the graphics chip.",
+      "review_gate": "Installed on the media drive only.",
+      "status": "tested"
+    },
+    {
+      "id": "hald-clut",
+      "name": "HaldCLUT film looks",
+      "group": "color",
+      "phase": "1",
+      "url": "https://github.com/cedeber/hald-clut",
+      "clone_url": "https://github.com/cedeber/hald-clut.git",
+      "license_hint": "Mixed; only the CC BY-SA 4.0 RawTherapee set is used",
+      "verified_via": "GitHub repository metadata, 2026-12-31",
+      "default_branch": "see upstream",
+      "use": "293 film-stock looks for looks.py film.",
+      "review_gate": "Do not use the Apple, Fujifilm, PictureFX or Pixelmator folders: their rights are unclear. Credit the authors if look files are shared.",
+      "status": "tested"
     }
   ]
 }

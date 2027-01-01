@@ -2,13 +2,15 @@
 
 ## Agent mandate: actual upstream access, not just a reading list
 
-**Computational cinematography extension (2026-12-31):** retain the original 18-source catalog. Add six explicitly untested opt-in candidates in [extended-catalog.json](upstream-tools/extended-catalog.json): Depth Anything V2 Small, fSpy, RAFT/torchvision, COLMAP, OpenCV and OpenEXR. [Research Sources](RESEARCH_SOURCES.md) specifies each method, primary source, limits, license checkpoints and bounded proof; [Production Intelligence](PRODUCTION_INTELLIGENCE.md) maps capability to shot purpose, and the [Master Activation Prompt](MASTER_ACTIVATION_PROMPT.md) requires deliberate selection. The original list command is backward-compatible; `python3 Production/fetch_upstream.py --extended` plans all 24. Use `python3 Production/fetch_upstream.py --extended --fetch <id>` only for explicit named public source inspection (no checkout/installation/execution). All original approval, rights, cache and isolation rules apply equally to the extension. No model weights or third-party dependencies are acquired by this helper.
+**Computational cinematography extension (2026-12-31):** retain the original 18-source catalog. Add six explicitly untested opt-in candidates in [extended-catalog.json](upstream-tools/extended-catalog.json): Depth Anything V2 Small, fSpy, RAFT/torchvision, COLMAP, OpenCV and OpenEXR. [Research Sources](RESEARCH_SOURCES.md) specifies each method, primary source, limits, license checkpoints and bounded proof; [Production Intelligence](PRODUCTION_INTELLIGENCE.md) maps capability to shot purpose, and the [Master Activation Prompt](MASTER_ACTIVATION_PROMPT.md) requires deliberate selection. The original list command is backward-compatible; `python3 Production/fetch_upstream.py --extended` plans both catalogs. Where both list a tool, the [main catalog](upstream-tools/catalog.json) holds its current status: Depth Anything V2 Small and OpenCV are already tested here. Use `python3 Production/fetch_upstream.py --extended --fetch <id>` only for explicit named public source inspection (no checkout/installation/execution). All original approval, rights, cache and isolation rules apply equally to the extension. No model weights or third-party dependencies are acquired by this helper.
 
 IAMAURA has directed the engine to give Astra access to all 18 external repositories in the [resource catalog](upstream-tools/catalog.json). Every project agent must review applicable candidates before reinventing tooling. Source inspection and local acquisition of public repositories for review are authorized; actual eligible CC0 production assets may be downloaded and imported under [Blender asset acquisition](BLENDER_ASSET_ACQUISITION.md). These are upstream candidates rather than bundled dependencies or production clearance. Existing artist approval, security, rights, and versioned-work gates remain in effect.
 
 For which tool serves which effect, see the [editor playbook](EDITOR_PLAYBOOK.md).
 
-## Curated registry (18 upstreams)
+Nine more entries were added on 2026-12-31 for the [Cinematic Production Protocol](CINEMATIC_PROTOCOL.md) and the effects work. The [catalog](upstream-tools/catalog.json) holds their licences, results and limits.
+
+## Curated registry (original 18 upstreams)
 
 - **[MP Comp](https://github.com/MomoPTFL/mp_comp)** (`mp-comp`, phase 1, vfx): Reusable procedural compositor node groups; test original optical, distortion and image treatments on a Blender proof scene. Review: Verify release and node-group asset license; choose a compatible Blender major; inspect .blend dependencies and disable auto-run.
 - **[Reactor](https://gitlab.com/WeSuckLess/Reactor)** (`reactor`, phase 1, vfx): Discover compatible Fusion macros, tools, effects and Fuses; evaluate one at a time. Review: Check package license, third-party dependencies, package installer and installed Resolve Free version; do not execute installer without approval.
@@ -36,7 +38,7 @@ The machine-readable JSON stores exact canonical URLs, Git clone URLs, source/li
 From the AURA repository root on the production machine, after pulling these docs:
 
 ```sh
-# List all 18 resources without network access.
+# List all resources without network access.
 python3 Production/fetch_upstream.py
 
 # Plan selected acquisitions (still no network or writes).

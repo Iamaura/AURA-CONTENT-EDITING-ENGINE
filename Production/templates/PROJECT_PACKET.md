@@ -14,6 +14,32 @@ Project ID, revision, actual source resolution/FPS/frame count (pending until ve
 |---|---|---|---|---|---|---|---|
 | S01 | TBD | local | TBD | A01 | TBD | editor/director | G0 |
 
+### Visual signature
+
+**Director’s reading** — Which observed moment changes the meaning of the line? Record the verified words, uncertainty, vocal phrasing, gesture and musical turn separately from your interpretation. Name the film you recommend, the reason this take needs it and the alternative readings. Cite prior decision or lesson IDs, one success to build on, one failure to avoid and one new question with a small proof and a reason to stop.
+
+Follow [the signature guide](../VISUAL_SIGNATURE.md). Keep the completed notes with the private shot plan. Use the existing shot IDs and cue sheet, including source-to-edit offsets.
+
+**Once per song** — emotional arc, three treatments, selected direction and decision record, photographed skin reference, shadow and highlight references, recurring type relationship, palette by world, intended return, clean and finished comparison frames, finish version and owner.
+
+**For each change** — copy the line below. A gaze, a breath or a shadow can be the action. Mark unsupported gestures and missing angles explicitly.
+
+> S01 · cue and source frame / edit frame · observed action → visible contact → change to performer → word changes the space → what remains in the next shot · first readable frame / last readable frame · light on the artist · owner and evidence
+
+**Before scaling** — show the hardest transition with surrounding beats. Record the version, input color space, viewing transform, finish, protected face area, phone read, first-time viewer observation, independent reviewer and artist decision. Mark untested items pending.
+
+### Sequence state ledger
+
+Keep separate planned and observed copies with the private shot plan. Identify the cut, frame rate, first frame and source mapping. Use inclusive ranges. Link each row to the change above for cue, action, depth, lighting and readability. Split a row when the state changes, including across a cut or loop.
+
+| Shot / cue | Source frames | Edit frames | State | Shared force and timing | Performer, camera and material | Word action and readable frames | What persists into the next interval | Evidence or pending check |
+|---|---|---|---|---|---|---|---|---|
+| S01 | TBD | TBD | TBD | TBD | TBD | TBD | TBD | TBD |
+
+Cover each output frame once. Total integrated evolution, integrated anticipation/settlement, explicit rest and uncovered frames against the cut length. Resolve overlaps. For a rest record the reason, any missing pillar, the planned exit and artist agreement for any departure. Report gaps as uncovered. Keep unreviewed intervals pending. Record actual playback, sampling and frame inspection separately from planned coverage.
+
+After review, save the [private learning record](../director-personality/learning-record.template.json) with links to the ledger, compared versions, critique and artist decision. Carry the next question into the [editor playbook workflow](../EDITOR_PLAYBOOK.md#carry-a-lesson-into-the-next-film).
+
 ## REFERENCES.md
 | ID | Exact item/source link | Observed frames/timecodes or image detail | Apply | Do not copy | Rights/use | Local file/status |
 |---|---|---|---|---|---|---|

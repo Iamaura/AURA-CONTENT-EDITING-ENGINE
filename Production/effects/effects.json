@@ -1,0 +1,746 @@
+{
+ "schema_version": 1,
+ "status_key": {
+  "tested": "Ran on our own frames; see the test note",
+  "ready": "Tool is here; not proven on our shot",
+  "in-cut": "A version is in Different 18.1",
+  "plan": "Recipe only; has to be built",
+  "shoot": "Needs new filming"
+ },
+ "effects": [
+  {
+   "id": "corruption",
+   "name": "Corruption world break",
+   "family": "world change",
+   "seen_in": [
+    "YH_S01",
+    "YH_S02",
+    "YH_S03",
+    "YH_S04"
+   ],
+   "lifts": [
+    "motion_transition",
+    "integration",
+    "originality_reuse"
+   ],
+   "tool": "worldbreak.py (two clips), or mp_fx.py --fx MP_Corruption",
+   "how": "Hard-cut world A to B at the peak. Key Effect Opacity 0 > 1 > 0 around it. Bring the clean face back first.",
+   "words": "The word goes in before the effect, so it breaks and rebuilds with the world.",
+   "assets": [],
+   "status": "tested",
+   "watch": "IAMAURA's favorite. Use it on the strongest change, not on every one.",
+   "test": "Two-clip and in-place breaks on Different, 65 frames, source 944-1008. Use worldbreak.py."
+  },
+  {
+   "id": "color-drag",
+   "name": "Colour-drag morph (datamosh)",
+   "family": "world change",
+   "seen_in": [
+    "YH_S01",
+    "YH_S02",
+    "YH_S03",
+    "YH_S04",
+    "YH_S06",
+    "AF_S08"
+   ],
+   "lifts": [
+    "motion_transition",
+    "integration"
+   ],
+   "tool": "looks.Mosh",
+   "how": "The moving shot drags the last frame of the old shot, in blocks, until the new one is painted in.",
+   "words": "Put the word in the old frame so the performance smears it into the next world.",
+   "assets": [],
+   "status": "tested",
+   "watch": "",
+   "test": "Same break test; three stills."
+  },
+  {
+   "id": "liquid-opening",
+   "name": "Liquid holes open a new world",
+   "family": "world change",
+   "seen_in": [
+    "LD_S01",
+    "LD_S02",
+    "LD_S06",
+    "FS_S04"
+   ],
+   "lifts": [
+    "motion_transition",
+    "light_material"
+   ],
+   "tool": "looks.aperture",
+   "how": "Grow liquid holes that bend world B at their edge and carry a rainbow lip.",
+   "words": "Pass the word as `letters`: its strokes are the first openings.",
+   "assets": [],
+   "status": "tested",
+   "watch": "",
+   "test": "Three stills only. Motion not judged."
+  },
+  {
+   "id": "liquid-contour",
+   "name": "Water leaves the hand",
+   "family": "material",
+   "seen_in": [
+    "FS_S02",
+    "YH_S04"
+   ],
+   "lifts": [
+    "integration",
+    "light_material",
+    "narrative"
+   ],
+   "tool": "looks.water",
+   "how": "Water starts at the fingertip on the gesture and runs up the arm. Keep face and mouth dry.",
+   "words": "Let the water reach the word and carry it.",
+   "assets": [
+    "ambientcg:Leaking012A"
+   ],
+   "status": "tested",
+   "watch": "Needs a clean cutout between the fingers.",
+   "test": "65 frames in motion. Reads as water; the word does not yet ride it."
+  },
+  {
+   "id": "glass-skin",
+   "name": "Glass or ice over the performer",
+   "family": "material",
+   "seen_in": [
+    "FS_S02"
+   ],
+   "lifts": [
+    "light_material",
+    "art_direction"
+   ],
+   "tool": "mp_fx.py --fx MP_LiquidGlass --mask",
+   "how": "Use the cutout as the mask. Lay real ice texture into thickness and highlights. Move one light across it.",
+   "words": "Cast the word as a highlight that slides over the glass.",
+   "assets": [
+    "ambientcg:Ice003",
+    "ambientcg:Plastic010",
+    "ambientcg:Fingerprints002"
+   ],
+   "status": "ready",
+   "watch": ""
+  },
+  {
+   "id": "set-light",
+   "name": "Light the artist from the world",
+   "family": "light",
+   "seen_in": [
+    "LD_S05",
+    "FS_S03",
+    "AF_S06"
+   ],
+   "lifts": [
+    "light_material",
+    "composition",
+    "integration"
+   ],
+   "tool": "looks.relight + looks.comp",
+   "how": "Take colour and direction from the actual background of each frame. Spill bright areas over the edge.",
+   "words": "Bright words light the cap and shoulder too.",
+   "assets": [],
+   "status": "tested",
+   "watch": "Shape is estimated from the outline, not measured. Keep strength low on skin.",
+   "test": "65 frames in motion."
+  },
+  {
+   "id": "clean-cutout",
+   "name": "Sharp cutout",
+   "family": "base",
+   "seen_in": [
+    "YH_S05"
+   ],
+   "lifts": [
+    "integration"
+   ],
+   "tool": "matte.swift + looks.refine + looks.clean_edge",
+   "how": "Run at the accurate setting (1512 x 2016), pull edges to the photo, remove old wall colour.",
+   "words": "Lets words pass cleanly behind fingers and cap.",
+   "assets": [],
+   "status": "tested",
+   "watch": "Hand-fix fast fingers.",
+   "test": "65 frames in motion. Fast fingers still need a hand check."
+  },
+  {
+   "id": "grade-match",
+   "name": "Match a reference grade",
+   "family": "colour",
+   "seen_in": [
+    "LD_S05",
+    "KT_S02",
+    "YH_S05",
+    "AF_S06"
+   ],
+   "lifts": [
+    "light_material",
+    "art_direction"
+   ],
+   "tool": "looks.py match",
+   "how": "Measure contrast and palette of one still and build a LUT for free Resolve or FFmpeg.",
+   "words": "Apply over words and picture together.",
+   "assets": [],
+   "status": "tested",
+   "watch": "Borrows tone and palette only. Keep skin protection on. Do not grade twice.",
+   "test": "Six references on one frame. LUT loads in FFmpeg; not yet tried in Resolve."
+  },
+  {
+   "id": "film-grain",
+   "name": "Film grain",
+   "family": "finish",
+   "seen_in": [
+    "KT_S07",
+    "SD_S03"
+   ],
+   "lifts": [
+    "light_material"
+   ],
+   "tool": "looks.grain",
+   "how": "One grain over everything, last, strongest in mid-tones.",
+   "words": "Words get the same grain.",
+   "assets": [],
+   "status": "tested",
+   "watch": "Once only.",
+   "test": "65 frames."
+  },
+  {
+   "id": "halation",
+   "name": "Halation glow",
+   "family": "finish",
+   "seen_in": [
+    "AF_S03",
+    "KT_S06"
+   ],
+   "lifts": [
+    "light_material"
+   ],
+   "tool": "looks.halation or MP_Halation",
+   "how": "Red-orange glow around lamps, neon and bright type.",
+   "words": "White type glows like real light.",
+   "assets": [],
+   "status": "tested",
+   "watch": "",
+   "test": "65 frames."
+  },
+  {
+   "id": "film-damage",
+   "name": "Dust and scratches",
+   "family": "finish",
+   "seen_in": [
+    "KT_S07",
+    "KT_S08"
+   ],
+   "lifts": [
+    "art_direction",
+    "light_material"
+   ],
+   "tool": "MP_FilmOverlay, MP_DustParticles",
+   "how": "Use only where the picture is film inside the story.",
+   "words": "Scratch the word as part of the print.",
+   "assets": [
+    "ambientcg:Scratches003",
+    "ambientcg:Scratches005",
+    "archive:FactsAboutFi"
+   ],
+   "status": "ready",
+   "watch": "Check people and logos in the archive film before use."
+  },
+  {
+   "id": "bleach-bypass",
+   "name": "Bleach bypass",
+   "family": "colour",
+   "seen_in": [
+    "PL_S01"
+   ],
+   "lifts": [
+    "light_material"
+   ],
+   "tool": "MP_BleachBypass",
+   "how": "Low colour, hard contrast for one world.",
+   "words": "Keep one word in colour.",
+   "assets": [],
+   "status": "tested",
+   "watch": "",
+   "test": "One still at default settings. Needs tuning."
+  },
+  {
+   "id": "light-leak",
+   "name": "Light leak",
+   "family": "light",
+   "seen_in": [
+    "KT_S03"
+   ],
+   "lifts": [
+    "motion_transition"
+   ],
+   "tool": "MP_LightLeaks",
+   "how": "Let a leak cover the join at the lens edge.",
+   "words": "The word appears in the leak.",
+   "assets": [],
+   "status": "tested",
+   "watch": "Needs a cause, such as opening a film gate.",
+   "test": "One still at default settings. Needs tuning."
+  },
+  {
+   "id": "streak-flare",
+   "name": "Streak flare and lasers",
+   "family": "light",
+   "seen_in": [
+    "FS_S03",
+    "FS_S04"
+   ],
+   "lifts": [
+    "light_material",
+    "composition"
+   ],
+   "tool": "MP_LensFlareStreaky; Blender beams in haze",
+   "how": "Place beams in front of and behind the artist.",
+   "words": "A beam draws the letter.",
+   "assets": [],
+   "status": "ready",
+   "watch": ""
+  },
+  {
+   "id": "lens-dirt",
+   "name": "Glass between us and the artist",
+   "family": "light",
+   "seen_in": [
+    "SD_S01",
+    "AF_S03"
+   ],
+   "lifts": [
+    "composition"
+   ],
+   "tool": "MP_LensReflection, MP_RaindropLens",
+   "how": "A near layer with reflection, drops and smears adds depth.",
+   "words": "Write the word in the smear.",
+   "assets": [
+    "ambientcg:Fingerprints002",
+    "ambientcg:Smear001"
+   ],
+   "status": "tested",
+   "watch": "",
+   "test": "One still at default settings. Needs tuning."
+  },
+  {
+   "id": "vhs-crt",
+   "name": "Tape and television",
+   "family": "signal",
+   "seen_in": [
+    "AF_S03",
+    "AF_S06"
+   ],
+   "lifts": [
+    "art_direction"
+   ],
+   "tool": "MP_VHS, MP_CRT, MP_TapeDamage",
+   "how": "Only inside a screen we can see.",
+   "words": "The word is broadcast on that screen.",
+   "assets": [
+    "polyhaven:television_02"
+   ],
+   "status": "tested",
+   "watch": "",
+   "test": "One still at default settings. Needs tuning."
+  },
+  {
+   "id": "pixel-sort",
+   "name": "Pixel sort",
+   "family": "signal",
+   "seen_in": [
+    "YH_S06"
+   ],
+   "lifts": [
+    "motion_transition"
+   ],
+   "tool": "MP_PixelSort",
+   "how": "Stretch pixels along the direction of the gesture.",
+   "words": "The word stretches the same way.",
+   "assets": [],
+   "status": "tested",
+   "watch": "",
+   "test": "One still at default settings. Needs tuning."
+  },
+  {
+   "id": "ripple",
+   "name": "Ripple",
+   "family": "signal",
+   "seen_in": [
+    "LD_S06"
+   ],
+   "lifts": [
+    "motion_transition"
+   ],
+   "tool": "MP_Ripple",
+   "how": "Start the ring at the exact point of contact.",
+   "words": "The ring moves through the word.",
+   "assets": [],
+   "status": "tested",
+   "watch": "",
+   "test": "One still at default settings. Needs tuning."
+  },
+  {
+   "id": "halftone-print",
+   "name": "Printed dots",
+   "family": "print",
+   "seen_in": [
+    "PL_S01"
+   ],
+   "lifts": [
+    "art_direction"
+   ],
+   "tool": "MP_HalftoneCMYK, MP_HalftoneMono",
+   "how": "Small dots on real paper. The default dots are far too big.",
+   "words": "Type is printed in the same dots.",
+   "assets": [
+    "ambientcg:Paper001"
+   ],
+   "status": "tested",
+   "watch": "",
+   "test": "One still at default settings. Needs tuning."
+  },
+  {
+   "id": "engraved-portrait",
+   "name": "Engraving that holds up close",
+   "family": "print",
+   "seen_in": [
+    "PL_S01",
+    "AF_S07"
+   ],
+   "lifts": [
+    "composition",
+    "integration"
+   ],
+   "tool": "looks.engrave",
+   "how": "Redraw lines at the size of the final close-up, so it never goes soft.",
+   "words": "Micro-lettering becomes readable on the push.",
+   "assets": [
+    "cleveland:124829"
+   ],
+   "status": "tested",
+   "watch": "Aura Reserve is fictional money. Never copy real notes.",
+   "test": "One still at 1080 wide."
+  },
+  {
+   "id": "iridescent-foil",
+   "name": "Rainbow foil",
+   "family": "material",
+   "seen_in": [
+    "LD_S01",
+    "LD_S06"
+   ],
+   "lifts": [
+    "light_material"
+   ],
+   "tool": "MP_LiquidCrystals; Blender thin film",
+   "how": "Real foil bumps with a colour-shifting film.",
+   "words": "Foil-stamp the word.",
+   "assets": [
+    "ambientcg:Foil002"
+   ],
+   "status": "tested",
+   "watch": "",
+   "test": "One still at default settings. Needs tuning."
+  },
+  {
+   "id": "chrome-type",
+   "name": "Chrome type melts to an object",
+   "family": "type",
+   "seen_in": [
+    "FS_S01"
+   ],
+   "lifts": [
+    "typography",
+    "light_material"
+   ],
+   "tool": "Blender: letters to volume to mesh",
+   "how": "Light letters with a black and white studio, melt them, settle as the next prop.",
+   "words": "This is the word move.",
+   "assets": [
+    "fonts:anton",
+    "polyhaven:monochrome_studio_01"
+   ],
+   "status": "plan",
+   "watch": ""
+  },
+  {
+   "id": "cut-type",
+   "name": "The needle cuts the word",
+   "family": "type",
+   "seen_in": [
+    "FS_S01"
+   ],
+   "lifts": [
+    "typography",
+    "narrative"
+   ],
+   "tool": "Blender displacement on the record",
+   "how": "Reveal groove-deep letters behind the needle. A moving highlight makes them readable.",
+   "words": "Fixes the second SOUND.",
+   "assets": [
+    "fonts:bodonimoda",
+    "ambientcg:Scratches003"
+   ],
+   "status": "plan",
+   "watch": ""
+  },
+  {
+   "id": "object-portal",
+   "name": "The picture is on an object",
+   "family": "world change",
+   "seen_in": [
+    "AF_S03",
+    "AF_S04",
+    "AF_S05",
+    "SD_S03",
+    "SD_S01"
+   ],
+   "lifts": [
+    "narrative",
+    "composition"
+   ],
+   "tool": "Blender screen or print; dr18 cassette",
+   "how": "Pull back to show the object that holds the picture.",
+   "words": "The word is printed on the object.",
+   "assets": [
+    "polyhaven:television_02",
+    "polyhaven:postcard_set_01",
+    "polyhaven:ornate_mirror_01"
+   ],
+   "status": "in-cut",
+   "watch": ""
+  },
+  {
+   "id": "film-strip",
+   "name": "Moving film strip",
+   "family": "world change",
+   "seen_in": [
+    "KT_S07",
+    "KT_S08"
+   ],
+   "lifts": [
+    "motion_transition"
+   ],
+   "tool": "dr14-dr18 print shot",
+   "how": "Let neighbouring frames lead and lag by a few exposures.",
+   "words": "One word per exposure.",
+   "assets": [
+    "polyhaven:filmstrip_projector_8mm"
+   ],
+   "status": "in-cut",
+   "watch": ""
+  },
+  {
+   "id": "lens-pass",
+   "name": "Something passes the lens",
+   "family": "world change",
+   "seen_in": [
+    "KT_S03",
+    "KT_S04",
+    "FS_S03"
+   ],
+   "lifts": [
+    "motion_transition",
+    "composition"
+   ],
+   "tool": "dr18 chess king",
+   "how": "Cover the lens at the join. Keep speed the same on both sides.",
+   "words": "A giant letter is the thing that passes.",
+   "assets": [
+    "polyhaven:chess_set"
+   ],
+   "status": "in-cut",
+   "watch": ""
+  },
+  {
+   "id": "gravity-turn",
+   "name": "The world turns over",
+   "family": "world change",
+   "seen_in": [
+    "AF_S01",
+    "AF_S02",
+    "LD_S03",
+    "LD_S04",
+    "SD_S02"
+   ],
+   "lifts": [
+    "composition",
+    "light_material"
+   ],
+   "tool": "Blender set with HDRI + set-light",
+   "how": "Turn set, camera and light around one axis, and change the artist's size.",
+   "words": "The word lies on the floor and lands as a wall sign.",
+   "assets": [
+    "polyhaven:mirrored_hall",
+    "polyhaven:mosaic_tunnel",
+    "polyhaven:ornate_mirror_01"
+   ],
+   "status": "plan",
+   "watch": "The current take has one angle. Keep the orbit small or film a new one."
+  },
+  {
+   "id": "room-train",
+   "name": "Walls slide past to new rooms",
+   "family": "world change",
+   "seen_in": [
+    "KT_S01",
+    "KT_S02",
+    "KT_S05",
+    "KT_S06"
+   ],
+   "lifts": [
+    "composition",
+    "art_direction"
+   ],
+   "tool": "Blender rooms on one camera rail",
+   "how": "Near wall edge hides each change.",
+   "words": "The word is painted across two rooms.",
+   "assets": [
+    "polyhaven:velour_velvet",
+    "ambientcg:Marble016",
+    "polyhaven:dancing_hall",
+    "polyhaven:cinema_hall"
+   ],
+   "status": "plan",
+   "watch": ""
+  },
+  {
+   "id": "wet-street",
+   "name": "Wet street world",
+   "family": "material",
+   "seen_in": [
+    "FS_S03",
+    "LD_S05"
+   ],
+   "lifts": [
+    "light_material",
+    "art_direction"
+   ],
+   "tool": "Blender ground with low camera",
+   "how": "Reflections carry light up into the artist.",
+   "words": "Read the word in the puddle.",
+   "assets": [
+    "ambientcg:Asphalt025C",
+    "polyhaven:concrete_tunnel"
+   ],
+   "status": "plan",
+   "watch": ""
+  },
+  {
+   "id": "opening-architecture",
+   "name": "Building opens to the sky",
+   "family": "world change",
+   "seen_in": [
+    "PL_S04"
+   ],
+   "lifts": [
+    "art_direction",
+    "motion_transition"
+   ],
+   "tool": "Blender ribs or chess squares rising",
+   "how": "Save the skyline until the piece has passed.",
+   "words": "Words sit on the ribs and part with them.",
+   "assets": [
+    "polyhaven:rooftop_night"
+   ],
+   "status": "plan",
+   "watch": ""
+  },
+  {
+   "id": "two-cities",
+   "name": "One action, two places",
+   "family": "world change",
+   "seen_in": [
+    "PL_S01",
+    "PL_S02",
+    "PL_S03"
+   ],
+   "lifts": [
+    "narrative"
+   ],
+   "tool": "Fusion or looks.comp with a moving edge",
+   "how": "Match the action, size and light across the divider.",
+   "words": "The word spans both halves.",
+   "assets": [],
+   "status": "plan",
+   "watch": "Film the same move in both places."
+  },
+  {
+   "id": "colour-cycle",
+   "name": "Clothes change colour",
+   "family": "material",
+   "seen_in": [
+    "YH_S05"
+   ],
+   "lifts": [
+    "art_direction"
+   ],
+   "tool": "Cutout plus a clothing mask",
+   "how": "Change only the shirt, on the beat.",
+   "words": "The word takes the same colour.",
+   "assets": [],
+   "status": "plan",
+   "watch": "Needs a clothing mask."
+  },
+  {
+   "id": "still-point",
+   "name": "The artist holds, the room moves",
+   "family": "time",
+   "seen_in": [
+    "SD_S04",
+    "YH_S05"
+   ],
+   "lifts": [
+    "performance",
+    "motion_transition"
+   ],
+   "tool": "Clean cutout over changing sets + set-light",
+   "how": "One locked pose while the worlds step on the beat.",
+   "words": "One held word, changing material.",
+   "assets": [],
+   "status": "ready",
+   "watch": ""
+  },
+  {
+   "id": "whip",
+   "name": "Whip to a new place",
+   "family": "world change",
+   "seen_in": [
+    "TS_S06"
+   ],
+   "lifts": [
+    "motion_transition"
+   ],
+   "tool": "Fusion Transform + Directional Blur",
+   "how": "Same direction and speed both sides.",
+   "words": "The word smears with the pan.",
+   "assets": [],
+   "status": "plan",
+   "watch": ""
+  },
+  {
+   "id": "quiet-impossible",
+   "name": "One impossible thing in a real room",
+   "family": "real staging",
+   "seen_in": [
+    "TS_S01",
+    "TS_S02",
+    "TS_S03",
+    "TS_S04",
+    "TS_S05",
+    "TS_S07",
+    "TS_S08"
+   ],
+   "lifts": [
+    "narrative",
+    "composition"
+   ],
+   "tool": "Film it, then Blender and a clean plate",
+   "how": "Locked camera, empty-set plate, true contact shadow. Nobody reacts.",
+   "words": "The word is a real object in the room.",
+   "assets": [],
+   "status": "shoot",
+   "watch": "Cannot be made from the current take."
+  }
+ ]
+}

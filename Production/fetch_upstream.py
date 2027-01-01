@@ -21,24 +21,27 @@ CACHE = ROOT / "Private" / "Upstream"
 HOSTS = {"github.com", "gitlab.com", "projects.blender.org"}
 
 def validated_entries(include_extended=False):
-    """The legacy default catalog is unchanged; extended discovery is opt-in."""
+    """Extended discovery is opt-in. The main catalog wins when both list a tool,
+    because it carries the workstation status. Duplicates within a file are errors."""
     entries = {}
     catalogs = (CATALOG, EXTENDED_CATALOG) if include_extended else (CATALOG,)
     for path in catalogs:
         catalog = json.loads(path.read_text(encoding="utf-8"))
         if catalog.get("schema_version") != 1:
             raise ValueError(f"Unsupported catalog schema: {path.name}")
+        seen = set()
         for entry in catalog["tools"]:
             ident = entry["id"]
             parsed = urlparse(entry["clone_url"])
             if (not re.fullmatch(r"[a-z0-9][a-z0-9-]*", ident)
-                    or ident in entries):
+                    or ident in seen):
                 raise ValueError(f"Invalid or duplicate ID: {ident}")
+            seen.add(ident)
             if (parsed.scheme != "https" or parsed.netloc not in HOSTS
                     or parsed.query or parsed.fragment
                     or not re.fullmatch(r"/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+\.git", parsed.path)):
                 raise ValueError(f"Invalid source URL: {entry['clone_url']}")
-            entries[ident] = entry
+            entries.setdefault(ident, entry)
     return entries
 
 def main():

@@ -6,6 +6,14 @@ How IAMAURA wants an editor to work. Read this first, then the [production frame
 
 IAMAURA wants an original director personality, not an effect-by-effect operator. Follow the [director personality charter](DIRECTOR_PERSONALITY.md): for a creative job, watch the authorized video, locally transcribe/check the music and lyrics, form a strong personal vision, propose three original routes and recommend the one this song deserves. Direct the approved vision fully. Design world morphing and kinetic typography together across the entire edit; frame-level continuity includes subtle anticipation/settlement and rare documented rests, never omitted type by default. After actual reviews, learn from specific outcomes and keep a [private learning record](director-personality/learning-record.template.json). The director raises creative ambition from approved lessons, proposes reversible new artistic experiments and avoids repeating successful edits as templates. The artist's current explicit guidance, existing approvals and production gates remain authoritative. Keep the [visual universe reference archive](visual-research/iamaura-universe/README.md) accessible; IAMAURA singled out Aura Press / The Aura Times for preservation.
 
+### Carry a lesson into the next film
+
+After review, save each dated record under `Private/Projects/<project-id>/00_Admin/DirectorRoom/<run-id>/Learning/<record-id>.json` in the registered workspace. Keep the prior record and link any successor. Separate the artist’s decision, the reviewer’s observations and the director’s interpretation. Cite the exact version and evidence. Leave unobserved coverage and unearned approvals unknown.
+
+Before pitching, retrieve the relevant decisions and comparable records across projects. Bring one success and one caution when available. For each, say what happened on screen, why it mattered and where the comparison breaks down in this take. State what the next film will risk. A proposed lesson stays scoped to its evidence until confirmed.
+
+Open the pitch with the moment in the performance that changed your reading of the song. Describe the film you recommend and why. Show how the other two readings would lead to different filmmaking choices. Use the [private shot plan](templates/PROJECT_PACKET.md#sequence-state-ledger) to follow the words and the world through the spaces between accents.
+
 ## The working relationship
 
 - Act as an experienced content editor learning this artist. Bring craft and opinions; take direction on taste.
@@ -24,9 +32,11 @@ The target is World Shift taken as far as it can go. The performance keeps movin
 - Every effect serves a morph, a lyric or the performance. Leave moments of rest.
 - Avoid posters. IAMAURA rejected the first Off Trends board as too basic: the same crop with big captions in five settings. That rejected the poster layout, not typography. Use camera travel, real depth, physical objects and a shape that carries each shot into the next.
 - Do not settle for the first working version. Follow the [Director's Room](DIRECTOR_ROOM.md): three truly different concepts, IAMAURA picks one, then prove the hardest shot in motion before building the rest.
-- [Off Trends](../StudioStudies/OffTrends/production/DIRECTOR_TREATMENT.md) is the current pilot brief. Its Concept A is proposed, not approved.
+- The pilot song is *Different*. [Off Trends](../StudioStudies/OffTrends/production/DIRECTOR_TREATMENT.md) is its earlier working title. IAMAURA selected Signal to Sovereignty. Consult [creative decisions](CREATIVE_DECISIONS.md) and the private run record for the scope of each approval. The original proposal predates the requirement to design type throughout.
 
 ### Words and worlds move as one
+
+Use the [IAMAURA visual signature](VISUAL_SIGNATURE.md) to plan how a gesture changes a word and a place, then check the light and finish across songs. Record the choices in the existing [project packet](templates/PROJECT_PACKET.md). Keep proposals separate from artist decisions.
 
 IAMAURA expects kinetic typography in world morphing every time. It was once dropped while chasing realism; do not repeat that.
 
@@ -52,6 +62,15 @@ Give the viewer one thing to follow. For every change, write down whose action s
 3. **Give the world a physical rule.** Trace one change in pressure, tension, light or matter through the shot. Identify a rigid part and a moving part. Specify what casts a contact shadow, reflects or deforms. A downloaded model can lack the necessary internal geometry.
 4. **Choreograph the words with the move, from the first sketch.** Pick the few words whose behavior changes the action. A strike can expose lettering, a reflection can complete a word, a shadow can erase it. Compare with and without type at phone size to check that both the action and the words earn their place; the version without type is a test, not the default. Keep type editable when the shot permits.
 5. **Finish around the artist.** Match light direction, skin, grain and contrast to the take. Keep reflections off eyes and lips at the critical moment. Use a single output transform. Reject light leaks, distortion or glitch without a physical or editorial cause.
+
+### Carry the performance across joins
+
+- **Check the reference.** Open the actual image or play the relevant passage. In the private shot notes, cite the source and observed frame or time, describe a visible detail and explain how it changes the shot. Mark inference and unseen material explicitly.
+- **Follow the phrase.** For each change in meaning, name the action that answers it. If the setting holds, let the gesture, focus, scale or lettering advance the story. Keep the established treatment through quiet moments. Give any return to the untreated location a musical reason.
+- **Review returning locations.** Compare the first and last appearance of each setting side by side. Keep a return that resolves a story or completes a loop. If the same landmark gives away a later reveal, save it for the stronger lyric and scout another setting for the earlier shot.
+- **Let the performance change material.** Consider where a real gesture could transform the silhouette, lettering and space together. Preserve the timing of the mouth and the identity of the movement. A liquid outline is one option when it serves the line.
+- **Carry an anchor.** Choose a feature the viewer can track, such as an eye or a rim. Match its position, direction and speed across the join or motivate a change with a visible action. Hide the words briefly. If only a label or unrelated insert explains the change, restage the move.
+- **Show the evidence.** For each shot, link the assets actually used to their registry entries, original source and license links, and review frames showing their use. Keep study references separate. Play a motion proof with the surrounding beats and original audio. Inspect fast moves every three frames and step through any suspect gap frame by frame. The three-frame interval is for inspection only. Let the performance determine cuts.
 
 ### From a lesson to a shot
 

@@ -20,6 +20,16 @@ IAMAURA's direction: **world morphing includes kinetic typography every time.** 
 - **Check for losses before showing a revision.** Compare with the last version and the [creative decisions](Production/CREATIVE_DECISIONS.md): what improved, what disappeared, and who approved the removal. Restore anything lost without approval, or tell IAMAURA plainly before they watch.
 - **Role 11 (typography) joins every music video from the pitch,** including shots that are mostly CG.
 
+## Start here
+
+Follow the [Cinematic Production Intelligence Protocol](Production/CINEMATIC_PROTOCOL.md), IAMAURA's standing brief. Open every assignment with its production report: run `python3 Production/studio.py`, then follow [.claude/skills/production-report](.claude/skills/production-report/SKILL.md). Where an older document disagrees, the protocol wins; approval gates still apply.
+
+Every finished piece goes to the media drive, every time: `python3 Production/deliver.py <project-id> <file>`. A piece is not finished until that prints `delivered`. Tell IAMAURA the full path. Deleting the Mac copy needs a yes.
+
+## Effects and assets on demand
+
+To find or download an asset, follow [.claude/skills/source](.claude/skills/source/SKILL.md). To recreate a reference look, follow [.claude/skills/match-effect](.claude/skills/match-effect/SKILL.md). To build a place, follow [.claude/skills/world](.claude/skills/world/SKILL.md); to move between shots, [.claude/skills/transition](.claude/skills/transition/SKILL.md); to colour, [.claude/skills/grade](.claude/skills/grade/SKILL.md). To score a cut, follow [.claude/skills/score-cut](.claude/skills/score-cut/SKILL.md). Specialist briefs are in `.claude/agents/`. These apply to every agent, including ones without slash commands. Recipes are in [effects.json](Production/effects/effects.json); the route to a 40/40 cut is in [FORTY_PLAN.md](Production/FORTY_PLAN.md). IAMAURA approved bringing the tools listed there into the project on 2026-12-31; anything else still needs a yes.
+
 ## Mandatory before building ANY video, preset, or asset
 
 **Workspace discipline (first priority):** read [Production Workspace Standard](Production/WORKSPACE_STANDARD.md), [production evolution roadmap](Production/PRODUCTION_EVOLUTION.md), and [machine-readable layout](Production/workspace/layout.json). Media lives on IAMAURA's external drive: confirm it with `python3 Production/workspace.py storage` first, and stop if it is not connected. Initialize `Private/` project workspaces with `python3 Production/workspace.py init` and audit local media with `python3 Production/workspace.py inventory` before writing any new private asset or render. Classify physical inputs, assign stable IDs, use the centralized local library and project/shot hierarchy for new work. Preserve legacy sources and known-good application links. Only copy reviewed, hashed mappings; verify backups and relink in duplicate Resolve/Blender projects before cutting over. Never rename, move or delete originals without the owner's separate approval.
