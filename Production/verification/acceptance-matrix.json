@@ -1,0 +1,400 @@
+{
+  "schema_version": "1.0",
+  "purpose": "Traceable implementation acceptance criteria; specification only, no execution results.",
+  "audit_baseline": "236279b4a672f09184d3512c853891038922d7b8",
+  "epic_issue": 1,
+  "default_status": "not_run",
+  "allowed_statuses": [
+    "not_run",
+    "pass",
+    "fail",
+    "blocked",
+    "not_applicable"
+  ],
+  "tiers": {
+    "T0": "contract",
+    "T1": "unit-negative",
+    "T2": "integration",
+    "T3": "authorized installed host",
+    "T4": "motion, independent creative review and/or artist approval"
+  },
+  "evidence_required": [
+    "case_id",
+    "run_id",
+    "implementation_commit",
+    "tier",
+    "environment_versions",
+    "fixture_or_source_version",
+    "expected",
+    "observed",
+    "exit_status",
+    "artifact_or_log_ref",
+    "review_status",
+    "blockers"
+  ],
+  "initiatives": [
+    {
+      "id": "AURA-CI-001",
+      "issue": 2,
+      "priority": "P0",
+      "title": "Independent review and release-approval integrity",
+      "dependencies": [],
+      "tests": [
+        {
+          "id": "RV-01",
+          "criterion": "Synthetic same builder/reviewer identity and a renamed self-review must not qualify; test real distinct run handoff and explain remaining identity-authentication limits.",
+          "status": "not_run"
+        },
+        {
+          "id": "RV-02",
+          "criterion": "Old approval/hash, rescored or changed render, invalid verdict, absent evidence and score below thresholds all block release; exact valid scoped records can pass structural validation.",
+          "status": "not_run"
+        },
+        {
+          "id": "RV-03",
+          "criterion": "Preview copying works only as preview; unapproved artifact cannot be delivered as master; existing approved files cannot be overwritten. Test stale hashes and paths.",
+          "status": "not_run"
+        }
+      ]
+    },
+    {
+      "id": "AURA-CI-002",
+      "issue": 3,
+      "priority": "P0",
+      "title": "Full-duration audiovisual verification and frame integrity",
+      "dependencies": [],
+      "tests": [
+        {
+          "id": "AV-01",
+          "criterion": "Synthetic >20s late-only edits, stereo-only swap/mute/polarity, silence, clipping, lip-sync proxy offset and VFR/PTS discontinuity detected; unchanged controls pass.",
+          "status": "not_run"
+        },
+        {
+          "id": "AV-02",
+          "criterion": "Truncated, missing/duplicate, frozen, unintended black or corrupt frames fail; approved intentional transitions/rests documented, never blanket-exempt.",
+          "status": "not_run"
+        },
+        {
+          "id": "AV-03",
+          "criterion": "Exact lossless and declared transcode cases verify whole duration at native frame/timebase; produce timestamps, metrics, commands and full-playback review on approved local pilot.",
+          "status": "not_run"
+        }
+      ]
+    },
+    {
+      "id": "AURA-CI-003",
+      "issue": 4,
+      "priority": "P0",
+      "title": "Fail-closed safeguards, privacy and automated CI",
+      "dependencies": [],
+      "tests": [
+        {
+          "id": "CI-01",
+          "criterion": "Clean checkout without Private drive runs offline-safe structural/negative tests; CI publishes real exit statuses and artifacts containing no private data.",
+          "status": "not_run"
+        },
+        {
+          "id": "CI-02",
+          "criterion": "Malformed event, missing executable, path traversal, invalid gate payload, staged/outgoing private media and renamed sensitive paths block unsafe action; valid curated and attributed archive entries pass.",
+          "status": "not_run"
+        },
+        {
+          "id": "CI-03",
+          "criterion": "Run positive and negative fixtures for RV/AV/LY checks; demonstrate a deliberate regression fails CI; resolve actual dependency/host blockers explicitly.",
+          "status": "not_run"
+        }
+      ]
+    },
+    {
+      "id": "AURA-CI-004",
+      "issue": 5,
+      "priority": "P0",
+      "title": "Source-first lyric, musical timing and performance intelligence",
+      "dependencies": [],
+      "tests": [
+        {
+          "id": "LY-01",
+          "criterion": "Synthetic/owned authorized annotated timing control with early/late words, overlaps/ad-libs and uncertain/missing segments; flag low confidence and require verification rather than fabricate.",
+          "status": "not_run"
+        },
+        {
+          "id": "LY-02",
+          "criterion": "Support project-specific fractional FPS and variable timing; no accumulated drift; measured cues within existing two-frame target when manually verified, or blocked/uncertain with exact discrepancy.",
+          "status": "not_run"
+        },
+        {
+          "id": "LY-03",
+          "criterion": "Director's brief derives from actual source and audio/performance observations; three divergent original concepts, approved selection, no private transcript in public reports.",
+          "status": "not_run"
+        }
+      ]
+    },
+    {
+      "id": "AURA-CI-005",
+      "issue": 6,
+      "priority": "P1",
+      "title": "Photorealistic compositing and artist integration",
+      "dependencies": [
+        "AURA-CI-001",
+        "AURA-CI-002",
+        "AURA-CI-003",
+        "AURA-CI-004"
+      ],
+      "tests": [
+        {
+          "id": "CP-01",
+          "criterion": "Synthetic depth/matte/occlusion references verify alpha, identity masks, correct edge order, resolution and temporal consistency; catch known halo/edge slip/stretch defects.",
+          "status": "not_run"
+        },
+        {
+          "id": "CP-02",
+          "criterion": "Authorized motion A/B with baseline plate, matte, CG and final, matching contact/shadows/light through a world transition; frame-step and independent review of artist integrity.",
+          "status": "not_run"
+        },
+        {
+          "id": "CP-03",
+          "criterion": "Actual source limitations declared; existing quality rubric >=34/40, no category <3 and no applicable hard-stop for pilot scope, not self-scored.",
+          "status": "not_run"
+        }
+      ]
+    },
+    {
+      "id": "AURA-CI-006",
+      "issue": 7,
+      "priority": "P1",
+      "title": "Camera freedom, digital double and capture validation",
+      "dependencies": [
+        "AURA-CI-002",
+        "AURA-CI-004",
+        "AURA-CI-005"
+      ],
+      "tests": [
+        {
+          "id": "DD-01",
+          "criterion": "Synthetic calibrated rig with known transforms tests projection, joints, continuity, occlusion and camera-path bounds.",
+          "status": "not_run"
+        },
+        {
+          "id": "DD-02",
+          "criterion": "Representative motion proof for each actually available mode, showing parallax/identity and no stretching; identify unsupported orbit/camera poses and fail safely.",
+          "status": "not_run"
+        },
+        {
+          "id": "DD-03",
+          "criterion": "Owner-authorized capture/fit and independent validation required before using a real double; without footage, report blocked rather than promote to production-proven.",
+          "status": "not_run"
+        }
+      ]
+    },
+    {
+      "id": "AURA-CI-007",
+      "issue": 8,
+      "priority": "P1",
+      "title": "World-morphing final exam: 12 original motion challenges",
+      "dependencies": [
+        "AURA-CI-001",
+        "AURA-CI-002",
+        "AURA-CI-003",
+        "AURA-CI-004",
+        "AURA-CI-005",
+        "AURA-CI-008",
+        "AURA-CI-009"
+      ],
+      "tests": [
+        {
+          "id": "WM-01",
+          "criterion": "All 12 challenge IDs have original thesis, approved scope, representative motion proof and reproducible inputs; every recipe state honestly reflects actual evidence.",
+          "status": "not_run"
+        },
+        {
+          "id": "WM-02",
+          "criterion": "Independent critic sees full motion, source timing and defects; retain score detail, source/render hashes, hard stops and actual artist verdict per challenge. Reject resemblance to reference scenes.",
+          "status": "not_run"
+        },
+        {
+          "id": "WM-03",
+          "criterion": "Report earned score and pending credit separately: 90% technical independent ceiling, 10% actual artist yes as defined by exam; 100% only when every challenge meets all-4 and artist yes. Missing evidence remains pending.",
+          "status": "not_run"
+        }
+      ]
+    },
+    {
+      "id": "AURA-CI-008",
+      "issue": 9,
+      "priority": "P1",
+      "title": "Physical kinetic typography and continuous world-evolution engine",
+      "dependencies": [
+        "AURA-CI-002",
+        "AURA-CI-003",
+        "AURA-CI-004"
+      ],
+      "tests": [
+        {
+          "id": "TY-01",
+          "criterion": "Synthetic tests across 24/25/30/60 and fractional FPS, landscape/portrait and supported high-res formats; early and late cue failures, wrong duration and hidden key words detected.",
+          "status": "not_run"
+        },
+        {
+          "id": "TY-02",
+          "criterion": "Ledger exactly covers every expected frame, no overlaps/gaps or unexplained rests; assess both pillars together, actual motion and meaningful type, not continuous visual clutter.",
+          "status": "not_run"
+        },
+        {
+          "id": "TY-03",
+          "criterion": "Original world/type motion proof at entry/peak/exit and full resolution; independent phone-size legibility, performance protection, no loss of artist-approved elements.",
+          "status": "not_run"
+        }
+      ]
+    },
+    {
+      "id": "AURA-CI-009",
+      "issue": 10,
+      "priority": "P1",
+      "title": "Native-resolution cinematic color, optics and finishing",
+      "dependencies": [
+        "AURA-CI-002",
+        "AURA-CI-003"
+      ],
+      "tests": [
+        {
+          "id": "CL-01",
+          "criterion": "Synthetic chart, grayscale/ramp, alpha edge and highlight fixtures test input/output transforms, range, clipping, premultiplied alpha, and no unintended double transforms.",
+          "status": "not_run"
+        },
+        {
+          "id": "CL-02",
+          "criterion": "Actual installed Blender/Resolve Free round trip with measured tolerance appropriate to formats, frame metadata, host/version and reopen test, or clearly blocked.",
+          "status": "not_run"
+        },
+        {
+          "id": "CL-03",
+          "criterion": "Native-resolution crops plus continuous motion A/B; independent colorist assesses skin, exposure, grain, temporal consistency, detail and intended grade.",
+          "status": "not_run"
+        }
+      ]
+    },
+    {
+      "id": "AURA-CI-010",
+      "issue": 11,
+      "priority": "P2",
+      "title": "Skill and command maturity, capability audit and behavioral regression",
+      "dependencies": [
+        "AURA-CI-001",
+        "AURA-CI-003"
+      ],
+      "tests": [
+        {
+          "id": "SK-01",
+          "criterion": "Automated inventory validates names, links, schema, authorized tool references and dependency contracts; missing tools report unavailable, not passed.",
+          "status": "not_run"
+        },
+        {
+          "id": "SK-02",
+          "criterion": "Each registered skill has positive/negative or explicit blocked test, evidence type and maturity; 13 custom commands have invocation/handoff proof or blocked status.",
+          "status": "not_run"
+        },
+        {
+          "id": "SK-03",
+          "criterion": "Promotion tests reject still-only motion proof, self-review, stale hashes, missing owner approval and unsupported L4/L5 claims.",
+          "status": "not_run"
+        }
+      ]
+    },
+    {
+      "id": "AURA-CI-011",
+      "issue": 12,
+      "priority": "P2",
+      "title": "Director personality learning and scoped creative memory",
+      "dependencies": [
+        "AURA-CI-001",
+        "AURA-CI-003",
+        "AURA-CI-004",
+        "AURA-CI-010"
+      ],
+      "tests": [
+        {
+          "id": "ME-01",
+          "criterion": "Positive, negative, conflicting, narrow praise, stale/superseded and no-feedback controls: retrieval respects scope and approved lesson status.",
+          "status": "not_run"
+        },
+        {
+          "id": "ME-02",
+          "criterion": "Schema validates reference and artifact hashes/review IDs and permissions; private media/transcripts/quotes never committed. No automatic promotion absent evidence.",
+          "status": "not_run"
+        },
+        {
+          "id": "ME-03",
+          "criterion": "Two staged synthetic production iterations demonstrate a relevant retrieved lesson plus distinct new hypothesis and failure lesson; actual creative evolution claims need real feedback.",
+          "status": "not_run"
+        }
+      ]
+    },
+    {
+      "id": "AURA-CI-012",
+      "issue": 13,
+      "priority": "P2",
+      "title": "Director-led orchestration, specialist handoffs and experiment lab",
+      "dependencies": [
+        "AURA-CI-001",
+        "AURA-CI-003",
+        "AURA-CI-004",
+        "AURA-CI-010",
+        "AURA-CI-011"
+      ],
+      "tests": [
+        {
+          "id": "OR-01",
+          "criterion": "Synthetic work orders cover valid handoff, upstream revision invalidation, failed task, missing cue/reference and unavailable role; no false independent claims.",
+          "status": "not_run"
+        },
+        {
+          "id": "OR-02",
+          "criterion": "After interruption resume exactly from versioned state, avoid double writers/overwrites, and no unapproved stage advancement.",
+          "status": "not_run"
+        },
+        {
+          "id": "OR-03",
+          "criterion": "Dry-run /aura-direct through research/storyboard/lookdev/motion/critique/learn/master/audit with complete role packets; actual authorized pilot verifies handoffs and one bounded frontier experiment.",
+          "status": "not_run"
+        }
+      ]
+    },
+    {
+      "id": "AURA-CI-013",
+      "issue": 14,
+      "priority": "P3",
+      "title": "Independent end-to-end production qualification and regression release gate",
+      "dependencies": [
+        "AURA-CI-001",
+        "AURA-CI-002",
+        "AURA-CI-003",
+        "AURA-CI-004",
+        "AURA-CI-005",
+        "AURA-CI-006",
+        "AURA-CI-007",
+        "AURA-CI-008",
+        "AURA-CI-009",
+        "AURA-CI-010",
+        "AURA-CI-011",
+        "AURA-CI-012"
+      ],
+      "tests": [
+        {
+          "id": "E2E-01",
+          "criterion": "Every required public fixture passes with independent rerun; deliberately broken cases fail, trace implementation SHA and test logs.",
+          "status": "not_run"
+        },
+        {
+          "id": "E2E-02",
+          "criterion": "Real authorized host and pilot evidence demonstrate G0–G6, 100% frame ledger, full audio/visual review, independent >=34/40, min 3 and hard-stop clear. Missing local resources/approval = blocked, not qualified.",
+          "status": "not_run"
+        },
+        {
+          "id": "E2E-03",
+          "criterion": "Independent re-run checks exact-hash deliverable, source preserved, known-good backup, reopen, delivery scope and no lost approved creative pillar. Artist decides release; final report includes defects and known limitations.",
+          "status": "not_run"
+        }
+      ]
+    }
+  ]
+}
