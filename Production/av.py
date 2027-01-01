@@ -6,11 +6,13 @@ Declared limits (change them only with a reason and a new calibration, see verif
   DRIFT    5 ms                             sound sliding over the length
   LIKE     0.93 per half second, per side   what is heard below 4 kHz
   LEFT     -12 dB per half second, per side what is left after subtracting the original, at the full rate
-  SHORT    -6 dB in any 10 ms, per side      a click or a tiny dropout
-  BLOCK    14 of 219 in one small square    picture damage, when a known good copy is given
+  SHORT    -6 dB in any 10 ms, per side      a click or a tiny dropout. A lossy copy smears drum hits, so there it is -1 dB
+  BLOCK    10 of 219 in one small square    light or colour damage, when a known good copy is given
   LEVEL    0.85 to 1.18                     about 1.4 dB
 Not judged: the last 30 ms of a lossy file, which is encoder padding.
 Gets through: quiet additions below LEFT, such as a tone 13 dB under the song, removed air above 8 kHz, a light limiter or EQ.
+In a lossy copy, gaps under about 10 ms. Sound that stops early in a file with no picture, unless you know how long it should be.
+A flash longer than a tenth of a second, and now and then a single repeated frame.
 Without a known good copy, damage that an H.264 or HEVC decoder hides, one wrong frame of the same brightness, and a frame dropped before export.
 
 An exact copy is proved by identical samples, at 24 bits when either file has them. Anything else is called lossy and held to these limits.
@@ -28,7 +30,7 @@ import statistics
 import subprocess
 
 DRIFT, LIKE, LEFT, LEVEL = .005, .93, -12.0, (.85, 1.18)
-SHORT, BLOCK = -6.0, 14
+SHORT, BLOCK = {"exact": (-6.0, -42), "lossy": (-1.0, -34)}, 10
 LOW = 8000
 EXCUSABLE = ("black", "freeze", "repeat", "flash")
 LONGEST = 90  # frames one exception may cover when it is not one exact moment
@@ -158,12 +160,16 @@ def picture(path, count=None, like=None):
 
 def unlike(path, good, v):
     """Compare every frame with a known good copy, such as the render it was made from, in small squares."""
-    size = f"{v['width']}:{v['height']}"
-    side = lambda i, name: f"[{i}:v:0]scale={size},format=yuv420p,setpts=N/30/TB[{name}]"
+    other = probe(good)[0]
+    if fingerprint(path) == fingerprint(good) or not other or other["codec_name"] in ("h264", "hevc"):
+        return [dict(kind="damage", a=0, b=0, text="The known good copy must be the render itself: another file, and not H.264 or HEVC, which can hide damage too")]
+    grid = max(12, min(72, v["width"] // 20 * 2))
+    # shrink first, compare second: grain averages out, a broken patch does not
+    side = lambda i, name: f"[{i}:v:0]scale={grid}:{grid}:flags=area,format=yuv420p,setpts=N/30/TB[{name}]"
     r = call(["ffmpeg", "-nostdin", "-v", "error", "-i", path, "-i", good, "-filter_complex",
-              f"{side(0, 'a')};{side(1, 'b')};[a][b]blend=all_mode=difference:shortest=1,scale=36:36:flags=area,signalstats,metadata=print:key=lavfi.signalstats.YMAX:file=-[z]",
+              f"{side(0, 'a')};{side(1, 'b')};[a][b]blend=all_mode=difference:shortest=1,signalstats,metadata=print:file=-[z]",
               "-map", "[z]", "-fps_mode", "passthrough", "-f", "null", "-"], text=True)
-    worst = [float(x) for x in re.findall(r"YMAX=([\d.]+)", r.stdout)]
+    worst = [max(map(float, x)) for x in zip(*(re.findall(rf"{c}MAX=([\d.]+)", r.stdout) for c in "YUV"))]
     if r.returncode or not worst:
         return [dict(kind="damage", a=0, b=0, text="Could not compare with the known good copy")]
     a, b = len(clock(path)), len(clock(good))
@@ -353,6 +359,7 @@ def sound_report(master, original, at, need_exact=False):
     real, rest = left_over(master, original, rate, m0, o0, min(len(x[0]), len(y[0])) * rate // LOW)
     over, told = [], lambda side, t: any(sd == side and any(-.6 < t - z < 1.1 for z, _ in w) for (sd, _), w in named.items() if _ not in ("extra", "short"))
     mean = lambda z: 10 * math.log10(sum(10 ** (d / 10) for d in z) / len(z) + 1e-12)
+    short, floor = SHORT["exact" if a["codec_name"].startswith(("pcm", "alac", "flac")) else "lossy"]
     for side, r_, q_ in zip(("Left", "Right"), real, rest):
         m = min(len(r_), len(q_)) - 1  # the last piece is rarely whole
         for i in range(0, m, 50):
@@ -365,7 +372,7 @@ def sound_report(master, original, at, need_exact=False):
                 named.setdefault((side, "extra"), []).append((i / 100, ""))
         for i in range(m):
             about = max(r_[max(0, i - 2):i + 3])
-            if q_[i] > max(about + SHORT, -42) and not told(side, i / 100) and not any(-.01 < i / 100 - z < .5 for z, _ in named.get((side, "extra"), [])):
+            if q_[i] > max(about + short, floor) and not told(side, i / 100) and not any(-.01 < i / 100 - z < .5 for z, _ in named.get((side, "extra"), [])):
                 named.setdefault((side, "short"), []).append((i / 100, ""))
     out["left_over_db"] = round(max(over, default=-99), 1)
     bad += [f"{side} side has sound added or lost (often treble) from {w[0][0]:.1f}s to {w[-1][0] + .5:.1f}s" for (side, kind), w in named.items() if kind == "extra"]

@@ -55,7 +55,7 @@ def cleared(project, path, digest, packet, allow, song, like):
     note = json.loads(workspace.safe_local(data["source_audio_check"]["path"]).read_text(encoding="utf-8"))
     if note.get("original_sha256") != workspace.sha256(Path(song)):
         return ["the sound report was made against a different original"]
-    if Path(path).suffix.lower() in (".mp4", ".m4v", ".mov") and not like and checks.probe(path)[0]["codec_name"] in ("h264", "hevc"):
+    if not like and checks.probe(path)[0]["codec_name"] in ("h264", "hevc"):
         return ["a phone-format master can hide picture damage. Name the render it was made from with --like"]
     return checks.export(path) + checks.movie(path, None, allow, like) + checks.sound(path, song, note["at"])
 

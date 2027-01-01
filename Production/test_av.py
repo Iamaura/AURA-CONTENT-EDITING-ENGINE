@@ -161,6 +161,22 @@ class Sound(Base):
             self.assertEqual(self.hear(f"late{k}.wav", pad + self.l[:15 * RATE], pad + self.r[:15 * RATE])["faults"], [], ms)
             self.assertEqual(self.hear(f"early{k}.wav", self.l[k:15 * RATE], self.r[k:15 * RATE])["faults"], [], ms)
 
+    def test_av03_drum_hits_in_a_phone_copy_are_not_called_clicks(self):
+        rnd, n = random.Random(8), 8 * RATE
+        l = array.array("h", bytes(2 * n))
+        for i in range(n):
+            t, e = i % (RATE // 2), i % (RATE // 8)
+            kick = .6 * math.exp(-t / 3000) * math.sin(2 * math.pi * 30 * (1 - math.exp(-t / 2000)) * 4)
+            l[i] = int(32767 * .8 * (kick + .12 * math.exp(-e / 500) * rnd.uniform(-1, 1) + .15 * math.sin(2 * math.pi * 220 * i / RATE)))
+        beat = self.save("beat.wav", l, l)
+        for rate in (160, 192, 256):
+            ff("-i", beat, "-c:a", "aac", "-b:a", f"{rate}k", self.d / "beat.m4a")
+            self.assertFalse([f for f in av.sound_report(self.d / "beat.m4a", beat, 0)["faults"] if "click" in f], rate)
+        t = 5 * RATE + 9000
+        l[t:t + 900] = array.array("h", bytes(1800))  # 20 ms gone before it was compressed
+        ff("-i", self.save("cutbeat.wav", l, l), "-c:a", "aac", "-b:a", "256k", self.d / "cutbeat.m4a")
+        self.assertTrue(av.sound_report(self.d / "cutbeat.m4a", beat, 0)["faults"])
+
     def test_av03_ordinary_lengths_and_mono_songs(self):
         for n in (8.008, 5.51, 3.26):
             ff("-t", n, "-i", self.real, "-c:a", "aac", "-b:a", "256k", self.d / f"len{n}.m4a")
@@ -218,6 +234,12 @@ class Picture(Base):
         ff("-f", "lavfi", "-i", "testsrc2=s=180x320:r=30:d=4", "-c:v", "prores_ks", self.d / "render.mov")
         ff("-i", self.d / "render.mov", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", 20, "-movflags", "+faststart", self.d / "phone.mp4")
         good = (self.d / "phone.mp4").read_bytes()
+        for proof in ("phone.mp4", "copy.mp4"):
+            (self.d / "copy.mp4").write_bytes(good + b"\0\0\0\x08free")
+            self.assertIn("must be the render itself", " ".join(f["text"] for f in av.picture(self.d / "phone.mp4", 120, self.d / proof)))
+        for name, change in (("grey", "hue=s=0"), ("swapped", "swapuv=enable='between(n,20,40)'"), ("patch", "drawbox=100:200:20:20:white:fill:enable='between(n,20,22)'")):
+            ff("-i", self.d / "render.mov", "-vf", change, "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", 18, self.d / f"{name}.mp4")
+            self.assertIn("do not match", " ".join(f["text"] for f in av.picture(self.d / f"{name}.mp4", 120, self.d / "render.mov")), name)
         self.assertEqual(av.picture(self.d / "phone.mp4", 120, self.d / "render.mov"), [])
         start, rnd, seen = good.index(b"mdat") + 2000, random.Random(5), 0
         for i in range(8):
