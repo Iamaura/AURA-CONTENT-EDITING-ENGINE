@@ -9,5 +9,6 @@ Follow [analog film finishing](../../../Production/ANALOG_FILM_FINISHING.md). [g
 Order: balance each shot, match neighbours, one look, then glow, then grain, then sharpening if any. Each once. Render effects shots with `--clean` so they are not finished twice.
 
 Check: skin stays the artist's own in every world; black has detail; the brightest thing is what we should look at; grain holds still on neither face nor sky; joins do not change finish halfway. View on a phone at half brightness, then on the Mac.
+Starting values, a worked example, usual faults and the pass mark: [depth.md](depth.md).
 
 **State:** Written. A skill is proved only when a shot made with it has passed the [exam](../../../Production/benchmark/exam.json) and IAMAURA has said yes.

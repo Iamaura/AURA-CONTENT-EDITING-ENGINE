@@ -14,3 +14,5 @@ description: Score a finished AURA cut or shot out of 40 against its references 
 6. The maker's own score is a self-check. For a release score, give the video to a fresh reviewer who has not read the plan, and report both.
 
 Compare with the last version: what improved, what disappeared, who approved the removal. The pass mark in `Production/QUALITY_GATES.md` stays 34/40 with no category under 3; 40 is the aim in `Production/FORTY_PLAN.md`.
+
+Starting values, a worked example, usual faults and the pass mark: [depth.md](depth.md).

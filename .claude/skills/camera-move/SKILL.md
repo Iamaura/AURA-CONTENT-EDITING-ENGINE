@@ -36,5 +36,6 @@ IAMAURA's note, 2027-01-01: the takes are standing still, so the camera must mov
 6. Carry speed across the join. The next shot begins with the motion the last one had.
 
 Rest matters: after a big move, let the camera hold for a breath.
+Starting values, a worked example, usual faults and the pass mark: [depth.md](depth.md).
 
 **State:** Tried on small frames of the benchmark: tight start, pull back on the word, arc after the break. A skill is proved only when a shot made with it has passed the [exam](../../../Production/benchmark/exam.json) and IAMAURA has said yes.

@@ -17,5 +17,6 @@ Ask for the least that gives the most. Write it so one person with a phone can d
 - For the 3D character: the photo loops in [digital-double](../digital-double/SKILL.md).
 
 For each item, say which planned shot needs it. Cut anything no shot needs.
+Starting values, a worked example, usual faults and the pass mark: [depth.md](depth.md).
 
 **State:** Written. A skill is proved only when a shot made with it has passed the [exam](../../../Production/benchmark/exam.json) and IAMAURA has said yes.

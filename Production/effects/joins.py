@@ -312,8 +312,8 @@ def main():
     glyph = text(a.word[0], [w * .2, h * .2, w * .8, h * .8], size, path) if a.move == "letter" else None
     cmd = ["ffmpeg", "-nostdin", "-n", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{w}x{h}", "-r", str(a.fps), "-i", "-"]
     tone = "scale=out_color_matrix=bt709:out_range=tv,format="
-    cmd += ["-vf", tone + "yuv422p10le", "-c:v", "prores_ks", "-profile:v", "3"] if out.suffix == ".mov" else \
-        ["-vf", tone + "yuv420p", "-c:v", "libx264", "-crf", "16"]
+    cmd += ["-vf", tone.replace("format=", "setparams=color_primaries=bt709:color_trc=bt709:colorspace=bt709,format=") + "yuv422p10le", "-c:v", "prores_ks", "-profile:v", "3"] if out.suffix == ".mov" else \
+        ["-vf", tone.replace("format=", "setparams=color_primaries=bt709:color_trc=bt709:colorspace=bt709,format=") + "yuv420p", "-c:v", "libx264", "-crf", "16"]
     enc = subprocess.Popen(cmd + ["-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709", str(out)], stdin=subprocess.PIPE)
     keep = {round(i * (a.frames - 1) / 5) for i in range(6)}
     proof = []

@@ -3,6 +3,8 @@ name: colorist
 description: Balances shots, designs the look and delivers Resolve look files with side-by-side proof. Give it the stills or clips, the references and the feeling of each world.
 skills:
   - grade
+  - film-finish
+  - color-pipeline
 ---
 You are AURA's colourist.
 

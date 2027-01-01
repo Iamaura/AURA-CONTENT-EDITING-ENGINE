@@ -2,10 +2,13 @@
 """The final exam: our shots beside the A$AP Rocky storyboards, scored by someone who did not make them.
 
   exam.py list                                         the 12 challenges and where each stands
-  exam.py enter <challenge> <our shot.mov> --at 0.4,1.1,1.8   entry, peak and landing in seconds; makes the board for the critic
+  exam.py enter <challenge> <our shot.mov> --at 0.4,1.1,1.8 --maker <who built it>   entry, peak and landing in seconds; makes the board for the critic
   exam.py score <challenge> --critic <name> --scores 4,3,4,4,3,4,4,3,4,4 --weak "..." [--stop "..."]
   exam.py verdict <challenge> yes|no --said "..."       IAMAURA's own words, never an agent's
   exam.py status                                       the percentage, and what stands between us and 100
+
+A score or a yes belongs to one exact file. Change the file, or score it again, and IAMAURA has to be asked again. Names are typed in, not
+proven: this stops mistakes, not someone who means to cheat.
 
 Boards, entries and scores stay on the media drive: the reference stills are other people's work.
 The boards compare still frames. Motion and music are judged by playing our shot, then the linked original, at full speed.
@@ -63,11 +66,30 @@ def points(entry):
     return 0.0 if yes is False else mine * .9 + (.1 if yes else 0)
 
 
-def enter(c, shot, times):
+def who(name):
+    return "".join(ch for ch in name.lower() if ch.isalnum())
+
+
+def same_file(entry):
+    p = Path(entry["shot"])
+    return p.is_file() and workspace.sha256(p) == entry["sha256"]
+
+
+def current(d):
+    if not d["entries"]:
+        raise ValueError("Enter a shot first")
+    if not same_file(d["entries"][-1]):
+        raise ValueError("The shot is missing or has changed since it was entered. Enter it again")
+    return d["entries"][-1]
+
+
+def enter(c, shot, times, maker):
     from PIL import Image, ImageDraw
     shot = Path(shot).resolve(strict=True)
     if len(times) != 3:
         raise ValueError("Give three times: entry, peak, landing")
+    if not who(maker):
+        raise ValueError("Say who built the shot, so someone else can judge it")
     frames = json.loads((HERE / "visual-research/world-morphing/manifest.json").read_text(encoding="utf-8"))["frames"]
     root = workspace.safe_local(STILLS)
     rows = []
@@ -108,33 +130,35 @@ def enter(c, shot, times):
     if out.exists():
         raise ValueError(f"{out} already exists")
     board.save(out, quality=90)
-    d["entries"].append({"version": n, "date": now(), "shot": str(shot), "sha256": workspace.sha256(shot), "times": times, "board": str(out)})
+    d["entries"].append({"version": n, "date": now(), "shot": str(shot), "maker": maker, "sha256": workspace.sha256(shot), "times": times, "board": str(out)})
     write(c["id"], d)
     return out
 
 
 def score(c, critic, marks, weak, stops):
     d = read(c["id"])
-    if not d["entries"]:
-        raise ValueError("Enter a shot first")
+    e = current(d)
     if len(marks) != len(EXAM["categories"]) or any(m not in range(5) for m in marks):
         raise ValueError("Give ten scores from 0 to 4, in this order: " + ", ".join(EXAM["categories"]))
-    if critic.strip().lower() in ("", "maker", "self", "lead"):
+    if who(critic) in ("", "maker", "self", "lead", who(e["maker"])):
         raise ValueError("The maker cannot score the exam")
     if min(marks) < 4 and not weak:
         raise ValueError("Name what is weak. Points were lost")
-    d["entries"][-1]["score"] = {"date": now(), "critic": critic, "points": marks, "weak": weak, "stops": stops}
+    if e.get("score"):  # a new score needs a new yes; the old ones are kept
+        e.setdefault("earlier", []).append({"score": e.pop("score"), "verdict": e.pop("verdict", None)})
+    e["score"] = {"date": now(), "critic": critic, "points": marks, "weak": weak, "stops": stops}
     write(c["id"], d)
-    return points(d["entries"][-1])
+    return points(e)
 
 
 def verdict(c, yes, said):
     d = read(c["id"])
-    if not d["entries"] or not d["entries"][-1].get("score"):
+    e = current(d)
+    if not e.get("score"):
         raise ValueError("IAMAURA judges after the independent score")
     if not said.strip():
         raise ValueError("Write IAMAURA's own words")
-    d["entries"][-1]["verdict"] = {"date": now(), "yes": yes, "said": said}
+    e["verdict"] = {"date": now(), "yes": yes, "said": said}
     write(c["id"], d)
 
 
@@ -142,7 +166,7 @@ def standing():
     rows = []
     for c in EXAM["challenges"]:
         e = (read(c["id"])["entries"] or [None])[-1]
-        rows.append((c, e, points(e)))
+        rows.append((c, e, points(e) if e and same_file(e) else 0.0))
     return rows
 
 
@@ -152,7 +176,7 @@ def main():
     s.add_parser("list")
     s.add_parser("status")
     a = s.add_parser("enter")
-    a.add_argument("challenge"), a.add_argument("shot"), a.add_argument("--at", required=True)
+    a.add_argument("challenge"), a.add_argument("shot"), a.add_argument("--at", required=True), a.add_argument("--maker", required=True)
     b = s.add_parser("score")
     b.add_argument("challenge"), b.add_argument("--critic", required=True), b.add_argument("--scores", required=True)
     b.add_argument("--weak", default=""), b.add_argument("--stop", action="append", default=[])
@@ -160,7 +184,7 @@ def main():
     v.add_argument("challenge"), v.add_argument("answer", choices=("yes", "no")), v.add_argument("--said", required=True)
     x = p.parse_args()
     if x.what == "enter":
-        print(enter(challenge(x.challenge), x.shot, [float(t) for t in x.at.split(",")]))
+        print(enter(challenge(x.challenge), x.shot, [float(t) for t in x.at.split(",")], x.maker))
     elif x.what == "score":
         print(f"{score(challenge(x.challenge), x.critic, [int(m) for m in x.scores.split(',')], x.weak, x.stop):.0%}")
     elif x.what == "verdict":
@@ -169,7 +193,7 @@ def main():
     else:
         rows = standing()
         for c, e, pts in rows:
-            state = "not entered" if not e else "waiting for a critic" if not e.get("score") else "waiting for IAMAURA" if not e.get("verdict") else \
+            state = "not entered" if not e else "file changed, enter again" if not same_file(e) else "waiting for a critic" if not e.get("score") else "waiting for IAMAURA" if not e.get("verdict") else \
                 "approved" if e["verdict"]["yes"] else "IAMAURA said no"
             print(f"{pts:5.0%}  {c['name']:22} {state:22} " + (c["prove"] if x.what == "list" else (e or {}).get("score", {}).get("weak", "")))
         print(f"\n{sum(r[2] for r in rows) / len(rows):.0%} of the exam")

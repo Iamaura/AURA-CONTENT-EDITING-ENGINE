@@ -12,5 +12,6 @@ description: Cut the artist out of a take at full quality and check the edges - 
 6. Motion blur must stay soft. A sharp edge on a blurred hand looks cut out.
 
 Where the cutout drops a real object, such as a cable, either paint it in on every frame or remove it cleanly on every frame.
+Starting values, a worked example, usual faults and the pass mark: [depth.md](depth.md).
 
 **State:** Used in the benchmark. A skill is proved only when a shot made with it has passed the [exam](../../../Production/benchmark/exam.json) and IAMAURA has said yes.

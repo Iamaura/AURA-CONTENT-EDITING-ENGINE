@@ -5,7 +5,7 @@ description: Read a performance and recommend a vision for the video. Runs when 
 # Direct
 
 1. [production-report](../production-report/SKILL.md): what we have.
-2. [performance-select](../performance-select/SKILL.md) and [lyric-reading](../lyric-reading/SKILL.md).
+2. [performance-select](../performance-select/SKILL.md) then [lyric-transcribe](../lyric-transcribe/SKILL.md) if no lyrics came, and [lyric-reading](../lyric-reading/SKILL.md).
 3. [treatment](../treatment/SKILL.md): hand it to the `creative-director` agent. Three visions, one recommendation.
 4. Show the three as pictures made from the real frames, side by side. Ask which one.
 

@@ -13,5 +13,6 @@ Read [the director personality](../../../Production/DIRECTOR_PERSONALITY.md), [c
 5. Recommend one, and say what it risks.
 
 IAMAURA chooses. Record the choice in `CREATIVE_DECISIONS.md` only after they say it.
+Starting values, a worked example, usual faults and the pass mark: [depth.md](depth.md).
 
 **State:** Written. A skill is proved only when a shot made with it has passed the [exam](../../../Production/benchmark/exam.json) and IAMAURA has said yes.

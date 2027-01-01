@@ -17,5 +17,6 @@ python3.12 Production/effects/joins.py whip --a a.mov --a-out 12.4 --b b.mov --b
 **It fails when:** it slows down softly, or changes direction without a cause
 
 The artist's gesture starts it. Check the join on every frame, then at speed. Fusion steps and the reference moments: [Whip Chain](../../../Production/visual-research/world-morphing/FUSION_GUIDE.md#whip-chain). Borrow how it works, never the scene.
+Starting values, a worked example, usual faults and the pass mark: [depth.md](depth.md).
 
 **State:** Tool built and tried on still frames; not yet on a performance. A skill is proved only when a shot made with it has passed the [exam](../../../Production/benchmark/exam.json) and IAMAURA has said yes.

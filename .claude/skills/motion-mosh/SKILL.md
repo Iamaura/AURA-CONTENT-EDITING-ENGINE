@@ -17,5 +17,6 @@ python3.12 Production/effects/worldbreak.py --a a.mov --a-out 12.4 --b b.mov --b
 **It fails when:** it covers the mouth, lasts past the phrase, or is used twice in a section
 
 The artist's gesture starts it. Check the join on every frame, then at speed. Fusion steps and the reference moments: [Motion Mosh](../../../Production/visual-research/world-morphing/FUSION_GUIDE.md#motion-mosh). Borrow how it works, never the scene.
+Starting values, a worked example, usual faults and the pass mark: [depth.md](depth.md).
 
 **State:** Tested on the take; awaiting a full shot. A skill is proved only when a shot made with it has passed the [exam](../../../Production/benchmark/exam.json) and IAMAURA has said yes.

@@ -12,5 +12,6 @@ description: Find the exact frame each word is sung and plan how type and pictur
 6. Check within two frames, then play it. IAMAURA's ear decides; agents cannot hear the feel.
 
 Keep cue sheets on the media drive.
+Starting values, a worked example, usual faults and the pass mark: [depth.md](depth.md).
 
 **State:** Used in the benchmark. A skill is proved only when a shot made with it has passed the [exam](../../../Production/benchmark/exam.json) and IAMAURA has said yes.

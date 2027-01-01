@@ -103,7 +103,7 @@ class Player:
 
 def encoder(out, w, h, fps):
     return subprocess.Popen(["ffmpeg", "-nostdin", "-n", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{w}x{h}",
-                             "-r", fps, "-i", "-", "-vf", "scale=out_color_matrix=bt709:out_range=tv,format=yuv422p10le",
+                             "-r", fps, "-i", "-", "-vf", "scale=out_color_matrix=bt709:out_range=tv,setparams=color_primaries=bt709:color_trc=bt709:colorspace=bt709,format=yuv422p10le",
                              "-c:v", "prores_ks", "-profile:v", "3", "-color_primaries", "bt709", "-color_trc", "bt709",
                              "-colorspace", "bt709", str(out)], stdin=subprocess.PIPE)
 

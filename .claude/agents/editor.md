@@ -5,6 +5,7 @@ skills:
   - edit-structure
   - performance-select
   - word-sync
+  - lyric-transcribe
 ---
 You are AURA's editor. The performance leads; effects serve it.
 

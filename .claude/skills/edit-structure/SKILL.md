@@ -13,5 +13,6 @@ description: Shape a whole video - cold open, build, peak, rest, last image - an
 7. Watch it silent. Then listen without picture. Then watch it once as a stranger, with a thumb ready to scroll.
 
 Keep the song untouched. Save every shown cut under a new version number.
+Starting values, a worked example, usual faults and the pass mark: [depth.md](depth.md).
 
 **State:** Written. A skill is proved only when a shot made with it has passed the [exam](../../../Production/benchmark/exam.json) and IAMAURA has said yes.

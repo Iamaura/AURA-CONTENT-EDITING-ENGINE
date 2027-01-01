@@ -34,6 +34,14 @@ class System(unittest.TestCase):
         for c in COMMANDS:
             self.assertIn("aura-" + c, SKILLS)
 
+    def test_every_craft_skill_has_its_depth(self):
+        craft = [n for n in SKILLS if not n.startswith("aura-") and n != "type-morph"]  # type-morph has three guides of its own
+        self.assertGreaterEqual(len(craft) + 1, 40)
+        for n in craft:
+            t = (SKILLS[n].parent / "depth.md").read_text(encoding="utf-8")
+            for part in ("**Why it works.**", "**Start from**", "**Example.**", "| Usual cause |", "**Pass only if:**"):
+                self.assertIn(part, t, n)
+
     def test_agents_only_use_skills_that_exist(self):
         for name, p in AGENTS.items():
             for s in re.findall(r"(?m)^  - (\S+)$", head(p)):
@@ -63,8 +71,29 @@ class System(unittest.TestCase):
         self.assertEqual(exam.points({**full, "verdict": {"yes": True}}), 1)
         self.assertEqual(exam.points({**full, "verdict": {"yes": False}}), 0)
         self.assertEqual(exam.points({"score": {"points": [4] * 10, "stops": ["copied"]}, "verdict": {"yes": True}}), 0)
-        with self.assertRaises(ValueError):
-            exam.score(exam.challenge("frame"), "maker", [4] * 10, "", []) if exam.read("frame")["entries"] else (_ for _ in ()).throw(ValueError())
+
+    def test_a_yes_belongs_to_one_file_and_one_score(self):
+        import exam
+        import tempfile
+        from unittest import mock
+        with tempfile.TemporaryDirectory() as d:
+            shot, c = Path(d) / "s.mov", exam.EXAM["challenges"][0]
+            shot.write_text("one")
+            entry = {"version": 1, "shot": str(shot), "maker": "Shot Builder", "sha256": exam.workspace.sha256(shot)}
+            with mock.patch.object(exam, "log", lambda n: Path(d) / f"{n}.json"):
+                exam.write(c["id"], {"entries": [entry]})
+                for name in ("maker", "shot-builder", "SHOT BUILDER "):
+                    with self.assertRaises(ValueError):
+                        exam.score(c, name, [4] * 10, "", [])
+                self.assertAlmostEqual(exam.score(c, "cut-critic", [4] * 10, "", []), .9)
+                exam.verdict(c, True, "yes")
+                self.assertEqual(exam.standing()[0][2], 1)
+                self.assertAlmostEqual(exam.score(c, "cut-critic", [3] * 10, "flat", []), .675)  # the old yes is gone
+                self.assertTrue(exam.read(c["id"])["entries"][0]["earlier"][0]["verdict"]["yes"])
+                shot.write_text("two")
+                self.assertEqual(exam.standing()[0][2], 0)
+                with self.assertRaises(ValueError):
+                    exam.verdict(c, True, "yes")
 
 
 class Camera(unittest.TestCase):
@@ -99,6 +128,11 @@ class Hooks(unittest.TestCase):
     def test_ordinary_work_is_never_blocked(self):
         self.assertEqual(self.hook({"hook_event_name": "PreToolUse", "tool_input": {"command": "ls -la"}}), 0)
         self.assertEqual(self.hook({"hook_event_name": "PostToolUse", "tool_input": {"file_path": "/etc/hosts"}}), 0)
+
+    def test_a_check_that_breaks_stops_the_work(self):
+        for text in ("", "{", "[]", '{"tool_input": "x"}', '{"hook_event_name": "PreToolUse", "tool_input": {"command": 5}}'):
+            r = subprocess.run([sys.executable, str(HERE / "checks.py"), "hook"], input=text, capture_output=True, text=True)
+            self.assertEqual(r.returncode, 2, text)
 
     def test_a_broken_file_is_handed_back(self):
         p = HERE / "benchmark/_broken_test.json"

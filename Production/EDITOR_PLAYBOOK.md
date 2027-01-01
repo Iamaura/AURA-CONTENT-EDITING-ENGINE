@@ -182,3 +182,4 @@ This is planned, not started. Begin it only when IAMAURA says so.
 | 2027-01-01 | First deep skill started on IAMAURA's word: kinetic typography with world morphing, kept with its tools, checks and one benchmark shot |
 | 2027-01-01 | The takes are stand-still, so the camera must move in a meaningful way. Every key in a camera path now needs a reason |
 | 2027-01-01 | Build the full production system before using it, then test and refine against the A$AP Rocky storyboards until 100% |
+| 2027-01-01 | Finish every missing piece and turn the checks on: nine skills, a depth guide for each skill, automatic checks, color and timeline tests. Next comes use, not more parts |

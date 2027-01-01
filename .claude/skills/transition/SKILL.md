@@ -19,3 +19,5 @@ Rules
 - Two or three kinds of move in a whole video. Repeating one on purpose looks directed; using twenty looks like a template.
 - These cover the whole frame. To keep the artist solid, move only the background and comp the artist back on top.
 - Save with a new version number. The files have no sound; the original audio stays as it is.
+
+Starting values, a worked example, usual faults and the pass mark: [depth.md](depth.md).

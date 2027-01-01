@@ -17,5 +17,6 @@ $BLENDER -b --factory-startup --disable-autoexec --python-exit-code 1 --python P
 **It fails when:** the camera points at the joke
 
 The artist's gesture starts it. Check the join on every frame, then at speed. Fusion steps and the reference moments: [Quiet Impossible](../../../Production/visual-research/world-morphing/FUSION_GUIDE.md#quiet-impossible). Borrow how it works, never the scene.
+Starting values, a worked example, usual faults and the pass mark: [depth.md](depth.md).
 
 **State:** Planned. Needs an empty plate from the next shoot. A skill is proved only when a shot made with it has passed the [exam](../../../Production/benchmark/exam.json) and IAMAURA has said yes.

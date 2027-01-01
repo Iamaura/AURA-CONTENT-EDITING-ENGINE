@@ -13,5 +13,6 @@ description: Turn a verse into what the picture should do - meaning, the words t
 7. Look past the first picture. "Gold" as a gold bar is the first idea. What does gold cost, hide, weigh, remember?
 
 Return a table: frame, word, meaning, possible force, rest or lead. Mark anything guessed.
+Starting values, a worked example, usual faults and the pass mark: [depth.md](depth.md).
 
 **State:** Written, not yet tried on a full song. A skill is proved only when a shot made with it has passed the [exam](../../../Production/benchmark/exam.json) and IAMAURA has said yes.

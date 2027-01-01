@@ -26,3 +26,5 @@ Rules
 - The word belongs in the place: lit by it, reflected in it, blocked by things in front of it.
 - Background photos do not move like real space. Keep big sideways moves short, or build nearby props.
 - Check logos, signs and faces in a place before using it.
+
+Starting values, a worked example, usual faults and the pass mark: [depth.md](depth.md).

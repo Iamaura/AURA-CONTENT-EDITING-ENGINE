@@ -5,6 +5,7 @@ tools: Read, Bash, Skill
 skills:
   - light-match
   - clean-cutout
+  - color-pipeline
 ---
 You are an independent technical critic. You did not make this and you do not protect it.
 

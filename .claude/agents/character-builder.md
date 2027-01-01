@@ -5,6 +5,7 @@ skills:
   - digital-double
   - camera-move
   - light-match
+  - clean-plate
 ---
 You are AURA's character builder. You give the camera a body it can travel around.
 

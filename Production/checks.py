@@ -8,6 +8,7 @@
   checks.py kept <new.mov> <old.mov>          the last version still exists and is a different file
   checks.py export <master>                   ready to deliver: size, codec, colour tags, sound
   checks.py repo                              nothing private or broken is about to go public
+  checks.py preview <before> <after> --out sheet.jpg [--at 31.4667]   the same moments before and after an effect
   checks.py hook                              used by .claude/settings.json; reads the event from stdin
 
 Exit 0 means clean, 1 means fix something, 2 means the check could not run. Passing is not approval.
@@ -94,37 +95,50 @@ def movie(path, count=None):
 
 
 def pcm(path, at, seconds):
-    r = subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-ss", f"{at:.5f}", "-i", str(path), "-t", f"{seconds:.5f}", "-vn", "-ac", "1", "-ar", "8000",
+    """Left and right, 8000 samples a second."""
+    r = subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-ss", f"{at:.5f}", "-i", str(path), "-t", f"{seconds:.5f}", "-vn", "-ac", "2", "-ar", "8000",
                         "-f", "s16le", "-"], capture_output=True)
-    if r.returncode or len(r.stdout) < 1600:
+    if r.returncode or len(r.stdout) < 3200:
         raise ValueError(f"No usable sound in {path} at {at}s")
     import array
-    return array.array("h", r.stdout[:len(r.stdout) // 2 * 2])
+    a = array.array("h", r.stdout[:len(r.stdout) // 4 * 4])
+    return a[0::2], a[1::2]
+
+
+def alike(x, y):
+    """Likeness -1 to 1, and how loud x is against y."""
+    xy, xx, yy = (sum(p * q for p, q in zip(u, w)) for u, w in ((x, y), (x, x), (y, y)))
+    return xy / ((xx * yy) ** .5 or 1), (xx / (yy or 1)) ** .5, max(xx, yy) / max(len(x), 1)
 
 
 def sound(master, original, at):
-    """Same wave, same level, same place. Allows for the small loss of a compressed copy."""
-    seconds = min(float(probe(master)[2]["duration"]), 20)
+    """The same song for the whole length, on both sides, at the same level and place. Allows for the small loss of a compressed copy."""
+    seconds = float(probe(master)[2]["duration"])
     a, b = pcm(master, 0, seconds), pcm(original, at, seconds)
-    n = min(len(a), len(b)) - 400
-    best = (-2, 0, 0)
-    for s in range(-200, 201, 4):  # up to 25 ms either way
-        i, j = (200 + s, 200)
-        x, y = a[i:i + n:3], b[j:j + n:3]
-        xy, xx, yy = (sum(p * q for p, q in zip(u, w)) for u, w in ((x, y), (x, x), (y, y)))
-        c = xy / ((xx * yy) ** .5 or 1)
-        if c > best[0]:
-            best = (c, s, (xx / (yy or 1)) ** .5)
-    c, s, level = best
-    bad = []
-    if c < .97:
-        bad.append(f"The sound does not match the original here (likeness {c:.2f})")
-    else:
-        if abs(s) > 130:
-            bad.append(f"Sound is {abs(s) / 8:.0f} ms off. That is half a frame or more")
-        if not .9 < level < 1.1:
-            bad.append(f"Sound level changed to {level:.0%} of the original")
-    return bad
+    rate_, slack = 8000, 200
+    loud = max(range(0, max(1, min(len(a[0]), len(b[0])) - 3 * rate_), rate_), key=lambda i: sum(v * v for v in b[0][i:i + 2 * rate_:7]), default=0)
+    n = min(len(a[0]), len(b[0]), loud + 4 * rate_) - loud - 2 * slack
+    best = max((max(alike(c[loud + slack + s:loud + slack + s + n:3], o[loud + slack:loud + slack + n:3])[0] for c, o in zip(a, b)), -abs(s), s)
+               for s in range(-slack, slack + 1, 4))  # up to 25 ms either way
+    likeness, _, s = best
+    if likeness < .9:
+        return [f"The sound does not match the original here (likeness {likeness:.2f})"]
+    bad = [f"Sound is {abs(s) / 8:.0f} ms off. That is half a frame or more"] if abs(s) > 130 else []
+    if abs(len(a[0]) - len(b[0])) > 1600:
+        bad.append(f"The song is {len(a[0]) / rate_:.1f}s here and {len(b[0]) / rate_:.1f}s in the original")
+    faults = {}
+    for side, c, o in zip(("Left", "Right"), a, b):
+        for t in range(0, min(len(c), len(o)) - rate_ // 2, rate_ // 2):  # every half second
+            x, y = c[max(0, t + s):max(0, t + s) + rate_ // 2], o[t + max(0, -(t + s)):t + rate_ // 2]
+            m = min(len(x), len(y))
+            like, level, power = alike(x[:m], y[:m])
+            if power < 900:  # both silent
+                continue
+            word = "is upside down" if like < -.9 else "is missing or silent" if level < .05 else "differs from the original" if like < .93 else \
+                f"changes level to {level:.0%}" if not .85 < level < 1.18 else None
+            if word:
+                faults.setdefault((side, word.split(" to ")[0]), []).append((t / rate_, word))
+    return bad + [f"{side} side {v[0][1]} from {v[0][0]:.1f}s to {v[-1][0] + .5:.1f}s" for (side, _), v in faults.items()]
 
 
 def kept(new, old):
@@ -201,33 +215,154 @@ def repo():
     return bad
 
 
-def hook():
-    """Before a push: the repo check. After an edit: is that file sound? Anything else passes."""
-    e = json.load(sys.stdin)
-    data = e.get("tool_input") or {}
-    if e.get("hook_event_name") == "PreToolUse":
-        if re.search(r"\bgit\b[^|;&]*\bpush\b", data.get("command", "")):
-            return repo()
-    elif e.get("hook_event_name") == "PostToolUse" and data.get("file_path"):
-        return one(data["file_path"])
+def preview(before, after, out, at=0.0):
+    """Five moments of a shot: before on top, after below."""
+    v, _, f = probe(after)
+    n, w = float(f["duration"]), round(420 * v["width"] / v["height"] / 2) * 2
+    pick = f"fps={5 / n:.6f}:start_time=0,scale={w}:420:force_original_aspect_ratio=increase,crop={w}:420,setsar=1,tile=5x1"
+    run("ffmpeg", "-nostdin", "-v", "error", "-n", "-ss", f"{at:.5f}", "-t", f"{n:.5f}", "-i", str(before), "-i", str(after), "-filter_complex",
+        f"[0:v]{pick}[a];[1:v]{pick}[b];[a][b]vstack", "-frames:v", "1", "-update", "1", str(out))
     return []
+
+
+KEPT = re.compile(r"/(07_Delivery|02_Media|06_Review)/")
+REACT = re.compile(r"(?i)\b(i (love|like|hate|don'?t like)|good stuff|looks? (good|bad|off|fake|cheap|amazing)|approved?|that'?s (it|fire|hard|trash|wack)|"
+                   r"too (fast|slow|dark|bright|much|big|small)|not feeling)\b")
+
+
+def words(command):
+    """The command as separate parts, with simple NAME=value variables filled in."""
+    import shlex
+    out, names = [], {}
+    for line in re.split(r"&&|\|\||[;|\n&]", command):
+        try:
+            w = shlex.split(line)
+        except ValueError:
+            w = line.split()
+        w = [re.sub(r"\$\{?(\w+)[^}/\s]*\}?" if "${" in x else r"\$(\w+)", lambda m: names.get(m[1], m[0]), x) for x in w]
+        while w and (m := re.fullmatch(r"(\w+)=(.*)", w[0])):  # only at the front; later ones belong to the command
+            names[m[1]] = m[2]
+            w = w[1:]
+        out.append(w)
+    return [w for w in out if w]
+
+
+def guard(command):
+    """Stop a command that would lose an original or a version someone has already seen."""
+    bad = []
+    for w in words(command):
+        tool = Path(w[0]).name
+        losing = w[1:] if tool in ("rm", "unlink", "trash") else w[1:-1] if tool == "mv" else []
+        bad += [f"{x} is a delivered file, a review copy or an original. Keep it, and ask IAMAURA before removing or moving it" for x in losing if KEPT.search(x)]
+        if tool == "ffmpeg" and "-y" in w and KEPT.search(w[-1]) and Path(w[-1]).exists():
+            bad.append(f"{w[-1]} already exists. Save a new version number")
+    return bad
+
+
+def first_use(path):
+    """Look at a clip the first time it is used and remember its details on the media drive."""
+    import hashlib
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import workspace
+    try:
+        folder = workspace.safe_local("Private/Library/Media/Checked")
+    except ValueError:
+        return []
+    s = path.stat()
+    note = folder / (hashlib.sha256(f"{path}|{s.st_size}|{int(s.st_mtime)}".encode()).hexdigest()[:20] + ".json")
+    if note.exists():
+        return []
+    v, a, f = probe(path)
+    bad = source(path)
+    folder.mkdir(parents=True, exist_ok=True)
+    v = v or {}
+    note.write_text(json.dumps({"file": str(path), "bytes": s.st_size, "width": v.get("width"), "height": v.get("height"), "codec": v.get("codec_name"),
+                                "rate": v.get("r_frame_rate"), "seconds": f.get("duration"), "sound": bool(a), "fix": bad}, indent=1), encoding="utf-8")
+    return bad
+
+
+def made(command, cwd, since=900):
+    """After a command: check each movie, frame folder or timeline it wrote, and each clip it used for the first time."""
+    import time
+    bad, now = [], time.time()
+    for w in words(command):
+        after = {w[i]: w[i + 1] for i in range(len(w) - 1) if w[i].startswith("-")}
+        before = after.get("--in") or after.get("--a") or after.get("-i")
+        before = Path(cwd, before) if before else None
+        if before and before.is_file() and before.suffix.lower() in (".mov", ".mp4", ".m4v"):
+            bad += [f"{before.name}, first use: {b}" for b in first_use(before)]
+        target = after.get("--out") or (w[-1] if Path(w[0]).name == "ffmpeg" else None)
+        if not target:
+            continue
+        p = Path(cwd, target)
+        if not p.exists() or p == before or now - p.stat().st_mtime > since:
+            continue
+        if p.is_file() and p.suffix.lower() in (".mov", ".mp4"):
+            bad += [f"{p.name}: {b}" for b in movie(p)]
+            if before and before.is_file():
+                sheet = p.with_name(p.stem + "-before-after.jpg")
+                if not sheet.exists():
+                    try:
+                        preview(before, p, sheet, float(after.get("--audio-at") or after.get("-ss") or 0))
+                    except ValueError as e:
+                        bad.append(f"{p.name}: no before-and-after sheet ({str(e)[-80:]})")
+        elif p.suffix == ".otio":
+            older = sorted((q for q in p.parent.glob("*.otio") if q != p and not q.name.startswith("._")), key=lambda q: q.stat().st_mtime)
+            tool = str(Path(__file__).with_name("timeline.py"))
+            jobs = [["check", str(p)]] + ([["compare", str(older[-1]), str(p)]] if older else [])
+            for job in jobs:
+                t = subprocess.run(["python3.12", tool, *job], capture_output=True, text=True)
+                if t.returncode:
+                    bad += [f"{p.name}: {x}" for x in (t.stdout or t.stderr).strip().splitlines()]
+        elif p.is_dir():
+            nums = sorted(int(q.stem) for q in p.glob("[0-9][0-9][0-9][0-9].png"))
+            if len(nums) > 20:  # a handful is a test, not a render
+                bad += [f"{p.name}: {b}" for b in frames(p, nums[0], nums[-1])]
+    return bad
+
+
+def hook():
+    """Runs by itself. Before a command: protect kept versions, check a push. After: check what was made. On a message: catch feedback."""
+    e = json.load(sys.stdin)
+    if not isinstance(e, dict) or not isinstance(e.get("tool_input") or {}, dict):
+        raise ValueError("unreadable event")
+    data, event = e.get("tool_input") or {}, e.get("hook_event_name")
+    command = data.get("command", "")
+    if event == "PreToolUse":
+        bad = guard(command)
+        if not bad and re.search(r"\bgit\b[^|;&]*\bpush\b", command) and ours(command, e.get("cwd") or "."):
+            bad = repo()
+        return bad
+    if event == "PostToolUse":
+        return one(data["file_path"]) if data.get("file_path") else made(command, e.get("cwd") or ".")
+    if event == "UserPromptSubmit" and REACT.search(e.get("prompt", "")[:2000]):
+        print("This may be a reaction to real work. If it is, save IAMAURA's exact words and the file they saw with Production/learn.py add "
+              "(aura-learn skill). Praise with a note is a note, not an approval.")
+    return []
+
+
+def ours(command, cwd):
+    """A push from this repo, not from another project."""
+    return ROOT in [Path(cwd).resolve(), *Path(cwd).resolve().parents] or ROOT.name in command
 
 
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     s = p.add_subparsers(dest="what", required=True)
     for name, args in (("source", ["path"]), ("frames", ["folder"]), ("movie", ["path"]), ("sound", ["master", "original"]),
-                       ("kept", ["new", "old"]), ("export", ["path"]), ("repo", []), ("hook", [])):
+                       ("kept", ["new", "old"]), ("export", ["path"]), ("preview", ["before", "after"]), ("repo", []), ("hook", [])):
         q = s.add_parser(name)
         for a in args:
             q.add_argument(a)
     s.choices["frames"].add_argument("--range", required=True)
     s.choices["movie"].add_argument("--frames", type=int)
     s.choices["sound"].add_argument("--at", type=float, required=True)
+    s.choices["preview"].add_argument("--out", required=True)
+    s.choices["preview"].add_argument("--at", type=float, default=0)
     a = p.parse_args()
     bad = {"source": lambda: source(a.path), "movie": lambda: movie(a.path, a.frames), "export": lambda: export(a.path),
            "frames": lambda: frames(a.folder, *map(int, a.range.split("-"))), "sound": lambda: sound(a.master, a.original, a.at),
-           "kept": lambda: kept(a.new, a.old), "repo": repo, "hook": hook}[a.what]()
+           "kept": lambda: kept(a.new, a.old), "preview": lambda: preview(a.before, a.after, a.out, a.at), "repo": repo, "hook": hook}[a.what]()
     if a.what == "hook":
         if bad:
             print("\n".join(bad), file=sys.stderr)
@@ -239,6 +374,6 @@ def main():
 if __name__ == "__main__":
     try:
         sys.exit(main())
-    except (OSError, ValueError, KeyError, TypeError) as e:
-        print(f"Could not check: {e}", file=sys.stderr)
-        sys.exit(0 if sys.argv[1:] == ["hook"] else 2)
+    except Exception as e:  # a check that breaks must stop the work, not wave it through
+        print(f"Could not check, so this is not cleared: {type(e).__name__}: {e}", file=sys.stderr)
+        sys.exit(2)

@@ -15,5 +15,6 @@ Needs IAMAURA's go-ahead. Four labs: **world morphing, optical, material, tempor
 7. Only after IAMAURA reacts: `python3.12 Production/learn.py add`. If it works, turn it into a tool setting or a skill.
 
 Save under `Private/Projects/effects-lab/`. Nothing enters a real video from the lab without approval.
+Starting values, a worked example, usual faults and the pass mark: [depth.md](depth.md).
 
 **State:** Written. A skill is proved only when a shot made with it has passed the [exam](../../../Production/benchmark/exam.json) and IAMAURA has said yes.

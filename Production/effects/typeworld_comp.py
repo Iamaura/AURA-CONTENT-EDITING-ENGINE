@@ -97,8 +97,8 @@ def main():
     if a.audio:
         cmd += ["-ss", f"{a.audio_at:.5f}", "-t", f"{count / 30:.5f}", "-i", a.audio, "-map", "0:v", "-map", "1:a"]
     video = "scale=out_color_matrix=bt709:out_range=tv,format="
-    cmd += ["-vf", video + "yuv422p10le", "-c:v", "prores_ks", "-profile:v", "3", "-c:a", "pcm_s16le"] if out.suffix == ".mov" else \
-        ["-vf", video + "yuv420p", "-c:v", "libx264", "-preset", "fast", "-crf", "16", "-c:a", "aac", "-b:a", "256k", "-movflags", "+faststart"]
+    cmd += ["-vf", video.replace("format=", "setparams=color_primaries=bt709:color_trc=bt709:colorspace=bt709,format=") + "yuv422p10le", "-c:v", "prores_ks", "-profile:v", "3", "-c:a", "pcm_s16le"] if out.suffix == ".mov" else \
+        ["-vf", video.replace("format=", "setparams=color_primaries=bt709:color_trc=bt709:colorspace=bt709,format=") + "yuv420p", "-c:v", "libx264", "-preset", "fast", "-crf", "16", "-c:a", "aac", "-b:a", "256k", "-movflags", "+faststart"]
     enc = subprocess.Popen(cmd + ["-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709", str(out)], stdin=subprocess.PIPE)
     for n in range(c["start"], c["end"] + 1):
         enc.stdin.write(np.uint8(frame(cfg, a, n) * 255 + .5).tobytes())

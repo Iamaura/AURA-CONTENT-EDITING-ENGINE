@@ -31,3 +31,5 @@ Rules
 - Corruption is IAMAURA's favorite. Lead with it on the strongest change; do not put it everywhere.
 - Work in versioned folders on the media drive. Never replace an approved shot.
 - A test is not approval. Record a choice only when IAMAURA makes it.
+
+Starting values, a worked example, usual faults and the pass mark: [depth.md](depth.md).

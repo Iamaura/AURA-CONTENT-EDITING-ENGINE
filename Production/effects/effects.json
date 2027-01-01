@@ -477,15 +477,16 @@
     "typography",
     "light_material"
    ],
-   "tool": "Blender: letters to volume to mesh",
+   "tool": "melt.py",
    "how": "Light letters with a black and white studio, melt them, settle as the next prop.",
    "words": "This is the word move.",
    "assets": [
     "fonts:anton",
     "polyhaven:monochrome_studio_01"
    ],
-   "status": "plan",
-   "watch": ""
+   "status": "ready",
+   "watch": "",
+   "test": "Word to ring and word to alarm clock on small set frames; no artist yet"
   },
   {
    "id": "cut-type",
@@ -591,7 +592,7 @@
     "composition",
     "light_material"
    ],
-   "tool": "Blender set with HDRI + set-light",
+   "tool": "rooms.py (orbit)",
    "how": "Turn set, camera and light around one axis, and change the artist's size.",
    "words": "The word lies on the floor and lands as a wall sign.",
    "assets": [
@@ -599,8 +600,9 @@
     "polyhaven:mosaic_tunnel",
     "polyhaven:ornate_mirror_01"
    ],
-   "status": "plan",
-   "watch": "The current take has one angle. Keep the orbit small or film a new one."
+   "status": "ready",
+   "watch": "The current take has one angle. Keep the orbit small or film a new one.",
+   "test": "Small set frames; no artist yet"
   },
   {
    "id": "room-train",
@@ -616,7 +618,7 @@
     "composition",
     "art_direction"
    ],
-   "tool": "Blender rooms on one camera rail",
+   "tool": "rooms.py (train)",
    "how": "Near wall edge hides each change.",
    "words": "The word is painted across two rooms.",
    "assets": [
@@ -625,8 +627,9 @@
     "polyhaven:dancing_hall",
     "polyhaven:cinema_hall"
    ],
-   "status": "plan",
-   "watch": ""
+   "status": "ready",
+   "watch": "",
+   "test": "Small set frames; no artist yet"
   },
   {
    "id": "wet-street",
@@ -682,12 +685,13 @@
    "lifts": [
     "narrative"
    ],
-   "tool": "Fusion or looks.comp with a moving edge",
+   "tool": "joins.py split",
    "how": "Match the action, size and light across the divider.",
    "words": "The word spans both halves.",
    "assets": [],
-   "status": "plan",
-   "watch": "Film the same move in both places."
+   "status": "tested",
+   "watch": "Film the same move in both places.",
+   "test": "Still frames only"
   },
   {
    "id": "colour-cycle",
@@ -735,12 +739,13 @@
    "lifts": [
     "motion_transition"
    ],
-   "tool": "Fusion Transform + Directional Blur",
+   "tool": "joins.py whip",
    "how": "Same direction and speed both sides.",
    "words": "The word smears with the pan.",
    "assets": [],
-   "status": "plan",
-   "watch": ""
+   "status": "tested",
+   "watch": "",
+   "test": "Still frames only"
   },
   {
    "id": "quiet-impossible",
@@ -765,6 +770,91 @@
    "assets": [],
    "status": "shoot",
    "watch": "Cannot be made from the current take."
+  },
+  {
+   "id": "real-weight",
+   "name": "Letters fall, get struck or are covered",
+   "family": "typography",
+   "seen_in": [],
+   "lifts": [
+    "motion_transition",
+    "typography"
+   ],
+   "tool": "simulate.py (physics skill)",
+   "how": "Real physics moves solid letters on the gesture frame.",
+   "words": "Read the word before it falls, or land it with low tumble.",
+   "assets": [],
+   "status": "ready",
+   "watch": "Floaty when the word is too large.",
+   "test": "Small set frames; no artist yet"
+  },
+  {
+   "id": "time-bend",
+   "name": "Ghosts, frozen place, stepped place, mixed seconds",
+   "family": "time",
+   "seen_in": [],
+   "lifts": [
+    "motion_transition",
+    "narrative"
+   ],
+   "tool": "timeplay.py (time-play skill)",
+   "how": "The world changes time; the artist stays live and in sync.",
+   "words": "Words in the place bend with it.",
+   "assets": [],
+   "status": "tested",
+   "watch": "Needs the place without the artist.",
+   "test": "Echo and slit on still frames; freeze on a made-up clip"
+  },
+  {
+   "id": "bent-glass",
+   "name": "Prism, mirror, fluted glass, heat, miniature",
+   "family": "optics",
+   "seen_in": [],
+   "lifts": [
+    "composition",
+    "art_direction"
+   ],
+   "tool": "optics.py (optical-distortion and lens-language skills)",
+   "how": "The place bends through glass; the face stays true.",
+   "words": "Put the word in first so it bends too.",
+   "assets": [],
+   "status": "tested",
+   "watch": "One glass per section.",
+   "test": "Still frames and a made-up clip"
+  },
+  {
+   "id": "cut-paper",
+   "name": "Scissor-cut and torn collage",
+   "family": "print",
+   "seen_in": [],
+   "lifts": [
+    "art_direction",
+    "originality"
+   ],
+   "tool": "collage.py (photo-collage skill)",
+   "how": "Pieces with paper edges, glue shadow and halftone land on the beat.",
+   "words": "Letters can be pieces.",
+   "assets": [],
+   "status": "tested",
+   "watch": "Vary lift and turn.",
+   "test": "One still page"
+  },
+  {
+   "id": "stuck-to-wall",
+   "name": "Word or sign fixed to a real surface",
+   "family": "integration",
+   "seen_in": [],
+   "lifts": [
+    "integration",
+    "typography"
+   ],
+   "tool": "matchmove.py (camera-track skill)",
+   "how": "Follow a flat surface and fix the art to it, behind the artist.",
+   "words": "Painted on, lit by the wall.",
+   "assets": [],
+   "status": "ready",
+   "watch": "Plain walls cannot be followed.",
+   "test": "Made-up clip only"
   }
  ]
 }

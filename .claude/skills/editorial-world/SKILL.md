@@ -13,5 +13,6 @@ Printed matter with weight, light and a job in the story. Read `VISUAL_SIGNATURE
 5. Move in and out with `frame-portal`: the picture on the page is the take, then we are in it.
 
 Invented names only. No real mastheads, logos, barcodes that scan, or real people in headlines. Fonts from the library with their licence. Body text must be written, not filler. The exact image IAMAURA praised is still missing: ask for a screenshot before claiming to match it.
+Starting values, a worked example, usual faults and the pass mark: [depth.md](depth.md).
 
 **State:** Written. A skill is proved only when a shot made with it has passed the [exam](../../../Production/benchmark/exam.json) and IAMAURA has said yes.

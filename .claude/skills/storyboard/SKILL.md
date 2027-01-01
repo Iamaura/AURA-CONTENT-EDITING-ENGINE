@@ -16,5 +16,6 @@ Check the whole sheet, not only the rows:
 - Each sung word has a readable landing of 8 frames or more.
 
 Draw it: pull the real frames, sketch the world and the word over them, and lay them in order as one sheet. Then name the **hardest** shot. That one is proved in motion first. IAMAURA approves the board before shots are built.
+Starting values, a worked example, usual faults and the pass mark: [depth.md](depth.md).
 
 **State:** Written. A skill is proved only when a shot made with it has passed the [exam](../../../Production/benchmark/exam.json) and IAMAURA has said yes.

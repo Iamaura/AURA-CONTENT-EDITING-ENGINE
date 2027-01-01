@@ -1,6 +1,6 @@
 # AURA Cinematic Intelligence System
 
-Shared by IAMAURA as a lesson on 2027-01-01. **Status: direction to learn from, not a build order.** Nothing marked *new* below exists yet. Building starts when IAMAURA says so, one piece at a time. Existing decisions, approvals and [quality gates](QUALITY_GATES.md) stay in force.
+Shared by IAMAURA as a lesson on 2027-01-01. **Status: built on 2027-01-01, at IAMAURA's word; not yet proved on a full song.** Distributed rendering is left for later, as the lesson says. Existing decisions, approvals and [quality gates](QUALITY_GATES.md) stay in force.
 
 **The idea:** stop relying on one editor who knows a lot. Turn what we know into tested abilities, so the engine works like the creative and technical leadership of a film studio. The tools are available to everyone. Our advantage is original work, techniques we developed, a director who understands IAMAURA, and years of recorded feedback.
 
@@ -12,10 +12,10 @@ Creative identity → executive director → specialist agents → skills → co
 |---|---|---|
 | Personality | Taste and philosophy | [Director personality](DIRECTOR_PERSONALITY.md), [visual signature](VISUAL_SIGNATURE.md) |
 | Agent | Owns a production role | 16 agents covering all 13 roles, three critics, the 3D character and the lab |
-| Skill | Repeatable expertise | 36 craft skills, each with a State line: written, tried or proved |
+| Skill | Repeatable expertise | 45 craft skills. Each has a depth guide (starting values, example, faults, pass mark) and a State line: written, tried or proved |
 | Command | Starts a workflow | 13 `/aura-` commands. Any skill can also be called by its `/name` |
 | Tool | Does the operation | Blender, Fusion, FFmpeg and our scripts in `effects/` |
-| Hook | Enforces a rule automatically | [checks.py](checks.py), run automatically before a push and after a file edit. Shot, sound and export checks run inside the commands |
+| Hook | Enforces a rule automatically | [checks.py](checks.py), run automatically by the settings file; see [automatic checks](#automatic-checks) |
 | Memory | Keeps approved knowledge | [Creative decisions](CREATIVE_DECISIONS.md), [playbook](EDITOR_PLAYBOOK.md), [learn.py](learn.py) records on the media drive, shown when a session opens |
 | Evaluation | Tests the work | [score-cut](../.claude/skills/score-cut/SKILL.md), three separate critics, and the [final exam](benchmark/exam.json) |
 
@@ -37,17 +37,17 @@ Private footage and likeness stay on the media drive; the skill links to them by
 
 ## Skill families
 
-The long-term target is 40–60 skills. Each should grow out of a real shot; an untested skill is only a document.
+45 exist, inside the 40–60 target. An untested skill is only a document, so the next step is use, not more skills.
 
 | Family | Covers | Starting point |
 |---|---|---|
 | Creative direction | Lyric reading, story, visual mythology, concepts, storyboards, experiments | Director personality |
-| Cinematography | Lenses, camera moves, light, framing, tracking, virtual camera | `world` |
-| Visual effects | World and object morphs, time and space, simulation, destruction, optics, depth | `match-effect`, `transition` |
-| Compositing | Masks, isolating the performance, CG integration, shadows, edges, blur, clean plates | `matte.swift`, `looks.py` |
-| Motion graphics and type | Type in the environment, physical letters, editorial, collage, invented publications | `type-morph`, AMGL titles; Aura Press is the priority world |
-| Color and finishing | Film look, skin, grain, halation, lens character, color management, mastering | `grade`, [analog finishing](ANALOG_FILM_FINISHING.md) |
-| Musical editing | Lyrics, structure, rhythm, performance, exact sync, emotional arc | Hand-marked words; `cues.py` gives a beat grid only |
+| Cinematography | Lenses, camera moves, light, framing, tracking, virtual camera | `world`, `camera-move`, `lens-language`, `camera-track`, `light-match`, `digital-double` |
+| Visual effects | World and object morphs, time and space, simulation, destruction, optics, depth | `match-effect`, `transition`, twelve joins, `melt-to-object`, `physics`, `time-play`, `optical-distortion` |
+| Compositing | Masks, isolating the performance, CG integration, shadows, edges, blur, clean plates | `clean-cutout`, `clean-plate`, `light-match`, `atmosphere` |
+| Motion graphics and type | Type in the environment, physical letters, editorial, collage, invented publications | `type-morph`, `editorial-world`, `photo-collage`; Aura Press is the priority world |
+| Color and finishing | Film look, skin, grain, halation, lens character, color management, mastering | `grade`, `film-finish`, `color-pipeline`, [analog finishing](ANALOG_FILM_FINISHING.md) |
+| Musical editing | Lyrics, structure, rhythm, performance, exact sync, emotional arc | `lyric-transcribe` (a draft), `word-sync`, `edit-structure`, `performance-select` |
 
 ## Departments
 
@@ -57,19 +57,19 @@ All 13 are written up in the [role catalog](roles/role-catalog.json). All now ha
 
 All thirteen were built on 2027-01-01, before any was used on a video, as IAMAURA asked. The last column shows what each grew from.
 
-| Command | Does | Today |
+| Command | Does | Grew from |
 |---|---|---|
-| `/aura-direct` | Reads the performance and recommends a vision | New |
+| `/aura-direct` | Reads the performance and recommends a vision | New skills |
 | `/aura-research` | Techniques, references, licensed assets | `/source` covers assets |
-| `/aura-storyboard` | Shot-by-shot visual plan | New |
+| `/aura-storyboard` | Shot-by-shot visual plan | New skills |
 | `/aura-morph` | World change and type designed together | Pieces: `/match-effect`, `/world`, `/transition` |
 | `/aura-lookdev` | Light, material and photographic look | Pieces: `/world`, `/grade` |
-| `/aura-build-shot` | Runs departments on an approved shot, returns motion proof | New |
-| `/aura-dailies` | Package of renders, defects and progress | New |
+| `/aura-build-shot` | Runs departments on an approved shot, returns motion proof | New skills |
+| `/aura-dailies` | Package of renders, defects and progress | New skills |
 | `/aura-critique` | Independent review | `/score-cut` |
 | `/aura-push` | Names what holds an edit back | Partly `/score-cut` |
-| `/aura-experiment` | One controlled prototype | New |
-| `/aura-learn` | Saves feedback and lessons | Template exists, no command |
+| `/aura-experiment` | One controlled prototype | New skills |
+| `/aura-learn` | Saves feedback and lessons | Feedback template |
 | `/aura-master` | Final check of approvals, color, timing, source and export | `deliver.py` copies and verifies only |
 | `/aura-audit` | Lists tools, assets and abilities | `/production-report`, `studio.py` |
 
@@ -79,18 +79,19 @@ Extend or rename what works; do not build a second version beside it. A command 
 
 Rules that can be measured should not depend on an agent remembering. Taste stays with skills and people.
 
-| When | Check |
-|---|---|
-| Source imported | Metadata, original version, resolution, frame rate |
-| Timeline changed | Length, timing, original audio unchanged |
-| Shot rendered | Missing or broken frames |
-| Effect integrated | Before-and-after preview made |
-| Asset acquired | Source and license recorded (`source.py` already records this) |
-| Project saved | Previous working version kept |
-| Export requested | Approvals and technical spec |
-| Feedback given | The actual lesson saved with its evidence |
+| When | Check | How it runs |
+|---|---|---|
+| A clip is first used by a tool | Size, frame rate, sound, details remembered | By itself |
+| A timeline file is written | Gaps, missing media, song changed since the last version | By itself |
+| A shot is rendered | Missing, damaged or frozen frames; black, frozen or flashing moments | By itself |
+| An effect is made from a clip | Before-and-after sheet beside the movie | By itself |
+| An asset is fetched | Source and license recorded | `source.py` |
+| A kept version would be deleted, moved or overwritten | Stopped | By itself |
+| A file named master, final or release is delivered | IAMAURA's recorded yes for that exact file, then export checks | `deliver.py` refuses without it |
+| IAMAURA reacts to work | Reminder to save the exact words with the file | By itself |
+| A push to GitHub | No media, private files, keys or broken links | By itself |
 
-Write each check as a script first, then attach it as a hook. Hooks run only in the agent platform that supports them, and they cannot see edits made by hand inside Resolve. The script also lets Codex or a person run the same check.
+"By itself" means a Claude hook in `.claude/settings.json`, active in new sessions. The main content folder above this repo has its own copy of that file. Hooks see what the agent does through commands and edits. They cannot see work done by hand in Resolve, or paths hidden inside other scripts; for those, run [checks.py](checks.py) or [timeline.py](timeline.py) directly. A passing check is not approval.
 
 ## Independent criticism
 
@@ -112,11 +113,11 @@ Study the Academy Software Foundation tools and ACES, then test one at a time ag
 
 | Tool | Could give us | Note |
 |---|---|---|
-| OpenColorIO, ACES | The same color in every app | Blender already manages color through OpenColorIO. Test the Blender-to-Resolve round trip first |
-| OpenEXR | High-quality layers between apps | Built into our host apps |
-| OpenTimelineIO | Shot and marker exchange | Installed, not tested |
-| OpenVDB | Smoke, fog, atmosphere | Blender supports it. Heavy for an 8 GB Mac |
-| OpenImageIO | Image inspection and processing | Overlaps with OpenCV and FFmpeg |
+| OpenColorIO, ACES | The same color in every app | Inside Blender. `colorflow.py`: Blender, OpenColorIO and FFmpeg agree within 0.1%. Resolve's side still needs one import by hand |
+| OpenEXR | High-quality layers between apps | Inside Blender. Written and read back in the same test |
+| OpenTimelineIO | Shot and marker exchange | `timeline.py` builds, checks and compares cuts. Importing one into Resolve is not tested |
+| OpenVDB | Smoke, fog, atmosphere | Inside Blender. `melt.py` uses it to turn a word into an object. Smoke is heavy for an 8 GB Mac |
+| OpenImageIO | Image inspection and processing | Inside Blender. Used in the color test |
 | OpenCue | Rendering across machines | Future; compare with Flamenco |
 | OpenAssetIO | Linking assets between apps | Future; our registry comes first |
 
@@ -127,6 +128,8 @@ Blender Studio's linked assets, publishing and render approval are the workflow 
 IAMAURA hands over a performance and calls `/aura-direct`. The director reads it, compares three concepts and recommends one. IAMAURA chooses. The needed departments plan together, the hardest shot is proved in motion, independent critics name what is weak, and IAMAURA reviews. What worked is kept and the next experiment is proposed. IAMAURA makes the artistic choices and never has to manage the technical ones.
 
 ## Order
+
+Items 1 to 3 are built. Use and proof come next.
 
 1. Critical: skills library first, then operational agents, then commands.
 2. High: automatic checks, creative memory and retrieval, deeper tool integration.

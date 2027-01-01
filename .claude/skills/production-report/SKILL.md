@@ -16,3 +16,5 @@ Run from the engine folder. Follow `Production/CINEMATIC_PROTOCOL.md`.
 Report to IAMAURA as a short numbered list: goal and where we are; what we will use; the references; the plan; the tests and approvals; blockers. End with one question. Then do the work that is already approved.
 
 Never install software, send footage anywhere or spend money without a yes.
+
+Starting values, a worked example, usual faults and the pass mark: [depth.md](depth.md).

@@ -12,5 +12,6 @@ Watch every take once without stopping, then mark:
 - what the hands do at each action word: these are our forces
 
 Rank by truth, then usefulness, then cleanness. Never speed up, reverse or reshape a face to make it fit. Mark **protected** moments: nothing may pass in front of them. Give each pick a frame range and one reason.
+Starting values, a worked example, usual faults and the pass mark: [depth.md](depth.md).
 
 **State:** Written. A skill is proved only when a shot made with it has passed the [exam](../../../Production/benchmark/exam.json) and IAMAURA has said yes.

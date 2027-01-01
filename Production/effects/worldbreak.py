@@ -110,7 +110,7 @@ def main():
         if a.style != "drag":
             corrupt(work / "in", work / "fx", total - 1, clock, a.pace)
         enc = subprocess.Popen(["ffmpeg", "-nostdin", "-n", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{w}x{h}",
-                                "-r", a.fps, "-i", "-", "-vf", "scale=out_color_matrix=bt709:out_range=tv,format=yuv422p10le",
+                                "-r", a.fps, "-i", "-", "-vf", "scale=out_color_matrix=bt709:out_range=tv,setparams=color_primaries=bt709:color_trc=bt709:colorspace=bt709,format=yuv422p10le",
                                 "-c:v", "prores_ks", "-profile:v", "3", "-color_primaries", "bt709", "-color_trc", "bt709",
                                 "-colorspace", "bt709", str(out)], stdin=subprocess.PIPE)
         tail = a.after * (.45 if a.style == "both" else .9)

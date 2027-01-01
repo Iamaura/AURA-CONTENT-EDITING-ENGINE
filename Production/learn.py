@@ -38,15 +38,26 @@ def add(said, about, shot, evidence, verdict="note", lesson=""):
         raise ValueError("Write what IAMAURA actually said")
     if not Path(evidence).exists():
         raise ValueError(f"No evidence at {evidence}. A lesson needs the picture or video it came from")
+    proof = Path(evidence)
+    if verdict == "approved" and not proof.is_file():
+        raise ValueError("An approval is for one exact file. Give that file as the evidence")
     now = datetime.now(timezone.utc)
     row = {"date": now.isoformat(timespec="seconds"), "verdict": verdict, "about": sorted({a.strip().lower() for a in about if a.strip()}),
-           "said": said.strip(), "our_reading": lesson.strip(), "shot": shot, "evidence": str(evidence)}
+           "said": said.strip(), "our_reading": lesson.strip(), "shot": shot, "evidence": str(evidence),
+           "sha256": workspace.sha256(proof) if proof.is_file() else None}
     f = folder()
     f.mkdir(parents=True, exist_ok=True)
     p = f / f"{now.strftime('%Y%m%dT%H%M%S%f')}.json"
     with p.open("x", encoding="utf-8") as h:
         json.dump(row, h, indent=1, ensure_ascii=False)
     return p
+
+
+def approved(path):
+    """IAMAURA's latest yes or no on this exact file is a yes."""
+    digest = workspace.sha256(Path(path))
+    last = next((r for r in records() if r.get("sha256") == digest and r["verdict"] != "note"), None)
+    return bool(last and last["verdict"] == "approved")
 
 
 def find(word):

@@ -15,5 +15,6 @@ Test: cover the background. Can you still guess the place from the skin?
 7. Judge at full size. Small frames hide halos.
 
 Do not place the artist in a realistic version of a named, recognizable location they were not in; build an invented place. Do not lighten, darken or reshape the artist's features. This is light from a place, not retouching.
+Starting values, a worked example, usual faults and the pass mark: [depth.md](depth.md).
 
 **State:** Used in the benchmark. A skill is proved only when a shot made with it has passed the [exam](../../../Production/benchmark/exam.json) and IAMAURA has said yes.

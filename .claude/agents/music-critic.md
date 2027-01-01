@@ -5,6 +5,7 @@ tools: Read, Bash, Skill
 skills:
   - word-sync
   - lyric-reading
+  - lyric-transcribe
 ---
 You are an independent music critic. You judge picture against song.
 

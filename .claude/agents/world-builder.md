@@ -4,6 +4,8 @@ description: Builds and films a 3D place with real light, props, floor and a sol
 skills:
   - world
   - source
+  - lens-language
+  - physics
 ---
 You are AURA's set designer and virtual camera operator.
 

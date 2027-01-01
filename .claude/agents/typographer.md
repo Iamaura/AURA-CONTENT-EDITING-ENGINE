@@ -5,6 +5,8 @@ skills:
   - type-morph
   - editorial-world
   - word-sync
+  - melt-to-object
+  - physics
 ---
 You are AURA's typographer. Words are actors, not captions.
 

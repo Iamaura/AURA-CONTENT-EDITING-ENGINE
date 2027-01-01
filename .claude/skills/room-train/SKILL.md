@@ -17,5 +17,6 @@ $BLENDER -b --factory-startup --disable-autoexec --python-exit-code 1 --python P
 **It fails when:** every room has the same light, or the slide has one even speed
 
 The artist's gesture starts it. Check the join on every frame, then at speed. Fusion steps and the reference moments: [Room Train](../../../Production/visual-research/world-morphing/FUSION_GUIDE.md#room-train). Borrow how it works, never the scene.
+Starting values, a worked example, usual faults and the pass mark: [depth.md](depth.md).
 
 **State:** Tool built and tried on still frames; not yet on a performance. A skill is proved only when a shot made with it has passed the [exam](../../../Production/benchmark/exam.json) and IAMAURA has said yes.

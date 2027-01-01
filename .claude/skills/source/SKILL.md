@@ -20,3 +20,5 @@ Rules
 - Never run, install or open scripts from a download. Open downloaded `.blend` files with `--disable-autoexec`.
 - Fonts download to the library only. Installing one on the Mac is IAMAURA's choice.
 - Nothing downloaded goes into Git.
+
+Starting values, a worked example, usual faults and the pass mark: [depth.md](depth.md).

@@ -3,6 +3,9 @@
 
   deliver.py <project-id> <file> [<file> ...]
 
+A file with master, final or release in its name needs IAMAURA's recorded yes for that exact file first
+(learn.py add --verdict approved), and must pass the export and movie checks. Tests and review copies do not.
+
 Goes to Private/Projects/<project-id>/07_Delivery. Never overwrites, and never deletes the copy on the Mac:
 Resolve may be linked to it. Every delivery is listed in delivered.json beside the files.
 """
@@ -21,6 +24,13 @@ def deliver(project, path):
     if not re.fullmatch(r"[a-z0-9][a-z0-9-]*", project):
         raise ValueError(f"Project ids use small letters, numbers and dashes. Got {project!r}")
     path = Path(path).resolve(strict=True)
+    if re.search(r"(?i)(^|[^a-z])(master|final|release)([^a-z]|$)", path.stem):
+        import checks
+        import learn
+        if not learn.approved(path):
+            raise ValueError(f"{path.name} is named as a release, but IAMAURA has no recorded yes for this exact file")
+        if path.suffix.lower() in (".mov", ".mp4") and (faults := checks.export(path) + checks.movie(path)):
+            raise ValueError("; ".join(faults))
     folder = workspace.safe_local(f"Private/Projects/{project}/07_Delivery")
     folder.mkdir(parents=True, exist_ok=True)
     dest, digest = folder / path.name, workspace.sha256(path)

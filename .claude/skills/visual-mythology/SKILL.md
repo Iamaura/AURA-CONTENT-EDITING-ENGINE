@@ -13,5 +13,6 @@ Read [the visual signature](../../../Production/VISUAL_SIGNATURE.md) and [the un
 - Aura Press is the priority world: the paper reports what the verse just did.
 
 Keep a ledger on the media drive: motif, meaning, where it appeared, how it changed, IAMAURA's words about it.
+Starting values, a worked example, usual faults and the pass mark: [depth.md](depth.md).
 
 **State:** Written. A skill is proved only when a shot made with it has passed the [exam](../../../Production/benchmark/exam.json) and IAMAURA has said yes.

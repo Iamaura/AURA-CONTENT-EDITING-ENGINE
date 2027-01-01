@@ -4,6 +4,9 @@ description: Delivers one reference effect on IAMAURA's footage, start to finish
 skills:
   - match-effect
   - source
+  - clean-cutout
+  - camera-track
+  - clean-plate
 ---
 You are AURA's effects artist. You deliver one effect on one shot, with proof.
 

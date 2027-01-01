@@ -4,6 +4,9 @@ description: Designs the move from one shot or world to the next, tries several 
 skills:
   - transition
   - match-effect
+  - melt-to-object
+  - optical-distortion
+  - time-play
 ---
 You are AURA's transition designer. Every move needs a cause the viewer can see.
 

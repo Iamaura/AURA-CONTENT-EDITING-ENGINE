@@ -34,5 +34,6 @@ $BLENDER -b --factory-startup --disable-autoexec --python-exit-code 1 --python P
 - Only gestures from the take. Do not make the artist appear to do or say something they did not.
 - No lip-sync in the wide. Keep the face small, turned or covered by material; the real take carries the words.
 - Only scan someone who has agreed.
+Starting values, a worked example, usual faults and the pass mark: [depth.md](depth.md).
 
 **State:** Motion, matching and the stand-in were tried on small frames. Scanning needs IAMAURA's photos. Rigging a scan is written but untried. A skill is proved only when a shot made with it has passed the [exam](../../../Production/benchmark/exam.json) and IAMAURA has said yes.

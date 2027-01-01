@@ -22,3 +22,5 @@ Rules
 - One world, one palette. Use a different palette when the world changes.
 - In Resolve, put the .cube in the LUT folder and apply it on its own node. Test on a duplicate timeline.
 - Film names describe the look only. We are not connected to those companies.
+
+Starting values, a worked example, usual faults and the pass mark: [depth.md](depth.md).
