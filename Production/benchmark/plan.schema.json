@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AURA private benchmark experiment plan, revision 1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["run_id", "benchmark_id", "version", "source", "source_version", "authorization", "maker", "hypothesis", "baseline", "novelty"],
+  "dependentRequired": {"custodian":["unseen_case"], "unseen_case":["custodian"]},
+  "$defs":{"text":{"type":"string","pattern":"\\S"}},
+  "properties": {
+    "run_id":{"type":"string","pattern":"^[a-z0-9][a-z0-9-]{0,63}$"},
+    "benchmark_id":{"type":"string","pattern":"^[a-z0-9][a-z0-9-]{0,63}$"},
+    "version":{"const":1},
+    "source":{"$ref":"#/$defs/text"},
+    "source_version":{"$ref":"#/$defs/text"},
+    "authorization":{"$ref":"#/$defs/text"},
+    "maker":{"$ref":"#/$defs/text"},
+    "hypothesis":{"$ref":"#/$defs/text"},
+    "baseline":{"$ref":"#/$defs/text"},
+    "novelty":{"$ref":"#/$defs/text"},
+    "custodian":{"$ref":"#/$defs/text"},
+    "unseen_case":{"$ref":"#/$defs/text"}
+  }
+}

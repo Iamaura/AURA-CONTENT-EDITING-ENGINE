@@ -1,0 +1,121 @@
+{
+  "version": 1,
+  "defaults": {
+    "split": "development",
+    "authorization": null, "source": null, "source_version": null, "source_sha256": null, "format": null,
+    "technical_measurements": ["native raster and complete frame clock", "whole stereo audio and sync", "freeze, flash, repeat and decode findings", "world and word coverage in frames", "readable frame range"],
+    "previous_renders": [], "known_weaknesses": [], "artist_feedback": [], "champion": null, "candidates": [],
+    "agents": ["creative-director", "typographer", "technical-critic", "cut-critic"],
+    "skills": ["type-morph","score-cut"]
+  },
+  "challenges": {
+    "orbit": {
+      "objective":"A shoe shadow hinges an embossed street name into the skyline as the camera descends.",
+      "technique":"Orbit from the verified footfall, keeping the horizon locked to the letter baseline.",
+      "independent_criteria":"Does the performer gain the same perspective change and bounce light as the street?",
+      "novelty":"Build depth from an address that matters to the song.",
+      "agent":"camera-director"
+    },
+    "occlusion": {
+      "objective":"A sleeve draws the seam of a lyric across the lens and the seam reopens as a theater curtain.",
+      "technique":"Match real foreground motion, shutter blur and stitch direction across the join.",
+      "independent_criteria":"Does the thread travel through contact without a visible matte edge or unreadable word?",
+      "novelty":"Use fabric tension as the cut clock.",
+      "agent":"transition-designer"
+    },
+    "frame": {
+      "objective":"A thumb covers a tiny lit window and its letter-shaped shadow reaches the room inside.",
+      "technique":"Keep a single shadow axis through the scale change and rack focus on contact.",
+      "independent_criteria":"Does shadow scale explain the room before the camera crosses it?",
+      "novelty":"Reveal the destination by interrupted light.",
+      "agent":"camera-director"
+    },
+    "fluid": {
+      "objective":"A drop on the microphone refracts a second room, pulling its lettering around the meniscus.",
+      "technique":"Match refracted rays, capillary contact and glints through the pull.",
+      "independent_criteria":"Does the target architecture bend before the crossing while lips stay legible?",
+      "novelty":"Use the drop as a changing lens with a contact point.",
+      "agent":"world-builder"
+    },
+    "mosh": {
+      "objective":"Paint from a moving cuff smears a storefront name into the verticals of a choir loft.",
+      "technique":"Compare the favored corruption treatment to directional motion transfer with protected lips.",
+      "independent_criteria":"Do the letter strokes persist as beams with no arbitrary tears across the face?",
+      "novelty":"Carry gesture direction into the architecture after the distortion clears.",
+      "agent":"transition-designer"
+    },
+    "wall": {
+      "objective":"Breaths move through three rehearsal rooms whose acoustic panels spell a changing promise.",
+      "technique":"Continuous dolly past practical reveals, word relief and room-dependent spill.",
+      "independent_criteria":"Can we trace light across the singer when acoustic space changes?",
+      "novelty":"Progress from confinement to open air using the same vocal phrase.",
+      "agent":"world-builder"
+    },
+    "whip": {
+      "objective":"A head turn carries the sweep of a painted arrow through port, rail and rooftop lettering.",
+      "technique":"Measure directional velocity and retain readable settles between pans.",
+      "independent_criteria":"Is each move initiated by performance and caught by a new surface?",
+      "novelty":"Each arrival changes what the arrow asks the performer to do.",
+      "agent":"editor"
+    },
+    "strip": {
+      "objective":"A held glance chooses a later self from adjacent moving exposures as the caption track turns into a stair.",
+      "technique":"Offset adjacent exposures and keep the current mouth on the actual audio clock.",
+      "independent_criteria":"Do distinct times read without presenting a false vocal performance?",
+      "novelty":"Use a typographic stair as the route through time.",
+      "agent":"editor"
+    },
+    "held": {
+      "objective":"A sunbeam leaves a courtyard and writes its final word in the reflection on the jacket.",
+      "technique":"Track a practical light boundary through the cloth and across the moving face.",
+      "independent_criteria":"Does the light reach hair, eyes and cloth in the right sequence at native resolution?",
+      "novelty":"Let a reflected word outlast the room that cast it.",
+      "agent":"colorist"
+    },
+    "split": {
+      "objective":"A hand extends a chalk stroke between two rooms until both floors share one vanishing point.",
+      "technique":"Bind a split plane to a shared moving word and verify hand position.",
+      "independent_criteria":"Does the audience see one continuous action despite the split?",
+      "novelty":"Make a shared line of writing responsible for the rooms converging.",
+      "agent":"transition-designer"
+    },
+    "practical": {
+      "objective":"A shadow lifts a tiled word from a wall like a lever, and the room quietly tilts.",
+      "technique":"Clean plate, foreground holdout, directional contact shadows and matched grain.",
+      "independent_criteria":"Does the lifted word cause a matching loss of reflected light on skin?",
+      "novelty":"Give the shadow mass without changing the delivery.",
+      "agent":"world-builder"
+    },
+    "melt": {
+      "objective":"A brass word softens under a palm and hardens into the key that changes the hallway.",
+      "technique":"Preserve material volume, hand matte and reflected heat without inventing a grip.",
+      "independent_criteria":"Can the key be recognized as the same material before the camera follows it?",
+      "novelty":"Show the consequence of touching the word.",
+      "agent":"effect-matcher"
+    },
+    "aura-press": {
+      "objective":"A shoulder presses a headline into a portrait for The Aura Times. A breath withdraws the ink.",
+      "technique":"Project original editorial typography onto a folded sheet. Reveal its surviving indentation in raking light.",
+      "independent_criteria":"Does physical pressure remain readable after the ink retreats, without imposing doubt on the singer?",
+      "novelty":"Let blind embossing carry the meaning of an ambiguous line.",
+      "agent":"typographer", "skill":"editorial-world", "baseline":"collage.py print study and relief.py projection",
+      "expected_outcome":"The surviving relief turns a private hesitation into a public record."
+    },
+    "swell": {
+      "objective":"A finger sends a wave through a basin. Raised lettering displaces the water and the reflection becomes a street.",
+      "technique":"Compare a flat displacement pass with a cached free-surface simulation, fixed timestep, matching caustics and occlusion.",
+      "independent_criteria":"Does the wave start at contact and refract a corresponding word without passing through the hand?",
+      "novelty":"Use the returning wave to reveal the next material inside a letter.",
+      "agent":"lab-researcher", "skill":"physics", "baseline":"optics.py heat as flat control only",
+      "expected_outcome":"Simulated displaced water conserves volume and visibly changes the new space."
+    },
+    "threshold": {
+      "objective":"A repeated line of type recedes along steps, then realigns as a single open door when the singer lifts their gaze.",
+      "technique":"Timed anamorphic alignment, atmospheric falloff and a shared directional source.",
+      "independent_criteria":"Does the change of perspective express purpose in this particular performance?",
+      "novelty":"Make the audience discover the door in the negative space of the letters.",
+      "agent":"camera-director", "skill":"visual-mythology", "baseline":"rooms.py train with separate letters",
+      "expected_outcome":"One source-supported move changes how the passage reads, preserving facial identity."
+    }
+  }
+}
