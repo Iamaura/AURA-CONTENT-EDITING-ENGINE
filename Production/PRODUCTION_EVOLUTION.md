@@ -11,6 +11,10 @@ Quality means deliberate visual storytelling, authentic materials, believable li
 - Five existing production packets and their actual per-asset reference images support lookdev, but are not rights clearance for incorporation. The sixth logical shared workspace serves cross-variant code and assets.
 - Existing 18-source upstream catalog is discovery and review infrastructure, not a test-certified installed effects suite. Use source/asset evidence, not add-on counts, to judge progress.
 
+## Next horizon
+
+The [Cinematic Intelligence System](CINEMATIC_INTELLIGENCE_SYSTEM.md) sets the long-term order: skills, agents, commands, automatic checks, creative memory, then a research lab. It is recorded direction; no part of it is approved to build yet.
+
 ## Sequenced initiatives
 
 Apply the [capability selection and audit standard](PRODUCTION_INTELLIGENCE.md) and [master activation prompt](MASTER_ACTIVATION_PROMPT.md) to each initiative. The [new research sources and six optional tool candidates](RESEARCH_SOURCES.md) support staged proofs: artist mask/depth, camera/spatial match, worlds and words, high-resolution [analog finishing](ANALOG_FILM_FINISHING.md). No unapproved scope changes, installs, or render/creative acceptance claims.

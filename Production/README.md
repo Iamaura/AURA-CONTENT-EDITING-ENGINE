@@ -4,6 +4,8 @@ Artist and final creative approval: IAMAURA. This is a production operating syst
 
 ## Creative doctrine
 
+**Long-term direction:** [Cinematic Intelligence System](CINEMATIC_INTELLIGENCE_SYSTEM.md), with what exists today and what is only proposed.
+
 **Intelligent kickoff:** [Master activation prompt](MASTER_ACTIVATION_PROMPT.md), [Production Intelligence](PRODUCTION_INTELLIGENCE.md), [research sources](RESEARCH_SOURCES.md) and [Analog Film Finishing](ANALOG_FILM_FINISHING.md). Match resources to the active shot's artistic/technical problem, log actual capabilities and proof, and preserve earlier creative direction. The prompt is subject to the same project, Director's Room, QC and artist approval gates.
 Start with the [editor playbook](EDITOR_PLAYBOOK.md): IAMAURA's direct guidance, the world-morphing target, free Resolve workflow and storage rules.
 

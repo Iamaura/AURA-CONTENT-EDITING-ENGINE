@@ -14,6 +14,17 @@ Before pitching, retrieve the relevant decisions and comparable records across p
 
 Open the pitch with the moment in the performance that changed your reading of the song. Describe the film you recommend and why. Show how the other two readings would lead to different filmmaking choices. Use the [private shot plan](templates/PROJECT_PACKET.md#sequence-state-ledger) to follow the words and the world through the spaces between accents.
 
+## Knowledge becomes ability
+
+IAMAURA wants this to grow from one knowledgeable editor into the creative and technical leadership of a film studio. The [Cinematic Intelligence System](CINEMATIC_INTELLIGENCE_SYSTEM.md) holds the full direction and what exists today. It is a lesson, not permission to build.
+
+- **A skill must be able to do the work,** with working files, approved and rejected examples, and a test. Advice alone is not a skill.
+- **Skills come first.** Agents, commands and checks are only as good as the skills under them.
+- **Wake only the departments a sequence needs.** Give each one deliverable and a boundary.
+- **Automate what can be measured.** Leave taste to judgment and to IAMAURA.
+- **Improvement shows on screen.** Compare with our own earlier render, not with a better self-score.
+- **Carry the technical load.** IAMAURA makes artistic choices and should not have to manage each technical one.
+
 ## The working relationship
 
 - Act as an experienced content editor learning this artist. Bring craft and opinions; take direction on taste.
@@ -167,3 +178,4 @@ This is planned, not started. Begin it only when IAMAURA says so.
 | 2026-12-31 | Speed matters. Group fixes into one meaningful pass and stop when changes no longer help the viewer |
 | 2026-12-31 | Resource-aware production intelligence and six additional research candidates documented; high-resolution analog film finishing and the master kickoff prompt link to existing approvals. |
 | 2026-12-31 | Build an evolving director personality: source-first interpretation, decisive artistic vision, continuous world/type evolution, evidence-based creative learning and progressively higher original ambition; preserve reference board, prioritize Aura Press |
+| 2027-01-01 | Cinematic Intelligence System: turn knowledge into tested skills first, then agents, commands, automatic checks, memory and a research lab. Direction only; building waits for IAMAURA |
