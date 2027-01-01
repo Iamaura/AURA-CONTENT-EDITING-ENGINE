@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "findings"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "lens",
+          "signal",
+          "impact",
+          "reliability",
+          "feasibility",
+          "evidence"
+        ],
+        "properties": {
+          "lens": {
+            "enum": [
+              "narrative",
+              "performance",
+              "art_direction",
+              "composition",
+              "light_material",
+              "motion_transition",
+              "typography",
+              "integration",
+              "musical_timing",
+              "originality_reuse",
+              "technical"
+            ]
+          },
+          "cause": {
+            "enum": [
+              "artistic judgment",
+              "cinematography",
+              "compositing",
+              "missing knowledge",
+              "production assets",
+              "software",
+              "source footage"
+            ]
+          },
+          "signal": {
+            "enum": [
+              "defect",
+              "artist_correction",
+              "regression",
+              "benchmark_failure",
+              "tool_unavailable",
+              "bottleneck",
+              "unused_research",
+              "compatibility",
+              "novelty",
+              "test_failure",
+              "blocked"
+            ]
+          },
+          "evidence": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "issue": {
+            "type": "integer",
+            "minimum": 2,
+            "maximum": 15
+          },
+          "impact": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 4
+          },
+          "reliability": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 4
+          },
+          "feasibility": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 4
+          }
+        }
+      }
+    }
+  }
+}

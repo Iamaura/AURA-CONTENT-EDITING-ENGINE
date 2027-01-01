@@ -1,0 +1,69 @@
+{
+  "narrative": {
+    "source": "https://www.metmuseum.org/zh/-/media/files/learn/for-educators/publications-for-educators/renaissance.pdf#page=13",
+    "principle": "Place figures and perspective lines to control the order of discovery. Use an opening and a reveal with the same shape but different information.",
+    "host": "Resolve edit and matched frames",
+    "reject": "The first composition gives away the last reveal."
+  },
+  "performance": {
+    "source": "RESEARCH_SOURCES.md#additional-software-candidates",
+    "principle": "Compare a known camera solve and a depth estimate. Test occlusion and tracking against visible features. A depth map cannot supply an unseen pose.",
+    "host": "OpenCV tracking on registered tools and manual holdouts in Fusion",
+    "reject": "A landmark slides, a lip closes early or any required angle has no source."
+  },
+  "art_direction": {
+    "source": "https://www.pentagram.com/work/citizen",
+    "principle": "Study how an editorial system can accommodate contrasting stories. Use an original grid with the crease as a structural boundary.",
+    "host": "Blender material study and Fusion typography",
+    "reject": "A copied masthead, generic poster or decorative page turn."
+  },
+  "composition": {
+    "source": "effects/moves.py",
+    "principle": "Test foreground parallax against a tracked feature with the same optical center. Move only far enough to expose a new relationship.",
+    "host": "Blender camera, Fusion track, source lens notes",
+    "reject": "Unmotivated drift, disocclusion holes or a reveal that reads as flat zoom."
+  },
+  "light_material": {
+    "source": "https://openexr.com/en/latest/SceneLinear.html",
+    "secondary": "https://docs.blender.org/manual/en/latest/render/shader_nodes/shader/principled.html",
+    "principle": "Use one defined view transform. Hold illumination fixed while varying surface roughness and check the width of the highlight.",
+    "host": "Blender and Resolve Free. Verify floating point EXR round trip before relying on it.",
+    "reject": "Double transform, clipping or implausible highlights crossing the edge."
+  },
+  "motion_transition": {
+    "source": "https://docs.blender.org/manual/en/latest/physics/fluid/type/effector.html",
+    "principle": "Treat a moving letter as a collider. Compare a small liquid domain with and without contact. Inspect the surface before and after impact.",
+    "host": "Blender fluid cache on the media drive only. Verify installed build and budget before bake.",
+    "reject": "Apparent response precedes contact, liquid tunnels or the artist becomes unreadable."
+  },
+  "typography": {
+    "source": "visual-research/iamaura-universe/README.md",
+    "principle": "Compare V-WOOD-TYPE relief to V-PRINT-INK edges. Pressure and pigment can leave different traces of the same word.",
+    "host": "AMGL, Fusion Text+ and Blender displacement",
+    "reject": "A caption survives unchanged when its physical support moves."
+  },
+  "integration": {
+    "source": "https://www.blackmagicdesign.com/products/davinciresolve/training",
+    "principle": "Use tracked holdouts and inspect the foreground contribution separately against light and dark backing.",
+    "host": "Resolve Free Fusion with manual Polygon fallback",
+    "reject": "Bright fringe, false contact, wrong shadow or a required Studio feature."
+  },
+  "musical_timing": {
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6711538/",
+    "principle": "Separate perceptual synchrony of motion with music from exact source alignment. Keep audio fixed and offset the visible accent in controlled trials.",
+    "host": "Local verified cue sheet, actual PTS and original audio",
+    "reject": "A wrong repetition matches numerically or a reviewer detects drift at speed."
+  },
+  "originality_reuse": {
+    "source": "DIRECTOR_PERSONALITY.md",
+    "principle": "Use faith and symbolism only where supported by the performance. Compare the meaning of the image before and after the turn.",
+    "host": "Private director records and blind review",
+    "reject": "Recycled image, ungrounded interpretation or resemblance to a specific reference scene."
+  },
+  "technical": {
+    "source": "verification/STATUS.md",
+    "principle": "Test lossless sample identity and full frame coverage separately from perceptual checks.",
+    "host": "Existing FFmpeg and Python checks",
+    "reject": "Any unexplained late defect, missing stream or unverified exception."
+  }
+}

@@ -22,13 +22,16 @@ import sys
 import tempfile
 
 HERE = Path(__file__).resolve().parent
-PUBLIC = ["test_director_gate", "test_review", "test_guard", "test_lyrics", "test_av", "test_system", "test_workspace", "test_source"]
+PUBLIC = ["test_evolution", "test_comparison", "test_qualify", "test_benchmarks",
+          "test_director_gate", "test_review", "test_guard", "test_lyrics", "test_av", "test_system", "test_workspace", "test_source"]
 LOCAL = {"test_craft": "needs OpenCV from the media drive", "test_effects": "needs OpenCV from the media drive", "test_joins": "needs OpenCV from the media drive",
          "test_typecheck": "needs OpenCV from the media drive"}
 SPLIT = {"test_av": ["Sound", "Picture"], "test_guard": ["Push"]}  # classes slow enough to run one test at a time
 
 # (file, exact text, broken text, the test that must notice, case)
 BREAKS = [
+    ("evolution.py", "a == end and a <= b", "True and a <= b", "test_evolution.Controls.test_ty02_cover_both_pillars", "TY-02"),
+    ("evolution.py", "if key in seen or lesson", "if False or lesson", "test_evolution.Memory.test_me01_scope_and_conflicts", "ME-01"),
     ("director_gate.py", "who(entry.get(\"reviewer_id\")) not in names", "True", "test_review.Review.test_rv01_the_same_person_written_differently_is_refused", "RV-01"),
     ("director_gate.py", "who(entry.get(\"run_id\")) not in runs", "True", "test_review.Review.test_rv01_a_new_name_in_the_same_run_is_refused", "RV-01"),
     ("director_gate.py", "proof.get(\"artifact_sha256\") == target", "True", "test_review.Review.test_rv02_a_changed_render_needs_a_new_review", "RV-02"),
@@ -156,7 +159,7 @@ def main():
     bad = count["fail"] or any(r["exit"] for r in runs) or not count["pass"]
     cases = {}
     for t in tests:
-        m = re.search(r"test_(rv|av|ci|ly)(\d\d)_", t["test"])
+        m = re.search(r"test_(rv|av|ci|ly|me|ty|wm|sk|or)(\d\d)_", t["test"])
         if m:
             cases.setdefault(f"{m[1].upper()}-{m[2]}", []).append(t["result"])
     print(f"{count['pass']} passed, {count['fail']} failed, {count['skipped']} skipped")

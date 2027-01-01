@@ -1,0 +1,8 @@
+{
+  "frames":24,
+  "intervals":[
+    {"first":0,"last":7,"state":"settlement","force":"pressure","world":"paper bows","word":"stem flexes"},
+    {"first":8,"last":19,"state":"evolution","force":"pressure","world":"fold crosses the wall","word":"strokes become the hinge"},
+    {"first":20,"last":23,"state":"settlement","force":"release","world":"paper relaxes","word":"impression holds"}
+  ]
+}

@@ -1,0 +1,153 @@
+{
+  "narrative": {
+    "facets": [
+      "storytelling",
+      "editorial rhythm"
+    ],
+    "agent": "editor",
+    "skill": "edit-structure",
+    "cause_to_investigate": "artistic judgment",
+    "issue": 13,
+    "question": "Does the return change what we know?",
+    "experiment": "Retain the gesture while delaying the location reveal by one phrase.",
+    "acceptance": "A first-time critic identifies the cause and consequence without the label.",
+    "resource": "EDITOR_PLAYBOOK.md"
+  },
+  "performance": {
+    "facets": [
+      "performance preservation"
+    ],
+    "agent": "character-builder",
+    "skill": "performance-select",
+    "cause_to_investigate": "source footage",
+    "issue": 7,
+    "question": "Do mouth, silhouette and contact survive?",
+    "experiment": "Track one real gesture with clean and occluded versions.",
+    "acceptance": "No invented contact or lip drift on any frame.",
+    "resource": "effects/relief.py"
+  },
+  "art_direction": {
+    "facets": [
+      "artistic direction",
+      "editorial design"
+    ],
+    "agent": "world-builder",
+    "skill": "editorial-world",
+    "cause_to_investigate": "production assets",
+    "issue": 8,
+    "question": "Does the setting express this line?",
+    "experiment": "Use the Aura Press wood type and ink studies to design one embossed line.",
+    "acceptance": "A moving light reveals physical relief while the portrait still reads.",
+    "resource": "visual-research/iamaura-universe/README.md"
+  },
+  "composition": {
+    "facets": [
+      "cinematography",
+      "camera motivation"
+    ],
+    "agent": "camera-director",
+    "skill": "camera-move",
+    "cause_to_investigate": "cinematography",
+    "issue": 7,
+    "question": "Why move the lens now?",
+    "experiment": "Compare a locked plate to a move that reveals a previously hidden plane on the gesture.",
+    "acceptance": "Identify the reveal at speed and check parallax at each occlusion.",
+    "resource": "effects/moves.py"
+  },
+  "light_material": {
+    "facets": [
+      "photorealism",
+      "material and lighting behavior",
+      "color science"
+    ],
+    "agent": "colorist",
+    "skill": "light-match",
+    "cause_to_investigate": "compositing",
+    "issue": 10,
+    "question": "Does the same light cross skin and material?",
+    "experiment": "Track a moving reflection across the silhouette and a neutral patch.",
+    "acceptance": "Check linear ramp, edge continuity and highlight roll-off before and after grade.",
+    "resource": "ANALOG_FILM_FINISHING.md"
+  },
+  "motion_transition": {
+    "facets": [
+      "world morphing",
+      "visual continuity"
+    ],
+    "agent": "transition-designer",
+    "skill": "transition",
+    "cause_to_investigate": "cinematography",
+    "issue": 8,
+    "question": "Can the eye follow the anchor?",
+    "experiment": "Trace one contour through a refractive join with the same entry and exit speed.",
+    "acceptance": "Reject a jump, float or unexplained reset in real time and frame steps.",
+    "resource": "effects/joins.py"
+  },
+  "typography": {
+    "facets": [
+      "physical kinetic typography"
+    ],
+    "agent": "typographer",
+    "skill": "type-morph",
+    "cause_to_investigate": "artistic judgment",
+    "issue": 9,
+    "question": "What force changes the letters and the place together?",
+    "experiment": "Use a fold to bend a word and its portrait on one clock.",
+    "acceptance": "Every interval accounted for and the performed word legible on a phone.",
+    "resource": "effects/typecheck.py"
+  },
+  "integration": {
+    "facets": [
+      "compositing",
+      "physical interaction"
+    ],
+    "agent": "technical-critic",
+    "skill": "clean-cutout",
+    "cause_to_investigate": "compositing",
+    "issue": 6,
+    "question": "Can a hand disturb the boundary it crosses?",
+    "experiment": "Compare matte, foreground and final as a traveling edge crosses a hand.",
+    "acceptance": "Check edge slip, holdouts, shadows and light spill throughout the crossing.",
+    "resource": "effects/cleanplate.py"
+  },
+  "musical_timing": {
+    "facets": [
+      "musical synchronization"
+    ],
+    "agent": "music-critic",
+    "skill": "word-sync",
+    "cause_to_investigate": "missing knowledge",
+    "issue": 5,
+    "question": "Does the accent follow a verified syllable or breath?",
+    "experiment": "Compare repeated lines using local timestamps and checked gestures.",
+    "acceptance": "No unverified word drives a change. Compare against a human cue within two frames.",
+    "resource": "lyrics.py"
+  },
+  "originality_reuse": {
+    "facets": [
+      "originality",
+      "creative identity"
+    ],
+    "agent": "creative-director",
+    "skill": "visual-mythology",
+    "cause_to_investigate": "artistic judgment",
+    "issue": 13,
+    "question": "What does this performance make possible that the last one could not?",
+    "experiment": "Change the material consequence of a repeated word on its second use.",
+    "acceptance": "A blind critic identifies a new meaning. Reject an imitation or prop swap.",
+    "resource": "DIRECTOR_PERSONALITY.md"
+  },
+  "technical": {
+    "facets": [
+      "technical integrity"
+    ],
+    "agent": "post-supervisor",
+    "skill": "aura-audit",
+    "cause_to_investigate": "software",
+    "issue": 3,
+    "question": "Did the full source interval survive?",
+    "experiment": "Inject a late single-channel fault and a dropped frame in separate controls.",
+    "acceptance": "Detect both and accept the intact control.",
+    "resource": "av.py"
+  }
+}

@@ -116,8 +116,11 @@ class Benchmarks(unittest.TestCase):
         binding = b.bind(self.planfile())
         self.assertIsNone(b.history(binding)["champion"])
         control = b.verify_binding(binding)
-        b.store("comparisons/run-1", "plan", dict(binding=control["binding_sha256"],
-                                                proposal=dict(candidate=dict(version="v2"))))
+        plan = dict(binding=control["binding_sha256"], proposal=dict(candidate=dict(version="v2")))
+        b.store("comparisons/run-1", "plan", plan)
+        with self.assertRaises(FileNotFoundError):
+            b.history(binding)
+        b.store("receipts/run-1", "plan", dict(plan_sha256=b.digest(plan)))
         b.store("comparisons/run-1", "assessment", dict(assessment=dict(
             state="rejected", results=[{"pass": False, "regressions":["typography"]}])))
         hist = b.history(binding)

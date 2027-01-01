@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "findings": [
+    {"signal":"artist_correction","lens":"typography","cause":"artistic judgment","impact":4,"reliability":3,"feasibility":3,"evidence":"Synthetic control, frame 12. Letter remains fixed as paper folds."},
+    {"signal":"regression","lens":"integration","cause":"compositing","impact":3,"reliability":4,"feasibility":2,"evidence":"Synthetic control, frame 18. Matte crosses the lip."}
+  ]
+}
