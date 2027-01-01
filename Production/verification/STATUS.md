@@ -17,7 +17,7 @@ T1 and T2 use made-up files. "Pass" there means the named tests pass and a revie
 | AV-02 | Pass, last fix after review | Pass on the same pilot | A real cut with planned black or flashes |
 | AV-03 | Pass, last fix after review | Pilot `.mov` sound matches the original sample for sample at 16 bits; `.mp4` is within the limits below | Blocked: a person watching and listening to the whole file |
 | CI-01 | Pass on GitHub, except sound and picture | Does not apply | Blocked: GitHub's machine has no FFmpeg, so those tests are skipped and listed there |
-| CI-02 | Pass, last fix after review | Push check is on in the main copy | The guard on the file editor is written but not switched on |
+| CI-02 | Pass, last fix after review | Push check is on in the main copy | Work done by hand or inside a script is not seen |
 | CI-03 | Pass: every deliberate break is noticed | Does not apply | Same FFmpeg limit on GitHub |
 | LY-01 | Pass | One real draft lined up with hand marks | A person checking the words |
 | LY-02 | Pass | **Fail on the draft as it stands:** of 121 hand marks, 102 lined up and 25 were within two frames; the middle one was 4.6 frames out | The hand marks are themselves approximate |
@@ -43,9 +43,9 @@ More than two sound channels is refused, not guessed. A change of limit needs a 
 
 ## What gets through
 
-- **Sound:** quiet additions, such as a tone 13 dB under the song; removed air above 8 kHz; a light limiter or EQ; gaps under about 10 ms in a compressed copy. Very bright, noisy hi-hats can fail a good compressed copy.
+- **Sound:** a sound-only file that stops early is not a fault; the report shows how much of the song is left. Quiet additions, such as a tone 13 dB under the song; removed air above 8 kHz; a light limiter or EQ; gaps under about 10 ms in a compressed copy. Very bright, noisy hi-hats can fail a good compressed copy.
 - **Picture:** an `.mp4` can hide damage from its own decoder, so a release in that format must be compared with its render. Without that: one wrong frame of the same brightness, a frame dropped before export, sometimes one repeated frame, and flashes longer than a tenth of a second.
-- **Words:** a repeated line with different neighbours may be matched to the wrong copy without a flag. No word carries type until a person checks it.
+- **Words:** repeated lines are flagged when one copy was not heard, not judged. No word carries type until a person checks it.
 - **Push check:** private words in an ordinary text file, media turned into letters in small pieces, unusual keys, and whether a typed licence is true.
 - **Command guard:** a safety net, not a lock. It cannot see inside scripts, programs or work done by hand.
 

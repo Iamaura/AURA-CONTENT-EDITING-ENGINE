@@ -56,6 +56,8 @@ class Align(unittest.TestCase):
         timed = [w for w in c["words"] if w["start"] is not None]
         self.assertEqual(len(timed), 4)
         self.assertTrue(all("could be another repeat" in w["flags"] for w in timed))
+        c = ly.align({"words": [dict(word="love", start=1, end=1.4, sure=.9), dict(word="river", start=2, end=2.4, sure=.9)]}, "love stone love river")
+        self.assertTrue(all("could be another repeat" in w["flags"] for w in c["words"] if w["start"] == 1))
         c = ly.align({"words": said["words"][:1] * 1 + [dict(word="fire", start=3, end=3.2, sure=.9)]}, "fire fire fire")
         self.assertTrue(all("could be another repeat" in w["flags"] for w in c["words"] if w["start"] is not None))
 

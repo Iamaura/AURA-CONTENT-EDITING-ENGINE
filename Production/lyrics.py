@@ -102,7 +102,7 @@ def align(draft, written=None):
         beside = lambda i: {(d, text[i + d][0]) for d in (-1, 1) if 0 <= i + d < len(text)}
         gone = [i for i, (_, x) in enumerate(text) if x["start"] is None]
         for i, (w, x) in enumerate(text):
-            if x["start"] is not None and any(text[g][0] == w and (beside(g) & beside(i) or all(w in {b for _, b in beside(k)} for k in (g, i))) for g in gone):
+            if x["start"] is not None and any(text[g][0] == w and (all(y["start"] is None for _, y in text[min(g, i) + 1:max(g, i)]) or beside(g) & beside(i) or all(w in {b for _, b in beside(k)} for k in (g, i))) for g in gone):
                 x["flags"].append("could be another repeat")
     return dict(schema=1, status="draft: nothing may carry type until a person has checked it", lyrics="written by the artist" if written else "heard by the Mac only", words=rows)
 

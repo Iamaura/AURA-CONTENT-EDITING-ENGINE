@@ -256,6 +256,11 @@ class Picture(Base):
                 self.assertTrue(av.picture(p, 120, self.d / "render.mov"), i)
         self.assertGreater(seen, 2)
 
+    def test_av02_one_repeat_survives_compression(self):
+        for at in (12, 27, 44):
+            p = self.make(f"rep{at}.mp4", self.pics[:at] + [self.pics[at - 1]] + self.pics[at + 1:], "30", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "18")
+            self.assertIn(f"Frame {at - 1} is shown again", " ".join(f["text"] for f in av.picture(p)))
+
     def test_av02_frame_numbers_when_the_file_starts_late(self):
         pics = self.pics[:20] + [bytes(96 * 160)] * 5 + self.pics[25:40] + [self.pics[39]] * 12 + self.pics[52:]
         self.make("zero.mkv", pics, "30", "-c:v", "ffv1")

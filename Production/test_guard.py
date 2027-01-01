@@ -37,6 +37,11 @@ class Hook(unittest.TestCase):
         r = subprocess.run(["/bin/sh", "-c", line], input="{}", capture_output=True, text=True, env={"PATH": "/nowhere", "CLAUDE_PROJECT_DIR": "/nowhere"})
         self.assertEqual(r.returncode, 2)
 
+    def test_ci02_the_editor_guard_is_switched_on(self):
+        rules = json.loads((HERE.parent / ".claude/settings.json").read_text())["hooks"]["PreToolUse"]
+        for tool in ("Bash", "Edit", "Write"):
+            self.assertTrue(any(tool in x["matcher"].split("|") and x["hooks"][0]["command"].endswith("|| exit 2") for x in rules), tool)
+
     def test_ci02_ordinary_work_still_passes(self):
         for c in ("ls -la", "echo hi > /tmp/aura-note.txt", "git status"):
             self.assertEqual(self.send({"hook_event_name": "PreToolUse", "cwd": "/tmp", "tool_input": {"command": c}}), 0, c)

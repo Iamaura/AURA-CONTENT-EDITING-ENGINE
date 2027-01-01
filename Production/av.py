@@ -126,8 +126,9 @@ def picture(path, count=None, like=None):
         still.append((x, y))
         found.append(dict(kind="freeze", a=x, b=y, text=f"Picture freezes at {s}s, frames {x}-{y}"))
     runs, i = [], 1
+    stop = lambda i: change[i] < .02 or 1 < i < n - 1 and change[i] < min(.25, .06 * min(change[i - 1], change[i + 1]))  # compression adds a little
     while i < n:  # short stops inside moving picture
-        if change[i] < .02:
+        if stop(i):
             j = i
             while j + 1 < n and change[j + 1] < .02:
                 j += 1
@@ -281,6 +282,7 @@ def sound_report(master, original, at, need_exact=False):
     bad = out["faults"]
     if at < 0:
         raise ValueError("The start cannot be before the song")
+    out["original_seconds_from_here"] = round(float(b.get("duration") or 0) - at, 3)  # so a file that stops early can be seen
     bad += [x for _, x in holes(master)] + ["In the original: " + x for _, x in holes(original)]
     if v:
         starts, ends = ([float(z.get("start_time") or 0) + extra * float(z.get("duration") or 0) for z in (v, a)] for extra in (0, 1))

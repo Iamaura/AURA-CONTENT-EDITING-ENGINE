@@ -37,7 +37,7 @@ BREAKS = [
     ("deliver.py", "elif RELEASE.search(path.stem):", "elif False:", "test_review.Delivery.test_rv03_a_preview_goes_out_only_as_a_preview", "RV-03"),
     ("av.py", "zip((\"Left\", \"Right\"), x, y)", "zip((\"Left\",), x, y)", "test_av.Sound.test_av01_one_sided_faults_are_named", "AV-01"),
     ("av.py", "x = decode(master, LOW, 0, picture_end)", "x = decode(master, LOW, 0, 20 * LOW)", "test_av.Sound.test_av01_late_changes_are_heard", "AV-01"),
-    ("av.py", "if change[i] < .02:", "if False:", "test_av.Picture.test_av02_wrong_pictures_are_found", "AV-02"),
+    ("av.py", "if stop(i):", "if False:", "test_av.Picture.test_av02_wrong_pictures_are_found", "AV-02"),
     ("av.py", "x[\"from\"] <= f[\"a\"] and f[\"b\"] <= x[\"to\"]", "True", "test_av.Picture.test_av02_planned_moments_are_named_one_by_one", "AV-02"),
     ("av.py", "return n > 0 and md5(", "return True or md5(", "test_av.Sound.test_av01_late_changes_are_heard", "AV-03"),
     ("av.py", "for z in (a, b))\n", "for z in (a,))\n", "test_av.Sound.test_av03_a_16_bit_copy_of_a_24_bit_song_is_not_exact", "AV-03"),
