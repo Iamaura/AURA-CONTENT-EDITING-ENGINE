@@ -2,6 +2,10 @@
 
 Artist and final creative approval: IAMAURA. This is a production operating system, not a replacement for the current source tree. The goal is major-label-level intentionality and craftsmanship with a small, repeatable independent pipeline.
 
+## Build verification and qualification
+
+The [AURA cinematic intelligence implementation epic](https://github.com/Iamaura/AURA-CONTENT-EDITING-ENGINE/issues/1) tracks the 13 dependency-linked engineering and qualification initiatives. Use the [verification standard](verification/README.md), [39-case acceptance matrix](verification/acceptance-matrix.json) and [Astra activation prompt](verification/ACTIVATION_PROMPT.md) before engine implementation. This is a test contract, not proof that the build has passed; software, actual host, creative and artist acceptance remain separate.
+
 ## Creative doctrine
 
 **Long-term direction:** [Cinematic Intelligence System](CINEMATIC_INTELLIGENCE_SYSTEM.md), with what exists today and what is only proposed.
