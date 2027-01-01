@@ -147,5 +147,4 @@ This is planned, not started. Begin it only when IAMAURA says so.
 | 2026-12-31 | World morphing includes kinetic typography every time. New direction adds to approved direction; it does not silently replace it |
 | 2026-12-31 | Speed matters. Group fixes into one meaningful pass and stop when changes no longer help the viewer |
 | 2026-12-31 | Resource-aware production intelligence and six additional research candidates documented; high-resolution analog film finishing and the master kickoff prompt link to existing approvals. |
-
 | 2026-12-31 | Build an evolving director personality: source-first interpretation, decisive artistic vision, continuous world/type evolution, evidence-based creative learning and progressively higher original ambition; preserve reference board, prioritize Aura Press |
