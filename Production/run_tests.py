@@ -25,7 +25,7 @@ HERE = Path(__file__).resolve().parent
 PUBLIC = ["test_director_gate", "test_review", "test_guard", "test_lyrics", "test_av", "test_system", "test_workspace", "test_source"]
 LOCAL = {"test_craft": "needs OpenCV from the media drive", "test_effects": "needs OpenCV from the media drive", "test_joins": "needs OpenCV from the media drive",
          "test_typecheck": "needs OpenCV from the media drive"}
-SPLIT = {"test_av": ["Sound"], "test_guard": []}  # classes slow enough to run one test at a time
+SPLIT = {"test_av": ["Sound", "Picture"], "test_guard": ["Push"]}  # classes slow enough to run one test at a time
 
 # (file, exact text, broken text, the test that must notice, case)
 BREAKS = [
@@ -40,11 +40,17 @@ BREAKS = [
     ("av.py", "if change[i] < .02:", "if False:", "test_av.Picture.test_av02_wrong_pictures_are_found", "AV-02"),
     ("av.py", "x[\"from\"] <= f[\"a\"] and f[\"b\"] <= x[\"to\"]", "True", "test_av.Picture.test_av02_planned_moments_are_named_one_by_one", "AV-02"),
     ("av.py", "return n > 0 and md5(", "return True or md5(", "test_av.Sound.test_av01_late_changes_are_heard", "AV-03"),
+    ("av.py", "for z in (a, b))\n", "for z in (a,))\n", "test_av.Sound.test_av03_a_16_bit_copy_of_a_24_bit_song_is_not_exact", "AV-03"),
+    ("av.py", "if x > BLOCK]", "if x > 999]", "test_av.Picture.test_av02_damage_the_decoder_hides", "AV-02"),
+    ("av.py", "if \"D\" not in x[-1]]", "]", "test_lyrics.Time.test_ly02_a_trimmed_clip_counts_only_what_is_shown", "LY-02"),
+    ("shellguard.py", ".replace(\"\\\\\\n\", \" \")", "", "test_guard.Commands.test_ci02_kept_files_cannot_be_lost_by_another_road", "CI-02"),
+    ("gitguard.py", "if kind != \"commit\":", "if False:", "test_guard.Push.test_ci02_tags_that_hold_a_file_or_folder", "CI-02"),
+    ("deliver.py", "director_gate.when(yes) < d", "False", "test_review.Delivery.test_rv02_a_score_after_the_recorded_yes_needs_a_new_yes", "RV-02"),
     ("checks.py", "raise ValueError(\"unknown event\")", "return 0", "test_guard.Hook.test_ci02_unreadable_events_stop_the_work", "CI-02"),
     ("gitguard.py", "if kind:\n", "if False:\n", "test_guard.Push.test_ci02_disguised_media_is_seen", "CI-02"),
-    ("gitguard.py", "    found = staged(root)\n", "    found = set()\n", "test_guard.Push.test_ci02_staged_copy_counts_even_when_the_folder_looks_clean", "CI-02"),
+    ("gitguard.py", "    found, said = staged(root), []\n", "    found, said = set(), []\n", "test_guard.Push.test_ci02_staged_copy_counts_even_when_the_folder_looks_clean", "CI-02"),
     ("lyrics.py", "start=h and h[\"start\"]", "start=h[\"start\"] if h else 0.0", "test_lyrics.Align.test_ly01_a_missing_word_gets_no_time", "LY-01"),
-    ("lyrics.py", "elif not w[\"checked_by\"]:", "elif False:", "test_lyrics.Align.test_ly01_only_a_person_can_clear_a_word", "LY-01"),
+    ("lyrics.py", "elif not str(w[\"checked_by\"] or \"\").strip():", "elif False:", "test_lyrics.Align.test_ly01_only_a_person_can_clear_a_word", "LY-01"),
     ("av.py", "i = bisect_right(times,", "i = round(float(t) * 30) if True else bisect_right(times,", "test_lyrics.Time.test_ly02_uneven_clips_use_their_own_times", "LY-02"),
     ("lyrics.py", "if len(ideas) < 3:", "if False:", "test_lyrics.Brief.test_ly03_a_brief_that_does_not", "LY-03"),
 ]
@@ -74,10 +80,15 @@ def run(part, folder=HERE, limit=400):
              for name, where, res in re.findall(r"^(test_\w+) \(([\w.]+)\)(?:\n.*?)?? \.\.\. (ok|FAIL|ERROR|skipped .*)$", r.stderr, re.M)]
     whole = re.search(r"^Ran (\d+) test", r.stderr, re.M)
     for cls, why in re.findall(r"^setUpClass \((.+?)\) \.\.\. skipped (.*)$", r.stderr, re.M):
-        tests.append(dict(test=cls, result="skipped", note=why.strip("'\" ")))
-    if not whole or (not tests and r.returncode == 0):
+        tests.append(dict(test=cls, result="skipped", note=why.strip("'\" "), whole=True))
+    code = r.returncode
+    if code == 5 and tests and all(t["result"] == "skipped" for t in tests):
+        code = 0  # newer Pythons use 5 for "all skipped"; the skips are still listed
+    if whole and int(whole[1]) != sum(not t.get("whole") for t in tests):
+        code = code or 4  # a test ran whose result was not read
+    if not whole or (not tests and code == 0):
         return dict(part=part, exit=r.returncode or 3, tests=tests, log="nothing ran: " + r.stderr[-1500:])  # an empty run is never a pass
-    return dict(part=part, exit=r.returncode, tests=tests, log=r.stderr[-6000:] if r.returncode else "")
+    return dict(part=part, exit=code, tests=tests, log=f"{whole[0]}, read {len(tests)}\n" + r.stderr[-6000:] if code else "")
 
 
 def side_by_side(jobs, work):

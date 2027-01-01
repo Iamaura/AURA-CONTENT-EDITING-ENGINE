@@ -2,6 +2,7 @@
 import copy
 import json
 from pathlib import Path
+import shutil
 import subprocess
 import sys
 import unittest
@@ -14,7 +15,7 @@ import learn  # noqa: E402
 import test_director_gate as fixture  # noqa: E402
 from director_gate import validate  # noqa: E402
 
-LATER = "2027-01-04T10:00:00+00:00"
+LATER = "2026-12-24T10:00:00+00:00"
 
 
 class Case(fixture.GateTests):
@@ -46,6 +47,33 @@ class Review(Case):
             s = p["shots"][0]
             s["independent_review"] = self.review(s["motion_proof"]["sha256"], reviewer_id="Somebody Else", run_id=run)
             self.says(p, "different run")
+
+    def test_rv01_the_same_name_in_other_letters_is_the_same_name(self):
+        for a, b in (("Zo\u00eb", "Zoe\u0308"), ("builder", "\uff42\uff55\uff49\uff4c\uff44\uff45\uff52")):
+            p = self.packet()
+            s = p["shots"][0]
+            s["builder_id"] = a
+            s["independent_review"] = self.review(s["motion_proof"]["sha256"], reviewer_id=b)
+            self.says(p, "distinct actual reviewer")
+
+    def test_rv01_no_builder_run_may_review_any_shot(self):
+        p = self.packet()
+        other = copy.deepcopy(p["shots"][0])
+        other.update(shot_id="sh-020", builder_run_id="run-build-2", independent_review=self.review(other["motion_proof"]["sha256"], "sh-020"))
+        p["shots"].append(other)
+        p["planned_shot_ids"].append("sh-020")
+        self.assertEqual(validate(p, self.root), [])
+        p["shots"][0]["independent_review"] = self.review(p["shots"][0]["motion_proof"]["sha256"], reviewer_id="Somebody Else", run_id="run-build-2")
+        self.says(p, "different run")
+        p = self.packet()
+        p["run_id"] = "run-lead"
+        p["shots"][0]["independent_review"] = self.review(p["shots"][0]["motion_proof"]["sha256"], run_id="run-lead")
+        self.says(p, "different run")
+
+    def test_rv02_nothing_is_decided_in_the_future(self):
+        p = self.packet()
+        p["shots"][0]["independent_review"] = self.review(p["shots"][0]["motion_proof"]["sha256"], date="2098-01-01T00:00:00+00:00")
+        self.says(p, "not in the future")
 
     def test_rv01_the_limit_is_stated(self):
         import director_gate
@@ -91,10 +119,10 @@ class Review(Case):
         self.assertEqual(validate(self.delivery(), self.root), [])
         good = self.delivery()
         sha = good["master"]["sha256"]
-        yes = {"verdict": "approved", "scope": "release", "said": "x", "sha256": sha, "date": "2027-01-03T10:00:00+00:00"}
+        yes = {"verdict": "approved", "scope": "release", "said": "x", "sha256": sha, "date": "2026-12-23T10:00:00+00:00"}
         for change, text in (({"sha256": "0" * 64}, "different file than this master"), ({"scope": "look"}, "not for release"), ({"verdict": "maybe"}, "approval required"),
-                             ({"verdict": "rejected"}, "approval required"), ({"said": " "}, "approval required"), ({"date": "2027-01-01T00:00:00+00:00"}, "ask again"),
-                             ({"date": "soon"}, "time zone"), ({"date": "2027-01-03"}, "time zone")):
+                             ({"verdict": "rejected"}, "approval required"), ({"said": " "}, "approval required"), ({"date": "2026-12-21T00:00:00+00:00"}, "ask again"),
+                             ({"date": "soon"}, "time zone"), ({"date": "2026-12-23"}, "time zone")):
             p = copy.deepcopy(good)
             p["artist_delivery_approval"] = self.rec({**yes, **change})
             self.says(p, text)
@@ -118,13 +146,13 @@ class Delivery(Case):
         super().setUp()
         local = lambda rel: self.root / rel
         for target, name, value in ((deliver.workspace, "safe_local", local), (learn, "folder", lambda: self.root / "lessons"), (checks, "export", lambda p: []),
-                                    (checks, "movie", lambda p, c=None, a=None: [])):
+                                    (checks, "probe", lambda p: ({"codec_name": "prores"}, {}, {})), (checks, "movie", lambda *a: []), (checks, "sound", lambda *a: [])):  # stand-ins; Whole below uses the real ones
             m = mock.patch.object(target, name, value)
             m.start()
             self.addCleanup(m.stop)
         import director_gate
         real = director_gate.validate
-        m = mock.patch.object(director_gate, "validate", lambda d: real(d, self.root))
+        m = mock.patch.object(director_gate, "validate", lambda d, dates=None: real(d, self.root, dates))
         m.start()
         self.addCleanup(m.stop)
         self.out = self.root / "Private/Projects/off-trends/07_Delivery"
@@ -133,6 +161,7 @@ class Delivery(Case):
         p = self.delivery()
         f = self.root / "packet.json"
         f.write_text(json.dumps(p))
+        self.original = self.root / self.song["path"]
         return self.root / p["master"]["path"], f
 
     def test_rv03_a_preview_goes_out_only_as_a_preview(self):
@@ -156,7 +185,13 @@ class Delivery(Case):
         with self.assertRaisesRegex(ValueError, "no recorded yes"):  # liking it is not releasing it
             deliver.deliver("off-trends", master, packet)
         learn.add("release it", ["release"], "s", master, "approved", scope="release")
-        self.assertEqual(deliver.deliver("off-trends", master, packet)[0], "delivered")
+        with self.assertRaisesRegex(ValueError, "--song"):
+            deliver.deliver("off-trends", master, packet)
+        wrong = self.root / "other-song.wav"
+        wrong.write_text("another song")
+        with self.assertRaisesRegex(ValueError, "different original"):
+            deliver.deliver("off-trends", master, packet, None, wrong)
+        self.assertEqual(deliver.deliver("off-trends", master, packet, None, self.original)[0], "delivered")
         self.assertTrue((self.out / "Masters" / master.name).is_file())
         learn.add("no, wait", ["release"], "s", master, "rejected")
         with self.assertRaisesRegex(ValueError, "no recorded yes"):
@@ -191,11 +226,68 @@ class Delivery(Case):
             with self.assertRaises(ValueError):
                 deliver.deliver(bad, f)
 
+    def test_rv02_a_score_after_the_recorded_yes_needs_a_new_yes(self):
+        master, packet = self.release()
+        learn.add("release it", ["release"], "s", master, "approved", scope="release")
+        row = next((self.root / "lessons").glob("*.json"))
+        d = json.loads(row.read_text())
+        row.write_text(json.dumps({**d, "date": "2026-12-21T00:00:00+00:00"}))  # the yes came first, then the reviews
+        with self.assertRaisesRegex(ValueError, "newer than IAMAURA's recorded yes"):
+            deliver.deliver("off-trends", master, packet, None, self.original)
+
+    def test_rv03_the_delivery_list_is_safe(self):
+        f = self.root / "delivered.json"
+        f.write_text("[]")
+        with self.assertRaises(ValueError):
+            deliver.deliver("off-trends", f)
+        g = self.root / "shot_v001.mov"
+        g.write_text("x")
+        self.out.mkdir(parents=True)
+        (self.out / "delivered.json").write_text("{broken")
+        with self.assertRaises(ValueError):
+            deliver.deliver("off-trends", g)
+        self.assertFalse((self.out / g.name).exists())
+
     def test_rv02_an_approval_must_say_what_it_covers(self):
         f = self.root / "a.mov"
         f.write_text("x")
         with self.assertRaises(ValueError):
             learn.add("good stuff", ["look"], "s", f, "approved")
+
+
+@unittest.skipUnless(shutil.which("ffmpeg"), "FFmpeg is not on this machine")
+class Whole(Case):
+    """A made-up film and song through the real gate, learning record, export, movie and sound checks."""
+    def test_rv03_a_real_master_from_start_to_finish(self):
+        import director_gate
+        real = director_gate.validate
+        for target, name, value in ((deliver.workspace, "safe_local", lambda rel: self.root / rel), (learn, "folder", lambda: self.root / "lessons"),
+                                    (director_gate, "validate", lambda d, dates=None: real(d, self.root, dates))):
+            m = mock.patch.object(target, name, value)
+            m.start()
+            self.addCleanup(m.stop)
+        ff = lambda *a: subprocess.run(["ffmpeg", "-v", "error", *map(str, a)], check=True, stdin=subprocess.DEVNULL)
+        song, film, bad = self.project / "song.wav", self.project / "film_v001.mov", self.project / "film_v002.mov"
+        ff("-f", "lavfi", "-i", "aevalsrc='.3*sin(2*PI*(300+90*t)*t)|.3*sin(2*PI*(500+60*t)*t)':s=48000:d=3", song)
+        other = self.project / "other.wav"
+        ff("-f", "lavfi", "-i", "anoisesrc=d=3:r=48000:a=.3", "-ac", 2, other)
+        tags = ("-vf", "setparams=color_primaries=bt709:color_trc=bt709:colorspace=bt709,format=yuv422p10le", "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709")
+        for s, f in ((song, film), (other, bad)):
+            ff("-f", "lavfi", "-i", "testsrc2=s=1080x1920:r=30:d=3", "-i", s, *tags, "-c:v", "prores_ks", "-profile:v", 3, "-c:a", "pcm_s16le", f)
+        sha = deliver.workspace.sha256
+        for f, works in ((film, True), (bad, False)):
+            p, at = self.delivery(), {"path": f.relative_to(self.root).as_posix(), "sha256": sha(f)}
+            p.update(master=at, release_review=self.review(at["sha256"], None),
+                     source_audio_check=self.rec({"master_sha256": at["sha256"], "original_sha256": sha(song), "at": 0, "faults": []}),  # the second one lies
+                     artist_delivery_approval=self.rec({"verdict": "approved", "scope": "release", "said": "x", "sha256": at["sha256"], "date": "2026-12-23T10:00:00+00:00"}))
+            packet = self.root / f"{f.stem}.json"
+            packet.write_text(json.dumps(p))
+            learn.add("release it", ["release"], "s", f, "approved", scope="release")
+            if works:
+                self.assertEqual(deliver.deliver("off-trends", f, packet, None, song)[0], "delivered")
+            else:
+                with self.assertRaisesRegex(ValueError, "does not match the original"):
+                    deliver.deliver("off-trends", f, packet, None, song)
 
 
 class Gate(unittest.TestCase):

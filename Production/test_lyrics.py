@@ -50,6 +50,27 @@ class Align(unittest.TestCase):
         c = ly.align(heard({"lantern": {"word": "money"}}), WRITTEN)
         self.assertIsNone(next(w for w in c["words"] if w["word"] == "lantern")["start"])
 
+    def test_ly01_a_repeat_heard_once_is_uncertain(self):
+        said = {"words": [dict(word=w, start=1 + i, end=1.5 + i, sure=.9) for i, w in enumerate("fire in the rain".split())]}
+        c = ly.align(said, "fire in the rain\nfire in the rain")
+        timed = [w for w in c["words"] if w["start"] is not None]
+        self.assertEqual(len(timed), 4)
+        self.assertTrue(all("could be another repeat" in w["flags"] for w in timed))
+        c = ly.align({"words": said["words"][:1] * 1 + [dict(word="fire", start=3, end=3.2, sure=.9)]}, "fire fire fire")
+        self.assertTrue(all("could be another repeat" in w["flags"] for w in c["words"] if w["start"] is not None))
+
+    def test_ly01_a_mark_in_the_wrong_order_is_not_ready(self):
+        c = ly.align(heard({"river": {"sure": float("nan")}}), WRITTEN)
+        self.assertIn("unsure", c["words"][1]["flags"])
+        ly.mark(c, 5, 1.2, "listener")
+        ly.add_frames(c, ly.steady(30, 300))
+        self.assertIn("Listen again", ly.ready(c, [5])[0])
+        ly.mark(c, 5, 3.05, "listener")
+        ly.add_frames(c, ly.steady(30, 300))
+        self.assertEqual(ly.ready(c, [5]), [])
+        c["words"][4]["checked_by"] = " "
+        self.assertTrue(ly.ready(c, [5]))
+
     def test_ly01_numbers_and_punctuation(self):
         c = ly.align(heard({"seven": {"word": "7,"}}), WRITTEN)
         self.assertEqual([w["flags"] for w in c["words"] if w["word"] == "seven"], [[]])
@@ -94,6 +115,20 @@ class Time(unittest.TestCase):
         self.assertEqual([w["frame"] for w in c["words"]], [15, 25, 40, None, None, None])
         self.assertIn("outside the clip", c["words"][3]["flags"])
 
+    def test_ly02_exactly_two_frames_is_inside(self):
+        r = ly.compare({"words": [dict(id=1, word="fire", start=.1 + 2 / 30)]}, [("fire", F("0.1"))])
+        self.assertTrue(r["complete"], r)
+
+    @unittest.skipUnless(shutil.which("ffmpeg"), "FFmpeg is not on this machine")
+    def test_ly02_a_trimmed_clip_counts_only_what_is_shown(self):
+        with tempfile.TemporaryDirectory() as d:
+            ff = lambda *a: subprocess.run(["ffmpeg", "-v", "error", *a], check=True, stdin=subprocess.DEVNULL)
+            ff("-f", "lavfi", "-i", "testsrc=s=96x160:r=30:d=4", "-c:v", "libx264", "-g", "60", d + "/long.mp4")
+            ff("-ss", "1.0", "-i", d + "/long.mp4", "-c", "copy", d + "/trim.mp4")
+            t = av.clock(d + "/trim.mp4")
+            self.assertEqual((len(t), av.frame_at(t, .5)), (90, 15))
+            self.assertEqual(av.picture(d + "/trim.mp4"), [])
+
     def test_ly02_distance_from_hand_marks(self):
         r = ly.compare(ly.align(heard(), WRITTEN), [(w, F(str(t))) for w, t in TRUE])
         self.assertTrue(r["complete"] and r["worst"] == 0)
@@ -126,8 +161,8 @@ class Brief(unittest.TestCase):
         cls.t.cleanup()
 
     def good(self, **change):
-        obs = [dict(id=i, kind=k, **{"from": i, "to": i + 1}, what="made up", by="test") for i, k in enumerate(("heard", "seen", "seen", "measured"))]
-        return {"source": {"path": str(self.clip), "sha256": av.fingerprint(self.clip)}, "observations": obs, "readings": [{"from": [0], "means": "made up"}],
+        obs = [dict(id=i, kind=k, **{"from": i, "to": i + 1}, what="a made up thing", by="test") for i, k in enumerate(("heard", "seen", "seen", "measured"))]
+        return {"source": {"path": str(self.clip), "sha256": av.fingerprint(self.clip)}, "observations": obs, "readings": [{"from": [0], "means": "a made up meaning"}],
                 "concepts": [dict(id="a", rule="nothing has weight until he names it", uses=[0, 1]), dict(id="b", rule="each lamp is a word switching on", uses=[0, 2]),
                              dict(id="c", rule="the lens only goes where a hand has pointed", uses=[1, 3])], **change}
 
@@ -139,12 +174,34 @@ class Brief(unittest.TestCase):
     def test_ly03_a_brief_that_does_not(self):
         g = self.good()
         for change, text in (({"source": {"path": str(self.clip), "sha256": "0"}}, "different version"), ({"source": {"path": "/nowhere"}}, "not there"),
-                             ({"observations": g["observations"][:1]}, "one thing seen"), ({"concepts": g["concepts"][:2]}, "Three concepts"),
+                             ({"observations": g["observations"][:1]}, "one thing seen"), ({"readings": []}, "No reading"),
+                             ({"concepts": [{**c, "id": None} for c in g["concepts"]]}, "its own id"), ({"concepts": [{**c, "rule": c["id"]} for c in g["concepts"]]}, "full rule"), ({"concepts": g["concepts"][:2]}, "Three concepts"),
                              ({"concepts": [*g["concepts"][:2], dict(id="c", rule="nothing has weight until she names it", uses=[0, 1])]}, "nearly the same"),
                              ({"concepts": [*g["concepts"][:2], dict(id="c", rule="a fresh idea entirely", uses=[0, 77])]}, "real observations"),
                              ({"observations": [*g["observations"], dict(id=9, kind="seen", what="x", by="t", **{"from": 50, "to": 60})]}, "inside the take"),
                              ({"readings": [{"from": [], "means": "x"}]}, "which observations")):
             self.assertIn(text, " ".join(ly.brief(self.good(**change))), change)
+
+    def test_ly03_a_hollow_choice_or_unknown_stage(self):
+        for choice in (dict(concept=None, said="yes", date="2026-12-01"), dict(concept="b", said=".", date="2026-12-01"), dict(concept="b", said="yes", date="never"),
+                       dict(concept="b", said="yes", date="2099-01-01"), dict(concept="z", said="yes", date="2026-12-01")):
+            self.assertIn("has not chosen", " ".join(ly.brief(self.good(choice=choice), "chosen")), choice)
+        with self.assertRaises(ValueError):
+            ly.brief(self.good(), "final")
+
+    def test_ly03_errors_hold_no_lyrics_either(self):
+        d = Path(self.t.name)
+        (d / "c2.json").write_text(json.dumps(ly.align(heard(), WRITTEN)))
+        (d / "swapped.csv").write_text("word,seconds\n1.5,hiddenphrase\n")
+        b = self.good()
+        b["observations"][0].update(id="hiddenphrase", kind="hiddenphrase")
+        b["concepts"][0].update(id="hiddenphrase", rule="")
+        (d / "b.json").write_text(json.dumps(b))
+        (d / "broken.json").write_text("{hiddenphrase")
+        for a in (["compare", d / "c2.json", d / "swapped.csv"], ["brief", d / "b.json"], ["ready", d / "broken.json", "--words", "1"], ["ready", d / "c2.json", "--words", "hiddenphrase"]):
+            r = subprocess.run([sys.executable, ly.__file__, *map(str, a)], capture_output=True, text=True)
+            self.assertNotEqual(r.returncode, 0)
+            self.assertNotIn("hiddenphrase", r.stdout + r.stderr)
 
     def test_ly03_what_is_printed_has_no_lyrics_in_it(self):
         d = Path(self.t.name)

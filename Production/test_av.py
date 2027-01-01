@@ -126,6 +126,49 @@ class Sound(Base):
         with self.assertRaises(ValueError):
             av.sound_report(self.d / "mute.mp4", self.real, 0)
 
+    def test_av03_a_16_bit_copy_of_a_24_bit_song_is_not_exact(self):
+        ff("-f", "lavfi", "-i", "anoisesrc=d=3:a=.3:r=44100", "-af", "lowpass=5000", "-ac", 2, "-c:a", "pcm_s24le", self.d / "deep.wav")
+        ff("-i", self.d / "deep.wav", "-c:a", "pcm_s16le", self.d / "flat.wav")
+        r = av.sound_report(self.d / "flat.wav", self.d / "deep.wav", 0)
+        self.assertEqual((r["mode"], r["faults"]), ("lossy", []))
+        self.assertTrue(av.sound_report(self.d / "flat.wav", self.d / "deep.wav", 0, True)["faults"])
+        self.assertEqual(av.sound_report(self.d / "deep.wav", self.d / "deep.wav", 0)["bits"], 24)
+
+    def test_av01_a_jump_in_the_sounds_clock(self):
+        ff("-i", self.real, "-af", "asetpts='PTS+gte(T,10)*0.2/TB'", "-c:a", "pcm_s16le", self.d / "hole.mkv")
+        self.assertRegex(" ".join(av.sound_report(self.d / "hole.mkv", self.real, 0)["faults"]), r"clock jumps (199|200|201) ms")
+
+    def test_av01_sound_shorter_or_later_than_its_picture(self):
+        pic = ("-f", "lavfi", "-i", "testsrc=s=96x160:r=30:d=12", "-c:v", "mpeg4", "-c:a", "pcm_s16le")
+        ff("-t", 8, "-i", self.real, *pic, self.d / "stops.mov")
+        self.assertIn("stops at 8.00s", " ".join(av.sound_report(self.d / "stops.mov", self.real, 0)["faults"]))
+        ff("-itsoffset", .5, "-t", 11.5, "-i", self.real, *pic, self.d / "waits.mov")
+        self.assertIn("500 ms apart", " ".join(av.sound_report(self.d / "waits.mov", self.real, 0)["faults"]))
+
+    def test_av01_clicks_and_tiny_gaps(self):
+        t = 9 * RATE + 3000
+        for name, n, value in (("gap15", round(.015 * RATE), 0), ("gap40", round(.04 * RATE), 0), ("click", 30, 32700)):
+            l = self.l[:]
+            l[t:t + n] = array.array("h", [value]) * n
+            x = " ".join(self.hear(name + ".wav", l, self.r)["faults"])
+            self.assertRegex(x, r"Left side has (a click or a tiny gap at 9\.0|sound added or lost .* from 9\.0)", name)
+            self.assertNotIn("Right", x, name)
+
+    def test_av01_a_tiny_allowed_offset_is_not_called_a_different_song(self):
+        for ms in (1, 3.3, 7, 12.6):
+            k = round(ms / 1000 * RATE)
+            pad = array.array("h", bytes(2 * k))
+            self.assertEqual(self.hear(f"late{k}.wav", pad + self.l[:15 * RATE], pad + self.r[:15 * RATE])["faults"], [], ms)
+            self.assertEqual(self.hear(f"early{k}.wav", self.l[k:15 * RATE], self.r[k:15 * RATE])["faults"], [], ms)
+
+    def test_av03_ordinary_lengths_and_mono_songs(self):
+        for n in (8.008, 5.51, 3.26):
+            ff("-t", n, "-i", self.real, "-c:a", "aac", "-b:a", "256k", self.d / f"len{n}.m4a")
+            self.assertEqual(av.sound_report(self.d / f"len{n}.m4a", self.real, 0)["faults"], [], n)
+        ff("-t", 6, "-i", self.real, "-ac", 1, self.d / "mono_song.wav")
+        ff("-i", self.d / "mono_song.wav", "-ac", 2, self.d / "both_sides.wav")
+        self.assertEqual(av.sound_report(self.d / "both_sides.wav", self.d / "mono_song.wav", 0)["faults"], [])
+
     def test_av01_surround_is_not_waved_through(self):
         ff("-f", "lavfi", "-i", "anoisesrc=d=2:c=pink", "-ac", 6, self.d / "six.wav")
         with self.assertRaisesRegex(ValueError, "cannot judge"):
@@ -165,10 +208,50 @@ class Picture(Base):
                 ("black1", self.pics[:20] + [bytes(96 * 160)] + self.pics[21:], "Black picture"),
                 ("blackend", self.pics[:50] + [bytes(96 * 160)] * 10, "Black picture"),
                 ("flash", self.pics[:30] + [light] + self.pics[31:], "Flash at frame 30"),
+                ("flash3", self.pics[:30] + [light] * 3 + self.pics[33:], "Flash at frame 30-32"),
                 ("twice", self.pics[:25] + [self.pics[24]] + self.pics[26:], "Frame 24 is shown again as frame 25"),
                 ("stuck", self.pics[:25] + [self.pics[24]] * 4 + self.pics[29:], "Frame 24 is shown again until frame 28"),
                 ("freeze", self.pics[:30] + [self.pics[29]] * 15 + self.pics[45:], "freezes")):
             self.assertIn(text, " ".join(self.see(name + ".mov", pics)), name)
+
+    def test_av02_damage_the_decoder_hides(self):
+        ff("-f", "lavfi", "-i", "testsrc2=s=180x320:r=30:d=4", "-c:v", "prores_ks", self.d / "render.mov")
+        ff("-i", self.d / "render.mov", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", 20, "-movflags", "+faststart", self.d / "phone.mp4")
+        good = (self.d / "phone.mp4").read_bytes()
+        self.assertEqual(av.picture(self.d / "phone.mp4", 120, self.d / "render.mov"), [])
+        start, rnd, seen = good.index(b"mdat") + 2000, random.Random(5), 0
+        for i in range(8):
+            b = bytearray(good)
+            at = rnd.randrange(start, len(b) - 3000)
+            b[at:at + 40] = bytes(40)
+            p = self.d / f"hurt{i}.mp4"
+            p.write_bytes(b)
+            a, c = ([subprocess.run(["ffmpeg", "-v", "quiet", "-i", str(f), "-vf", "scale=36:36:flags=area,format=gray", "-f", "rawvideo", "-"], capture_output=True,
+                                    stdin=subprocess.DEVNULL).stdout for f in (self.d / "phone.mp4", p)])
+            shown = len(a) != len(c) or max(abs(x - y) for x, y in zip(a, c)) > 24
+            if shown:
+                seen += 1
+                self.assertTrue(av.picture(p, 120, self.d / "render.mov"), i)
+        self.assertGreater(seen, 2)
+
+    def test_av02_frame_numbers_when_the_file_starts_late(self):
+        pics = self.pics[:20] + [bytes(96 * 160)] * 5 + self.pics[25:40] + [self.pics[39]] * 12 + self.pics[52:]
+        self.make("zero.mkv", pics, "30", "-c:v", "ffv1")
+        ff("-i", self.d / "zero.mkv", "-c", "copy", "-output_ts_offset", 1, self.d / "one.mkv")
+        for name in ("zero.mkv", "one.mkv"):
+            f = {x["kind"]: (x["a"], x["b"]) for x in av.picture(self.d / name)}
+            self.assertEqual(f["black"], (20, 24), name)
+            self.assertEqual(f["freeze"][1], 51, name)
+
+    def test_av02_a_long_planned_hold_and_a_dark_room(self):
+        found = av.picture(self.make("hold.mov", self.pics * 4 + [self.pics[-1]] * 150))
+        hold = next(f for f in found if f["kind"] == "freeze")
+        plan = {"kind": "freeze", "from": hold["a"], "to": hold["b"], "why": "end card", "approved_by": "test"}
+        self.assertFalse(any("freezes" in x for x in av.excuse(found, [plan], 390)))
+        for bad in ({**plan, "from": 0}, {**plan, "to": plan["to"] + 20}, {**plan, "from": plan["from"] - 60}):
+            self.assertTrue(any("freezes" in x for x in av.excuse(found, [bad], 390)), bad)
+        dark = [bytes(8 + v // 16 for v in p) for p in self.pics]
+        self.assertEqual(self.see("dark.mov", dark), [])
 
     def test_av02_missing_cut_and_damaged_files(self):
         self.assertIn("Expected 60 frames, found 58", " ".join(self.see("short.mov", self.pics[:58], 60)))
@@ -209,7 +292,7 @@ class Picture(Base):
         left = av.excuse(found, [flash])
         self.assertFalse(any("Flash" in x for x in left))
         self.assertTrue(any("Black" in x for x in left))  # one yes does not cover the other
-        for bad, text in (({**flash, "why": ""}, "say why"), ({**flash, "approved_by": None}, "who approved"), ({**flash, "from": 0, "to": 5000}, "at most"),
+        for bad, text in (({**flash, "why": ""}, "say why"), ({**flash, "approved_by": None}, "who approved"), ({**flash, "from": 0, "to": 5000}, "over 90 frames"),
                           ({**flash, "kind": "damage"}, "needs a kind"), ({**flash, "from": 10, "to": 12}, "matches nothing"), ("all", "needs a kind")):
             left = av.excuse(found, [bad])
             self.assertTrue(any("Flash" in x for x in left), bad)

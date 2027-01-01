@@ -60,10 +60,10 @@ def add(said, about, shot, evidence, verdict="note", lesson="", scope=""):
 
 
 def approved(path):
-    """IAMAURA's latest yes or no on this exact file is a yes to release it."""
+    """When IAMAURA said yes to releasing this exact file, if that is the latest word on it. Otherwise nothing."""
     digest = workspace.sha256(Path(path))
     last = next((r for r in records() if r.get("sha256") == digest and r["verdict"] != "note"), None)
-    return bool(last and last["verdict"] == "approved" and last.get("scope") == "release")
+    return last["date"] if last and last["verdict"] == "approved" and last.get("scope") == "release" else None
 
 
 def find(word):

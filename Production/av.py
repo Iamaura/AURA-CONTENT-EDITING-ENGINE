@@ -6,8 +6,14 @@ Declared limits (change them only with a reason and a new calibration, see verif
   DRIFT    5 ms                             sound sliding over the length
   LIKE     0.93 per half second, per side   what is heard below 4 kHz
   LEFT     -12 dB per half second, per side what is left after subtracting the original, at the full rate
+  SHORT    -6 dB in any 10 ms, per side      a click or a tiny dropout
+  BLOCK    14 of 219 in one small square    picture damage, when a known good copy is given
   LEVEL    0.85 to 1.18                     about 1.4 dB
-An exact copy is proved by identical samples. Anything else is called lossy and held to these limits.
+Not judged: the last 30 ms of a lossy file, which is encoder padding.
+Gets through: quiet additions below LEFT, such as a tone 13 dB under the song, removed air above 8 kHz, a light limiter or EQ.
+Without a known good copy, damage that an H.264 or HEVC decoder hides, one wrong frame of the same brightness, and a frame dropped before export.
+
+An exact copy is proved by identical samples, at 24 bits when either file has them. Anything else is called lossy and held to these limits.
 These are machine findings. They do not replace watching and listening to the whole file.
 """
 import array
@@ -15,15 +21,17 @@ from bisect import bisect_right
 from fractions import Fraction
 import hashlib
 import json
+import math
 from pathlib import Path
 import re
 import statistics
 import subprocess
 
 DRIFT, LIKE, LEFT, LEVEL = .005, .93, -12.0, (.85, 1.18)
+SHORT, BLOCK = -6.0, 14
 LOW = 8000
 EXCUSABLE = ("black", "freeze", "repeat", "flash")
-LONGEST = 90  # frames one exception may cover
+LONGEST = 90  # frames one exception may cover when it is not one exact moment
 
 
 def call(cmd, **k):
@@ -54,8 +62,9 @@ def clock(path):
     v, _, _ = probe(path)
     if not v:
         raise ValueError("No picture in this file")
-    r = call(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "packet=pts", "-of", "csv=p=0", path], text=True)
-    raw = [x.strip(", ") for x in r.stdout.split("\n") if x.strip(", ")]
+    r = call(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "packet=pts,flags", "-of", "csv=p=0", path], text=True)
+    rows = [x.strip(", ").split(",") for x in r.stdout.split("\n") if x.strip(", ")]
+    raw = [x[0] for x in rows if "D" not in x[-1]]  # D: cut off by a trim, never shown
     if not raw or "N/A" in raw:
         raise ValueError("Frames without a time of their own. Make a steady-rate copy first")
     base = Fraction(v["time_base"])
@@ -75,23 +84,23 @@ def uneven(times, base=Fraction(1, 1000)):
     usual = statistics.median_low(steps)
     slack = max(Fraction(1, 1000), base)
     odd = [(i + 1, s) for i, s in enumerate(steps) if abs(s - usual) > slack]
-    if len(odd) > max(3, len(steps) // 20):
+    if len(odd) > 3:
         return [dict(kind="time", a=odd[0][0], b=odd[-1][0], text=f"The frame rate changes inside the clip ({len(odd)} uneven steps, first at frame {odd[0][0]})")]
     return [dict(kind="time", a=i, b=i, text=f"Time jumps at frame {i}: {float(s) * 1000:.0f} ms where {float(usual) * 1000:.0f} ms is usual") for i, s in odd]
 
 
 # ---- picture ----
 
-def picture(path, count=None):
+def picture(path, count=None, like=None):
     """Findings as {kind, a, b, text}, frames counted from 0."""
-    v, a, _ = probe(path)
+    v, a, whole = probe(path)
     if not v:
         return [dict(kind="file", a=0, b=0, text="No picture in this file")]
     times = clock(path)
     found = uneven(times, Fraction(v["time_base"]))
     r = call(["ffmpeg", "-nostdin", "-hide_banner", "-nostats", "-loglevel", "level+info", "-i", path, "-map", "0:v:0", "-vf",
               "format=yuv420p,signalstats,metadata=print:key=lavfi.signalstats.YAVG:file=-,metadata=print:key=lavfi.signalstats.YDIF:file=-,"
-              "blackdetect=d=0.001:pix_th=0.06,freezedetect=n=0.0005:d=0.3", "-fps_mode", "passthrough", "-an", "-f", "null", "-"], text=True)
+              "blackdetect=d=0.001:pix_th=0.025,freezedetect=n=0.0005:d=0.3", "-fps_mode", "passthrough", "-an", "-f", "null", "-"], text=True)
     light = [float(x) for x in re.findall(r"YAVG=([\d.]+)", r.stdout)]
     change = [float(x) for x in re.findall(r"YDIF=([\d.]+)", r.stdout)]
     broken = [x for x in r.stderr.splitlines() if "[error]" in x or "[fatal]" in x]
@@ -102,16 +111,16 @@ def picture(path, count=None):
         found.append(dict(kind="count", a=n, b=len(times), text=f"The file lists {len(times)} frames but {n} can be seen"))
     if count is not None and n != count:
         found.append(dict(kind="count", a=n, b=count, text=f"Expected {count} frames, found {n}"))
-    start = times[0]
-    at = lambda t: max(0, min(n - 1, frame_at(times, Fraction(t) + (start if Fraction(t) < start else 0)) or 0))
+    start = Fraction(whole.get("start_time") or 0)  # FFmpeg counts from the start of the file, the frames may not
+    at = lambda t: max(0, min(n - 1, frame_at(times, Fraction(t) + start) or 0))
     for s, e in re.findall(r"black_start:\s*([\d.]+) black_end:\s*([\d.]+)", r.stderr):
         x, y = at(s), at(e)
-        y = max(x, y - (y < n - 1 or float(e) <= float(times[-1])))
+        y = max(x, y - (y < n - 1 or Fraction(e) + start <= times[-1]))
         found.append(dict(kind="black", a=x, b=y, text=f"Black picture at {s}s, frames {x}-{y}"))
     still = []
     starts, ends = re.findall(r"freeze_start: ([\d.]+)", r.stderr), re.findall(r"freeze_end: ([\d.]+)", r.stderr)
     for i, s in enumerate(starts):
-        x, y = at(s), at(ends[i]) if i < len(ends) else n - 1
+        x, y = at(s), max(at(s), at(ends[i]) - 1) if i < len(ends) else n - 1
         still.append((x, y))
         found.append(dict(kind="freeze", a=x, b=y, text=f"Picture freezes at {s}s, frames {x}-{y}"))
     runs, i = [], 1
@@ -129,23 +138,54 @@ def picture(path, count=None):
         found.append(dict(kind="repeat", a=runs[0][0], b=runs[-1][1], text=f"{len(runs)} repeated frames, first at {runs[0][0]}. Was it made from another frame rate?"))
     else:
         found += [dict(kind="repeat", a=x, b=y, text=f"Frame {x - 1} is shown again" + (f" until frame {y}" if y > x else f" as frame {x}")) for x, y in runs]
-    for wide in (1, 2):
+    step = float(statistics.median_low([q - p for p, q in zip(times, times[1:])])) if n > 1 else 1 / 30
+    for wide in range(1, max(2, round(.1 / step)) + 1):  # up to a tenth of a second
         for i in range(1, n - wide):
             inside, out = light[i:i + wide], (light[i - 1], light[i + wide])
-            if abs(out[0] - out[1]) < 10 and all(abs(x - y) > 25 for x in inside for y in out):
-                found.append(dict(kind="flash", a=i, b=i + wide - 1, text=f"Flash at frame {i}" + (f"-{i + 1}" if wide > 1 else "")))
+            if abs(out[0] - out[1]) < 10 and all(abs(x - y) > 25 for x in inside for y in out) and not any(
+                    f["kind"] == "black" and f["a"] <= i and i + wide - 1 <= f["b"] for f in found):
+                found.append(dict(kind="flash", a=i, b=i + wide - 1, text=f"Flash at frame {i}" + (f"-{i + wide - 1}" if wide > 1 else "")))
     if a:
         va = [float(s.get("start_time") or 0) for s in (v, a)]
-        step = float(statistics.median_low([q - p for p, q in zip(times, times[1:])])) if n > 1 else 1 / 30
         if abs(va[0] - va[1]) > step / 2 + 1e-4:
             found.append(dict(kind="sync", a=0, b=0, text=f"Sound and picture start {abs(va[0] - va[1]) * 1000:.0f} ms apart"))
         ends_ = (float(times[-1]) + step, va[1] + float(a.get("duration") or 0))
         if a.get("duration") and abs(ends_[0] - ends_[1]) > max(.1, 2 * step):
             found.append(dict(kind="sync", a=n, b=n, text=f"Picture ends at {ends_[0]:.2f}s and sound at {ends_[1]:.2f}s"))
-    return found
+        found += [dict(kind="sync", a=at(t), b=at(t), text=x) for t, x in holes(path)]
+    return found + (unlike(path, like, v) if like else [])
 
 
-def excuse(found, allow):
+def unlike(path, good, v):
+    """Compare every frame with a known good copy, such as the render it was made from, in small squares."""
+    size = f"{v['width']}:{v['height']}"
+    side = lambda i, name: f"[{i}:v:0]scale={size},format=yuv420p,setpts=N/30/TB[{name}]"
+    r = call(["ffmpeg", "-nostdin", "-v", "error", "-i", path, "-i", good, "-filter_complex",
+              f"{side(0, 'a')};{side(1, 'b')};[a][b]blend=all_mode=difference:shortest=1,scale=36:36:flags=area,signalstats,metadata=print:key=lavfi.signalstats.YMAX:file=-[z]",
+              "-map", "[z]", "-fps_mode", "passthrough", "-f", "null", "-"], text=True)
+    worst = [float(x) for x in re.findall(r"YMAX=([\d.]+)", r.stdout)]
+    if r.returncode or not worst:
+        return [dict(kind="damage", a=0, b=0, text="Could not compare with the known good copy")]
+    a, b = len(clock(path)), len(clock(good))
+    bad = [i for i, x in enumerate(worst) if x > BLOCK]
+    out = [dict(kind="count", a=a, b=b, text=f"This has {a} frames and the known good copy has {b}")] if a != b else []
+    return out + ([dict(kind="damage", a=bad[0], b=bad[-1], text=f"{len(bad)} frames do not match the known good copy, first at frame {bad[0]}")] if bad else [])
+
+
+def holes(path, slack=.004):
+    """Places where the sound's own clock jumps, so what follows plays late or early. [(seconds, words)]"""
+    r = call(["ffprobe", "-v", "error", "-select_streams", "a:0", "-show_entries", "packet=pts_time,duration_time", "-of", "csv=p=0", path], text=True)
+    rows = [x.strip(", ").split(",") for x in r.stdout.split("\n") if x.strip(", ")]
+    rows = [(float(x[0]), float(x[1])) for x in rows if len(x) > 1 and "N/A" not in x[:2]]
+    out, end = [], None
+    for t, d in rows:
+        if end is not None and abs(t - end) > slack:
+            out.append((end, f"The sound's clock jumps {(t - end) * 1000:.0f} ms at {end:.2f}s"))
+        end = t + d
+    return out[:5]
+
+
+def excuse(found, allow, total=None):
     """Take out findings that were planned. Each exception names what, where, why and who said yes, and must match something real."""
     left, notes = list(found), []
     for x in allow:
@@ -153,8 +193,9 @@ def excuse(found, allow):
             notes.append(f"Exception refused: needs a kind ({', '.join(EXCUSABLE)}) and whole frames from and to")
         elif not str(x.get("why") or "").strip() or not str(x.get("approved_by") or "").strip():
             notes.append(f"Exception refused at {x['from']}-{x['to']}: say why and who approved it")
-        elif not 0 <= x["to"] - x["from"] < LONGEST:
-            notes.append(f"Exception refused at {x['from']}-{x['to']}: one exception covers at most {LONGEST} frames")
+        elif not 0 <= x["to"] - x["from"] < LONGEST and not (total and 0 <= x["to"] - x["from"] < total / 2 and any(
+                f["kind"] == x["kind"] and abs(f["a"] - x["from"]) <= 2 and abs(f["b"] - x["to"]) <= 2 for f in left)):
+            notes.append(f"Exception refused at {x['from']}-{x['to']}: over {LONGEST} frames it must be one exact moment and under half the film")
         else:
             hit = [f for f in left if f["kind"] == x["kind"] and x["from"] <= f["a"] and f["b"] <= x["to"]]
             if not hit:
@@ -165,9 +206,9 @@ def excuse(found, allow):
 
 # ---- sound ----
 
-def decode(path, rate, first=0, count=None):
-    """Left and right as whole numbers, cut on exact samples."""
-    cut = f"aresample={rate},atrim=start_sample={first}" + (f":end_sample={first + count}" if count else "")
+def decode(path, rate, first=0, count=None, native=None):
+    """Left and right as whole numbers, cut on exact samples. native=(rate, sample) cuts at the full rate first."""
+    cut = (f"aresample={native[0]},atrim=start_sample={native[1]}," if native else "") + f"aresample={rate},atrim=start_sample={first}" + (f":end_sample={first + count}" if count else "")
     r = call(["ffmpeg", "-nostdin", "-v", "error", "-i", path, "-map", "0:a:0", "-af", cut, "-ac", "2", "-f", "s16le", "-"])
     if r.returncode:
         raise ValueError(f"Cannot decode the sound in {Path(path).name}")
@@ -205,8 +246,8 @@ def same_samples(master, original, at, rate, deep):
 
 
 def left_over(master, original, rate, m0, o0, count):
-    """Loudness of each half second of the original, and of what remains after taking it away from the master."""
-    window = rate // 2
+    """Loudness of each 10 ms of the original, and of what remains after taking it away from the master."""
+    window = rate // 100
     tail = f"asetnsamples=n={window}:p=0,astats=metadata=1:reset=1,ametadata=print:file=-"
     trim = lambda i, s, name: f"[{i}:a:0]aresample={rate},aformat=sample_fmts=fltp:channel_layouts=stereo,atrim=start_sample={s}:end_sample={s + count},asetpts=N/SR/TB[{name}]"
 
@@ -234,14 +275,21 @@ def sound_report(master, original, at, need_exact=False):
     bad = out["faults"]
     if at < 0:
         raise ValueError("The start cannot be before the song")
+    bad += [x for _, x in holes(master)] + ["In the original: " + x for _, x in holes(original)]
+    if v:
+        starts, ends = ([float(z.get("start_time") or 0) + extra * float(z.get("duration") or 0) for z in (v, a)] for extra in (0, 1))
+        if abs(starts[0] - starts[1]) > .5 / fps + 1e-4:
+            bad.append(f"Sound and picture start {abs(starts[0] - starts[1]) * 1000:.0f} ms apart")
+        if a.get("duration") and v.get("duration") and ends[0] - ends[1] > max(.1, 2 / fps):
+            bad.append(f"The sound stops at {ends[1]:.2f}s but the picture goes on to {ends[0]:.2f}s")
     if a["channels"] == b["channels"] and a["sample_rate"] == b["sample_rate"]:
-        deep = int(a.get("bits_per_raw_sample") or a.get("bits_per_sample") or 16) > 16
+        deep = any(int(z.get("bits_per_raw_sample") or z.get("bits_per_sample") or 16) > 16 for z in (a, b))
         if same_samples(master, original, at, rate, deep):
-            return {**out, "mode": "exact", "seconds": float(a.get("duration") or 0)}
+            return {**out, "mode": "exact", "bits": 24 if deep else 16, "seconds": float(a.get("duration") or 0)}
     out["mode"] = "lossy"
     if need_exact:
         bad.append("The samples are not identical to the original")
-    if a["channels"] != b["channels"]:
+    if a["channels"] < b["channels"]:
         bad.append(f"The original has {b['channels']} channel(s), this has {a['channels']}")
     picture_end = round(float(v["duration"]) * LOW) if v and v.get("duration") else None  # past the last frame is only encoder padding
     x = decode(master, LOW, 0, picture_end)
@@ -254,6 +302,10 @@ def sound_report(master, original, at, need_exact=False):
         bad.append(f"The song here is {n / LOW:.1f}s, the original only has {len(y[0]) / LOW:.1f}s from this point")
     power = [sum(s * s for s in y[0][i:i + LOW:9]) + sum(s * s for s in y[1][i:i + LOW:9]) for i in range(0, max(1, len(y[0]) - LOW), LOW)]
     loud = power.index(max(power)) * LOW
+    if max(power) / (LOW / 9) < 2:  # the original is silent here
+        if max(max(map(abs, p), default=0) for p in x) > 60:
+            bad.append("The original is silent here, but this is not")
+        return {**out, "likeness": 1.0}
     s, c = slide(x, y, max(200, loud), LOW, 400, 2, 3)  # up to 50 ms either way
     if c < .8:
         # a wrong passage, or one damaged second: try two more places before deciding
@@ -274,10 +326,19 @@ def sound_report(master, original, at, need_exact=False):
     out["offset_ms"] = s / LOW * 1000
     if abs(s / LOW) > .5 / fps:
         bad.append(f"Sound is {abs(out['offset_ms']):.0f} ms {'late' if s > 0 else 'early'}. That is more than half a frame")
+    # line the two up at the full rate, so a tiny allowed offset is not mistaken for a different sound
+    k, size = round(s * rate / LOW), rate // 3
+    spot = round(loud * rate / LOW)
+    near_m = decode(master, rate, max(0, k) + spot, size)
+    near_o = decode(original, rate, round(at * rate) + max(0, -k) + spot, size)
+    fine, _ = slide([array.array("h", [0] * 24) + p for p in near_m], near_o, 0, size - 60, 48, 1, 3)
+    k += fine - 24
+    m0, o0 = max(0, k), round(at * rate) + max(0, -k)
+    judged = n - (0 if a["codec_name"].startswith("pcm") else LOW * 3 // 100)  # a lossy file ends in encoder padding
+    x, y = decode(master, LOW, 0, judged - m0 * LOW // rate, (rate, m0)), decode(original, LOW, 0, judged, (rate, o0))
     half, named, worst = LOW // 2, {}, 1.0
     for side, p, q in zip(("Left", "Right"), x, y):
-        p, q = p[max(0, s):], q[max(0, -s):]
-        for t in range(0, min(len(p), len(q)) - half // 2, half):
+        for t in range(0, max(1, min(len(p), len(q)) - half // 2), half):
             like, level, pw = alike(p[t:t + half], q[t:t + half])
             if pw < 900:
                 continue
@@ -288,21 +349,27 @@ def sound_report(master, original, at, need_exact=False):
                 named.setdefault((side, word.split(" to ")[0]), []).append((t / LOW, word))
     out["worst_likeness"] = round(worst, 3)
     bad += [f"{side} side {w[0][1]} from {w[0][0]:.1f}s to {w[-1][0] + .5:.1f}s" for (side, _), w in named.items()]
-    # the full rate, where hiss and lost treble live
-    k = round(s * rate / LOW)
-    wide = decode(master, rate, max(0, k) + loud * rate // LOW, rate // 3), decode(original, rate, round(at * rate) + max(0, -k) + loud * rate // LOW, rate // 3)
-    fine, _ = slide([array.array("h", [0] * 12) + p for p in wide[0]], [q for q in wide[1]], 0, rate // 4, 24, 1, 3)
-    k += fine - 12 if fine else 0
-    real, rest = left_over(master, original, rate, max(0, k), round(at * rate) + max(0, -k), round(n * rate / LOW) - abs(k))
-    over = []
+    # the full rate, where hiss, lost treble, clicks and tiny gaps live
+    real, rest = left_over(master, original, rate, m0, o0, min(len(x[0]), len(y[0])) * rate // LOW)
+    over, told = [], lambda side, t: any(sd == side and any(-.6 < t - z < 1.1 for z, _ in w) for (sd, _), w in named.items() if _ not in ("extra", "short"))
+    mean = lambda z: 10 * math.log10(sum(10 ** (d / 10) for d in z) / len(z) + 1e-12)
     for side, r_, q_ in zip(("Left", "Right"), real, rest):
-        for i, (r, q) in enumerate(zip(r_, q_)):
+        m = min(len(r_), len(q_)) - 1  # the last piece is rarely whole
+        for i in range(0, m, 50):
+            if m - i < 25 and i:
+                break
+            r, q = mean(r_[i:i + 50]), mean(q_[i:min(m, i + 50)])
             gap = q - r if r > -50 else q + 38 if q > -45 else -99  # almost silent original: nothing may be added
             over.append(gap)
-            if gap > LEFT and not any(sd == side and any(abs(t - i / 2) < .6 for t, _ in w) for (sd, _), w in named.items()):
-                named.setdefault((side, "extra"), []).append((i / 2, ""))
+            if gap > LEFT and not told(side, i / 100):
+                named.setdefault((side, "extra"), []).append((i / 100, ""))
+        for i in range(m):
+            about = max(r_[max(0, i - 2):i + 3])
+            if q_[i] > max(about + SHORT, -42) and not told(side, i / 100) and not any(-.01 < i / 100 - z < .5 for z, _ in named.get((side, "extra"), [])):
+                named.setdefault((side, "short"), []).append((i / 100, ""))
     out["left_over_db"] = round(max(over, default=-99), 1)
     bad += [f"{side} side has sound added or lost (often treble) from {w[0][0]:.1f}s to {w[-1][0] + .5:.1f}s" for (side, kind), w in named.items() if kind == "extra"]
+    bad += [f"{side} side has a click or a tiny gap at {w[0][0]:.2f}s" + (f", and {len(w) - 1} more" if len(w) > 1 else "") for (side, kind), w in named.items() if kind == "short"]
     block, hot = rate // 10, []
     full, was = decode(master, rate), decode(original, rate, round(at * rate), round(n * rate / LOW))
     for p, q in zip(full, was):

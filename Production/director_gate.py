@@ -3,9 +3,10 @@
 import argparse
 import hashlib
 import json
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 import re
+import unicodedata
 import sys
 
 from workspace import safe_local
@@ -25,13 +26,13 @@ LIMIT = ("Names, run IDs and the artist's words are typed in. This proves the re
 
 def who(name):
     """The same name written differently is the same name."""
-    return "".join(c for c in name.casefold() if c.isalnum()) if isinstance(name, str) else ""
+    return "".join(c for c in unicodedata.normalize("NFKC", name).casefold() if c.isalnum()) if isinstance(name, str) else ""
 
 
 def when(text):
     try:
         t = datetime.fromisoformat(str(text).replace("Z", "+00:00"))
-        return t if t.tzinfo else None
+        return t if t.tzinfo and t <= datetime.now(timezone.utc) + timedelta(minutes=5) else None  # nobody decides in the future
     except ValueError:
         return None
 
@@ -41,7 +42,7 @@ def locate(root, relative):
     return safe_local(relative) if root == ROOT else (root / relative).resolve()
 
 
-def validate(packet, root=ROOT):
+def validate(packet, root=ROOT, dates=None):
     errors = []
 
     def need(condition, message):
@@ -138,7 +139,7 @@ def validate(packet, root=ROOT):
         need(isinstance(defects, list) and (bool(defects) or valid and all(scores[k] == 4 for k in CRITERIA)),
              f"{label}: name the defects seen")
         date = when(proof.get("date"))
-        need(date, f"{label}: review date with time zone required")
+        need(date, f"{label}: review date with time zone required, and not in the future")
         return date
 
     need(packet.get("schema_version") == 1, "schema_version must be 1")
@@ -184,9 +185,9 @@ def validate(packet, root=ROOT):
          and len(set(str(x) for x in planned)) == len(planned), "unique planned shot IDs required")
     shots = seq(packet.get("shots"))
     need(bool(shots), "at least one shot proof required")
-    shot_ids, dates = [], []
+    shot_ids, dates = [], [] if dates is None else dates
     names = {who(obj(s).get("builder_id")) for s in shots} - {""}
-    runs = {who(obj(s).get("builder_run_id")) for s in shots} - {""}
+    runs = {who(obj(s).get("builder_run_id")) for s in shots} - {""} | {who(packet.get("run_id"))} - {""}
     for i, value in enumerate(shots):
         shot = obj(value)
         sid = shot.get("shot_id")
@@ -201,7 +202,7 @@ def validate(packet, root=ROOT):
             artifact(shot.get("motion_proof"), f"shot {i}: motion proof")
             artifact(shot.get("cue_map"), f"shot {i}: actual timing map")
             artifact(shot.get("comparison"), f"shot {i}: comparison/matte evidence")
-            own = ({who(shot.get("builder_id"))}, {who(shot.get("builder_run_id"))})
+            own = ({who(shot.get("builder_id"))}, runs)
             dates.append(review(shot.get("independent_review"), f"shot {i}", obj(shot.get("motion_proof")).get("sha256"), own, sid))
     need(len(set(str(x) for x in shot_ids)) == len(shot_ids), "duplicate shot proof IDs")
 
@@ -215,6 +216,7 @@ def validate(packet, root=ROOT):
         need(song.get("faults") == [] and nonempty(target) and song.get("master_sha256") == target,
              "source_audio_check must be a clean sound report (checks.py sound --report) for this master")
         last = review(packet.get("release_review"), "release review", target, (names, runs))
+        dates.append(last)
         said = record(packet.get("artist_delivery_approval"), "artist_delivery_approval")
         need(packet.get("artist_delivery_status") == "approved" and said.get("verdict") == "approved" and nonempty(said.get("said")),
              "actual artist delivery approval required")
@@ -222,7 +224,7 @@ def validate(packet, root=ROOT):
         need(nonempty(target) and said.get("sha256") == target, "artist approved a different file than this master")
         day = when(said.get("date"))
         if need(day, "artist approval date with time zone required"):
-            need(all(d is None or day >= d for d in [*dates, last]), "a review is newer than the artist's yes; ask again")
+            need(all(d is None or day >= d for d in dates), "a review is newer than the artist's yes; ask again")
     return errors
 
 

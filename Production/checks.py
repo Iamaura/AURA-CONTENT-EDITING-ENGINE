@@ -3,7 +3,7 @@
 
   checks.py source <clip>                     can we use it: size, frame rate, sound, steady timing
   checks.py frames <folder> --range 944-1008  missing, empty, odd-sized or frozen frames in a render
-  checks.py movie <file> [--frames 65] [--allow planned.json]   every frame: count, timing, black, frozen, repeated, flashing, damaged
+  checks.py movie <file> [--frames 65] [--allow planned.json] [--like render.mov]   every frame: count, timing, black, frozen, repeated, flashing, damaged
   checks.py sound <master> <original> --at 31.4667   the whole song, both sides, against the original [--exact] [--report out.json]
   checks.py kept <new.mov> <old.mov>          the last version still exists and is a different file
   checks.py export <master>                   ready to deliver: size, codec, colour tags, sound
@@ -26,6 +26,7 @@ import sys
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import av  # noqa: E402
 import gitguard  # noqa: E402
+from shellguard import KEPT, guard, pushes, words  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -95,7 +96,7 @@ def frames(folder, first, last, allow=None):
     extra = [p.name for p in Path(folder).glob("[0-9]*.png") if p.stem.isdigit() and not first <= int(p.stem) <= last]
     if extra:
         found.append(dict(kind="file", a=first, b=last, text=f"{len(extra)} frames outside {first}-{last}, such as {sorted(extra)[0]}"))
-    return av.excuse(found, allowed(allow))
+    return av.excuse(found, allowed(allow), last - first + 1)
 
 
 def allowed(path):
@@ -108,8 +109,8 @@ def allowed(path):
     return x
 
 
-def movie(path, count=None, allow=None):
-    return av.excuse(av.picture(path, count), allowed(allow))
+def movie(path, count=None, allow=None, like=None):
+    return av.excuse(av.picture(path, count, like), allowed(allow), len(av.clock(path)) if allow else None)
 
 
 def sound(master, original, at, exact=False, report=None):
@@ -203,77 +204,8 @@ def preview(before, after, out, at=0.0):
     return []
 
 
-KEPT = re.compile(r"/(07_Delivery|02_Media|06_Review)/")
 REACT = re.compile(r"(?i)\b(i (love|like|hate|don'?t like)|good stuff|looks? (good|bad|off|fake|cheap|amazing)|approved?|that'?s (it|fire|hard|trash|wack)|"
                    r"too (fast|slow|dark|bright|much|big|small)|not feeling)\b")
-
-
-def spoken(command):
-    """The command without text that is only being saved to a file. Kept whole if any shell could run that text."""
-    out, lines = [], iter(command.split("\n"))
-    for line in lines:
-        out.append(line)
-        for quote, end in re.findall(r"<<-?\s*(['\"]?)(\w+)\1", line):
-            body = []
-            for x in lines:
-                if x.strip() == end:
-                    break
-                body.append(x)
-            if not quote and re.search(r"\$\(|`", "\n".join(body)):
-                out += body  # the shell runs these parts while saving
-    short = "\n".join(out)
-    return command if re.search(r"\b(sh|bash|zsh|dash|ksh|eval|source|ssh|xargs)\b", short) else short
-
-
-def words(command):
-    """The command as separate parts, with simple NAME=value variables filled in."""
-    import shlex
-    out, names = [], {}
-    for line in re.split(r"&&|\|\||[;|\n&]", spoken(command)):
-        try:
-            w = shlex.split(line)
-        except ValueError:
-            w = line.split()
-        w = [re.sub(r"\$\{?(\w+)[^}/\s]*\}?" if "${" in x else r"\$(\w+)", lambda m: names.get(m[1], m[0]), x) for x in w]
-        while w and (m := re.fullmatch(r"(\w+)=(.*)", w[0])):  # only at the front; later ones belong to the command
-            names[m[1]] = m[2]
-            w = w[1:]
-        out.append(w)
-    return [w for w in out if w]
-
-
-def holds(path):
-    """Is this, or anything just inside it, a place where shown versions or originals are kept?"""
-    return bool(KEPT.search(str(path) + "/")) or path.is_dir() and any(
-        (q / d).exists() for d in ("07_Delivery", "02_Media", "06_Review") for q in [path, *[x for x in list(path.iterdir())[:400] if x.is_dir()]])
-
-
-def guard(command, cwd="."):
-    """Stop a command that would lose an original or a version someone has already seen."""
-    bad, here = [], Path(cwd)
-    reach = lambda x: Path(os.path.normpath(here / Path(x).expanduser()))
-    for w in words(command):
-        while w and Path(w[0]).name in ("sudo", "command", "exec", "nohup", "env", "time", "nice"):
-            w = w[1:]
-        if not w:
-            continue
-        tool, args = Path(w[0]).name, [x for x in w[1:] if not x.startswith("-")]
-        if tool == "cd" and args:
-            here = reach(args[0])
-            continue
-        losing = args if tool in ("rm", "unlink", "trash", "rmdir", "shred", "truncate") else args[:-1] if tool == "mv" else \
-            args[:1] if tool == "find" and ({"-delete"} & set(w) or "rm" in w) else []
-        bad += [f"{x} is or holds a delivered file, a review copy or an original. Keep it, and ask IAMAURA before removing or moving it"
-                for x in losing if holds(reach(x))]
-        over = [w[i + 1] for i, x in enumerate(w[:-1]) if re.fullmatch(r"\d?>\|?", x)] + [x.lstrip(">") for x in w if re.match(r">[^>&]", x)]
-        over += [w[-1]] if tool == "ffmpeg" and "-y" in w or tool in ("cp", "mv", "ditto") and "-n" not in w else []
-        for x in over:
-            p = reach(x)
-            if p.is_dir() and tool in ("cp", "mv") and args:
-                p = p / Path(args[0]).name
-            if KEPT.search(str(p)) and p.is_file():
-                bad.append(f"{x} already exists. Save a new version number")
-    return bad
 
 
 def first_use(path):
@@ -308,7 +240,7 @@ def made(command, cwd, since=900):
         before = Path(cwd, before) if before else None
         if before and before.is_file() and before.suffix.lower() in (".mov", ".mp4", ".m4v"):
             bad += [f"{before.name}, first use: {b}" for b in first_use(before)]
-        target = after.get("--out") or (w[-1] if Path(w[0]).name == "ffmpeg" else None)
+        target = after.get("--out") or (w[-1] if Path(w[0]).name == "ffmpeg" and len(w) > 1 else None)
         if not target:
             continue
         p = Path(cwd, target)
@@ -348,10 +280,13 @@ def hook():
     if event not in ("PreToolUse", "PostToolUse", "UserPromptSubmit") or not isinstance(command, str):
         raise ValueError("unknown event")
     if event == "PreToolUse":
-        bad = guard(command, e.get("cwd") or ".")
-        if not bad and re.search(r"\bgit\b[^|;&]*\bpush\b", command) and ours(command, e.get("cwd") or "."):
-            bad = repo()
-        return bad
+        if not command and not isinstance(data.get("file_path"), str):
+            raise ValueError("nothing to read")
+        here = e.get("cwd") or "."
+        if not command:
+            p = Path(here, data["file_path"])
+            return [f"{p.name} is a kept version. Save a new version number"] if KEPT.search(str(p)) and p.exists() else []
+        return guard(command, here) or [b for at, w in pushes(command, here) if ours(at) for b in sending(w)]
     if event == "PostToolUse":
         return one(data["file_path"]) if data.get("file_path") else made(command, e.get("cwd") or ".")
     if event == "UserPromptSubmit" and REACT.search(e.get("prompt", "")[:2000]):
@@ -360,9 +295,18 @@ def hook():
     return []
 
 
-def ours(command, cwd):
+def ours(folder):
     """A push from this repo, not from another project."""
-    return ROOT in [Path(cwd).resolve(), *Path(cwd).resolve().parents] or ROOT.name in command
+    return ROOT in [Path(folder).resolve(), *Path(folder).resolve().parents]
+
+
+def sending(w):
+    """Before a push: the same look at every branch and tag that Git's own push check makes, and that check may not be skipped."""
+    if "--no-verify" in w or any("hookspath" in x.casefold() for x in w):
+        return ["This push would skip the privacy check. Push without that option"]
+    if run("git", "-C", str(ROOT), "config", "core.hooksPath").stdout.strip() != ".githooks":
+        return ["Git's own push check is off in this copy. Turn it on first: git config core.hooksPath .githooks"]
+    return repo()
 
 
 def main():
@@ -374,7 +318,9 @@ def main():
         for a in args:
             q.add_argument(a)
     s.choices["frames"].add_argument("--range", required=True)
+    s.choices["push"].add_argument("remote", nargs="?", default="")
     s.choices["movie"].add_argument("--frames", type=int)
+    s.choices["movie"].add_argument("--like")
     s.choices["sound"].add_argument("--at", type=float, required=True)
     s.choices["sound"].add_argument("--exact", action="store_true")
     s.choices["sound"].add_argument("--report")
@@ -383,9 +329,9 @@ def main():
     s.choices["preview"].add_argument("--out", required=True)
     s.choices["preview"].add_argument("--at", type=float, default=0)
     a = p.parse_args()
-    bad = {"source": lambda: source(a.path), "movie": lambda: movie(a.path, a.frames, a.allow), "export": lambda: export(a.path),
+    bad = {"source": lambda: source(a.path), "movie": lambda: movie(a.path, a.frames, a.allow, a.like), "export": lambda: export(a.path),
            "frames": lambda: frames(a.folder, *map(int, a.range.split("-")), a.allow), "sound": lambda: sound(a.master, a.original, a.at, a.exact, a.report),
-           "kept": lambda: kept(a.new, a.old), "preview": lambda: preview(a.before, a.after, a.out, a.at), "repo": repo, "push": lambda: gitguard.push(ROOT, sys.stdin.read().splitlines()), "hook": hook}[a.what]()
+           "kept": lambda: kept(a.new, a.old), "preview": lambda: preview(a.before, a.after, a.out, a.at), "repo": repo, "push": lambda: gitguard.push(ROOT, sys.stdin.read().splitlines(), a.remote), "hook": hook}[a.what]()
     if a.what == "hook":
         if bad:
             print("\n".join(bad), file=sys.stderr)

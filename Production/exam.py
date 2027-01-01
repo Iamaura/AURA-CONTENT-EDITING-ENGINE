@@ -16,6 +16,7 @@ The boards compare still frames. Motion and music are judged by playing our shot
 import argparse
 from datetime import datetime, timezone
 import json
+import unicodedata
 from pathlib import Path
 import subprocess
 import sys
@@ -67,7 +68,7 @@ def points(entry):
 
 
 def who(name):
-    return "".join(ch for ch in name.lower() if ch.isalnum())
+    return "".join(ch for ch in unicodedata.normalize("NFKC", name).casefold() if ch.isalnum())
 
 
 def same_file(entry):
@@ -130,7 +131,9 @@ def enter(c, shot, times, maker, run):
     if out.exists():
         raise ValueError(f"{out} already exists")
     board.save(out, quality=90)
-    d["entries"].append({"version": n, "date": now(), "shot": str(shot), "maker": maker, "maker_run": run, "sha256": workspace.sha256(shot), "times": times, "board": str(out)})
+    digest = workspace.sha256(shot)
+    no = next((x["verdict"] for x in d["entries"][::-1] if x["sha256"] == digest and x.get("verdict") and not x["verdict"]["yes"]), None)
+    d["entries"].append({**({"verdict": no} if no else {}), "version": n, "date": now(), "shot": str(shot), "maker": maker, "maker_run": run, "sha256": digest, "times": times, "board": str(out)})
     write(c["id"], d)
     return out
 
@@ -146,8 +149,10 @@ def score(c, critic, run, marks, weak, stops):
         raise ValueError("The score must come from a different run than the build. A new name in the same run is still the maker")
     if min(marks) < 4 and not weak:
         raise ValueError("Name what is weak. Points were lost")
-    if e.get("score"):  # a new score needs a new yes; the old ones are kept
-        e.setdefault("earlier", []).append({"score": e.pop("score"), "verdict": e.pop("verdict", None)})
+    if e.get("score"):  # a new score needs a new yes; a no stands until IAMAURA says otherwise
+        e.setdefault("earlier", []).append({"score": e.pop("score"), "verdict": e.get("verdict")})
+        if (e.get("verdict") or {}).get("yes"):
+            e.pop("verdict")
     e["score"] = {"date": now(), "critic": critic, "run": run, "points": marks, "weak": weak, "stops": stops}
     write(c["id"], d)
     return points(e)
@@ -160,6 +165,8 @@ def verdict(c, yes, said):
         raise ValueError("IAMAURA judges after the independent score")
     if not said.strip():
         raise ValueError("Write IAMAURA's own words")
+    if e.get("verdict"):
+        e.setdefault("earlier", []).append({"verdict": e["verdict"]})
     e["verdict"] = {"date": now(), "yes": yes, "said": said}
     write(c["id"], d)
 

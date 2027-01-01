@@ -13,7 +13,7 @@ Stop at the first failure and say what it is.
 5. Assets used have their licence recorded. Credits written.
 6. Record the release yes: `learn.py add --verdict approved --scope release --evidence <the exact file>`. Liking a shot is not a release.
 7. Fill the [packet](../../../Production/director-room/review-packet.template.json) at stage `delivery`. Each review is its own [record](../../../Production/director-room/review-record.template.json), by someone else, in another run, naming the exact file's sha256. The yes must be newer than the last review.
-8. `python3.12 Production/deliver.py --master <packet.json> <project> <file>` must print `delivered`.
+8. `python3.12 Production/deliver.py --master <packet.json> --song <original> <project> <file>` must print `delivered`. An `.mp4` master also needs `--like <the render it came from>`, because damage in it can be invisible.
 
 Give the full path. Posting anywhere needs its own yes.
 

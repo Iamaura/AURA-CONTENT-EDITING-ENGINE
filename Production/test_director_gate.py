@@ -24,7 +24,7 @@ class GateTests(unittest.TestCase):
         p = self.project / f"record-{self.counter}.json"
         p.write_text(json.dumps(data))
         return {"path": p.relative_to(self.root).as_posix(), "sha256": hashlib.sha256(p.read_bytes()).hexdigest()}
-    def review(self, target, shot="sh-010", date="2027-01-02T10:00:00+00:00", **change):
+    def review(self, target, shot="sh-010", date="2026-12-22T10:00:00+00:00", **change):
         """An accepted review and its own record, which must agree."""
         r = {"reviewer_id":"reviewer","run_id":"run-review","decision":"accept","scores":{k:4 for k in CRITERIA},"hard_stops_passed":{k:True for k in HARD_STOPS}, **change}
         return {**r, "record": self.rec({**r, "shot_id": shot, "artifact_sha256": target, "date": date, "defects": [{"time": "0:01", "seen": "fixture", "fix": "fixture"}]})}
@@ -42,10 +42,11 @@ class GateTests(unittest.TestCase):
     def delivery(self):
         """A complete made-up release."""
         p, master = self.packet(), self.art()
+        self.song = self.art()
         p.update(stage="delivery", master=master, editable_project_manifest=self.art(), artist_delivery_status="approved",
-                 source_audio_check=self.rec({"master_sha256": master["sha256"], "mode": "exact", "faults": []}),
+                 source_audio_check=self.rec({"master_sha256": master["sha256"], "original_sha256": self.song["sha256"], "at": 0, "mode": "exact", "faults": []}),
                  release_review=self.review(master["sha256"], None),
-                 artist_delivery_approval=self.rec({"verdict":"approved","scope":"release","said":"fixture words","sha256":master["sha256"],"date":"2027-01-03T10:00:00+00:00"}))
+                 artist_delivery_approval=self.rec({"verdict":"approved","scope":"release","said":"fixture words","sha256":master["sha256"],"date":"2026-12-23T10:00:00+00:00"}))
         return p
     def test_valid_motion(self):
         self.assertEqual(validate(self.packet(),self.root),[])
