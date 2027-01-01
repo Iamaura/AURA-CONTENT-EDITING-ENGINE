@@ -1,0 +1,88 @@
+{
+  "schema_version": "1.0",
+  "record_id": null,
+  "created_at": null,
+  "artist_approval_state": "pending",
+  "director_charter_version": "1.0",
+  "project_id": null,
+  "run_id": null,
+  "reviewed_stage": null,
+  "private_workspace_only": true,
+  "source": {
+    "media_id": null,
+    "version": null,
+    "sha256": null,
+    "fps_timebase": null,
+    "authorized_audio_preserved": null,
+    "transcript_path": null,
+    "transcript_confidence": null
+  },
+  "intent": {
+    "director_thesis": null,
+    "artist_direction_refs": [],
+    "reference_ids": [],
+    "approved_treatment_id": null,
+    "baseline_ref": null,
+    "creative_advance_hypothesis": null
+  },
+  "frame_coverage": {
+    "planned_total_frames": null,
+    "observed_total_frames": null,
+    "integrated_evolution_frames": null,
+    "integrated_anticipation_settlement_frames": null,
+    "explicit_rest_frames": null,
+    "uncovered_frames": null,
+    "sequence_state_ledger_path": null,
+    "rest_reasons_and_approvals": []
+  },
+  "evidence": {
+    "baseline_path": null,
+    "first_proof_path": null,
+    "revision_path": null,
+    "actual_visual_review_path": null,
+    "artifact_hashes": [],
+    "technical_gate_results": [],
+    "reviewer_identity": null,
+    "independent_review_verified": null,
+    "quality_rubric_score": null,
+    "quality_rubric_categories": {},
+    "known_limitations": []
+  },
+  "feedback": {
+    "artist_exact_feedback": null,
+    "artist_feedback_scope": null,
+    "artist_decision": null,
+    "artist_decision_date": null,
+    "reviewer_feedback": [],
+    "audience_signals_optional": [],
+    "what_worked": [],
+    "what_failed": [],
+    "changes_between_versions": []
+  },
+  "lesson": {
+    "state": "observation",
+    "claim": null,
+    "why_it_mattered": null,
+    "scope": null,
+    "when_not_to_use": null,
+    "confidence_evidence": null,
+    "corroborating_record_ids": [],
+    "reusable_asset_ids": [],
+    "source_rights_checked": null,
+    "proposed_public_nonsensitive_summary": null,
+    "proposed_charter_change": null,
+    "supersedes_record_id": null,
+    "approved_promotion_decision": null,
+    "promoted_charter_version": null
+  },
+  "frontier": {
+    "next_artistic_question": null,
+    "novelty_hypothesis": null,
+    "what_is_new_relative_to_baseline": null,
+    "minimum_proof": null,
+    "risk": null,
+    "stop_condition": null,
+    "owner_approval_state": "pending"
+  },
+  "next_action": null
+}
