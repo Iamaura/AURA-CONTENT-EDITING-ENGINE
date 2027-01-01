@@ -1,0 +1,183 @@
+{
+ "schema_version": 1,
+ "purpose": "The final exam IAMAURA set on 2027-01-01: how one of one is our editing beside the A$AP Rocky and A$AP Mob videos in the library. We borrow principles, never scenes.",
+ "pass": "100% means all of it: every challenge answered, every category at 4 from an independent critic, and IAMAURA's yes on each. Nobody else can give that yes.",
+ "categories": [
+  "narrative",
+  "performance",
+  "art direction",
+  "composition",
+  "light and material",
+  "motion",
+  "typography",
+  "integration",
+  "musical timing",
+  "originality"
+ ],
+ "hard_stops": [
+  "Could be mistaken for a scene from the reference",
+  "Word or world change is missing without a written reason",
+  "Face or lips damaged on a sung word",
+  "Song altered",
+  "Artist looks pasted on",
+  "Camera moves without a reason, or stays still without one"
+ ],
+ "challenges": [
+  {
+   "id": "orbit",
+   "name": "Gravity Orbit",
+   "prove": "The ground becomes the next place in one unbroken move, and the word turns with it",
+   "references": [
+    "AF_S01",
+    "AF_S02",
+    "LD_S03",
+    "LD_S04",
+    "SD_S02"
+   ],
+   "skill": "gravity-orbit",
+   "tool": "rooms.py orbit"
+  },
+  {
+   "id": "occlusion",
+   "name": "Occlusion Handoff",
+   "prove": "Something real passes the lens and nobody can point to the cut",
+   "references": [
+    "KT_S03",
+    "KT_S04",
+    "FS_S03"
+   ],
+   "skill": "occlusion-handoff",
+   "tool": "joins.py letter"
+  },
+  {
+   "id": "frame",
+   "name": "Frame Portal",
+   "prove": "We travel into a picture, or out of one, and both levels feel like real places",
+   "references": [
+    "AF_S03",
+    "AF_S04",
+    "AF_S05",
+    "AF_S06",
+    "AF_S07",
+    "LD_S05",
+    "SD_S01",
+    "SD_S03"
+   ],
+   "skill": "frame-portal",
+   "tool": "joins.py portal"
+  },
+  {
+   "id": "fluid",
+   "name": "Fluid Aperture",
+   "prove": "The next world is seen bent inside the liquid before it takes over",
+   "references": [
+    "LD_S01",
+    "LD_S02",
+    "LD_S06",
+    "FS_S04"
+   ],
+   "skill": "liquid-world",
+   "tool": "joins.py open"
+  },
+  {
+   "id": "mosh",
+   "name": "Motion Mosh",
+   "prove": "Movement drags colour from one world into the next while the face stays solid",
+   "references": [
+    "AF_S08",
+    "YH_S01",
+    "YH_S02",
+    "YH_S03",
+    "YH_S04",
+    "YH_S06"
+   ],
+   "skill": "motion-mosh",
+   "tool": "worldbreak.py"
+  },
+  {
+   "id": "wall",
+   "name": "Room Train",
+   "prove": "The camera never stops, and each room has its own light, surface and word",
+   "references": [
+    "KT_S01",
+    "KT_S02",
+    "KT_S05",
+    "KT_S06"
+   ],
+   "skill": "room-train",
+   "tool": "rooms.py train"
+  },
+  {
+   "id": "whip",
+   "name": "Whip Chain",
+   "prove": "Speed and direction carry across several worlds without a soft landing",
+   "references": [
+    "TS_S06"
+   ],
+   "skill": "whip-chain",
+   "tool": "joins.py whip"
+  },
+  {
+   "id": "strip",
+   "name": "Living Contact Sheet",
+   "prove": "One shot turns out to be one frame of many, and we choose another",
+   "references": [
+    "KT_S07",
+    "KT_S08"
+   ],
+   "skill": "contact-sheet",
+   "tool": "joins.py sheet"
+  },
+  {
+   "id": "held",
+   "name": "Still Point",
+   "prove": "The artist holds while place, light and word change around them, and skin light follows",
+   "references": [
+    "YH_S05",
+    "SD_S04"
+   ],
+   "skill": "still-point",
+   "tool": "joins.py still"
+  },
+  {
+   "id": "split",
+   "name": "Twin Worlds",
+   "prove": "Two worlds share one action and one word, then become one",
+   "references": [
+    "PL_S01",
+    "PL_S02",
+    "PL_S03",
+    "PL_S04"
+   ],
+   "skill": "twin-worlds",
+   "tool": "joins.py split"
+  },
+  {
+   "id": "practical",
+   "name": "Quiet Impossible",
+   "prove": "One impossible thing, lit and shadowed like the room, and nobody reacts",
+   "references": [
+    "TS_S01",
+    "TS_S02",
+    "TS_S03",
+    "TS_S04",
+    "TS_S05",
+    "TS_S07",
+    "TS_S08"
+   ],
+   "skill": "quiet-impossible",
+   "tool": "world.py with a clean plate"
+  },
+  {
+   "id": "melt",
+   "name": "Melt to Object",
+   "prove": "Solid letters lose their shape and settle as an object that matters to the lyric",
+   "references": [
+    "FS_S01",
+    "FS_S02"
+   ],
+   "skill": "melt-to-object",
+   "tool": "typeworld.py and joins.py open"
+  }
+ ]
+}

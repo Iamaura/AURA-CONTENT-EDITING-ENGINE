@@ -11,13 +11,13 @@ Creative identity → executive director → specialist agents → skills → co
 | Part | Its job | What we have |
 |---|---|---|
 | Personality | Taste and philosophy | [Director personality](DIRECTOR_PERSONALITY.md), [visual signature](VISUAL_SIGNATURE.md) |
-| Agent | Owns a production role | 6 agents covering 8 of the 13 roles |
-| Skill | Repeatable expertise | 7 skills |
-| Command | Starts a workflow | The same 7; a skill is called by its `/name` |
+| Agent | Owns a production role | 16 agents covering all 13 roles, three critics, the 3D character and the lab |
+| Skill | Repeatable expertise | 36 craft skills, each with a State line: written, tried or proved |
+| Command | Starts a workflow | 13 `/aura-` commands. Any skill can also be called by its `/name` |
 | Tool | Does the operation | Blender, Fusion, FFmpeg and our scripts in `effects/` |
-| Hook | Enforces a rule automatically | None. Some checks exist as scripts that someone must run |
-| Memory | Keeps approved knowledge | [Creative decisions](CREATIVE_DECISIONS.md), [playbook](EDITOR_PLAYBOOK.md), private learning records |
-| Evaluation | Tests the work | [score-cut](../.claude/skills/score-cut/SKILL.md), Director's Room rubric |
+| Hook | Enforces a rule automatically | [checks.py](checks.py), run automatically before a push and after a file edit. Shot, sound and export checks run inside the commands |
+| Memory | Keeps approved knowledge | [Creative decisions](CREATIVE_DECISIONS.md), [playbook](EDITOR_PLAYBOOK.md), [learn.py](learn.py) records on the media drive, shown when a session opens |
+| Evaluation | Tests the work | [score-cut](../.claude/skills/score-cut/SKILL.md), three separate critics, and the [final exam](benchmark/exam.json) |
 
 Keep knowledge in plain files and scripts that Claude, Codex or any later agent can use. Only thin wrappers should belong to one platform.
 
@@ -33,7 +33,7 @@ A skill holds the knowledge **and** the means to apply it. "Make it beautiful" i
 
 Private footage and likeness stay on the media drive; the skill links to them by ID. Add a folder only when it has something in it.
 
-**First model to follow: environmental kinetic typography.** It picks words from the music, turns them into physical material, gives them their own motion curves, places them in the scene with real light, shadow, reflection and occlusion, moves artist and type in one camera space, then renders and judges the result. It never separates from the morph: [words and worlds move as one](EDITOR_PLAYBOOK.md#words-and-worlds-move-as-one).
+**First model to follow: environmental kinetic typography.** It picks words from the music, turns them into physical material, gives them their own motion curves, places them in the scene with real light, shadow, reflection and occlusion, moves artist and type in one camera space, then renders and judges the result. It never separates from the morph: [words and worlds move as one](EDITOR_PLAYBOOK.md#words-and-worlds-move-as-one). IAMAURA said to start it on 2027-01-01. It is [type-morph](../.claude/skills/type-morph/SKILL.md), judged on [one benchmark shot](../.claude/skills/type-morph/benchmark.md).
 
 ## Skill families
 
@@ -45,15 +45,17 @@ The long-term target is 40–60 skills. Each should grow out of a real shot; an 
 | Cinematography | Lenses, camera moves, light, framing, tracking, virtual camera | `world` |
 | Visual effects | World and object morphs, time and space, simulation, destruction, optics, depth | `match-effect`, `transition` |
 | Compositing | Masks, isolating the performance, CG integration, shadows, edges, blur, clean plates | `matte.swift`, `looks.py` |
-| Motion graphics and type | Type in the environment, physical letters, editorial, collage, invented publications | AMGL titles; Aura Press is the priority world |
+| Motion graphics and type | Type in the environment, physical letters, editorial, collage, invented publications | `type-morph`, AMGL titles; Aura Press is the priority world |
 | Color and finishing | Film look, skin, grain, halation, lens character, color management, mastering | `grade`, [analog finishing](ANALOG_FILM_FINISHING.md) |
 | Musical editing | Lyrics, structure, rhythm, performance, exact sync, emotional arc | Hand-marked words; `cues.py` gives a beat grid only |
 
 ## Departments
 
-All 13 are written up in the [role catalog](roles/role-catalog.json). Agents cover 03–08, 10 and 12. Roles 01, 02, 09, 11 and 13 sit with the lead. The director wakes only the roles a sequence needs and gives each one deliverable and a clear boundary. Typography (11) still joins every music video from the pitch.
+All 13 are written up in the [role catalog](roles/role-catalog.json). All now have an agent. The director wakes only the roles a sequence needs and gives each one deliverable and a clear boundary. Typography (11) still joins every music video from the pitch.
 
-## Proposed commands
+## Commands
+
+All thirteen were built on 2027-01-01, before any was used on a video, as IAMAURA asked. The last column shows what each grew from.
 
 | Command | Does | Today |
 |---|---|---|
@@ -132,3 +134,17 @@ IAMAURA hands over a performance and calls `/aura-direct`. The director reads it
 4. Future: rendering across several computers.
 
 **Editor's note, for IAMAURA to weigh:** start with three or four deep skills instead of many thin ones, and keep one benchmark shot beside each from day one. Without it we cannot tell whether a skill improved the work.
+
+## The final exam
+
+IAMAURA, 2027-01-01: build the whole system, then test and refine it until our editing is one of one beside the A$AP Rocky storyboards.
+
+`exam.py` turns the 48 mapped moments into 12 challenges. Each is our own original answer to what a technique achieves, never a copy of a scene. An independent critic can give at most 90%. The last 10% is IAMAURA's yes. Anything that could be mistaken for a reference scores zero. Today: 0%, because nothing has been entered.
+
+## Three bodies for one performance
+
+| Camera wants to | Use | Tool |
+|---|---|---|
+| Come closer, drift, lean up to 8 degrees | The cutout | `moves.py`, `typeworld.py` |
+| Arc up to 12 degrees with real depth | Depth relief | `relief.py` |
+| Pull all the way out, show the whole body, go all the way round | The 3D character, driven by the recorded gesture | `pose3d.swift`, `scan.swift`, `double.py` |

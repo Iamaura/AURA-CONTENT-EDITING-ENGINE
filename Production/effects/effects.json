@@ -32,6 +32,30 @@
    "test": "Two-clip and in-place breaks on Different, 65 frames, source 944-1008. Use worldbreak.py."
   },
   {
+   "id": "type-shatter",
+   "name": "Word and world shatter and rebuild",
+   "family": "world change",
+   "seen_in": [
+    "YH_S04",
+    "FS_S01"
+   ],
+   "lifts": [
+    "typography",
+    "motion_transition",
+    "integration",
+    "light_material"
+   ],
+   "tool": "typeworld.py, typeworld_comp.py, typecheck.py (type-morph skill)",
+   "how": "Solid letters stand in world A. The gesture breaks the place into blocks; a real world B is behind it.",
+   "words": "The pieces of word one fly through the same break and lock into word two.",
+   "assets": [
+    "fonts:anton"
+   ],
+   "status": "tested",
+   "watch": "Keep half of every letter clear of the artist. Awaiting IAMAURA's verdict.",
+   "test": "Benchmark shot; see the type-morph skill."
+  },
+  {
    "id": "color-drag",
    "name": "Colour-drag morph (datamosh)",
    "family": "world change",

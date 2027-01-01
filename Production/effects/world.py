@@ -228,4 +228,5 @@ def main():
     print(json.dumps({"light": a.light, "floor": a.floor, "props": a.prop, "word": a.word, "move": a.move}))
 
 
-main()
+if __name__ == "__main__":
+    main()

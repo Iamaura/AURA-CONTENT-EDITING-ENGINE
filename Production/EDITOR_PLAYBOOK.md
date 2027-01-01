@@ -58,7 +58,7 @@ IAMAURA expects kinetic typography in world morphing every time. It was once dro
 5. **Take turns.** World, word or face leads at any moment; the other two support. Keep eyes and lips clear.
 6. **Choose few words, and change their behaviour with each world.** Metal, thread, smoke and print should not move alike. Do not caption every lyric.
 
-Plan each change as one line: *sung word, force, what the world does, what the word does, when it is read, what stays the same.* A shot without type needs a written reason. Each of the 12 [morphing systems](visual-research/world-morphing/FUSION_GUIDE.md) has a matching word move.
+Plan each change as one line: *sung word, force, what the world does, what the word does, when it is read, what stays the same.* A shot without type needs a written reason. Each of the 12 [morphing systems](visual-research/world-morphing/FUSION_GUIDE.md) has a matching word move. To build one, follow the [type-morph skill](../.claude/skills/type-morph/SKILL.md).
 
 ### Reference library
 
@@ -179,3 +179,6 @@ This is planned, not started. Begin it only when IAMAURA says so.
 | 2026-12-31 | Resource-aware production intelligence and six additional research candidates documented; high-resolution analog film finishing and the master kickoff prompt link to existing approvals. |
 | 2026-12-31 | Build an evolving director personality: source-first interpretation, decisive artistic vision, continuous world/type evolution, evidence-based creative learning and progressively higher original ambition; preserve reference board, prioritize Aura Press |
 | 2027-01-01 | Cinematic Intelligence System: turn knowledge into tested skills first, then agents, commands, automatic checks, memory and a research lab. Direction only; building waits for IAMAURA |
+| 2027-01-01 | First deep skill started on IAMAURA's word: kinetic typography with world morphing, kept with its tools, checks and one benchmark shot |
+| 2027-01-01 | The takes are stand-still, so the camera must move in a meaningful way. Every key in a camera path now needs a reason |
+| 2027-01-01 | Build the full production system before using it, then test and refine against the A$AP Rocky storyboards until 100% |

@@ -1,0 +1,12 @@
+---
+name: aura-direct
+description: Read a performance and recommend a vision for the video. Runs when IAMAURA types /aura-direct.
+---
+# Direct
+
+1. [production-report](../production-report/SKILL.md): what we have.
+2. [performance-select](../performance-select/SKILL.md) and [lyric-reading](../lyric-reading/SKILL.md).
+3. [treatment](../treatment/SKILL.md): hand it to the `creative-director` agent. Three visions, one recommendation.
+4. Show the three as pictures made from the real frames, side by side. Ask which one.
+
+Reply to IAMAURA as a short numbered list in plain words, ending with the one question or next step. This command never grants an approval.
