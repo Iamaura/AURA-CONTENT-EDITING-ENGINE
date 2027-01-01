@@ -13,6 +13,8 @@ Quality means deliberate visual storytelling, authentic materials, believable li
 
 ## Sequenced initiatives
 
+Apply the [capability selection and audit standard](PRODUCTION_INTELLIGENCE.md) and [master activation prompt](MASTER_ACTIVATION_PROMPT.md) to each initiative. The [new research sources and six optional tool candidates](RESEARCH_SOURCES.md) support staged proofs: artist mask/depth, camera/spatial match, worlds and words, high-resolution [analog finishing](ANALOG_FILM_FINISHING.md). No unapproved scope changes, installs, or render/creative acceptance claims.
+
 | Priority | Workstream | What Astra should build/evaluate | Acceptance evidence |
 |---|---|---|---|
 | P0 | Workspace migration | Run the workspace utility, inventory actual files, adopt source/asset IDs, link duplicate projects, fix legacy paths in versioned code after proof. | Inventory, verified copy receipts, no offline clips, rollback, original preserved. |

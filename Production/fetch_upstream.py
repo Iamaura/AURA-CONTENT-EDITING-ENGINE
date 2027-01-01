@@ -16,35 +16,41 @@ from urllib.parse import urlparse
 
 ROOT = Path(__file__).resolve().parent.parent
 CATALOG = ROOT / "Production" / "upstream-tools" / "catalog.json"
+EXTENDED_CATALOG = CATALOG.with_name("extended-catalog.json")
 CACHE = ROOT / "Private" / "Upstream"
 HOSTS = {"github.com", "gitlab.com", "projects.blender.org"}
 
-def validated_entries():
-    catalog = json.loads(CATALOG.read_text(encoding="utf-8"))
-    if catalog.get("schema_version") != 1:
-        raise ValueError("Unsupported catalog schema")
+def validated_entries(include_extended=False):
+    """The legacy default catalog is unchanged; extended discovery is opt-in."""
     entries = {}
-    for entry in catalog["tools"]:
-        ident = entry["id"]
-        parsed = urlparse(entry["clone_url"])
-        if (not re.fullmatch(r"[a-z0-9][a-z0-9-]*", ident)
-                or ident in entries):
-            raise ValueError(f"Invalid or duplicate ID: {ident}")
-        if (parsed.scheme != "https" or parsed.netloc not in HOSTS
-                or parsed.query or parsed.fragment
-                or not re.fullmatch(r"/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+\.git", parsed.path)):
-            raise ValueError(f"Invalid source URL: {entry['clone_url']}")
-        entries[ident] = entry
+    catalogs = (CATALOG, EXTENDED_CATALOG) if include_extended else (CATALOG,)
+    for path in catalogs:
+        catalog = json.loads(path.read_text(encoding="utf-8"))
+        if catalog.get("schema_version") != 1:
+            raise ValueError(f"Unsupported catalog schema: {path.name}")
+        for entry in catalog["tools"]:
+            ident = entry["id"]
+            parsed = urlparse(entry["clone_url"])
+            if (not re.fullmatch(r"[a-z0-9][a-z0-9-]*", ident)
+                    or ident in entries):
+                raise ValueError(f"Invalid or duplicate ID: {ident}")
+            if (parsed.scheme != "https" or parsed.netloc not in HOSTS
+                    or parsed.query or parsed.fragment
+                    or not re.fullmatch(r"/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+\.git", parsed.path)):
+                raise ValueError(f"Invalid source URL: {entry['clone_url']}")
+            entries[ident] = entry
     return entries
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("ids", nargs="*", help="Catalog IDs; omit to display all")
+    parser.add_argument("--extended", action="store_true",
+                        help="Include the six optional computational cinematography candidates")
     parser.add_argument("--fetch", action="store_true",
                         help="Clone named sources only (no checkout); default is read-only list/plan")
     parser.add_argument("--timeout", type=int, default=300, help="Per-repository clone timeout in seconds (default: 300)")
     args = parser.parse_args()
-    entries = validated_entries()
+    entries = validated_entries(include_extended=args.extended)
     if args.timeout <= 0:
         parser.error("--timeout must be positive")
     unknown = sorted(set(args.ids) - set(entries))

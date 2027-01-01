@@ -60,6 +60,8 @@ Record general taste here, song-specific choices in the project packet, and priv
 
 ## Effects and the tools that serve them
 
+Match the artistic problem to the best verified AURA capability before starting: use [Production Intelligence](PRODUCTION_INTELLIGENCE.md) and the [master activation prompt](MASTER_ACTIVATION_PROMPT.md). The [new research sources](RESEARCH_SOURCES.md) include optional computational cinematography methods; do not assume installed tools or replace a proven solution. For the artist-requested high-resolution analog texture direction, consult [Analog Film Finishing](ANALOG_FILM_FINISHING.md); propose/compare and review looks before new finishing work, with Resolve Free-compatible routes, preserved grain/detail and no generic VHS-like degradation.
+
 These are intended uses, not tested results. The [catalog](upstream-tools/catalog.json) holds status, and [the tooling policy](UPSTREAM_TOOLING.md) holds license and install rules.
 
 | Goal | First choice | Later option |
@@ -140,3 +142,4 @@ This is planned, not started. Begin it only when IAMAURA says so.
 | 2026-12-31 | World Morphing research library added: hide the join, keep the motion going, hold one thing constant |
 | 2026-12-31 | World morphing includes kinetic typography every time. New direction adds to approved direction; it does not silently replace it |
 | 2026-12-31 | Speed matters. Group fixes into one meaningful pass and stop when changes no longer help the viewer |
+| 2026-12-31 | Resource-aware production intelligence and six additional research candidates documented; high-resolution analog film finishing and the master kickoff prompt link to existing approvals. |

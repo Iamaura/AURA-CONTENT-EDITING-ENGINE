@@ -33,6 +33,8 @@ See [asset records](StudioStudies/assets/registry.json), [visual source notes](S
 
 ## Cinematic production standards
 
+**Agent kickoff:** [Master Cinematic Production Intelligence Prompt](Production/MASTER_ACTIVATION_PROMPT.md) is the universal activation document. It connects the [production capability audit and selection matrix](Production/PRODUCTION_INTELLIGENCE.md), [research/tool/source register](Production/RESEARCH_SOURCES.md) (original 18 plus six opt-in candidates), and [high-resolution analog film finishing](Production/ANALOG_FILM_FINISHING.md). The new candidates remain untested; use the live workstation inventory and existing approval gates. 
+
 All agents and future projects must start with [AGENTS.md](AGENTS.md) and the [AURA production framework](Production/README.md). Each existing project now has a production packet with its own agent assignment, shot/asset plan and tangible reference board. See the framework for the specialist role cards, asset/project templates, local CC0 still materializer, and approval/QA gates. The first high-detail pilot is the [Aura Reserve moving-portrait film prop](StudioStudies/Cinema/Continuum/production/assets/AURA-RESERVE.md). Private media and unapproved reference imagery remain local. The approved [actual downloaded visual-reference galleries](Production/references/visual-reference-index.md) now contain openly licensed or public-domain reference-only images with per-file attribution, grouped into every existing project's asset folders.
 
 ## New local production workspace

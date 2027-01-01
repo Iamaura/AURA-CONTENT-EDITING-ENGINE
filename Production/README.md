@@ -3,6 +3,8 @@
 Artist and final creative approval: IAMAURA. This is a production operating system, not a replacement for the current source tree. The goal is major-label-level intentionality and craftsmanship with a small, repeatable independent pipeline.
 
 ## Creative doctrine
+
+**Intelligent kickoff:** [Master activation prompt](MASTER_ACTIVATION_PROMPT.md), [Production Intelligence](PRODUCTION_INTELLIGENCE.md), [research sources](RESEARCH_SOURCES.md) and [Analog Film Finishing](ANALOG_FILM_FINISHING.md). Match resources to the active shot's artistic/technical problem, log actual capabilities and proof, and preserve earlier creative direction. The prompt is subject to the same project, Director's Room, QC and artist approval gates.
 Start with the [editor playbook](EDITOR_PLAYBOOK.md): IAMAURA's direct guidance, the world-morphing target, free Resolve workflow and storage rules.
 
 Performance and message first. Use high-fashion editorial composition, documentary intimacy, experimental transitions, truthful materials and purposeful symbolism. The artist's faith and personal world inform metaphors where the lyric motivates them. AURA Press, Reserve, Time, Archives, Dimensions and Transcendence are recurring original visual identities, not mandatory effects. Keep moments of visual rest. Reference other artists for principles, never their expression, exact assets or shot sequences.
@@ -69,7 +71,7 @@ Agents are expected to download and use actual cleared PBR material sets, HDRIs 
 
 ## Upstream production infrastructure
 
-Read the [open-source tooling policy](UPSTREAM_TOOLING.md) and [machine-readable 18-repository catalog](upstream-tools/catalog.json) before any new shot, effect, preset or pipeline implementation. Astra may select and fetch named public upstream sources for inspection into `Private/Upstream/` with `python3 Production/fetch_upstream.py --fetch <catalog-id>` (no installation or code execution). Consult the project use map, verify licenses and installed host compatibility, and document the proof or blocker. Preserve the production-ready CC0 download permission; keep third-party source and binaries out of public AURA Git history.
+Read the [open-source tooling policy](UPSTREAM_TOOLING.md) and [original 18-repository catalog](upstream-tools/catalog.json) plus the [six-tool opt-in extension](upstream-tools/extended-catalog.json) before any new shot, effect, preset or pipeline implementation. Astra may select and fetch named public upstream sources for inspection into `Private/Upstream/` with `python3 Production/fetch_upstream.py --fetch <catalog-id>` (no installation or code execution). Use `--extended` for the additional six tool IDs. Consult the project use map, verify licenses and installed host compatibility, and document the proof or blocker. Preserve the production-ready CC0 download permission; keep third-party source and binaries out of public AURA Git history.
 
 ## Production workspace and continuous improvements
 
