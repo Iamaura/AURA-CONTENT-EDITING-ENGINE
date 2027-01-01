@@ -9,6 +9,10 @@ Start with the [editor playbook](EDITOR_PLAYBOOK.md): IAMAURA's direct guidance,
 
 Performance and message first. Use high-fashion editorial composition, documentary intimacy, experimental transitions, truthful materials and purposeful symbolism. The artist's faith and personal world inform metaphors where the lyric motivates them. AURA Press, Reserve, Time, Archives, Dimensions and Transcendence are recurring original visual identities, not mandatory effects. Keep moments of visual rest. Reference other artists for principles, never their expression, exact assets or shot sequences.
 
+## Evolving director personality and visual universe
+
+Start with the [director personality charter](DIRECTOR_PERSONALITY.md) and [activation prompt](director-personality/ACTIVATION_PROMPT.md). The director interprets the source music and performance before developing an original point of view, commits to the chosen artistic vision at the approved scope, and learns from actual critique through versioned [private learning records](director-personality/learning-record.template.json). Every approved production should contribute knowledge and a new artistic question, not a recycled preset. Use the [living visual universe archive](visual-research/iamaura-universe/README.md), especially the artist-prioritized Aura Press / The Aura Times direction, actual existing archived image files and exact-preview recovery ledger. The charter adds to the existing Director's Room, continuity rules and artist approval gates.
+
 ## Director's Room (mandatory for cinematic sequences)
 
 Use the [multi-agent production protocol](DIRECTOR_ROOM.md) for divergent concepts, independent specialist role assignments, proof-first motion tests and adversarial review. It complements, never replaces, artist approval and G0–G6. Use the Off Trends pilot to validate the workflow before broad rollout.
