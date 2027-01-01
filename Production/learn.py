@@ -2,6 +2,7 @@
 """Creative memory: what IAMAURA said about real work, kept with its evidence and easy to find again.
 
   learn.py add --said "..." --about camera,type --shot type-morph-v001 --evidence <file on the drive> [--verdict approved|rejected|note]
+               [--scope look|treatment|release]   an approval says what it covers; only "release" lets a master out
                [--lesson "..."]            said: IAMAURA's own words. lesson: our reading, kept apart
   learn.py find camera                     lessons on a subject, newest first
   learn.py recent [--count 5]
@@ -27,11 +28,14 @@ def folder():
 
 def records():
     f = folder()
-    rows = [json.loads(p.read_text(encoding="utf-8")) for p in sorted(f.glob("*.json")) if not p.name.startswith("._")] if f.is_dir() else []
-    return sorted(rows, key=lambda r: r["date"], reverse=True)
+    files = [p for p in sorted(f.glob("*.json"), reverse=True) if not p.name.startswith("._")] if f.is_dir() else []
+    return [json.loads(p.read_text(encoding="utf-8")) for p in files]  # file names hold the time to the microsecond, newest first
 
 
-def add(said, about, shot, evidence, verdict="note", lesson=""):
+SCOPES = ("look", "treatment", "release")
+
+
+def add(said, about, shot, evidence, verdict="note", lesson="", scope=""):
     if verdict not in ("approved", "rejected", "note"):
         raise ValueError("verdict is approved, rejected or note")
     if not said.strip():
@@ -41,8 +45,10 @@ def add(said, about, shot, evidence, verdict="note", lesson=""):
     proof = Path(evidence)
     if verdict == "approved" and not proof.is_file():
         raise ValueError("An approval is for one exact file. Give that file as the evidence")
+    if verdict == "approved" and scope not in SCOPES:
+        raise ValueError("Say what the yes covers: --scope look, treatment or release. Liking a shot is a note, not a release")
     now = datetime.now(timezone.utc)
-    row = {"date": now.isoformat(timespec="seconds"), "verdict": verdict, "about": sorted({a.strip().lower() for a in about if a.strip()}),
+    row = {"date": now.isoformat(timespec="seconds"), "verdict": verdict, "scope": scope, "about": sorted({a.strip().lower() for a in about if a.strip()}),
            "said": said.strip(), "our_reading": lesson.strip(), "shot": shot, "evidence": str(evidence),
            "sha256": workspace.sha256(proof) if proof.is_file() else None}
     f = folder()
@@ -54,10 +60,10 @@ def add(said, about, shot, evidence, verdict="note", lesson=""):
 
 
 def approved(path):
-    """IAMAURA's latest yes or no on this exact file is a yes."""
+    """IAMAURA's latest yes or no on this exact file is a yes to release it."""
     digest = workspace.sha256(Path(path))
     last = next((r for r in records() if r.get("sha256") == digest and r["verdict"] != "note"), None)
-    return bool(last and last["verdict"] == "approved")
+    return bool(last and last["verdict"] == "approved" and last.get("scope") == "release")
 
 
 def find(word):
@@ -81,11 +87,12 @@ def main():
         a.add_argument("--" + k, required=True)
     a.add_argument("--verdict", default="note")
     a.add_argument("--lesson", default="")
+    a.add_argument("--scope", default="")
     s.add_parser("find").add_argument("word")
     s.add_parser("recent").add_argument("--count", type=int, default=5)
     x = p.parse_args()
     if x.what == "add":
-        print(add(x.said, x.about.split(","), x.shot, x.evidence, x.verdict, x.lesson))
+        print(add(x.said, x.about.split(","), x.shot, x.evidence, x.verdict, x.lesson, x.scope))
     else:
         show(find(x.word) if x.what == "find" else records()[:x.count])
     return 0

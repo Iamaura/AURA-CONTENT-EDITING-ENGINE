@@ -87,11 +87,11 @@ Rules that can be measured should not depend on an agent remembering. Taste stay
 | An effect is made from a clip | Before-and-after sheet beside the movie | By itself |
 | An asset is fetched | Source and license recorded | `source.py` |
 | A kept version would be deleted, moved or overwritten | Stopped | By itself |
-| A file named master, final or release is delivered | IAMAURA's recorded yes for that exact file, then export checks | `deliver.py` refuses without it |
+| A release master is delivered | The Director's Room packet, an independent review and IAMAURA's release yes, all for that exact file, then export and movie checks | `deliver.py --master` refuses without them |
 | IAMAURA reacts to work | Reminder to save the exact words with the file | By itself |
-| A push to GitHub | No media, private files, keys or broken links | By itself |
+| A push to GitHub | Every file in every unsent commit: no media, private files or keys, even renamed or deleted later | By itself, and by Git (`.githooks/pre-push`) |
 
-"By itself" means a Claude hook in `.claude/settings.json`, active in new sessions. The main content folder above this repo has its own copy of that file. Hooks see what the agent does through commands and edits. They cannot see work done by hand in Resolve, or paths hidden inside other scripts; for those, run [checks.py](checks.py) or [timeline.py](timeline.py) directly. A passing check is not approval.
+"By itself" means a Claude hook in `.claude/settings.json`, active in new sessions. The main content folder above this repo has its own copy of that file. Hooks see what the agent does through commands and edits. They cannot see work done by hand in Resolve, or paths hidden inside other scripts; for those, run [checks.py](checks.py) or [timeline.py](timeline.py) directly. A passing check is not approval. `python3.12 Production/run_tests.py` tests the checks themselves; what is proved so far is in [verification/STATUS.md](verification/STATUS.md).
 
 ## Independent criticism
 

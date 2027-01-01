@@ -8,10 +8,12 @@ Stop at the first failure and say what it is.
 
 1. IAMAURA's yes for this exact version. A yes to an earlier version does not count.
 2. [film-finish](../film-finish/SKILL.md) done once.
-3. Record that yes against the file with `learn.py add --verdict approved`. [color-pipeline](../color-pipeline/SKILL.md). `checks.py movie`, `checks.py sound`, `checks.py export`, `checks.py kept`.
+3. [color-pipeline](../color-pipeline/SKILL.md). `checks.py movie`, `checks.py sound --report <drive file>`, `checks.py export`, `checks.py kept`. Planned black, freezes or flashes go in an exceptions file, each with a reason and who approved it.
 4. Watch the exported file itself from start to end, not the timeline.
 5. Assets used have their licence recorded. Credits written.
-6. `python3.12 Production/deliver.py <project> <file>` must print `delivered`.
+6. Record the release yes: `learn.py add --verdict approved --scope release --evidence <the exact file>`. Liking a shot is not a release.
+7. Fill the [packet](../../../Production/director-room/review-packet.template.json) at stage `delivery`. Each review is its own [record](../../../Production/director-room/review-record.template.json), by someone else, in another run, naming the exact file's sha256. The yes must be newer than the last review.
+8. `python3.12 Production/deliver.py --master <packet.json> <project> <file>` must print `delivered`.
 
 Give the full path. Posting anywhere needs its own yes.
 

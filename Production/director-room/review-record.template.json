@@ -1,0 +1,35 @@
+{
+  "artifact_sha256": "",
+  "shot_id": "",
+  "reviewer_id": "",
+  "run_id": "",
+  "date": "",
+  "decision": "pending",
+  "scores": {
+    "narrative": null,
+    "performance": null,
+    "art_direction": null,
+    "composition": null,
+    "light_material": null,
+    "motion_transition": null,
+    "typography": null,
+    "integration": null,
+    "musical_timing": null,
+    "originality_reuse": null
+  },
+  "hard_stops_passed": {
+    "authorized_source_rights": null,
+    "identity_integrity": null,
+    "technical_integrity": null,
+    "verified_timing_and_host": null,
+    "preserved_approved_work": null,
+    "actual_review": null
+  },
+  "defects": [
+    {
+      "time": "",
+      "seen": "",
+      "fix": ""
+    }
+  ]
+}

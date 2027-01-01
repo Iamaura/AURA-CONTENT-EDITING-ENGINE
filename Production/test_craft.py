@@ -13,8 +13,6 @@ import checks  # noqa: E402
 import cleanplate  # noqa: E402
 import collage  # noqa: E402
 import cv2  # noqa: E402
-import deliver  # noqa: E402
-import learn  # noqa: E402
 import matchmove  # noqa: E402
 import numpy as np  # noqa: E402
 import optics  # noqa: E402
@@ -121,18 +119,6 @@ class Guards(unittest.TestCase):
             subprocess.run(c.split() + ["-v", "error"], check=True, stdin=subprocess.DEVNULL, capture_output=True)
             with mock.patch.object(checks, "first_use", lambda p: []):
                 self.assertIn("Black picture", " ".join(checks.made(c, d)))
-
-    def test_a_release_needs_a_yes_for_that_exact_file(self):
-        with tempfile.TemporaryDirectory() as d:
-            f = Path(d) / "song_master_v001.txt"
-            f.write_text("one")
-            with mock.patch.object(learn, "folder", lambda: Path(d) / "lessons"), mock.patch.object(deliver.workspace, "safe_local", lambda p: Path(d) / p):
-                with self.assertRaises(ValueError):
-                    deliver.deliver("demo", f)
-                learn.add("yes, release it", ["release"], "s", f, "approved")
-                self.assertEqual(deliver.deliver("demo", f)[0], "delivered")
-                f.write_text("changed")
-                self.assertFalse(learn.approved(f))
 
 
 class Sound(unittest.TestCase):

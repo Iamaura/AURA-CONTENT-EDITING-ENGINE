@@ -2,8 +2,8 @@
 """The final exam: our shots beside the A$AP Rocky storyboards, scored by someone who did not make them.
 
   exam.py list                                         the 12 challenges and where each stands
-  exam.py enter <challenge> <our shot.mov> --at 0.4,1.1,1.8 --maker <who built it>   entry, peak and landing in seconds; makes the board for the critic
-  exam.py score <challenge> --critic <name> --scores 4,3,4,4,3,4,4,3,4,4 --weak "..." [--stop "..."]
+  exam.py enter <challenge> <our shot.mov> --at 0.4,1.1,1.8 --maker <who built it> --run <their run id>   entry, peak and landing in seconds; makes the board for the critic
+  exam.py score <challenge> --critic <name> --run <their run id> --scores 4,3,4,4,3,4,4,3,4,4 --weak "..." [--stop "..."]
   exam.py verdict <challenge> yes|no --said "..."       IAMAURA's own words, never an agent's
   exam.py status                                       the percentage, and what stands between us and 100
 
@@ -83,13 +83,13 @@ def current(d):
     return d["entries"][-1]
 
 
-def enter(c, shot, times, maker):
+def enter(c, shot, times, maker, run):
     from PIL import Image, ImageDraw
     shot = Path(shot).resolve(strict=True)
     if len(times) != 3:
         raise ValueError("Give three times: entry, peak, landing")
-    if not who(maker):
-        raise ValueError("Say who built the shot, so someone else can judge it")
+    if not who(maker) or not who(run):
+        raise ValueError("Say who built the shot and in which run, so someone else can judge it")
     frames = json.loads((HERE / "visual-research/world-morphing/manifest.json").read_text(encoding="utf-8"))["frames"]
     root = workspace.safe_local(STILLS)
     rows = []
@@ -130,23 +130,25 @@ def enter(c, shot, times, maker):
     if out.exists():
         raise ValueError(f"{out} already exists")
     board.save(out, quality=90)
-    d["entries"].append({"version": n, "date": now(), "shot": str(shot), "maker": maker, "sha256": workspace.sha256(shot), "times": times, "board": str(out)})
+    d["entries"].append({"version": n, "date": now(), "shot": str(shot), "maker": maker, "maker_run": run, "sha256": workspace.sha256(shot), "times": times, "board": str(out)})
     write(c["id"], d)
     return out
 
 
-def score(c, critic, marks, weak, stops):
+def score(c, critic, run, marks, weak, stops):
     d = read(c["id"])
     e = current(d)
-    if len(marks) != len(EXAM["categories"]) or any(m not in range(5) for m in marks):
+    if len(marks) != len(EXAM["categories"]) or any(type(m) is not int or m not in range(5) for m in marks):
         raise ValueError("Give ten scores from 0 to 4, in this order: " + ", ".join(EXAM["categories"]))
     if who(critic) in ("", "maker", "self", "lead", who(e["maker"])):
         raise ValueError("The maker cannot score the exam")
+    if who(run) in ("", who(e.get("maker_run", ""))):
+        raise ValueError("The score must come from a different run than the build. A new name in the same run is still the maker")
     if min(marks) < 4 and not weak:
         raise ValueError("Name what is weak. Points were lost")
     if e.get("score"):  # a new score needs a new yes; the old ones are kept
         e.setdefault("earlier", []).append({"score": e.pop("score"), "verdict": e.pop("verdict", None)})
-    e["score"] = {"date": now(), "critic": critic, "points": marks, "weak": weak, "stops": stops}
+    e["score"] = {"date": now(), "critic": critic, "run": run, "points": marks, "weak": weak, "stops": stops}
     write(c["id"], d)
     return points(e)
 
@@ -176,17 +178,17 @@ def main():
     s.add_parser("list")
     s.add_parser("status")
     a = s.add_parser("enter")
-    a.add_argument("challenge"), a.add_argument("shot"), a.add_argument("--at", required=True), a.add_argument("--maker", required=True)
+    a.add_argument("challenge"), a.add_argument("shot"), a.add_argument("--at", required=True), a.add_argument("--maker", required=True), a.add_argument("--run", required=True)
     b = s.add_parser("score")
-    b.add_argument("challenge"), b.add_argument("--critic", required=True), b.add_argument("--scores", required=True)
+    b.add_argument("challenge"), b.add_argument("--critic", required=True), b.add_argument("--run", required=True), b.add_argument("--scores", required=True)
     b.add_argument("--weak", default=""), b.add_argument("--stop", action="append", default=[])
     v = s.add_parser("verdict")
     v.add_argument("challenge"), v.add_argument("answer", choices=("yes", "no")), v.add_argument("--said", required=True)
     x = p.parse_args()
     if x.what == "enter":
-        print(enter(challenge(x.challenge), x.shot, [float(t) for t in x.at.split(",")], x.maker))
+        print(enter(challenge(x.challenge), x.shot, [float(t) for t in x.at.split(",")], x.maker, x.run))
     elif x.what == "score":
-        print(f"{score(challenge(x.challenge), x.critic, [int(m) for m in x.scores.split(',')], x.weak, x.stop):.0%}")
+        print(f"{score(challenge(x.challenge), x.critic, x.run, [int(m) for m in x.scores.split(',')], x.weak, x.stop):.0%}")
     elif x.what == "verdict":
         verdict(challenge(x.challenge), x.answer == "yes", x.said)
         print("Recorded")

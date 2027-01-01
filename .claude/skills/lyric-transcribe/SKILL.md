@@ -13,9 +13,9 @@ swiftc -O -parse-as-library Production/effects/transcribe.swift -o <scratch>/tra
 ```
 
 3. It runs on the Mac with a language already installed. Nothing is uploaded or downloaded.
-4. Line it up with the written lyrics. Fix words, keep times. Anything under 0.6 `sure` is a guess.
-5. Singing fools it. On our test take it found 110 words and was unsure of 28, and some of the words it was sure of were wrong.
-6. Move every word that will carry type to its exact frame by ear and lip ([word-sync](../word-sync/SKILL.md)), then set `checked` to true. No type is built on an unchecked word.
+4. `python3.12 Production/lyrics.py align words.json --lyrics written.txt --out cues.json`. The written words win. A word that was not heard gets no time. Anything under 0.6 `sure` is a guess.
+5. Singing fools it. On our test take it found 110 words and was unsure of 28. Against 121 hand marks, 102 lined up and only 25 were within two frames; the middle one was about 4 frames late.
+6. Move every word that will carry type to its exact frame by ear and lip ([word-sync](../word-sync/SKILL.md)), with `lyrics.py mark cues.json --word 12 --start 31.47 --by <name>`, then `lyrics.py frames cues.json --clip take.mov`. `lyrics.py ready` must pass before type is built on a word.
 7. IAMAURA confirms the words before they appear on screen. Lyrics stay on the media drive.
 Starting values, a worked example, usual faults and the pass mark: [depth.md](depth.md).
 

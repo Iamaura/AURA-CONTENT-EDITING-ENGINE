@@ -3,6 +3,7 @@
 import argparse
 import hashlib
 import json
+from datetime import datetime
 from pathlib import Path
 import re
 import sys
@@ -16,6 +17,23 @@ CRITERIA = ("narrative", "performance", "art_direction", "composition",
             "musical_timing", "originality_reuse")
 HARD_STOPS = ("authorized_source_rights", "identity_integrity", "technical_integrity",
               "verified_timing_and_host", "preserved_approved_work", "actual_review")
+
+
+LIMIT = ("Names, run IDs and the artist's words are typed in. This proves the records agree with each other and with the exact files. "
+         "It does not prove who typed them.")
+
+
+def who(name):
+    """The same name written differently is the same name."""
+    return "".join(c for c in name.casefold() if c.isalnum()) if isinstance(name, str) else ""
+
+
+def when(text):
+    try:
+        t = datetime.fromisoformat(str(text).replace("Z", "+00:00"))
+        return t if t.tzinfo else None
+    except ValueError:
+        return None
 
 
 def locate(root, relative):
@@ -60,7 +78,7 @@ def validate(packet, root=ROOT):
         entry = obj(value)
         relative = entry.get("path")
         expected = entry.get("sha256")
-        if not need(nonempty(relative) and not Path(relative).is_absolute() and
+        if not need(nonempty(relative) and len(relative) < 500 and not Path(relative).is_absolute() and
                     ".." not in Path(relative).parts and "\\" not in relative,
                     f"{label}: repo-relative path required"):
             return
@@ -79,6 +97,49 @@ def validate(packet, root=ROOT):
                 need(digest(path) == expected, f"{label}: file digest mismatch")
             except OSError as exc:
                 errors.append(f"{label}: cannot read {exc}")
+                return
+            return path
+
+    def record(value, label):
+        """A review or decision is a readable file, not just a name for one."""
+        path = artifact(value, label)
+        if not path:
+            return {}
+        try:
+            data = json.loads(path.read_text(encoding="utf-8"))
+        except (ValueError, OSError):
+            data = None
+        need(isinstance(data, dict) and data, f"{label}: must be a JSON record")
+        return obj(data)
+
+    def review(entry, label, target, builders, shot_id=None):
+        """An accepted review by someone else, in another run, of exactly this file. Returns its date."""
+        entry = obj(entry)
+        names, runs = builders
+        need(who(entry.get("reviewer_id")) and who(entry.get("reviewer_id")) not in names,
+             f"{label}: distinct actual reviewer ID required")
+        need(who(entry.get("run_id")) and who(entry.get("run_id")) not in runs,
+             f"{label}: review must come from a different run than the build")
+        need(entry.get("decision") == "accept", f"{label}: review not accepted")
+        scores = obj(entry.get("scores"))
+        valid = all(type(scores.get(key)) is int and 3 <= scores[key] <= 4 for key in CRITERIA)
+        need(valid and sum(scores[key] for key in CRITERIA) >= 34,
+             f"{label}: rubric needs >=34/40, no score <3")
+        stops = obj(entry.get("hard_stops_passed"))
+        need(all(stops.get(key) is True for key in HARD_STOPS), f"{label}: unresolved hard stop")
+        proof = record(entry.get("record"), f"{label} evidence")
+        need(nonempty(target) and proof.get("artifact_sha256") == target,
+             f"{label}: the review is of a different file than the one shown")
+        for key in ("reviewer_id", "run_id", "decision", "scores", "hard_stops_passed"):
+            need(proof.get(key) == entry.get(key), f"{label}: {key} differs from the review record")
+        if shot_id is not None:
+            need(proof.get("shot_id") == shot_id, f"{label}: the review record is for another shot")
+        defects = proof.get("defects")
+        need(isinstance(defects, list) and (bool(defects) or valid and all(scores[k] == 4 for k in CRITERIA)),
+             f"{label}: name the defects seen")
+        date = when(proof.get("date"))
+        need(date, f"{label}: review date with time zone required")
+        return date
 
     need(packet.get("schema_version") == 1, "schema_version must be 1")
     need(nonempty(packet.get("run_id")), "run_id required")
@@ -113,20 +174,25 @@ def validate(packet, root=ROOT):
     need(approval.get("status") == "approved" and approval.get("selected_concept") in ids
          and nonempty(approval.get("artist_decision_id")),
          "recorded artist treatment selection required")
-    artifact(approval.get("record"), "treatment approval record")
+    decision = record(approval.get("record"), "treatment approval record")
+    need(decision.get("decision") == "approved" and nonempty(decision.get("said")) and
+         all(decision.get(k) == approval.get(k) for k in ("selected_concept", "artist_decision_id")),
+         "treatment approval record must hold the artist's words and the same choice")
 
     planned = seq(packet.get("planned_shot_ids"))
     need(bool(planned) and all(nonempty(x) for x in planned)
          and len(set(str(x) for x in planned)) == len(planned), "unique planned shot IDs required")
     shots = seq(packet.get("shots"))
     need(bool(shots), "at least one shot proof required")
-    shot_ids = []
+    shot_ids, dates = [], []
+    names = {who(obj(s).get("builder_id")) for s in shots} - {""}
+    runs = {who(obj(s).get("builder_run_id")) for s in shots} - {""}
     for i, value in enumerate(shots):
         shot = obj(value)
         sid = shot.get("shot_id")
         shot_ids.append(sid)
         need(sid in planned and nonempty(sid), f"shot {i}: unknown shot ID")
-        for key in ("builder_id", "entry_peak_exit", "material_camera_plan"):
+        for key in ("builder_id", "builder_run_id", "entry_peak_exit", "material_camera_plan"):
             need(nonempty(shot.get(key)), f"shot {i}: {key} required")
         artifact(shot.get("reference_notes"), f"shot {i}: reference notes")
         for key in ("entry_still", "peak_still", "exit_still"):
@@ -135,30 +201,28 @@ def validate(packet, root=ROOT):
             artifact(shot.get("motion_proof"), f"shot {i}: motion proof")
             artifact(shot.get("cue_map"), f"shot {i}: actual timing map")
             artifact(shot.get("comparison"), f"shot {i}: comparison/matte evidence")
-            reviewer = obj(shot.get("independent_review"))
-            need(nonempty(reviewer.get("reviewer_id")) and
-                 reviewer.get("reviewer_id") != shot.get("builder_id"),
-                 f"shot {i}: distinct actual reviewer ID required")
-            need(reviewer.get("decision") == "accept", f"shot {i}: review not accepted")
-            artifact(reviewer.get("record"), f"shot {i}: review evidence")
-            scores = obj(reviewer.get("scores"))
-            valid = all(type(scores.get(key)) is int and 3 <= scores[key] <= 4
-                        for key in CRITERIA)
-            need(valid and sum(scores[key] for key in CRITERIA) >= 34,
-                 f"shot {i}: rubric needs >=34/40, no score <3")
-            stops = obj(reviewer.get("hard_stops_passed"))
-            need(all(stops.get(key) is True for key in HARD_STOPS),
-                 f"shot {i}: unresolved hard stop")
+            own = ({who(shot.get("builder_id"))}, {who(shot.get("builder_run_id"))})
+            dates.append(review(shot.get("independent_review"), f"shot {i}", obj(shot.get("motion_proof")).get("sha256"), own, sid))
     need(len(set(str(x) for x in shot_ids)) == len(shot_ids), "duplicate shot proof IDs")
 
     if stage == "delivery":
         need(set(str(x) for x in planned) == set(str(x) for x in shot_ids),
              "delivery requires evidence for every planned shot")
-        for key in ("master", "editable_project_manifest", "source_audio_check",
-                    "release_review", "artist_delivery_approval"):
+        for key in ("master", "editable_project_manifest"):
             artifact(packet.get(key), key)
-        need(packet.get("artist_delivery_status") == "approved",
+        target = obj(packet.get("master")).get("sha256")
+        song = record(packet.get("source_audio_check"), "source_audio_check")
+        need(song.get("faults") == [] and nonempty(target) and song.get("master_sha256") == target,
+             "source_audio_check must be a clean sound report (checks.py sound --report) for this master")
+        last = review(packet.get("release_review"), "release review", target, (names, runs))
+        said = record(packet.get("artist_delivery_approval"), "artist_delivery_approval")
+        need(packet.get("artist_delivery_status") == "approved" and said.get("verdict") == "approved" and nonempty(said.get("said")),
              "actual artist delivery approval required")
+        need(said.get("scope") == "release", "artist approval is not for release")
+        need(nonempty(target) and said.get("sha256") == target, "artist approved a different file than this master")
+        day = when(said.get("date"))
+        if need(day, "artist approval date with time zone required"):
+            need(all(d is None or day >= d for d in [*dates, last]), "a review is newer than the artist's yes; ask again")
     return errors
 
 
@@ -171,13 +235,14 @@ def main():
         if not isinstance(data, dict):
             raise ValueError("packet must be a JSON object")
         errors = validate(data)
-    except (ValueError, OSError, TypeError) as exc:
-        errors = [str(exc)]
+    except Exception as exc:  # anything unreadable is blocked, never passed
+        errors = [f"{type(exc).__name__}: {exc}"]
     if errors:
         print("BLOCKED — structural checks failed:")
         for error in errors:
             print("-", error)
         return 1
+    print(LIMIT)
     print("STRUCTURE PASS — verify actual visuals, rights, identity, timing and human approval separately.")
     return 0
 

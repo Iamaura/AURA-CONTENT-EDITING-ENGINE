@@ -1,4 +1,5 @@
 import hashlib
+import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
@@ -18,17 +19,34 @@ class GateTests(unittest.TestCase):
         p = self.project / f"evidence-{self.counter}.txt"
         p.write_text("synthetic fixture only")
         return {"path": p.relative_to(self.root).as_posix(), "sha256": hashlib.sha256(p.read_bytes()).hexdigest()}
+    def rec(self, data):
+        self.counter += 1
+        p = self.project / f"record-{self.counter}.json"
+        p.write_text(json.dumps(data))
+        return {"path": p.relative_to(self.root).as_posix(), "sha256": hashlib.sha256(p.read_bytes()).hexdigest()}
+    def review(self, target, shot="sh-010", date="2027-01-02T10:00:00+00:00", **change):
+        """An accepted review and its own record, which must agree."""
+        r = {"reviewer_id":"reviewer","run_id":"run-review","decision":"accept","scores":{k:4 for k in CRITERIA},"hard_stops_passed":{k:True for k in HARD_STOPS}, **change}
+        return {**r, "record": self.rec({**r, "shot_id": shot, "artifact_sha256": target, "date": date, "defects": [{"time": "0:01", "seen": "fixture", "fix": "fixture"}]})}
     def packet(self):
+        motion = self.art()
         return {"schema_version":1,"project_id":"off-trends","run_id":"test","stage":"motion",
                 "baseline":self.art(),"source_inspection":self.art(),"concept_mode":"parallel",
                 "concepts":[{"id":str(i),"author_id":str(i),"thesis":"test", "motion_grammar":"test",
                              "visuals":[self.art(),self.art()]} for i in range(3)],
-                "treatment_approval":{"status":"approved","selected_concept":"0","artist_decision_id":"fixture","record":self.art()},
+                "treatment_approval":{"status":"approved","selected_concept":"0","artist_decision_id":"fixture","record":self.rec({"decision":"approved","selected_concept":"0","artist_decision_id":"fixture","said":"fixture words"})},
                 "planned_shot_ids":["sh-010"],
-                "shots":[{"shot_id":"sh-010","builder_id":"builder","entry_peak_exit":"test","material_camera_plan":"test",
-                          **{key:self.art() for key in ("reference_notes","entry_still","peak_still","exit_still","motion_proof","cue_map","comparison")},
-                          "independent_review":{"reviewer_id":"reviewer","decision":"accept","record":self.art(),
-                                                "scores":{k:4 for k in CRITERIA},"hard_stops_passed":{k:True for k in HARD_STOPS}}}]}
+                "shots":[{"shot_id":"sh-010","builder_id":"builder","builder_run_id":"run-build","entry_peak_exit":"test","material_camera_plan":"test",
+                          **{key:self.art() for key in ("reference_notes","entry_still","peak_still","exit_still","cue_map","comparison")},
+                          "motion_proof":motion,"independent_review":self.review(motion["sha256"])}]}
+    def delivery(self):
+        """A complete made-up release."""
+        p, master = self.packet(), self.art()
+        p.update(stage="delivery", master=master, editable_project_manifest=self.art(), artist_delivery_status="approved",
+                 source_audio_check=self.rec({"master_sha256": master["sha256"], "mode": "exact", "faults": []}),
+                 release_review=self.review(master["sha256"], None),
+                 artist_delivery_approval=self.rec({"verdict":"approved","scope":"release","said":"fixture words","sha256":master["sha256"],"date":"2027-01-03T10:00:00+00:00"}))
+        return p
     def test_valid_motion(self):
         self.assertEqual(validate(self.packet(),self.root),[])
     def test_reject_self_review(self):

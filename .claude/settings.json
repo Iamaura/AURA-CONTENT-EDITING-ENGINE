@@ -6,7 +6,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python3 \"$CLAUDE_PROJECT_DIR/Production/checks.py\" hook",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/Production/checks.py\" hook || exit 2",
             "timeout": 30
           }
         ]
@@ -29,7 +29,7 @@
           {
             "type": "command",
             "command": "python3 \"$CLAUDE_PROJECT_DIR/Production/checks.py\" hook",
-            "timeout": 120
+            "timeout": 300
           }
         ]
       }

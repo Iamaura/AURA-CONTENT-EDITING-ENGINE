@@ -12,6 +12,6 @@ Needs an approved board row. One shot at a time.
 4. Full render, then `checks.py frames`. Composite, then `checks.py movie` and `sound`. `typecheck.py` if there are words.
 5. Look at the before-and-after sheet, then at every third frame through the join, then play it.
 6. `cut-critic`, `technical-critic` and `music-critic`, each alone. Fix the top three. One more pass, then show it.
-7. `deliver.py`. Show new beside old, with what is still weak.
+7. `deliver.py` copies it as a preview. Never name it master, final or release. Show new beside old, with what is still weak.
 
 Reply to IAMAURA as a short numbered list in plain words, ending with the one question or next step. This command never grants an approval.

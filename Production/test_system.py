@@ -79,16 +79,18 @@ class System(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             shot, c = Path(d) / "s.mov", exam.EXAM["challenges"][0]
             shot.write_text("one")
-            entry = {"version": 1, "shot": str(shot), "maker": "Shot Builder", "sha256": exam.workspace.sha256(shot)}
+            entry = {"version": 1, "shot": str(shot), "maker": "Shot Builder", "maker_run": "run-1", "sha256": exam.workspace.sha256(shot)}
             with mock.patch.object(exam, "log", lambda n: Path(d) / f"{n}.json"):
                 exam.write(c["id"], {"entries": [entry]})
                 for name in ("maker", "shot-builder", "SHOT BUILDER "):
                     with self.assertRaises(ValueError):
-                        exam.score(c, name, [4] * 10, "", [])
-                self.assertAlmostEqual(exam.score(c, "cut-critic", [4] * 10, "", []), .9)
+                        exam.score(c, name, "run-2", [4] * 10, "", [])
+                with self.assertRaises(ValueError):  # renamed, same run
+                    exam.score(c, "cut-critic", "RUN 1", [4] * 10, "", [])
+                self.assertAlmostEqual(exam.score(c, "cut-critic", "run-2", [4] * 10, "", []), .9)
                 exam.verdict(c, True, "yes")
                 self.assertEqual(exam.standing()[0][2], 1)
-                self.assertAlmostEqual(exam.score(c, "cut-critic", [3] * 10, "flat", []), .675)  # the old yes is gone
+                self.assertAlmostEqual(exam.score(c, "cut-critic", "run-3", [3] * 10, "flat", []), .675)  # the old yes is gone
                 self.assertTrue(exam.read(c["id"])["entries"][0]["earlier"][0]["verdict"]["yes"])
                 shot.write_text("two")
                 self.assertEqual(exam.standing()[0][2], 0)
@@ -141,17 +143,6 @@ class Hooks(unittest.TestCase):
             self.assertEqual(self.hook({"hook_event_name": "PostToolUse", "tool_input": {"file_path": str(p)}}), 2)
         finally:
             p.unlink()
-
-    def test_missing_and_frozen_frames_are_found(self):
-        import tempfile
-        with tempfile.TemporaryDirectory() as d:
-            png = b"\x89PNG\r\n\x1a\n" + b"\0\0\0\rIHDR" + (10).to_bytes(4, "big") + (20).to_bytes(4, "big") + b"\0" * 20 + b"IEND\xaeB`\x82"
-            for n in (1, 2, 3, 5):
-                (Path(d) / f"{n:04d}.png").write_bytes(png)
-            (Path(d) / "0006.png").write_bytes(png[:30])
-            text = " ".join(checks.frames(d, 1, 6))
-        for w in ("Frame 4 is missing", "Frame 6 is damaged", "identical"):
-            self.assertIn(w, text)
 
 
 if __name__ == "__main__":

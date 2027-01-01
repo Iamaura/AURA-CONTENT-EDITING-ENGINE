@@ -1,0 +1,205 @@
+"""CI: a check that cannot run stops the work, and nothing private leaves in any disguise. Uses throwaway Git repos only."""
+import hashlib
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import unittest
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import checks  # noqa: E402
+import gitguard  # noqa: E402
+
+PNG = b"\x89PNG\r\n\x1a\n" + b"\0" * 40
+CLEAN = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
+
+
+class Hook(unittest.TestCase):
+    def send(self, event, env=None):
+        text = event if isinstance(event, str) else json.dumps(event)
+        return subprocess.run([sys.executable, str(HERE / "checks.py"), "hook"], input=text, capture_output=True, text=True, env=env).returncode
+
+    def test_ci02_unreadable_events_stop_the_work(self):
+        for e in ("", "{", "[]", "null", "{}", {"hook_event_name": "Other"}, {"hook_event_name": "PreToolUse", "tool_input": "x"},
+                  {"hook_event_name": "PreToolUse", "tool_input": {"command": ["rm"]}}):
+            self.assertEqual(self.send(e), 2, e)
+
+    def test_ci02_a_missing_program_stops_a_push(self):
+        e = {"hook_event_name": "PreToolUse", "cwd": str(HERE), "tool_input": {"command": "git push"}}
+        self.assertEqual(self.send(e, {"PATH": "/nowhere"}), 2)
+
+    def test_ci02_missing_python_stops_the_command(self):
+        line = json.loads((HERE.parent / ".claude/settings.json").read_text())["hooks"]["PreToolUse"][0]["hooks"][0]["command"]
+        r = subprocess.run(["/bin/sh", "-c", line], input="{}", capture_output=True, text=True, env={"PATH": "/nowhere", "CLAUDE_PROJECT_DIR": "/nowhere"})
+        self.assertEqual(r.returncode, 2)
+
+    def test_ci02_ordinary_work_still_passes(self):
+        for c in ("ls -la", "echo hi > /tmp/aura-note.txt", "git status"):
+            self.assertEqual(self.send({"hook_event_name": "PreToolUse", "cwd": "/tmp", "tool_input": {"command": c}}), 0, c)
+
+
+class Commands(unittest.TestCase):
+    def setUp(self):
+        t = tempfile.TemporaryDirectory()
+        self.addCleanup(t.cleanup)
+        self.p = Path(t.name).resolve() / "show"
+        for d in ("07_Delivery", "06_Review", "05_Edit"):
+            (self.p / d).mkdir(parents=True)
+        (self.p / "07_Delivery/a.mov").write_text("kept")
+        (self.p / "05_Edit/b.mov").write_text("work")
+
+    def test_ci02_kept_files_cannot_be_lost_by_another_road(self):
+        p = self.p
+        for c in (f"rm {p}/07_Delivery/a.mov", f"cd {p}/07_Delivery && rm a.mov", f"rm {p}/05_Edit/../07_Delivery/a.mov", f"rm -rf {p}/07_Delivery", f"rm -rf {p}",
+                  f"rm -rf {p.parent}", f"D={p}\nrm -r ${{D}}/07_Delivery", f"sudo rm {p}/07_Delivery/a.mov", f"mv {p}/07_Delivery/a.mov /tmp/x.mov",
+                  f"find {p}/07_Delivery -name '*.mov' -delete", f"cp {p}/05_Edit/b.mov {p}/07_Delivery/a.mov", f"echo x > {p}/07_Delivery/a.mov",
+                  f"ffmpeg -y -i in.mov {p}/07_Delivery/a.mov", f"cat <<'E' | sh\nrm {p}/07_Delivery/a.mov\nE", f"bash <<E\nrm {p}/07_Delivery/a.mov\nE",
+                  f"cat > /tmp/n <<'E'\ntext\nE\nrm {p}/07_Delivery/a.mov"):
+            self.assertTrue(checks.guard(c, "/tmp"), c)
+        self.assertTrue(checks.guard("rm 07_Delivery/a.mov", str(p)))
+
+    def test_ci02_work_files_can_be_changed(self):
+        p = self.p
+        for c in (f"rm {p}/05_Edit/b.mov", f"cp {p}/07_Delivery/a.mov {p}/05_Edit/c.mov", f"cp {p}/05_Edit/b.mov {p}/07_Delivery/b_v002.mov", f"ls {p}/07_Delivery",
+                  f"mv {p}/05_Edit/b.mov {p}/07_Delivery/", f"ffmpeg -n -i x.mov {p}/07_Delivery/n.mov",
+                  f"cat > /tmp/notes.md <<'E'\nrm {p}/07_Delivery/a.mov\nE"):  # words being saved are not a command being run
+            self.assertEqual(checks.guard(c, "/tmp"), [], c)
+
+
+class Push(unittest.TestCase):
+    """A made-up remote and a made-up copy."""
+    def setUp(self):
+        t = tempfile.TemporaryDirectory()
+        self.addCleanup(t.cleanup)
+        self.r, self.far = Path(t.name) / "work", Path(t.name) / "far.git"
+        subprocess.run(["git", "init", "-q", "--bare", str(self.far)], check=True, env=CLEAN)
+        subprocess.run(["git", "init", "-q", "-b", "main", str(self.r)], check=True, env=CLEAN)
+        self.git("config", "user.email", "test@example.com")
+        self.git("config", "user.name", "Test")
+        self.git("config", "commit.gpgsign", "false")
+        self.git("remote", "add", "origin", str(self.far))
+        self.put("readme.md", b"hello")
+        self.commit()
+        self.git("push", "-q", "origin", "main")
+
+    def git(self, *a):
+        return subprocess.run(["git", "-C", str(self.r), *a], check=True, capture_output=True, text=True, env=CLEAN).stdout.strip()
+
+    def put(self, name, data):
+        p = self.r / name
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_bytes(data)
+        return p
+
+    def commit(self):
+        self.git("add", "-A", "-f")
+        self.git("commit", "-q", "-m", "x")
+
+    def says(self, text):
+        self.assertIn(text, " | ".join(gitguard.about_to_go(self.r)))
+
+    def test_ci02_plain_work_passes(self):
+        self.put("tool.py", "print('caf\u00e9')".encode())
+        self.commit()
+        self.assertEqual(gitguard.about_to_go(self.r), [])
+
+    def test_ci02_disguised_media_is_seen(self):
+        for name, data, text in (("notes.txt", PNG, "really a PNG"), ("clip.dat", b"\0\0\0\x20ftypqt  " + b"\0" * 30, "really a video"), ("a.md", b"PK\x03\x04zip", "zip archive"),
+                                 ("song.MOV", b"x", "is media"), ("x.png.txt", b"text", "is media"), ("odd.bin", b"ab\0cd", "binary"), ("Private/plan.md", b"x", "is private"),
+                                 ("a/PRIVATE/plan.md", b"x", "is private"), (".env.local", b"x", "is private"), ("key.txt", b"gh" + b"p_" + b"a" * 36, "password or key"),
+                                 ("big.csv", b"1,2\n" * 600000, "very large"), ("words.srt", b"1", "is media")):
+            self.put(name, data)
+            self.git("add", "-f", name)
+            self.says(text)  # staged
+            self.git("rm", "-q", "-f", name)
+            self.assertEqual(gitguard.about_to_go(self.r), [], name)
+
+    def test_ci02_deleted_later_still_leaves_in_the_history(self):
+        self.put("take.txt", PNG)
+        self.commit()
+        (self.r / "take.txt").unlink()
+        self.commit()
+        self.says("take.txt is really a PNG")
+
+    def test_ci02_staged_copy_counts_even_when_the_folder_looks_clean(self):
+        p = self.put("note.md", PNG)
+        self.git("add", "note.md")
+        p.write_text("harmless")
+        self.says("note.md is really")
+
+    def test_ci02_renamed_private_file_is_seen(self):
+        self.put("shot.md", PNG)
+        self.commit()
+        self.git("mv", "shot.md", "readme2.md")
+        self.commit()
+        self.says("readme2.md is really")
+
+    def test_ci02_links_that_point_outside(self):
+        os.symlink("/etc/hosts", self.r / "link.md")
+        self.git("add", "link.md")
+        self.says("points outside")
+
+    def gallery(self, **change):
+        rec = {"path": "A/p.png", "title": "T", "creator": "C", "license": "CC0", "source": "https://example.com/p", "sha256": hashlib.sha256(PNG).hexdigest(), **change}
+        self.put("X/production/visual-references/manifest.json", json.dumps({"records": [rec]}).encode())
+        self.put("X/production/visual-references/A/p.png", PNG)
+        self.commit()
+
+    def test_ci02_a_credited_reference_picture_passes(self):
+        self.gallery()
+        self.assertEqual(gitguard.about_to_go(self.r), [])
+
+    def test_ci02_an_uncredited_or_changed_one_does_not(self):
+        for change in ({"license": ""}, {"creator": None}, {"source": "somewhere"}, {"sha256": "0" * 64}, {"path": "A/other.png"}):
+            self.gallery(**change)
+            self.says("no matching entry")
+            self.git("reset", "-q", "--hard", "origin/main")
+
+    def test_ci02_git_itself_stops_the_push(self):
+        """The real pre-push file, with the real checker, on a real push to a made-up remote."""
+        for f in ("checks.py", "av.py", "gitguard.py"):
+            self.put("Production/" + f, (HERE / f).read_bytes())
+        hook = self.put("hooks/pre-push", (HERE.parent / ".githooks/pre-push").read_bytes())
+        hook.chmod(0o755)
+        self.commit()
+        self.git("config", "core.hooksPath", str(self.r / "hooks"))
+        self.git("push", "-q", "origin", "main")
+        self.put("secret.txt", PNG)
+        self.commit()
+        head = lambda: subprocess.run(["git", "-C", str(self.far), "rev-parse", "main"], capture_output=True, text=True).stdout
+        before = head()
+        for args in (("push", "origin", "main"), ("push", "origin", "HEAD:refs/heads/side"), ("push", "--force", "origin", "main")):
+            r = subprocess.run(["git", "-C", str(self.r), *args], capture_output=True, text=True, env=CLEAN)
+            self.assertNotEqual(r.returncode, 0)
+            self.assertIn("secret.txt", r.stderr)
+        self.assertEqual(head(), before)
+        (self.r / "Production/checks.py").write_text("broken(")
+        r = subprocess.run(["git", "-C", str(self.r), "push", "origin", "main:other"], capture_output=True, text=True, env=CLEAN)
+        self.assertNotEqual(r.returncode, 0)
+        self.assertIn("Push stopped", r.stderr)
+
+
+class Public(unittest.TestCase):
+    def test_ci02_everything_already_public_is_allowed(self):
+        if subprocess.run(["git", "-C", str(HERE.parent), "rev-parse", "HEAD"], capture_output=True).returncode:
+            self.skipTest("not a Git checkout")
+        found = set()
+        for x in gitguard.git(HERE.parent, "ls-tree", "-r", "-z", "HEAD").split(b"\0"):
+            if x:
+                head, p = x.split(b"\t", 1)
+                mode, _, blob = head.decode().split()
+                found.add((p.decode(), mode, blob))
+        self.assertEqual(gitguard.scan(HERE.parent, found), [])
+
+    def test_ci02_paths_cannot_climb_out(self):
+        import workspace
+        for bad in ("../x", "Private/../x", "/etc/passwd", "Private//x", "Private/./x", "Private\\x", "C:/x", "Library/x", "", None, "Private/projects/x"):
+            with self.assertRaises(ValueError):
+                workspace.safe_local(bad)
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -28,7 +28,7 @@ IAMAURA's direction: **world morphing includes kinetic typography every time.** 
 
 Follow the [Cinematic Production Intelligence Protocol](Production/CINEMATIC_PROTOCOL.md), IAMAURA's standing brief. Open every assignment with its production report: run `python3 Production/studio.py`, then follow [.claude/skills/production-report](.claude/skills/production-report/SKILL.md). Where an older document disagrees, the protocol wins; approval gates still apply.
 
-Every finished piece goes to the media drive, every time: `python3 Production/deliver.py <project-id> <file>`. A piece is not finished until that prints `delivered`. Tell IAMAURA the full path. Deleting the Mac copy needs a yes.
+Every finished piece goes to the media drive, every time: `python3 Production/deliver.py <project-id> <file>`. A piece is not finished until that prints `delivered`. That is a preview copy; a release goes out only with `--master <packet.json>`. In a new copy of this repo, turn on the push check once: `git config core.hooksPath .githooks`. Tell IAMAURA the full path. Deleting the Mac copy needs a yes.
 
 ## Effects and assets on demand
 

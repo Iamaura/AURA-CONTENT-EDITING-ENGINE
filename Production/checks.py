@@ -3,12 +3,13 @@
 
   checks.py source <clip>                     can we use it: size, frame rate, sound, steady timing
   checks.py frames <folder> --range 944-1008  missing, empty, odd-sized or frozen frames in a render
-  checks.py movie <file> [--frames 65]        black, frozen or flashing moments in a finished shot
-  checks.py sound <master> <original> --at 31.4667   the song in the master is the untouched original
+  checks.py movie <file> [--frames 65] [--allow planned.json]   every frame: count, timing, black, frozen, repeated, flashing, damaged
+  checks.py sound <master> <original> --at 31.4667   the whole song, both sides, against the original [--exact] [--report out.json]
   checks.py kept <new.mov> <old.mov>          the last version still exists and is a different file
   checks.py export <master>                   ready to deliver: size, codec, colour tags, sound
   checks.py repo                              nothing private or broken is about to go public
   checks.py preview <before> <after> --out sheet.jpg [--at 31.4667]   the same moments before and after an effect
+  checks.py push                              used by .githooks/pre-push; reads what Git is about to send
   checks.py hook                              used by .claude/settings.json; reads the event from stdin
 
 Exit 0 means clean, 1 means fix something, 2 means the check could not run. Passing is not approval.
@@ -16,15 +17,17 @@ Exit 0 means clean, 1 means fix something, 2 means the check could not run. Pass
 import argparse
 import ast
 import json
+import os
 from pathlib import Path
 import re
 import subprocess
 import sys
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import av  # noqa: E402
+import gitguard  # noqa: E402
+
 ROOT = Path(__file__).resolve().parents[1]
-MEDIA = {".mp4", ".mov", ".m4v", ".avi", ".mkv", ".wav", ".mp3", ".m4a", ".aif", ".aiff", ".png", ".jpg", ".jpeg", ".webp", ".gif",
-         ".exr", ".heic", ".blend", ".drp", ".psd", ".ttf", ".otf", ".glb"}
-SECRET = re.compile(r"(AKIA[0-9A-Z]{16}|gh[pousr]_[A-Za-z0-9]{30,}|sk-[A-Za-z0-9_-]{24,}|xox[abp]-[A-Za-z0-9-]{20,}|-----BEGIN [A-Z ]*PRIVATE KEY)")
 
 
 def run(*cmd):
@@ -34,15 +37,7 @@ def run(*cmd):
     return r
 
 
-def probe(path):
-    d = json.loads(run("ffprobe", "-v", "error", "-show_streams", "-show_format", "-of", "json", str(path)).stdout)
-    v = next((s for s in d["streams"] if s["codec_type"] == "video"), None)
-    return v, next((s for s in d["streams"] if s["codec_type"] == "audio"), None), d["format"]
-
-
-def rate(text):
-    a, _, b = text.partition("/")
-    return float(a) / float(b or 1) if float(b or 1) else 0
+probe = av.probe
 
 
 def source(path):
@@ -52,93 +47,78 @@ def source(path):
         return ["No picture in this file"]
     if min(v["width"], v["height"]) < 1080:
         bad.append(f"Small picture: {v['width']}x{v['height']}. Ask for the camera original")
-    if abs(rate(v["r_frame_rate"]) - rate(v["avg_frame_rate"])) > .02:
-        bad.append("The frame rate changes inside the clip. Make a steady-rate copy before marking words")
+    bad += [f["text"] + ". Mark words by time, not by counting frames" for f in av.uneven(av.clock(path), av.Fraction(v["time_base"]))]
     if not a:
         bad.append("No sound. Words cannot be matched by ear")
     return bad
 
 
-def frames(folder, first, last):
-    bad, sizes, prints = [], set(), {}
+def whole_png(data):
+    """Every part of the picture is there and its checksum is right."""
+    import zlib
+    if data[:8] != b"\x89PNG\r\n\x1a\n":
+        return False
+    i, body = 8, False
+    while i + 12 <= len(data):
+        n = int.from_bytes(data[i:i + 4], "big")
+        part = data[i + 4:i + 8 + n]
+        if len(part) != n + 4 or zlib.crc32(part) != int.from_bytes(data[i + 8 + n:i + 12 + n], "big"):
+            return False
+        body = body or part[:4] == b"IDAT"
+        if part[:4] == b"IEND":
+            return body
+        i += 12 + n
+    return False
+
+
+def frames(folder, first, last, allow=None):
     import hashlib
+    found, sizes, before = [], {}, None
     for n in range(first, last + 1):
         p = Path(folder) / f"{n:04d}.png"
-        if not p.is_file():
-            bad.append(f"Frame {n} is missing")
+        data = p.read_bytes() if p.is_file() else None
+        if data is None or not whole_png(data):
+            found.append(dict(kind="file", a=n, b=n, text=f"Frame {n} is " + ("missing" if data is None else "damaged or half written")))
+            before = None
             continue
-        data = p.read_bytes()
-        if data[:8] != b"\x89PNG\r\n\x1a\n" or b"IEND" not in data[-16:]:
-            bad.append(f"Frame {n} is damaged or half written")
-            continue
-        sizes.add((int.from_bytes(data[16:20], "big"), int.from_bytes(data[20:24], "big")))
-        prints.setdefault(hashlib.sha256(data).hexdigest(), []).append(n)
+        sizes.setdefault((int.from_bytes(data[16:20], "big"), int.from_bytes(data[20:24], "big")), n)
+        h = hashlib.sha256(data).digest()
+        if h == before:
+            if found and found[-1]["kind"] == "freeze" and found[-1]["b"] == n - 1:
+                found[-1]["b"] = n
+            else:
+                found.append(dict(kind="freeze", a=n - 1, b=n))
+            found[-1]["text"] = f"Frames {found[-1]['a']}-{n} are identical"
+        before = h
     if len(sizes) > 1:
-        bad.append(f"Frames have different sizes: {sorted(sizes)}")
-    bad += [f"Frames {g[0]}-{g[-1]} are identical" for g in prints.values() if len(g) > 2]
-    return bad
+        found.append(dict(kind="file", a=first, b=last, text=f"Frames have different sizes: {sorted(sizes)}"))
+    extra = [p.name for p in Path(folder).glob("[0-9]*.png") if p.stem.isdigit() and not first <= int(p.stem) <= last]
+    if extra:
+        found.append(dict(kind="file", a=first, b=last, text=f"{len(extra)} frames outside {first}-{last}, such as {sorted(extra)[0]}"))
+    return av.excuse(found, allowed(allow))
 
 
-def movie(path, count=None):
-    v, _, _ = probe(path)
-    n = int(v.get("nb_frames") or 0)
-    bad = [f"Expected {count} frames, found {n}"] if count and n != count else []
-    log = subprocess.run(["ffmpeg", "-nostdin", "-hide_banner", "-i", str(path), "-vf", "blackdetect=d=0.1:pix_th=0.06,freezedetect=n=0.0005:d=0.3",
-                          "-an", "-f", "null", "-"], capture_output=True, text=True).stderr
-    bad += [f"Black picture at {t}s" for t in re.findall(r"black_start:([\d.]+)", log)]
-    bad += [f"Picture freezes at {t}s" for t in re.findall(r"freeze_start: ([\d.]+)", log)]
-    lum = [float(x) for x in re.findall(r"YAVG=([\d.]+)", run("ffmpeg", "-nostdin", "-hide_banner", "-v", "error", "-i", str(path), "-vf",
-           "scale=64:-2,signalstats,metadata=print:key=lavfi.signalstats.YAVG:file=-", "-an", "-f", "null", "-").stdout)]
-    bad += [f"One-frame flash at frame {i}" for i in range(1, len(lum) - 1)
-            if abs(lum[i] - lum[i - 1]) > 25 and abs(lum[i] - lum[i + 1]) > 25 and abs(lum[i - 1] - lum[i + 1]) < 10]
-    return bad
+def allowed(path):
+    """Planned black, freezes, repeats or flashes: [{"kind": "flash", "from": 12, "to": 12, "why": "...", "approved_by": "..."}]"""
+    if not path:
+        return []
+    x = json.loads(Path(path).read_text(encoding="utf-8"))
+    if not isinstance(x, list):
+        raise ValueError("The exceptions file is a list")
+    return x
 
 
-def pcm(path, at, seconds):
-    """Left and right, 8000 samples a second."""
-    r = subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-ss", f"{at:.5f}", "-i", str(path), "-t", f"{seconds:.5f}", "-vn", "-ac", "2", "-ar", "8000",
-                        "-f", "s16le", "-"], capture_output=True)
-    if r.returncode or len(r.stdout) < 3200:
-        raise ValueError(f"No usable sound in {path} at {at}s")
-    import array
-    a = array.array("h", r.stdout[:len(r.stdout) // 4 * 4])
-    return a[0::2], a[1::2]
+def movie(path, count=None, allow=None):
+    return av.excuse(av.picture(path, count), allowed(allow))
 
 
-def alike(x, y):
-    """Likeness -1 to 1, and how loud x is against y."""
-    xy, xx, yy = (sum(p * q for p, q in zip(u, w)) for u, w in ((x, y), (x, x), (y, y)))
-    return xy / ((xx * yy) ** .5 or 1), (xx / (yy or 1)) ** .5, max(xx, yy) / max(len(x), 1)
-
-
-def sound(master, original, at):
-    """The same song for the whole length, on both sides, at the same level and place. Allows for the small loss of a compressed copy."""
-    seconds = float(probe(master)[2]["duration"])
-    a, b = pcm(master, 0, seconds), pcm(original, at, seconds)
-    rate_, slack = 8000, 200
-    loud = max(range(0, max(1, min(len(a[0]), len(b[0])) - 3 * rate_), rate_), key=lambda i: sum(v * v for v in b[0][i:i + 2 * rate_:7]), default=0)
-    n = min(len(a[0]), len(b[0]), loud + 4 * rate_) - loud - 2 * slack
-    best = max((max(alike(c[loud + slack + s:loud + slack + s + n:3], o[loud + slack:loud + slack + n:3])[0] for c, o in zip(a, b)), -abs(s), s)
-               for s in range(-slack, slack + 1, 4))  # up to 25 ms either way
-    likeness, _, s = best
-    if likeness < .9:
-        return [f"The sound does not match the original here (likeness {likeness:.2f})"]
-    bad = [f"Sound is {abs(s) / 8:.0f} ms off. That is half a frame or more"] if abs(s) > 130 else []
-    if abs(len(a[0]) - len(b[0])) > 1600:
-        bad.append(f"The song is {len(a[0]) / rate_:.1f}s here and {len(b[0]) / rate_:.1f}s in the original")
-    faults = {}
-    for side, c, o in zip(("Left", "Right"), a, b):
-        for t in range(0, min(len(c), len(o)) - rate_ // 2, rate_ // 2):  # every half second
-            x, y = c[max(0, t + s):max(0, t + s) + rate_ // 2], o[t + max(0, -(t + s)):t + rate_ // 2]
-            m = min(len(x), len(y))
-            like, level, power = alike(x[:m], y[:m])
-            if power < 900:  # both silent
-                continue
-            word = "is upside down" if like < -.9 else "is missing or silent" if level < .05 else "differs from the original" if like < .93 else \
-                f"changes level to {level:.0%}" if not .85 < level < 1.18 else None
-            if word:
-                faults.setdefault((side, word.split(" to ")[0]), []).append((t / rate_, word))
-    return bad + [f"{side} side {v[0][1]} from {v[0][0]:.1f}s to {v[-1][0] + .5:.1f}s" for (side, _), v in faults.items()]
+def sound(master, original, at, exact=False, report=None):
+    """The same song for the whole length, on both sides. Limits are at the top of av.py."""
+    r = av.sound_report(master, original, at, exact)
+    if report:
+        with open(report, "x", encoding="utf-8") as h:
+            json.dump(r, h, indent=1)
+    return r["faults"]
 
 
 def kept(new, old):
@@ -195,24 +175,22 @@ def one(path):
 
 
 def repo():
+    """Staged files, unsent commits, and whatever is lying unsaved in the folder."""
     git = lambda *a: run("git", "-C", str(ROOT), *a).stdout
+    bad = gitguard.about_to_go(ROOT)
     names = set(git("diff", "--name-only", "--diff-filter=d", "HEAD", "-z").split("\0")) | set(git("ls-files", "-o", "--exclude-standard", "-z").split("\0"))
-    try:
-        names |= set(git("diff", "--name-only", "--diff-filter=d", "-z", "@{u}", "HEAD").split("\0"))
-    except ValueError:
-        pass
-    bad = []
+    allowed = gitguard.galleries(ROOT)
     for n in sorted(x for x in names if x):
         p = ROOT / n
-        if p.suffix.lower() in MEDIA:
-            bad.append(f"{n} is media. It belongs on the drive, not in a public repo")
-        elif n.startswith("Private/"):
-            bad.append(f"{n} is private")
-        elif p.is_file() and p.stat().st_size < 2_000_000:
-            if SECRET.search(p.read_text(encoding="utf-8", errors="ignore")):
-                bad.append(f"{n} looks like it holds a password or key")
+        if p.is_symlink():
+            why = gitguard.judge(n, "120000", str(p.readlink()).encode(), allowed)
+        elif p.is_file():
+            why = gitguard.judge(n, "100644", p.read_bytes(), allowed)
             bad += one(p)
-    return bad
+        else:
+            continue
+        bad += [f"{n} {why}"] if why else []
+    return sorted(set(bad))
 
 
 def preview(before, after, out, at=0.0):
@@ -230,11 +208,28 @@ REACT = re.compile(r"(?i)\b(i (love|like|hate|don'?t like)|good stuff|looks? (go
                    r"too (fast|slow|dark|bright|much|big|small)|not feeling)\b")
 
 
+def spoken(command):
+    """The command without text that is only being saved to a file. Kept whole if any shell could run that text."""
+    out, lines = [], iter(command.split("\n"))
+    for line in lines:
+        out.append(line)
+        for quote, end in re.findall(r"<<-?\s*(['\"]?)(\w+)\1", line):
+            body = []
+            for x in lines:
+                if x.strip() == end:
+                    break
+                body.append(x)
+            if not quote and re.search(r"\$\(|`", "\n".join(body)):
+                out += body  # the shell runs these parts while saving
+    short = "\n".join(out)
+    return command if re.search(r"\b(sh|bash|zsh|dash|ksh|eval|source|ssh|xargs)\b", short) else short
+
+
 def words(command):
     """The command as separate parts, with simple NAME=value variables filled in."""
     import shlex
     out, names = [], {}
-    for line in re.split(r"&&|\|\||[;|\n&]", command):
+    for line in re.split(r"&&|\|\||[;|\n&]", spoken(command)):
         try:
             w = shlex.split(line)
         except ValueError:
@@ -247,15 +242,37 @@ def words(command):
     return [w for w in out if w]
 
 
-def guard(command):
+def holds(path):
+    """Is this, or anything just inside it, a place where shown versions or originals are kept?"""
+    return bool(KEPT.search(str(path) + "/")) or path.is_dir() and any(
+        (q / d).exists() for d in ("07_Delivery", "02_Media", "06_Review") for q in [path, *[x for x in list(path.iterdir())[:400] if x.is_dir()]])
+
+
+def guard(command, cwd="."):
     """Stop a command that would lose an original or a version someone has already seen."""
-    bad = []
+    bad, here = [], Path(cwd)
+    reach = lambda x: Path(os.path.normpath(here / Path(x).expanduser()))
     for w in words(command):
-        tool = Path(w[0]).name
-        losing = w[1:] if tool in ("rm", "unlink", "trash") else w[1:-1] if tool == "mv" else []
-        bad += [f"{x} is a delivered file, a review copy or an original. Keep it, and ask IAMAURA before removing or moving it" for x in losing if KEPT.search(x)]
-        if tool == "ffmpeg" and "-y" in w and KEPT.search(w[-1]) and Path(w[-1]).exists():
-            bad.append(f"{w[-1]} already exists. Save a new version number")
+        while w and Path(w[0]).name in ("sudo", "command", "exec", "nohup", "env", "time", "nice"):
+            w = w[1:]
+        if not w:
+            continue
+        tool, args = Path(w[0]).name, [x for x in w[1:] if not x.startswith("-")]
+        if tool == "cd" and args:
+            here = reach(args[0])
+            continue
+        losing = args if tool in ("rm", "unlink", "trash", "rmdir", "shred", "truncate") else args[:-1] if tool == "mv" else \
+            args[:1] if tool == "find" and ({"-delete"} & set(w) or "rm" in w) else []
+        bad += [f"{x} is or holds a delivered file, a review copy or an original. Keep it, and ask IAMAURA before removing or moving it"
+                for x in losing if holds(reach(x))]
+        over = [w[i + 1] for i, x in enumerate(w[:-1]) if re.fullmatch(r"\d?>\|?", x)] + [x.lstrip(">") for x in w if re.match(r">[^>&]", x)]
+        over += [w[-1]] if tool == "ffmpeg" and "-y" in w or tool in ("cp", "mv", "ditto") and "-n" not in w else []
+        for x in over:
+            p = reach(x)
+            if p.is_dir() and tool in ("cp", "mv") and args:
+                p = p / Path(args[0]).name
+            if KEPT.search(str(p)) and p.is_file():
+                bad.append(f"{x} already exists. Save a new version number")
     return bad
 
 
@@ -328,8 +345,10 @@ def hook():
         raise ValueError("unreadable event")
     data, event = e.get("tool_input") or {}, e.get("hook_event_name")
     command = data.get("command", "")
+    if event not in ("PreToolUse", "PostToolUse", "UserPromptSubmit") or not isinstance(command, str):
+        raise ValueError("unknown event")
     if event == "PreToolUse":
-        bad = guard(command)
+        bad = guard(command, e.get("cwd") or ".")
         if not bad and re.search(r"\bgit\b[^|;&]*\bpush\b", command) and ours(command, e.get("cwd") or "."):
             bad = repo()
         return bad
@@ -350,19 +369,23 @@ def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     s = p.add_subparsers(dest="what", required=True)
     for name, args in (("source", ["path"]), ("frames", ["folder"]), ("movie", ["path"]), ("sound", ["master", "original"]),
-                       ("kept", ["new", "old"]), ("export", ["path"]), ("preview", ["before", "after"]), ("repo", []), ("hook", [])):
+                       ("kept", ["new", "old"]), ("export", ["path"]), ("preview", ["before", "after"]), ("repo", []), ("push", []), ("hook", [])):
         q = s.add_parser(name)
         for a in args:
             q.add_argument(a)
     s.choices["frames"].add_argument("--range", required=True)
     s.choices["movie"].add_argument("--frames", type=int)
     s.choices["sound"].add_argument("--at", type=float, required=True)
+    s.choices["sound"].add_argument("--exact", action="store_true")
+    s.choices["sound"].add_argument("--report")
+    for k in ("movie", "frames"):
+        s.choices[k].add_argument("--allow")
     s.choices["preview"].add_argument("--out", required=True)
     s.choices["preview"].add_argument("--at", type=float, default=0)
     a = p.parse_args()
-    bad = {"source": lambda: source(a.path), "movie": lambda: movie(a.path, a.frames), "export": lambda: export(a.path),
-           "frames": lambda: frames(a.folder, *map(int, a.range.split("-"))), "sound": lambda: sound(a.master, a.original, a.at),
-           "kept": lambda: kept(a.new, a.old), "preview": lambda: preview(a.before, a.after, a.out, a.at), "repo": repo, "hook": hook}[a.what]()
+    bad = {"source": lambda: source(a.path), "movie": lambda: movie(a.path, a.frames, a.allow), "export": lambda: export(a.path),
+           "frames": lambda: frames(a.folder, *map(int, a.range.split("-")), a.allow), "sound": lambda: sound(a.master, a.original, a.at, a.exact, a.report),
+           "kept": lambda: kept(a.new, a.old), "preview": lambda: preview(a.before, a.after, a.out, a.at), "repo": repo, "push": lambda: gitguard.push(ROOT, sys.stdin.read().splitlines()), "hook": hook}[a.what]()
     if a.what == "hook":
         if bad:
             print("\n".join(bad), file=sys.stderr)

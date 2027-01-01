@@ -1,0 +1,170 @@
+#!/usr/bin/env python3
+"""Run the engine's tests side by side and say plainly what ran, what did not, and why.
+
+  run_tests.py                      everything this machine can run
+  run_tests.py --public             only what needs no media drive, Blender or OpenCV (GitHub runs this)
+  run_tests.py --mutate             break the code on purpose in a throwaway copy; every break must be noticed
+  run_tests.py ... --report r.json  results by test and by case, with no private paths in them
+
+Exit 0 means nothing failed. Skipped and not-run tests are listed as such and never counted as passed.
+"""
+import argparse
+from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timezone
+import json
+import os
+from pathlib import Path
+import platform
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+
+HERE = Path(__file__).resolve().parent
+PUBLIC = ["test_director_gate", "test_review", "test_guard", "test_lyrics", "test_av", "test_system", "test_workspace", "test_source"]
+LOCAL = {"test_craft": "needs OpenCV from the media drive", "test_effects": "needs OpenCV from the media drive", "test_joins": "needs OpenCV from the media drive",
+         "test_typecheck": "needs OpenCV from the media drive"}
+SPLIT = {"test_av": ["Sound"], "test_guard": []}  # classes slow enough to run one test at a time
+
+# (file, exact text, broken text, the test that must notice, case)
+BREAKS = [
+    ("director_gate.py", "who(entry.get(\"reviewer_id\")) not in names", "True", "test_review.Review.test_rv01_the_same_person_written_differently_is_refused", "RV-01"),
+    ("director_gate.py", "who(entry.get(\"run_id\")) not in runs", "True", "test_review.Review.test_rv01_a_new_name_in_the_same_run_is_refused", "RV-01"),
+    ("director_gate.py", "proof.get(\"artifact_sha256\") == target", "True", "test_review.Review.test_rv02_a_changed_render_needs_a_new_review", "RV-02"),
+    ("director_gate.py", "said.get(\"sha256\") == target", "True", "test_review.Review.test_rv02_an_exact_release_passes_and_each_broken_part_blocks", "RV-02"),
+    ("learn.py", "last.get(\"scope\") == \"release\"", "True", "test_review.Delivery.test_rv03_a_master_needs_the_packet_and_the_yes_for_this_file", "RV-03"),
+    ("deliver.py", "elif RELEASE.search(path.stem):", "elif False:", "test_review.Delivery.test_rv03_a_preview_goes_out_only_as_a_preview", "RV-03"),
+    ("av.py", "zip((\"Left\", \"Right\"), x, y)", "zip((\"Left\",), x, y)", "test_av.Sound.test_av01_one_sided_faults_are_named", "AV-01"),
+    ("av.py", "x = decode(master, LOW, 0, picture_end)", "x = decode(master, LOW, 0, 20 * LOW)", "test_av.Sound.test_av01_late_changes_are_heard", "AV-01"),
+    ("av.py", "if change[i] < .02:", "if False:", "test_av.Picture.test_av02_wrong_pictures_are_found", "AV-02"),
+    ("av.py", "x[\"from\"] <= f[\"a\"] and f[\"b\"] <= x[\"to\"]", "True", "test_av.Picture.test_av02_planned_moments_are_named_one_by_one", "AV-02"),
+    ("av.py", "return n > 0 and md5(", "return True or md5(", "test_av.Sound.test_av01_late_changes_are_heard", "AV-03"),
+    ("checks.py", "raise ValueError(\"unknown event\")", "return 0", "test_guard.Hook.test_ci02_unreadable_events_stop_the_work", "CI-02"),
+    ("gitguard.py", "if kind:\n", "if False:\n", "test_guard.Push.test_ci02_disguised_media_is_seen", "CI-02"),
+    ("gitguard.py", "    found = staged(root)\n", "    found = set()\n", "test_guard.Push.test_ci02_staged_copy_counts_even_when_the_folder_looks_clean", "CI-02"),
+    ("lyrics.py", "start=h and h[\"start\"]", "start=h[\"start\"] if h else 0.0", "test_lyrics.Align.test_ly01_a_missing_word_gets_no_time", "LY-01"),
+    ("lyrics.py", "elif not w[\"checked_by\"]:", "elif False:", "test_lyrics.Align.test_ly01_only_a_person_can_clear_a_word", "LY-01"),
+    ("av.py", "i = bisect_right(times,", "i = round(float(t) * 30) if True else bisect_right(times,", "test_lyrics.Time.test_ly02_uneven_clips_use_their_own_times", "LY-02"),
+    ("lyrics.py", "if len(ideas) < 3:", "if False:", "test_lyrics.Brief.test_ly03_a_brief_that_does_not", "LY-03"),
+]
+
+
+def parts(module):
+    """The pieces of one test file that can run on their own."""
+    text = (HERE / f"{module}.py").read_text(encoding="utf-8")
+    if module not in SPLIT:
+        return [module]
+    out = []
+    for name, body in re.findall(r"^class (\w+)\([^)]*\):\n(.*?)(?=^class |^if __name__|\Z)", text, re.S | re.M):
+        tests = re.findall(r"    def (test_\w+)", body)
+        if tests:
+            out += [f"{module}.{name}.{t}" for t in tests] if name in SPLIT[module] else [f"{module}.{name}"]
+    return out
+
+
+def run(part, folder=HERE, limit=400):
+    env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
+    try:
+        r = subprocess.run([sys.executable, "-m", "unittest", "-v", part], cwd=folder, capture_output=True, text=True, env=env, timeout=limit)
+    except subprocess.TimeoutExpired:
+        return dict(part=part, exit=124, tests=[], log="took too long")
+    tests = [dict(test=f"{part.split('.')[0]}.{where.split('.')[-1] if where.split('.')[-1] != name else where.split('.')[-2]}.{name}", result={"ok": "pass"}.get(res, "skipped" if res.startswith("skipped") else "fail"),
+                  note=res[8:].strip("'\" ") if res.startswith("skipped") else "")
+             for name, where, res in re.findall(r"^(test_\w+) \(([\w.]+)\)(?:\n.*?)?? \.\.\. (ok|FAIL|ERROR|skipped .*)$", r.stderr, re.M)]
+    whole = re.search(r"^Ran (\d+) test", r.stderr, re.M)
+    for cls, why in re.findall(r"^setUpClass \((.+?)\) \.\.\. skipped (.*)$", r.stderr, re.M):
+        tests.append(dict(test=cls, result="skipped", note=why.strip("'\" ")))
+    if not whole or (not tests and r.returncode == 0):
+        return dict(part=part, exit=r.returncode or 3, tests=tests, log="nothing ran: " + r.stderr[-1500:])  # an empty run is never a pass
+    return dict(part=part, exit=r.returncode, tests=tests, log=r.stderr[-6000:] if r.returncode else "")
+
+
+def side_by_side(jobs, work):
+    # Two at a time on a small machine: each may start FFmpeg, which has its own threads
+    with ThreadPoolExecutor(min(4, max(2, (os.cpu_count() or 2) // 2))) as pool:
+        return list(pool.map(work, jobs))
+
+
+def version(*cmd):
+    try:
+        return subprocess.run(cmd, capture_output=True, text=True).stdout.split("\n")[0][:60] or None
+    except OSError:
+        return None
+
+
+def mutate():
+    """A broken copy must fail the named test, and the same test must pass before the break."""
+    def one(b):
+        file, old, new, test, case = b
+        with tempfile.TemporaryDirectory() as t:
+            copy = Path(t) / "repo"
+            keep = shutil.ignore_patterns("references", "__pycache__", "*.jpg")
+            shutil.copytree(HERE, copy / "Production", ignore=keep)
+            for d in (".claude", ".githooks"):
+                shutil.copytree(HERE.parent / d, copy / d)
+            before = run(test, copy / "Production")
+            p = copy / "Production" / file
+            s = p.read_text(encoding="utf-8")
+            if s.count(old) != 1:
+                return dict(case=case, file=file, test=test, result="fail", note=f"the text to break is there {s.count(old)} times")
+            p.write_text(s.replace(old, new), encoding="utf-8")
+            after = run(test, copy / "Production")
+        if any(x["result"] == "skipped" for x in before["tests"]):
+            return dict(case=case, file=file, test=test, result="skipped", note=before["tests"][0]["note"])
+        real = any(x["result"] == "fail" for x in after["tests"])
+        ok = before["exit"] == 0 and after["exit"] != 0 and real
+        return dict(case=case, file=file, test=test, result="pass" if ok else "fail", note="break noticed" if ok else "fails before the break" if before["exit"] else "break NOT noticed")
+    return side_by_side(BREAKS, one)
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument("--public", action="store_true")
+    p.add_argument("--mutate", action="store_true")
+    p.add_argument("--report")
+    a = p.parse_args()
+    start = datetime.now(timezone.utc)
+    missing, runs = [], []
+    if a.mutate:
+        tests = mutate()
+        for x in tests:
+            print(f"{x['result']:8}{x['case']}  {x['file']}: {x['note']}")
+    else:
+        names = PUBLIC + ([] if a.public else sorted(LOCAL))
+        unlisted = sorted({f.stem for f in HERE.glob("test_*.py")} - set(PUBLIC) - set(LOCAL))
+        if unlisted:
+            print("FAIL  these test files are in no list, so they would never run: " + ", ".join(unlisted))
+        missing = [f"{k}: {v}" for k, v in sorted(LOCAL.items())] if a.public else []
+        runs = side_by_side([q for n in names for q in parts(n)], run)
+        tests = [t for r in runs for t in r["tests"]] + [dict(test=u, result="fail", note="in no list") for u in unlisted]
+        for r in runs:
+            if r["exit"]:
+                print(f"FAIL  {r['part']}\n{r['log']}")
+    count = {k: sum(t["result"] == k for t in tests) for k in ("pass", "fail", "skipped")}
+    bad = count["fail"] or any(r["exit"] for r in runs) or not count["pass"]
+    cases = {}
+    for t in tests:
+        m = re.search(r"test_(rv|av|ci|ly)(\d\d)_", t["test"])
+        if m:
+            cases.setdefault(f"{m[1].upper()}-{m[2]}", []).append(t["result"])
+    print(f"{count['pass']} passed, {count['fail']} failed, {count['skipped']} skipped")
+    for why in sorted({t["note"] for t in tests if t["result"] == "skipped"}):
+        print(f"NOT TESTED HERE  {sum(t.get('note') == why for t in tests)} x {why}")
+    for m in missing:
+        print("NOT TESTED HERE  " + m)
+    for c, r in sorted(cases.items()):
+        print(f"  {c}: {r.count('pass')} passed, {r.count('fail')} failed, {r.count('skipped')} skipped")
+    if a.report:
+        git = ["git", "-C", str(HERE.parent)]
+        clean = not subprocess.run([*git, "status", "--porcelain"], capture_output=True, text=True).stdout.strip()
+        Path(a.report).write_text(json.dumps(dict(
+            run_id=start.strftime("%Y%m%dT%H%M%SZ"), commit=version(*git, "rev-parse", "HEAD"), files_match_commit=clean, kind="mutation" if a.mutate else "public" if a.public else "full",
+            seconds=round((datetime.now(timezone.utc) - start).total_seconds()), exit_status=int(bool(bad)),
+            environment=dict(system=platform.platform(), python=platform.python_version(), ffmpeg=version("ffmpeg", "-version"), git=version("git", "--version")),
+            counts=count, not_run=missing, tests=tests), indent=1) + "\n", encoding="utf-8")
+    return 1 if bad else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
