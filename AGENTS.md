@@ -54,3 +54,7 @@ To find or download an asset, follow [.claude/skills/source](.claude/skills/sour
 - Draw inspiration from broad techniques; no copying a reference video's actual artwork, scenes or sequence. Use original design or documented rights-cleared assets. Royalty-free does not mean unrestricted redistribution.
 - Physical realism is a target, not permission to reproduce legal tender, platform artwork or branded product trade dress. The Aura Reserve asset must follow its [fictional film-prop specification](StudioStudies/Cinema/Continuum/production/assets/AURA-RESERVE.md). Invented engagement values are clearly fictional in context.
 - Prefer Resolve Free-compatible native Fusion graphs and Blender first. Test on the actual installed host; label unverified/Studio-only features. No purchase or dependency installs without approval.
+
+## Evaluation and evolution
+
+Follow [the evaluation workflow](Production/verification/EVALUATION.md) under #1 and #15. Retrieve scoped lessons before a new pitch. Record failures and a bounded next question after review. Freeze the hypothesis and source before building a challenger, separate unseen custody and independent screening, and preserve the current champion. Qualification, benchmark promotion, exam credit and artist release decisions each need their own evidence.

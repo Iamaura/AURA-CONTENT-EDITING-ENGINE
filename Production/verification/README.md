@@ -82,3 +82,7 @@ Current artistic release threshold remains >=34/40, no dimension below 3, every 
 ## First execution report
 
 Start with baseline commit and current branch/worktree, actual repo/tool/drive inventory, re-run audit reproductions and sanitized test log, ordered issue owners/dependencies, proposed first small P0 change and tests. Read existing docs/code and protect current state. Use actual specialist run identities where supported; do not simulate independence. If private media is unavailable, continue public synthetic engineering only; explicitly leave media/host/creative proof blocked. Post real issue progress with links, exact test cases, outcomes and remaining gaps. Do not close the epic until its acceptance is proven.
+
+## Comparative development
+
+[Evaluation and evolution](EVALUATION.md) extends the existing exam, test runner, role contracts and scoped learning process. [Implementation audit](EVALUATION_AUDIT.md) separates observed inventory and measured tests from pending qualification.

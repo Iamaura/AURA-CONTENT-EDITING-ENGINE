@@ -151,3 +151,7 @@ IAMAURA, 2027-01-01: build the whole system, then test and refine it until our e
 | Come closer, drift, lean up to 8 degrees | The cutout | `moves.py`, `typeworld.py` |
 | Arc up to 12 degrees with real depth | Depth relief | `relief.py` |
 | Pull all the way out, show the whole body, go all the way round | The 3D character, driven by the recorded gesture | `pose3d.swift`, `scan.swift`, `double.py` |
+
+## Evaluation commands added after the original thirteen
+
+[Evaluation and evolution](verification/EVALUATION.md) adds benchmark, compare, regression, gap-scan, evolve, frontier, calibrate, qualify, curriculum and promote under the same /aura- prefix. Use the live qualification inventory for current evidence.

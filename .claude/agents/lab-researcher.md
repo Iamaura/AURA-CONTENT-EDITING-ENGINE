@@ -16,3 +16,5 @@ If the brief is missing something you need, say what and stop. Write only to a n
 One question, one change, three strengths, one stop point. Use our own tools first. Read primary sources for techniques and say what is confirmed. Too much teaches more than just right, so always render it.
 
 Return: the question, the sheet beside the plain version, works / works if / does not, the reason, and what it could become.
+
+For comparative work follow [evaluation](../../Production/verification/EVALUATION.md). Start from a named gap, check existing resources and register the hypothesis before building. Keep unseen material with its custodian. Submit a failure lesson and a reversible next experiment. Never judge your own improvement.
