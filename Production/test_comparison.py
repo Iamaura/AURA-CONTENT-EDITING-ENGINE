@@ -193,11 +193,17 @@ class Screening(unittest.TestCase):
         shot['independent_review'] = self.fx.review(sha)
         path = self.sample / 'packet.json'
         c.save(path, packet)
-        decision = dict(scope='benchmark', decision='approved', said='fixture only', artist_decision_id='fixture',
+        count = self.controls['format']['frames']
+        coverage = dict(artifact_sha256=sha, frames=count, intervals=[
+            dict(first=0, last=count-1, state='evolution', force='fixture', word='test', world='test')])
+        timeline = self.sample / 'coverage.json'
+        c.save(timeline, coverage)
+        decision = dict(ledger=str(timeline), ledger_sha256=c.digest(coverage),
+                        artist='IAMAURA', scope='benchmark', decision='approved', said='fixture only', artist_decision_id='fixture',
                         sha256=sha, date=c.now(), assessment_sha256=c.digest(report), motion_packet=str(path),
                         packet_sha256=c.digest(packet), gates={f'G{i}': True for i in range(7)})
         args = self.controls, self.folder, self.record, key, report
-        for fail in (dict(scope='release'), dict(date=''), dict(sha256='old'), dict(gates={}), dict(assessment_sha256='old')):
+        for fail in (dict(artist='wrong'), dict(ledger_sha256='old'), dict(scope='release'), dict(date=''), dict(sha256='old'), dict(gates={}), dict(assessment_sha256='old')):
             with self.assertRaises(ValueError):
                 c.promote(*args, {**decision, **fail})
         vote = self.sample / 'synthetic.json'

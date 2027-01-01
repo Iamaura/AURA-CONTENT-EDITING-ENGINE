@@ -303,10 +303,16 @@ def promote(b, root, record, key, report, decision):
     date = gate.when(decision['date'])
     require(gate.when(report.get('date')) and all(gate.when(report['date']) >= gate.when(r['date'])
                                                      for r in report['reviews']), 'Invalid assessment date')
+    require(decision.get('artist') == 'IAMAURA', 'Only an IAMAURA decision is eligible')
     require(decision['scope'] == 'benchmark' and decision['decision'] == 'approved'
             and decision['sha256'] == candidate['sha256'] and date and date >= gate.when(report['date']),
             'Need later artist approval for this exact benchmark')
     require(all(decision['gates'].get(f'G{i}') is True for i in range(7)), 'Missing G0–G6 evidence')
+    from evolution import ledger
+    coverage = load(benchmarks.local(decision['ledger']))
+    require(digest(coverage) == decision['ledger_sha256']
+            and coverage['artifact_sha256'] == candidate['sha256']
+            and ledger(coverage)['frames'] == b['format']['frames'], 'Missing exact frame coverage')
     packet = load(benchmarks.local(decision['motion_packet']))
     dates = []
     require(digest(packet) == decision['packet_sha256'] and packet['stage'] == 'motion'

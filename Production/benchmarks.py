@@ -199,10 +199,11 @@ def history(path):
             continue
         if record["binding"] != other["binding_sha256"]:
             raise ValueError("Comparison plan and binding disagree")
+        comparison.check_plan(file.parent, record)
         info = dict(run_id=run, candidate=record["proposal"]["candidate"], state="planned")
         keyfile = file.with_name("key.json")
         if keyfile.exists():
-            info.update(state="screening", candidate=comparison.load(local(keyfile))["pair"]["candidate"]["render"])
+            info.update(state="screening", candidate=comparison.inspect_pair(file.parent, record)["pair"]["candidate"]["render"])
         for name in ("dispute.json", "assessment.json"):
             report = file.with_name(name)
             if report.exists():
