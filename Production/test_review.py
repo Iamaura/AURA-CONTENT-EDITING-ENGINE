@@ -275,7 +275,9 @@ class Whole(Case):
         for s, f in ((song, film), (other, bad)):
             ff("-f", "lavfi", "-i", "testsrc2=s=1080x1920:r=30:d=3", "-i", s, *tags, "-c:v", "prores_ks", "-profile:v", 3, "-c:a", "pcm_s16le", f)
         sha = deliver.workspace.sha256
-        for f, works in ((film, True), (bad, False)):
+        phone = self.project / "phone_v001.mp4"
+        ff("-i", film, "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", 18, "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709", "-c:a", "aac", "-b:a", "256k", phone)
+        for f, works in ((film, True), (phone, True), (bad, False)):
             p, at = self.delivery(), {"path": f.relative_to(self.root).as_posix(), "sha256": sha(f)}
             p.update(master=at, release_review=self.review(at["sha256"], None),
                      source_audio_check=self.rec({"master_sha256": at["sha256"], "original_sha256": sha(song), "at": 0, "faults": []}),  # the second one lies
@@ -284,7 +286,12 @@ class Whole(Case):
             packet.write_text(json.dumps(p))
             learn.add("release it", ["release"], "s", f, "approved", scope="release")
             if works:
-                self.assertEqual(deliver.deliver("off-trends", f, packet, None, song)[0], "delivered")
+                like = film if f == phone else None
+                if like:
+                    for wrong in (None, phone):
+                        with self.assertRaises(ValueError):
+                            deliver.deliver("off-trends", f, packet, None, song, wrong)
+                self.assertEqual(deliver.deliver("off-trends", f, packet, None, song, like)[0], "delivered")
             else:
                 with self.assertRaisesRegex(ValueError, "does not match the original"):
                     deliver.deliver("off-trends", f, packet, None, song)

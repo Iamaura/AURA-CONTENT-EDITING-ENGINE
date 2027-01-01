@@ -86,7 +86,7 @@ Rules that can be measured should not depend on an agent remembering. Taste stay
 | A shot is rendered | Missing, damaged or frozen frames; black, frozen or flashing moments | By itself |
 | An effect is made from a clip | Before-and-after sheet beside the movie | By itself |
 | An asset is fetched | Source and license recorded | `source.py` |
-| A command would delete, move or overwrite a kept version | Stopped, including inside loops, pipes and nested shells. Not seen: what a script or program does inside itself | By itself |
+| A command would delete, move or overwrite a kept version | Stopped, including inside loops, pipes and nested shells. A safety net, not a lock: it cannot see what a script or program does inside itself, or what the file editor writes | By itself |
 | A release master is delivered | The Director's Room packet, an independent review and IAMAURA's release yes, all for that exact file, then export, movie and sound checks | `deliver.py --master` refuses without them |
 | IAMAURA reacts to work | Reminder to save the exact words with the file | By itself |
 | A push to GitHub | Every file in every unsent commit: no media, private files or keys, even renamed or deleted later | By itself, and by Git (`.githooks/pre-push`) |

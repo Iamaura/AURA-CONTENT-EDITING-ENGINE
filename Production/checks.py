@@ -26,7 +26,7 @@ import sys
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import av  # noqa: E402
 import gitguard  # noqa: E402
-from shellguard import KEPT, guard, pushes, words  # noqa: E402
+from shellguard import KEPT, guard, pushes, unhooks, words  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -286,7 +286,7 @@ def hook():
         if not command:
             p = Path(here, data["file_path"])
             return [f"{p.name} is a kept version. Save a new version number"] if KEPT.search(str(p)) and p.exists() else []
-        return guard(command, here) or [b for at, w in pushes(command, here) if ours(at) for b in sending(w)]
+        return guard(command, here) or [b for at, w in pushes(command, here) if ours(at) for b in sending(w, command)]
     if event == "PostToolUse":
         return one(data["file_path"]) if data.get("file_path") else made(command, e.get("cwd") or ".")
     if event == "UserPromptSubmit" and REACT.search(e.get("prompt", "")[:2000]):
@@ -300,11 +300,17 @@ def ours(folder):
     return ROOT in [Path(folder).resolve(), *Path(folder).resolve().parents]
 
 
-def sending(w):
-    """Before a push: the same look at every branch and tag that Git's own push check makes, and that check may not be skipped."""
-    if "--no-verify" in w or any("hookspath" in x.casefold() for x in w):
+def sending(w, command=""):
+    """Before a push: look at what would go. Git's own push check then looks at every branch and tag, so it may not be skipped or switched off."""
+    if "config" in w and "push" not in w:
+        value = [x for x in w[w.index("config") + 1:] if not x.startswith("-") and x not in ("set", "get")][1:]
+        off = any(x.startswith("--unset") or x in ("unset", "--remove-section") for x in w) or value not in ([], [".githooks"])
+        return ["This switches off the privacy check on pushes. It stays on"] if off else []
+    if "push" not in w:
+        return ["Send work with git push, so the privacy check sees it"]
+    if any(x.startswith("--no-v") for x in w) or unhooks(command):
         return ["This push would skip the privacy check. Push without that option"]
-    if run("git", "-C", str(ROOT), "config", "core.hooksPath").stdout.strip() != ".githooks":
+    if subprocess.run(["git", "-C", str(ROOT), "config", "core.hooksPath"], capture_output=True, text=True).stdout.strip() != ".githooks":
         return ["Git's own push check is off in this copy. Turn it on first: git config core.hooksPath .githooks"]
     return repo()
 

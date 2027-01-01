@@ -42,7 +42,7 @@ class GateTests(unittest.TestCase):
     def delivery(self):
         """A complete made-up release."""
         p, master = self.packet(), self.art()
-        self.song = self.art()
+        self.song = self.rec({"song": "made up"})
         p.update(stage="delivery", master=master, editable_project_manifest=self.art(), artist_delivery_status="approved",
                  source_audio_check=self.rec({"master_sha256": master["sha256"], "original_sha256": self.song["sha256"], "at": 0, "mode": "exact", "faults": []}),
                  release_review=self.review(master["sha256"], None),

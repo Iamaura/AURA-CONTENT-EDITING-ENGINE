@@ -16,14 +16,14 @@ import subprocess
 
 MANIFEST = "Production/references/visual-reference-manifest.json"
 MEDIA = set(".mp4 .mov .m4v .avi .mkv .webm .mxf .braw .r3d .wav .mp3 .m4a .aac .flac .aif .aiff .png .jpg .jpeg .webp .gif .bmp .tif .tiff .heic .heif .exr .hdr "
-            ".dng .psd .blend .drp .dra .drt .ttf .otf .ttc .woff .woff2 .glb .gltf .fbx .usdz .usdc .ply .zip .7z .rar .gz .tar .dmg .pdf .srt .vtt .cr2 .cr3 .nef .arw .dpx .opus .ogg .mts .m2ts .abc .avif .jxl .ai .indd .caf .mpg .mpeg .wmv .vob".split())
+            ".dng .psd .blend .drp .dra .drt .ttf .otf .ttc .woff .woff2 .glb .gltf .fbx .usdz .usdc .ply .zip .7z .rar .gz .tar .dmg .pdf .srt .vtt .cr2 .cr3 .nef .arw .dpx .opus .ogg .mts .m2ts .abc .avif .jxl .indd .caf .mpg .mpeg .wmv .vob".split())
 MAGIC = ((b"\x89PNG", "a PNG picture"), (b"\xff\xd8\xff", "a JPEG picture"), (b"GIF8", "a GIF"), (b"RIFF", "sound or picture"), (b"ID3", "an MP3"), (b"fLaC", "sound"),
          (b"OggS", "sound"), (b"\x1aE\xdf\xa3", "a video"), (b"\x76\x2f\x31\x01", "an EXR picture"), (b"BLENDER", "a Blender file"), (b"PK\x03\x04", "a zip archive"),
          (b"\x1f\x8b", "an archive"), (b"%PDF", "a PDF"), (b"8BPS", "a Photoshop file"), (b"II*\0", "a TIFF picture"), (b"MM\0*", "a TIFF picture"), (b"FORM", "sound"),
          (b"glTF", "a 3D model"), (b"\xff\xfb", "an MP3"), (b"\xff\xf3", "an MP3"), (b"\xff\xf2", "an MP3"), (b"\xff\xf1", "sound"), (b"OTTO", "a font"), (b"\0\x01\0\0", "a font"))
 SECRET = re.compile(rb"(AKIA[0-9A-Z]{16}|gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{40,}|sk-[A-Za-z0-9_-]{24,}|xox[abposr]-[A-Za-z0-9-]{20,}|AIza[0-9A-Za-z_-]{35}|"
-                    rb"-----BEGIN [A-Z ]*PRIVATE KEY|[sr]k_live_[0-9A-Za-z]{16,}|glpat-[0-9A-Za-z_-]{20,}|hooks\.slack\.com/services/T[0-9A-Z]+/|"
-                    rb"eyJ[0-9A-Za-z_-]{15,}\.eyJ[0-9A-Za-z_-]{15,}\.[0-9A-Za-z_-]{20,}|(?i:aws_secret_access_key|password|passwd|api_key|client_secret)[\"']?\s*[=:]\s*[\"'](?!DEMO|YOUR|EXAMPLE)[^\"'\s]{8,}[\"'])")
+                    rb"-----BEGIN [A-Z ]*PRIVATE KEY|[sr]k_live_[0-9A-Za-z]{16,}|aws_secret_access_key\s*=\s*[A-Za-z0-9/+]{30,}|glpat-[0-9A-Za-z_-]{20,}|hooks\.slack\.com/services/T[0-9A-Z]+/|"
+                    rb"eyJ[0-9A-Za-z_-]{10,}\.eyJ[0-9A-Za-z_-]{5,}\.[0-9A-Za-z_-]{20,}|(?i:aws_secret_access_key|password|passwd|api_key|client_secret)[\"']?\s*[=:]\s*[\"'](?!(?i:demo|your|example|placeholder|changeme))[^\"'\s]{8,}[\"'])")
 HIDDEN = re.compile(rb"data:(image|video|audio|font)/[\w.+-]+;base64,[A-Za-z0-9+/]{200}|(?:[A-Za-z0-9+/]{60,}\r?\n){200}|[A-Za-z0-9+/]{20000}")
 OPEN = re.compile(r"(?i)^\s*(cc0|cc[ -]by(-sa)?[ -]\d|public domain|author-declared public domain)")
 PICTURE = ((".jpg", b"\xff\xd8\xff"), (".jpeg", b"\xff\xd8\xff"), (".png", b"\x89PNG"), (".webp", b"RIFF"))
@@ -110,7 +110,7 @@ def galleries(root):
 def judge(path, mode, data, allowed):
     """Why this file may not be public, or nothing."""
     p = PurePosixPath(path)
-    if mode == "100644" and allowed.get(path) == hashlib.sha256(data).hexdigest() and any(path.lower().endswith(e) and data.startswith(m) for e, m in PICTURE):
+    if mode == "100644" and allowed.get(path) == hashlib.sha256(data).hexdigest() and any(path.lower().endswith(e) and data.startswith(m) for e, m in PICTURE) and (data[:4] != b"RIFF" or data[8:12] == b"WEBP"):
         return None
     low = [x.casefold().strip() for x in p.parts]
     if mode == "160000":
@@ -148,9 +148,14 @@ def scan(root, found):
     names = sorted({p for p, _, _ in found if p not in allowed})
     if names:
         r = subprocess.run(["git", "-C", str(root), "check-ignore", "--no-index", "-z", "--stdin"], input="\0".join(names).encode("utf-8", "surrogateescape"), capture_output=True)
-        if r.returncode not in (0, 1):
-            raise ValueError("git cannot read .gitignore")
-        bad |= {f"{p} is a file .gitignore keeps local" for p in r.stdout.decode("utf-8", "surrogateescape").split("\0") if p and not any(b.startswith(p + " ") for b in bad)}
+        kept = r.stdout.decode("utf-8", "surrogateescape").split("\0")
+        if r.returncode not in (0, 1):  # one odd old path, such as a folder that is now a link, stops the whole list: ask one at a time
+            one = lambda p: subprocess.run(["git", "-C", str(root), "check-ignore", "--no-index", "-q", "--", p], capture_output=True, text=True)
+            asked = {p: one(p) for p in names}
+            if any(x.returncode not in (0, 1) and "symbolic link" not in x.stderr for x in asked.values()):
+                raise ValueError("git cannot read .gitignore")
+            kept = [p for p, x in asked.items() if x.returncode == 0]
+        bad |= {f"{p} is a file .gitignore keeps local" for p in kept if p and not any(b.startswith(p + " ") for b in bad)}
     return sorted(bad)
 
 

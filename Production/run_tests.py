@@ -43,7 +43,7 @@ BREAKS = [
     ("av.py", "for z in (a, b))\n", "for z in (a,))\n", "test_av.Sound.test_av03_a_16_bit_copy_of_a_24_bit_song_is_not_exact", "AV-03"),
     ("av.py", "if x > BLOCK]", "if x > 999]", "test_av.Picture.test_av02_damage_the_decoder_hides", "AV-02"),
     ("av.py", "if \"D\" not in x[-1]]", "]", "test_lyrics.Time.test_ly02_a_trimmed_clip_counts_only_what_is_shown", "LY-02"),
-    ("shellguard.py", ".replace(\"\\\\\\n\", \" \")", "", "test_guard.Commands.test_ci02_kept_files_cannot_be_lost_by_another_road", "CI-02"),
+    ("shellguard.py", "elif c == \"#\" and word is None:", "elif False:", "test_guard.Commands.test_ci02_kept_files_cannot_be_lost_by_another_road", "CI-02"),
     ("gitguard.py", "if kind != \"commit\":", "if False:", "test_guard.Push.test_ci02_tags_that_hold_a_file_or_folder", "CI-02"),
     ("deliver.py", "director_gate.when(yes) < d", "False", "test_review.Delivery.test_rv02_a_score_after_the_recorded_yes_needs_a_new_yes", "RV-02"),
     ("checks.py", "raise ValueError(\"unknown event\")", "return 0", "test_guard.Hook.test_ci02_unreadable_events_stop_the_work", "CI-02"),
@@ -84,7 +84,7 @@ def run(part, folder=HERE, limit=400):
     code = r.returncode
     if code == 5 and tests and all(t["result"] == "skipped" for t in tests):
         code = 0  # newer Pythons use 5 for "all skipped"; the skips are still listed
-    if whole and int(whole[1]) != sum(not t.get("whole") for t in tests):
+    if whole and int(whole[1]) not in (sum(not t.get("whole") for t in tests), sum(t["result"] != "skipped" for t in tests)):  # Pythons differ on counting skips
         code = code or 4  # a test ran whose result was not read
     if not whole or (not tests and code == 0):
         return dict(part=part, exit=r.returncode or 3, tests=tests, log="nothing ran: " + r.stderr[-1500:])  # an empty run is never a pass

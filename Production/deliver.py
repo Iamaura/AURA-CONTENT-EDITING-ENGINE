@@ -50,6 +50,8 @@ def cleared(project, path, digest, packet, allow, song, like):
         return bad
     if not song:
         return ["name the original song with --song, so the sound can be compared"]
+    if digest in [workspace.sha256(Path(x)) for x in (song, like) if x]:
+        return ["a master cannot be compared with itself. Name the real song and the render it was made from"]
     note = json.loads(workspace.safe_local(data["source_audio_check"]["path"]).read_text(encoding="utf-8"))
     if note.get("original_sha256") != workspace.sha256(Path(song)):
         return ["the sound report was made against a different original"]
@@ -74,7 +76,12 @@ def copy(path, dest, digest):
             dest.open("x").close()  # takes the name only if nobody else has it
         except FileExistsError:
             raise ValueError(f"{dest.name} appeared during the copy. Nothing was replaced")
-        temp.replace(dest)
+        try:
+            temp.replace(dest)
+        except OSError:
+            if dest.is_file() and not dest.stat().st_size:
+                dest.unlink()  # our own empty placeholder
+            raise
     finally:
         temp.unlink(missing_ok=True)
     return "delivered"
@@ -98,6 +105,8 @@ def deliver(project, path, packet=None, allow=None, song=None, like=None):
     folder.mkdir(parents=True, exist_ok=True)
     dest, log = folder / path.name, folder / "delivered.json"
     rows = json.loads(log.read_text(encoding="utf-8")) if log.is_file() else []  # an unreadable list stops before anything is copied
+    if not isinstance(rows, list):
+        raise ValueError("The delivery list is not a list. Look at delivered.json first")
     state = copy(path, dest, digest)
     if not any(r.get("file") == dest.name and r.get("sha256") == digest for r in rows):
         rows.append(dict(file=dest.name, kind="master" if packet else "preview", sha256=digest, bytes=path.stat().st_size, came_from=str(path),

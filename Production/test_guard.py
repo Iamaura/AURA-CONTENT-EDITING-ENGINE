@@ -52,6 +52,7 @@ class Commands(unittest.TestCase):
         (self.p / "07_Delivery/a.mov").write_text("kept")
         (self.p / "05_Edit/b.mov").write_text("work")
         (self.p / "05_Edit/a.mov").write_text("new")
+        (self.p / "07_Delivery/1.png").write_text("kept")
         (self.p / "07_Delivery/.DS_Store").write_text("x")
         (self.p / "link").symlink_to(self.p / "07_Delivery")
 
@@ -70,6 +71,13 @@ class Commands(unittest.TestCase):
                   f"rsync -a --delete {p}/05_Edit/ {p}/07_Delivery", f"echo x | tee {p}/07_Delivery/a.mov", f"dd if=x of={p}/07_Delivery/a.mov", f"ln -sf /tmp/x {p}/07_Delivery/a.mov",
                   f"sed -i '' s/a/b/ {p}/07_Delivery/a.mov", f"ditto {p}/05_Edit {p}/07_Delivery", f"export D={p}/07_Delivery; rm $D/a.mov", f"pushd {p}/07_Delivery; rm a.mov",
                   f"find {p}/05_Edit {p}/07_Delivery -delete", f"find {p} -name '*.mov' -exec unlink {{}} +", f"echo $(rm {p}/07_Delivery/a.mov)", f'echo "$(rm {p}/07_Delivery/a.mov)"',
+                  f"# don't keep it\nrm {p}/07_Delivery/a.mov\n# it's gone", f"echo $((1<<3))\nrm {p}/07_Delivery/a.mov", f"cat <<< hi\nrm {p}/07_Delivery/a.mov",
+                  f"rm $(echo {p}/07_Delivery/a.mov)", f"rm -f `ls {p}/07_Delivery/*`", f"cd {p}; rm -rf $(pwd)", f'cd {p}; rm -rf "$PWD"', f'cd {p} && rm -rf "$PWD"/07*',
+                  f'ls {p}/07_Delivery/* | while read f; do rm "$f"; done', f"ls {p}/07_Delivery/* | sort | xargs rm", f"cd {p}/07_Delivery; ls | xargs rm",
+                  f"find {p}/07_Delivery -type f ! -name .DS_Store -delete", f"find {p} -not -name '.DS_Store' -delete", f"find {p} -type f -exec sh -c 'rm \"$1\"' _ {{}} \\;",
+                  f"bash -o pipefail -c 'rm {p}/07_Delivery/a.mov'", f"bash -euo pipefail -c 'rm {p}/07_Delivery/a.mov'", f"ln -sfn /dev/null {p}/07_Delivery/a.mov", f"rm -rf {p}/link/",
+                  f'set -- {p}/07_Delivery/*; rm "$@"', f'A=({p}/07_Delivery/*); rm "${{A[@]}}"', f"curl -s -o {p}/07_Delivery/a.mov file:///x", f"sort -o {p}/07_Delivery/a.mov /x",
+                  f"ffmpeg -y -i x {p}/07_Delivery/%d.png", f"cat > /tmp/n <<'END-X'\nhi\nEND-X\nrm {p}/07_Delivery/a.mov", f"f(){{ rm {p}/07_Delivery/a.mov; }}; f",
                   f"rm {p}/{{05_Edit,07_Delivery}}/a.mov", f"git -C {p} clean -fdx", f"rm '{p}/07_Delivery/a.mov", f"cat > /tmp/n <<'E'\ntext\nE\nrm {p}/07_Delivery/a.mov"):
             self.assertTrue(checks.guard(c, "/tmp"), c)
         self.assertTrue(checks.guard("rm 07_Delivery/a.mov", str(p)))
@@ -78,6 +86,9 @@ class Commands(unittest.TestCase):
         p = self.p
         for c in (f"rm {p}/05_Edit/b.mov", f"cp {p}/07_Delivery/a.mov {p}/05_Edit/c.mov", f"cp {p}/05_Edit/b.mov {p}/07_Delivery/b_v002.mov", f"ls {p}/07_Delivery",
                   f"mv {p}/05_Edit/b.mov {p}/07_Delivery/", f"ffmpeg -n -i x.mov {p}/07_Delivery/n.mov",
+                  f"find {p} -name '*.tmp' -delete", f"(cd {p}/07_Delivery; ls); rm -f a.mov.tmp", f"cd {p}/07_Delivery; cd -; rm a.mov", "T=$(mktemp -d); touch $T/a; rm -rf $T",
+                  f"cat > {p}/05_Edit/n.md <<'END-X'\nrm {p}/07_Delivery/a.mov\nEND-X", f"echo 'rm {p}/07_Delivery/a.mov' # don't", "for i in 1 2; do rm -f /tmp/x$i; done",
+                  f"ln -s {p}/07_Delivery/a.mov {p}/05_Edit/l.mov", f"rsync -an --delete {p}/05_Edit/ {p}/07_Delivery/",
                   f"rm -rf {p}/05_Edit/*", f"find {p} -name .DS_Store -delete", f"git commit -m 'note; rm {p}/07_Delivery/a.mov is blocked'", f"grep 'a|rm {p}/07_Delivery/a.mov' notes.md",
                   f"cp -n {p}/05_Edit/a.mov {p}/07_Delivery/a.mov", f"rsync -a {p}/07_Delivery/ {p}/05_Edit/", f"ffmpeg -y -i {p}/07_Delivery/a.mov {p}/05_Edit/o.mov 2>&1 | tail", f"rm {p}/link2",
                   f"python3 x.py --in {p}/07_Delivery/a.mov > {p}/05_Edit/log.txt 2>&1",
@@ -94,9 +105,18 @@ class Words(unittest.TestCase):
             self.assertEqual([p for p in checks.pushes(c, here) if p[1][0] != "echo"], [], c)
 
     def test_ci02_the_check_cannot_be_skipped(self):
-        for c in ("git push --no-verify", "git push --no-verify origin side", "git -c core.hooksPath=/dev/null push"):
-            (_, w), = checks.pushes(c, str(HERE))
-            self.assertIn("skip the privacy check", checks.sending(w)[0])
+        for c in ("git push --no-verify", "git push --no-verif origin side", "git -c core.hooksPath=/dev/null push", "git config core.hooksPath /dev/null && git push",
+                  "git config --unset core.hooksPath; git push", "GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=core.hooksPath GIT_CONFIG_VALUE_0=/dev/null git push",
+                  'echo "$(git push --no-verify origin side)"', "git send-pack ../x side", "git config core.hooksPath ''"):
+            found = [b for _, w in checks.pushes(c, str(HERE)) for b in checks.sending(w, c)]
+            self.assertTrue(any("privacy check" in b for b in found), (c, found))
+        self.assertEqual(checks.pushes(f"git --git-dir='{HERE.parent}/.git' push", "/tmp")[0][0], HERE.parent)
+        said = "git commit -F - <<'E'\nrefuse core.hooksPath changes\nE\ngit push --force-with-lease"
+        self.assertFalse(checks.unhooks(said))
+        self.assertFalse(checks.unhooks("git config core.hooksPath .githooks && git push"))
+        self.assertTrue(checks.unhooks("bash -c 'git -c core.hooksPath=/x push'"))
+        for c in ("git config core.hooksPath", "git config core.hooksPath .githooks", "git config user.name"):
+            self.assertEqual([b for _, w in checks.pushes(c, str(HERE)) for b in checks.sending(w, c)], [], c)
 
     def test_ci02_a_kept_file_cannot_be_written_over_by_the_editor(self):
         with tempfile.TemporaryDirectory() as t:
