@@ -11,7 +11,8 @@ Declared limits (change them only with a reason and a new calibration, see verif
   LEVEL    0.85 to 1.18                     about 1.4 dB
 Not judged: the last 30 ms of a lossy file, which is encoder padding.
 Gets through: quiet additions below LEFT, such as a tone 13 dB under the song, removed air above 8 kHz, a light limiter or EQ.
-In a lossy copy, gaps under about 10 ms. Sound that stops early in a file with no picture, unless you know how long it should be.
+In a lossy copy, gaps up to about 30 ms and softer clicks; check the render's own sound first, where 10 ms is enough.
+Sound that stops early in a file with no picture, unless you know how long it should be.
 A flash longer than a tenth of a second, and now and then a single repeated frame.
 Without a known good copy, damage that an H.264 or HEVC decoder hides, one wrong frame of the same brightness, and a frame dropped before export.
 
@@ -125,8 +126,9 @@ def picture(path, count=None, like=None):
         x, y = at(s), max(at(s), at(ends[i]) - 1) if i < len(ends) else n - 1
         still.append((x, y))
         found.append(dict(kind="freeze", a=x, b=y, text=f"Picture freezes at {s}s, frames {x}-{y}"))
+    against = unlike(path, like, v) if like else None  # an empty list: every frame matches the render
     runs, i = [], 1
-    stop = lambda i: change[i] < .02 or 1 < i < n - 1 and change[i] < min(.25, .06 * min(change[i - 1], change[i + 1]))  # compression adds a little
+    stop = lambda i: change[i] < .02 or against != [] and 1 < i < n - 1 and change[i] < min(.25, .06 * min(change[i - 1], change[i + 1]))  # compression adds a little
     while i < n:  # short stops inside moving picture
         if stop(i):
             j = i
@@ -140,7 +142,8 @@ def picture(path, count=None, like=None):
     if len(runs) > 8:
         found.append(dict(kind="repeat", a=runs[0][0], b=runs[-1][1], text=f"{len(runs)} repeated frames, first at {runs[0][0]}. Was it made from another frame rate?"))
     else:
-        found += [dict(kind="repeat", a=x, b=y, text=f"Frame {x - 1} is shown again" + (f" until frame {y}" if y > x else f" as frame {x}")) for x, y in runs]
+        found += [dict(kind="repeat", a=x, b=y, text=f"Frame {x - 1} is shown again" + (f" until frame {y}" if y > x else f" as frame {x}") +
+                       ("" if change[x] < .02 else ", or the camera stood still for a moment. Compare with --like to be sure")) for x, y in runs]
     step = float(statistics.median_low([q - p for p, q in zip(times, times[1:])])) if n > 1 else 1 / 30
     for wide in range(1, max(2, round(.1 / step)) + 1):  # up to a tenth of a second
         for i in range(1, n - wide):
@@ -156,7 +159,7 @@ def picture(path, count=None, like=None):
         if a.get("duration") and abs(ends_[0] - ends_[1]) > max(.1, 2 * step):
             found.append(dict(kind="sync", a=n, b=n, text=f"Picture ends at {ends_[0]:.2f}s and sound at {ends_[1]:.2f}s"))
         found += [dict(kind="sync", a=at(t), b=at(t), text=x) for t, x in holes(path)]
-    return found + (unlike(path, like, v) if like else [])
+    return found + (against or [])
 
 
 def unlike(path, good, v):

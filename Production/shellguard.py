@@ -23,7 +23,8 @@ COPY = {"cp", "mv", "ditto", "rsync", "install", "ln"}
 KNOWN = LOSE | COPY | SHELLS | {"find", "tee", "dd", "sed", "perl", "ffmpeg", "git", "eval", "cd", "pushd"}
 MOST = 200000
 UNKNOWN, PLAIN = "\x01", "\x02"  # a part nobody can know yet; a dollar sign that is only a dollar sign
-VAR = re.compile(r"\$(?:\{(\w+)[^}]*\}|(\w+|[@*]))")
+VAR = re.compile(r"\$(?:\{(\w+)(?::?-([^}]*))?[^}]*\}|(\w+|[@*]))")
+WRITES_TO = {"curl": "-o", "sort": "-o", "pandoc": "-o", "cc": "-o", "clang": "-o", "swiftc": "-o", "wget": "-O"}
 
 
 def inside(text, i):
@@ -58,6 +59,9 @@ def scan(text):
             out.append(("word", word))
             word = None
 
+    def known(body):
+        return "$PWD" if body.strip() == "pwd" else "/tmp/.made-by-mktemp" if body.split()[:1] == ["mktemp"] else UNKNOWN
+
     def dollar(i):
         """What a $ at i stands for, and where it ends."""
         if text.startswith("$((", i):
@@ -66,14 +70,13 @@ def scan(text):
         if text.startswith("$(", i):
             body, j = inside(text, i + 2)
             subs.append(body)
-            first = body.split()[:1]
-            return "$PWD" if body.strip() == "pwd" else "/tmp/.made-by-mktemp" if first == ["mktemp"] else UNKNOWN, j
+            return known(body), j
         return "$", i + 1
 
     def tick(i):
         j = text.index("`", i + 1)
         subs.append(text[i + 1:j])
-        return UNKNOWN, j + 1
+        return known(text[i + 1:j]), j + 1
     while i < n:
         c = text[i]
         if c == "\\":
@@ -146,6 +149,8 @@ def scan(text):
             end()
             out.append(("pipe" if c == "|" and text[i + 1:i + 2] != "|" and text[i - 1:i] != "|" else "break", c))
             i += 1
+        elif text.startswith("((", i) and word is None and re.fullmatch(r"\(.*\)", inside(text, i + 1)[0], re.S):
+            i = inside(text, i + 1)[1]  # arithmetic
         elif c in "()":
             end()
             out.append(("open" if c == "(" else "close", c))
@@ -162,7 +167,10 @@ def scan(text):
 def fill(word, names):
     """Put known variables into a word. A loop variable gives one word for each value; an unknown one leaves a mark."""
     found = list(VAR.finditer(word))
-    values = [names.get(m[1] or m[2]) or ([os.environ[m[1] or m[2]]] if (m[1] or m[2]) in os.environ else [UNKNOWN]) for m in found]
+    values = []
+    for m in found:
+        k = m[1] or m[3]
+        values.append(names.get(k) or ([os.environ[k]] if k in os.environ else [m[2]] if m[2] else [UNKNOWN]))
     out = []
     for some in itertools.islice(itertools.product(*values), 2000):
         text, at = "", 0
@@ -180,21 +188,33 @@ def plain(w):
     return w
 
 
+def done(tokens, i):
+    """Where the loop whose `do` follows i comes to its `done`."""
+    deep = 0
+    for n in range(i + 1, len(tokens)):
+        kind, t = tokens[n]
+        if kind == "word" and t in ("do", "done") and (tokens[n - 1][0] != "word" or tokens[n - 1][1] in LEADS):
+            deep += 1 if t == "do" else -1
+            if not deep:
+                return n
+    return None
+
+
 def walk(command, cwd="."):
-    """Each simple command in order as (words, files it writes to, folder it runs in, words of everything piped into it)."""
+    """Each simple command in order as (words, files it writes to, folder it runs in, the command that started the pipe)."""
     try:
         tokens, subs, saved = scan(command)
     except (ValueError, IndexError):  # a quote or bracket that never closes: read it the blunt way rather than not at all
         raw = re.findall(r"[;|&()<>\n]|[^\s;|&()<>]+", command.replace("\\\n", " ").replace("'", "").replace('"', ""))
         tokens, subs, saved = [("word", t) if t not in ";|&()<>\n" else ("write" if t == ">" else "read" if t == "<" else "break", t) for t in raw], [], []
     names, here, back, stack, piped = {}, Path(cwd), Path(cwd), [], []
-    now, writes, i, out = [], [], 0, []
+    now, writes, out = [], [], []
 
     def close(pipe=False):
         nonlocal now, writes, here, back, piped
         while now and now[0] in LEADS:
             now = now[1:]
-        if len(now) > 2 and now[0] == "for" and now[2] == "in":
+        if len(now) > 2 and now[0] == "for" and now[2] == "in":  # too many turns to follow one by one: all values at once
             names[now[1]] = [v for x in now[3:] for v in spread(here, x)] or [UNKNOWN]
             now = []
         while now and (now[0] in ("export", "local", "readonly", "declare") or re.fullmatch(r"\w+=.*", now[0], re.S)):
@@ -216,30 +236,46 @@ def walk(command, cwd="."):
             to = [x for x in w[1:] if not x.startswith("-") or x == "-"]
             here, back = (back if to == ["-"] or w[0] == "popd" else Path(os.path.normpath(here / Path(to[0]).expanduser())) if to else Path.home()), here
             names["PWD"] = [str(here)]
-        piped = piped + now if pipe else []
+        piped = (piped or w) if pipe else []
         now, writes = [], []
     names["PWD"] = [os.path.abspath(here)]
-    while i < len(tokens):
-        kind, t = tokens[i]
-        if kind == "word":
-            now += fill(t, names)
-        elif kind in ("write", "read"):
-            target = tokens[i + 1][1] if i + 1 < len(tokens) and tokens[i + 1][0] == "word" else None
-            if target is not None:
-                i += 1
-                if kind == "write" and not (t.endswith("&") and re.fullmatch(r"[\d-]+", target)):
-                    writes += fill(target, names)
-        else:
-            if kind == "open" and now and re.fullmatch(r"\w+=", now[-1]):
-                names[now.pop()[:-1]] = [UNKNOWN]  # a list; too rare to follow
-            close(kind == "pipe")
-            if kind == "open":
-                stack.append((here, back))
-            elif kind == "close" and stack:
-                here, back = stack.pop()
-                names["PWD"] = [str(here)]
-        i += 1
-    close()
+
+    def run(tokens):
+        nonlocal now, writes, here, back
+        i = 0
+        while i < len(tokens):
+            kind, t = tokens[i]
+            if kind == "word":
+                now += fill(t, names)
+            elif kind in ("write", "read"):
+                target = tokens[i + 1][1] if i + 1 < len(tokens) and tokens[i + 1][0] == "word" else None
+                if target is not None:
+                    i += 1
+                    if kind == "write" and not (t.endswith("&") and re.fullmatch(r"[\d-]+", target)):
+                        writes += fill(target, names)
+            else:
+                w = now[next((n for n, x in enumerate(now) if x not in LEADS), 0):]
+                stop = done(tokens, i) if kind == "break" and len(w) > 2 and w[0] == "for" and w[2] == "in" else None
+                if stop:
+                    values = [v for x in w[3:] for v in spread(here, x)] or [UNKNOWN]
+                    if len(values) <= 300 and len(out) < 3000:  # one turn for each value, as the shell does
+                        now = []
+                        for v in values:
+                            names[w[1]] = [v]
+                            run(tokens[i + 1:stop] + [("break", ";")])
+                        i = stop + 1
+                        continue
+                if kind == "open" and now and re.fullmatch(r"\w+=", now[-1]):
+                    names[now.pop()[:-1]] = [UNKNOWN]  # a list; too rare to follow
+                close(kind == "pipe")
+                if kind == "open":
+                    stack.append((here, back))
+                elif kind == "close" and stack:
+                    here, back = stack.pop()
+                    names["PWD"] = [str(here)]
+            i += 1
+        close()
+    run(tokens)
     return out, subs, saved
 
 
@@ -271,6 +307,9 @@ def kept_in(path, names=()):
                 hit = next((f for f in files if fits(f)), None)
                 if hit:
                     return Path(at, hit)
+            for d in dirs if names else ():  # a matching folder goes with everything in it
+                if fits(d) and (hit := kept_in(Path(at, d))):
+                    return hit
             dirs[:] = [d for d in dirs if d not in ("node_modules", ".git")]
             seen += len(files) + len(dirs)
             if seen > MOST:
@@ -285,11 +324,13 @@ def guard(command, cwd=".", deep=0):
         return ["Too many shells inside each other to read"]
     bad = []
     steps, subs, saved = walk(command, cwd)
+    places = list(dict.fromkeys([str(cwd)] + [str(h) for _, _, h, _ in steps]))[:20]
+    firsts = [Path(x).name for w, *_ in steps for x in plain(w)[:1]]
+    if any(x in SHELLS | {"eval", "source", ".", "ssh"} or x.endswith(".sh") for x in firsts):
+        subs = subs + saved  # a shell may run this text
     for x in subs:
-        bad += guard(x, cwd, deep + 1)
-    if saved and any(Path(x).name in SHELLS | {"eval", "source", "ssh"} or x.endswith(".sh") for w, *_ in steps for x in w):
-        for x in saved:  # a shell may run this text
-            bad += guard(x, cwd, deep + 1)
+        for at in places:
+            bad += guard(x, at, deep + 1)
 
     for whole, writes, here, piped in steps:
         def reach(x):
@@ -308,8 +349,12 @@ def guard(command, cwd=".", deep=0):
 
         def lose(args, names=()):
             for x in args:
-                if UNKNOWN in x:
-                    bad.append("This removes something whose name cannot be worked out beforehand. Write the real path")
+                full = x if x.startswith(("/", "~")) else f"{here}/{x}"
+                if UNKNOWN in full:
+                    lead = full[:full.index(UNKNOWN)]  # the part that is known may already show that nothing kept can be meant
+                    near = glob.glob(glob.escape(os.path.expanduser(lead)) + "*") if lead.strip("/~") and not x.startswith(UNKNOWN) and UNKNOWN not in str(here) else None
+                    if near is None or KEPT.search(lead) or any(kept_in(Path(p)) for p in near):
+                        bad.append("This removes something whose name or folder cannot be worked out beforehand. Write the real path")
                     continue
                 for p in reach(x):
                     hit = kept_in(p, names)
@@ -346,6 +391,11 @@ def guard(command, cwd=".", deep=0):
             for x in args:
                 for p in reach(x):
                     over(p, x)
+        def search(rest):
+            """Where a find looks, and the names it looks for."""
+            roots = list(itertools.takewhile(lambda x: not x.startswith(("-", "(", "!")), rest)) or ["."]
+            names = [rest[i + 1] for i, x in enumerate(rest[:-1]) if x in ("-name", "-iname") and rest[i - 1:i] not in (["!"], ["-not"])]
+            return roots, names if not {"-o", "-or"} & set(rest) else ()
         each(writes)
         w = plain(whole)
         if not w:
@@ -353,7 +403,7 @@ def guard(command, cwd=".", deep=0):
         tool, rest = Path(w[0]).name, [y for x in w[1:] for y in spread(here, x)]
         args = [x for x in rest if not x.startswith("-")]
         flags = "".join(x[1:] for x in rest if re.fullmatch(r"-[A-Za-z]+", x))
-        each([b for a, b in zip(rest, rest[1:]) if a in ("-o", "-O", "--output", "--out")])
+        each([b for a, b in zip(rest, rest[1:]) if a in ("--output", "--out", WRITES_TO.get(tool))])
         if tool == "eval":
             bad += guard(" ".join(rest), str(here), deep + 1)
         elif tool in SHELLS:
@@ -363,13 +413,17 @@ def guard(command, cwd=".", deep=0):
         elif tool in LOSE:
             lose(args)
             if Path(whole[0]).name == "xargs":
-                lose([y for x in piped for y in spread(here, x) if (here / y).exists() or UNKNOWN in y] or ["."])
+                first = Path(piped[0]).name if piped else ""
+                if first == "find":
+                    lose(*search([y for x in piped[1:] for y in spread(here, x)]))
+                elif first in ("ls", "echo", "printf", "grep", "rg", "fd", "git"):
+                    lose([y for x in piped[1:] for y in spread(here, x) if (here / y).exists() or UNKNOWN in y] or ["."])
+                else:
+                    bad.append("This removes a list of files that cannot be worked out beforehand. Write the real paths")
         elif tool == "find":
-            roots = list(itertools.takewhile(lambda x: not x.startswith(("-", "(", "!")), rest)) or ["."]
-            names = [rest[i + 1] for i, x in enumerate(rest[:-1]) if x in ("-name", "-iname") and rest[i - 1:i] not in (["!"], ["-not"])]
             runs = {Path(y).name for x in rest for y in x.split()}
             if "-delete" in rest or runs & (LOSE | {"mv"}):
-                lose(roots, names if not {"-o", "-or"} & set(rest) else ())
+                lose(*search(rest))
         elif tool in COPY and len(args) > 1:
             dry = tool == "rsync" and ("n" in flags or "--dry-run" in rest)
             asks = "--ignore-existing" in rest or "--no-clobber" in rest or tool in ("cp", "mv") and ("n" in flags or "i" in flags and "f" not in flags)
@@ -381,6 +435,11 @@ def guard(command, cwd=".", deep=0):
                 landing(args[:-1], args[-1])
         elif tool == "tee" or tool in ("sed", "perl") and any(re.match(r"-\w*i", x) for x in rest):
             each(args)
+        elif tool in ("tar", "bsdtar", "unzip"):
+            to = next((b for a, b in zip(rest, rest[1:]) if a == ("-d" if tool == "unzip" else "-C")), ".")
+            opens = tool == "unzip" and not re.search("[nlt]", flags) or tool != "unzip" and re.search(r"^-?\w*x", " ".join(rest[:1]))
+            if opens and any(KEPT.search(str(p) + "/") and p.is_dir() and any(not CRUMBS.match(q.name) for q in p.iterdir()) for p in reach(to)):
+                bad.append(f"{to} already holds kept files. Unpack into a new folder")
         elif tool == "dd":
             each([x[3:] for x in args if x.startswith("of=")])
         elif tool == "ffmpeg" and "-y" in rest:
@@ -407,8 +466,10 @@ def pushes(command, cwd=".", deep=0):
     if deep > 5:
         return out
     steps, subs, saved = walk(command, cwd)
+    places = list(dict.fromkeys([str(cwd)] + [str(h) for _, _, h, _ in steps]))[:20]
     for x in subs + (saved if any(Path(x).name in SHELLS for w, *_ in steps for x in w) else []):
-        out += pushes(x, cwd, deep + 1)
+        for at in places:
+            out += pushes(x, at, deep + 1)
     for w, _, here, _ in steps:
         w = plain(w)
         if not w:

@@ -285,7 +285,7 @@ def hook():
         here = e.get("cwd") or "."
         if not command:
             p = Path(here, data["file_path"])
-            return [f"{p.name} is a kept version. Save a new version number"] if KEPT.search(str(p)) and p.exists() else []
+            return [f"{p.name} is a kept version. Save a new version number"] if KEPT.search(str(p)) and p.exists() and p.suffix.lower() != ".md" else []  # written notes may grow
         return guard(command, here) or [b for at, w in pushes(command, here) if ours(at) for b in sending(w, command)]
     if event == "PostToolUse":
         return one(data["file_path"]) if data.get("file_path") else made(command, e.get("cwd") or ".")
@@ -308,7 +308,7 @@ def sending(w, command=""):
         return ["This switches off the privacy check on pushes. It stays on"] if off else []
     if "push" not in w:
         return ["Send work with git push, so the privacy check sees it"]
-    if any(x.startswith("--no-v") for x in w) or unhooks(command):
+    if any(len(x) > 5 and "--no-verify".startswith(x) for x in w) or unhooks(command):
         return ["This push would skip the privacy check. Push without that option"]
     if subprocess.run(["git", "-C", str(ROOT), "config", "core.hooksPath"], capture_output=True, text=True).stdout.strip() != ".githooks":
         return ["Git's own push check is off in this copy. Turn it on first: git config core.hooksPath .githooks"]

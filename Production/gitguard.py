@@ -23,7 +23,8 @@ MAGIC = ((b"\x89PNG", "a PNG picture"), (b"\xff\xd8\xff", "a JPEG picture"), (b"
          (b"glTF", "a 3D model"), (b"\xff\xfb", "an MP3"), (b"\xff\xf3", "an MP3"), (b"\xff\xf2", "an MP3"), (b"\xff\xf1", "sound"), (b"OTTO", "a font"), (b"\0\x01\0\0", "a font"))
 SECRET = re.compile(rb"(AKIA[0-9A-Z]{16}|gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{40,}|sk-[A-Za-z0-9_-]{24,}|xox[abposr]-[A-Za-z0-9-]{20,}|AIza[0-9A-Za-z_-]{35}|"
                     rb"-----BEGIN [A-Z ]*PRIVATE KEY|[sr]k_live_[0-9A-Za-z]{16,}|aws_secret_access_key\s*=\s*[A-Za-z0-9/+]{30,}|glpat-[0-9A-Za-z_-]{20,}|hooks\.slack\.com/services/T[0-9A-Z]+/|"
-                    rb"eyJ[0-9A-Za-z_-]{10,}\.eyJ[0-9A-Za-z_-]{5,}\.[0-9A-Za-z_-]{20,}|(?i:aws_secret_access_key|password|passwd|api_key|client_secret)[\"']?\s*[=:]\s*[\"'](?!(?i:demo|your|example|placeholder|changeme))[^\"'\s]{8,}[\"'])")
+                    rb"eyJ[0-9A-Za-z_-]{10,}\.eyJ[0-9A-Za-z_-]{5,}\.[0-9A-Za-z_-]{20,}|(?i:aws_secret_access_key|password|passwd|api_key|client_secret)[\"']?\s*[=:]\s*[\"'](?!(?i:demo|your|example|placeholder|changeme))[^\"'\s]{8,}[\"']|"
+                    rb"(?im:^[ \t]*(?:export[ \t]+)?\w*(?:password|passwd|secret|token|api_key)[ \t]*=[ \t]*(?=\S*\d)[A-Za-z0-9/+_-]{8,}[ \t]*$))")
 HIDDEN = re.compile(rb"data:(image|video|audio|font)/[\w.+-]+;base64,[A-Za-z0-9+/]{200}|(?:[A-Za-z0-9+/]{60,}\r?\n){200}|[A-Za-z0-9+/]{20000}")
 OPEN = re.compile(r"(?i)^\s*(cc0|cc[ -]by(-sa)?[ -]\d|public domain|author-declared public domain)")
 PICTURE = ((".jpg", b"\xff\xd8\xff"), (".jpeg", b"\xff\xd8\xff"), (".png", b"\x89PNG"), (".webp", b"RIFF"))
@@ -169,6 +170,17 @@ def unsent(root, tips, remote):
     return [*tips, "--not", f"--remotes={remote}"] if remote in names else list(tips)
 
 
+def truly_unsent(root, tip, remote):
+    """The same, asking the remote itself what it holds: this computer's memory of it can be out of date. No answer means check everything."""
+    try:
+        r = subprocess.run(["git", "-C", str(root), "ls-remote", "--", remote], capture_output=True, text=True, timeout=25, env={**os.environ, "GIT_TERMINAL_PROMPT": "0"})
+        there = {x.split()[0] for x in r.stdout.splitlines() if x.strip()} if r.returncode == 0 else set()
+    except (subprocess.TimeoutExpired, OSError):
+        there = set()
+    have = [x for x in there if subprocess.run(["git", "-C", str(root), "cat-file", "-e", x + "^{commit}"], capture_output=True).returncode == 0]
+    return [tip, "--not", *have] if have else [tip]
+
+
 def push(root, lines, remote=""):
     """Git's own pre-push list: local ref, local object, remote ref, remote object."""
     bad = []
@@ -190,7 +202,7 @@ def push(root, lines, remote=""):
             bad.append(f"{name} sends a loose {kind}, not a commit. It cannot be checked, so it may not go")
             continue
         known = set(theirs) != {"0"} and subprocess.run(["git", "-C", str(root), "cat-file", "-e", theirs + "^{commit}"], capture_output=True).returncode == 0
-        ranges = [f"{theirs}..{ours}"] if known else unsent(root, [ours], remote)
+        ranges = [f"{theirs}..{ours}"] if known else truly_unsent(root, ours, remote or ".")
         bad += scan(root, outgoing(root, ranges)) + messages(root, ranges)
     return sorted(set(bad))
 

@@ -57,7 +57,10 @@ def cleared(project, path, digest, packet, allow, song, like):
         return ["the sound report was made against a different original"]
     if not like and checks.probe(path)[0]["codec_name"] in ("h264", "hevc"):
         return ["a phone-format master can hide picture damage. Name the render it was made from with --like"]
-    return checks.export(path) + checks.movie(path, None, allow, like) + checks.sound(path, song, note["at"])
+    first = []
+    if like and checks.probe(like)[1]:  # tiny gaps and clicks show in the render's own sound, not after compression
+        first = ["In the render: " + x for x in checks.sound(like, song, note["at"])]
+    return first + checks.export(path) + checks.movie(path, None, allow, like) + checks.sound(path, song, note["at"])
 
 
 def copy(path, dest, digest):

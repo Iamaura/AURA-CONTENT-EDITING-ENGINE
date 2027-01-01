@@ -261,6 +261,14 @@ class Picture(Base):
             p = self.make(f"rep{at}.mp4", self.pics[:at] + [self.pics[at - 1]] + self.pics[at + 1:], "30", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "18")
             self.assertIn(f"Frame {at - 1} is shown again", " ".join(f["text"] for f in av.picture(p)))
 
+    def test_av02_a_still_moment_is_settled_by_the_render(self):
+        smooth = lambda k: bytes(int(110 + 50 * math.sin((x + k) / 9) + 30 * math.cos((y + k) / 13)) for y in range(160) for x in range(96))
+        path = [3 * i for i in range(30)] + [87.3 + 3 * i for i in range(30)]  # the hand almost stops once
+        self.make("hand.mov", [smooth(k) for k in path])
+        ff("-i", self.d / "hand.mov", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", 30, self.d / "hand.mp4")
+        self.assertIn("stood still", " ".join(f["text"] for f in av.picture(self.d / "hand.mp4", 60)))
+        self.assertEqual([f for f in av.picture(self.d / "hand.mp4", 60, self.d / "hand.mov") if f["kind"] == "repeat"], [])
+
     def test_av02_frame_numbers_when_the_file_starts_late(self):
         pics = self.pics[:20] + [bytes(96 * 160)] * 5 + self.pics[25:40] + [self.pics[39]] * 12 + self.pics[52:]
         self.make("zero.mkv", pics, "30", "-c:v", "ffv1")

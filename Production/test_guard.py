@@ -83,6 +83,11 @@ class Commands(unittest.TestCase):
                   f"bash -o pipefail -c 'rm {p}/07_Delivery/a.mov'", f"bash -euo pipefail -c 'rm {p}/07_Delivery/a.mov'", f"ln -sfn /dev/null {p}/07_Delivery/a.mov", f"rm -rf {p}/link/",
                   f'set -- {p}/07_Delivery/*; rm "$@"', f'A=({p}/07_Delivery/*); rm "${{A[@]}}"', f"curl -s -o {p}/07_Delivery/a.mov file:///x", f"sort -o {p}/07_Delivery/a.mov /x",
                   f"ffmpeg -y -i x {p}/07_Delivery/%d.png", f"cat > /tmp/n <<'END-X'\nhi\nEND-X\nrm {p}/07_Delivery/a.mov", f"f(){{ rm {p}/07_Delivery/a.mov; }}; f",
+                  f'cd "$(dirname {p}/07_Delivery/a.mov)" && rm a.mov', f"D=$(dirname {p}/07_Delivery/a.mov); cd $D; rm -f *.mov",
+                  f"for d in 05_Edit 07_Delivery; do (cd {p}/$d && rm -f *.mov); done", "cat list.txt | xargs rm", f"find {p} -type d -name 07_Delivery -exec rm -rf {{}} +",
+                  f"find {p} -type d -name '07_*' -exec rm -rf {{}} +", f"find {p} -name '*.mov' | xargs rm", f"tar -xf x.tar -C {p}/07_Delivery", f"unzip -o x.zip -d {p}/07_Delivery",
+                  f"((n = 1 << 3))\nrm {p}/07_Delivery/a.mov", f"cd {p}/07_Delivery; echo $(rm a.mov)", f"for f in {p}/05_Edit/a.mov {p}/07_Delivery/a.mov; do rm $f; done",
+                  f"for f in $(ls {p}); do rm -rf {p}/$f; done", f"cat > /tmp/r.sh <<'E'\nrm {p}/07_Delivery/a.mov\nE\nbash /tmp/r.sh",
                   f"rm {p}/{{05_Edit,07_Delivery}}/a.mov", f"git -C {p} clean -fdx", f"rm '{p}/07_Delivery/a.mov", f"cat > /tmp/n <<'E'\ntext\nE\nrm {p}/07_Delivery/a.mov"):
             self.assertTrue(checks.guard(c, "/tmp"), c)
         self.assertTrue(checks.guard("rm 07_Delivery/a.mov", str(p)))
@@ -94,6 +99,10 @@ class Commands(unittest.TestCase):
                   f"find {p} -name '*.tmp' -delete", f"(cd {p}/07_Delivery; ls); rm -f a.mov.tmp", f"cd {p}/07_Delivery; cd -; rm a.mov", "T=$(mktemp -d); touch $T/a; rm -rf $T",
                   f"cat > {p}/05_Edit/n.md <<'END-X'\nrm {p}/07_Delivery/a.mov\nEND-X", f"echo 'rm {p}/07_Delivery/a.mov' # don't", "for i in 1 2; do rm -f /tmp/x$i; done",
                   f"ln -s {p}/07_Delivery/a.mov {p}/05_Edit/l.mov", f"rsync -an --delete {p}/05_Edit/ {p}/07_Delivery/",
+                  f"for f in {p}/07_Delivery/*; do ffmpeg -y -i \"$f\" {p}/05_Edit/$(basename $f).png; done", f"cat > {p}/05_Edit/run.sh <<'E'\nrm -rf \"$1\"\nE\nchmod +x {p}/05_Edit/run.sh",
+                  f"for i in $(seq 1 3); do rm -f {p}/05_Edit/zz_$i.png; done", f"O={p}/05_Edit/o_$(date +%s).mov; rm -f \"$O\"", f"rm -rf \"${{NOT_SET_HERE:-{p}/05_Edit}}\"",
+                  "T=`mktemp`; rm -f $T", f"unzip -o {p}/07_Delivery/a.mov -d {p}/05_Edit", f"ls -O {p}/07_Delivery/a.mov", f"find {p} -name '*.tmp' | xargs rm -f",
+                  f"tar -cf {p}/05_Edit/x.tar -C {p}/07_Delivery .", f"for d in 05_Edit; do (cd {p}/$d && rm -f *.mov); done",
                   f"rm -rf {p}/05_Edit/*", f"find {p} -name .DS_Store -delete", f"git commit -m 'note; rm {p}/07_Delivery/a.mov is blocked'", f"grep 'a|rm {p}/07_Delivery/a.mov' notes.md",
                   f"cp -n {p}/05_Edit/a.mov {p}/07_Delivery/a.mov", f"rsync -a {p}/07_Delivery/ {p}/05_Edit/", f"ffmpeg -y -i {p}/07_Delivery/a.mov {p}/05_Edit/o.mov 2>&1 | tail", f"rm {p}/link2",
                   f"python3 x.py --in {p}/07_Delivery/a.mov > {p}/05_Edit/log.txt 2>&1",
@@ -177,7 +186,7 @@ class Push(unittest.TestCase):
                                  ("a/PRIVATE/plan.md", b"x", "is private"), (".env.local", b"x", "is private"), ("key.txt", b"gh" + b"p_" + b"a" * 36, "password or key"),
                                  ("big.csv", b"1,2\n" * 600000, "very large"), ("words.srt", b"1", "is media"), ("clip.mov ", b"x", "is media"), ("Private /p.md", b"x", "is private"), ("02_Media/n.md", b"x", "is private"),
                                  ("x.cr2", b"x", "is media"), ("t.dat", b"\xff\xfb\x90d" + b"a" * 50, "really an MP3"), ("p.svg", b"<svg>data:image/png;base64," + b"A" * 300, "hidden in its text"),
-                                 ("b.txt", (b"Q" * 76 + b"\n") * 300, "hidden in its text"), ("c.py", b"password = " + b"'hunter2hunter2'", "password or key")):
+                                 ("b.txt", (b"Q" * 76 + b"\n") * 300, "hidden in its text"), ("c.py", b"password = " + b"'hunter2hunter2'", "password or key"), ("d.cfg", b"db_password=" + b"hunter2hunter2\n", "password or key")):
             self.put(name, data)
             self.git("add", "-f", name)
             self.says(text)  # staged
@@ -255,7 +264,16 @@ class Push(unittest.TestCase):
         self.git("push", "-q", "backup", "main")
         self.git("fetch", "-q", "backup")
         self.assertIn("take.txt", self.line("refs/heads/new", self.git("rev-parse", "HEAD")))
-        self.assertIn("take.txt", self.line("refs/heads/new", self.git("rev-parse", "HEAD"), "https://example.com/other.git"))
+        self.assertIn("take.txt", self.line("refs/heads/new", self.git("rev-parse", "HEAD"), "/nowhere/other.git"))
+
+    def test_ci02_an_old_memory_of_the_remote_is_not_trusted(self):
+        self.put("take.txt", PNG)
+        self.commit()
+        self.git("push", "-q", "origin", "main")  # nothing stops this one here; it stands for private history
+        fresh = str(self.far) + "3"
+        subprocess.run(["git", "init", "-q", "--bare", fresh], check=True, env=CLEAN)
+        self.git("remote", "set-url", "origin", fresh)
+        self.assertIn("take.txt", self.line("refs/heads/main", self.git("rev-parse", "HEAD")))
 
     def test_ci02_swapped_objects_ignored_files_and_messages(self):
         self.put("take.txt", PNG)
