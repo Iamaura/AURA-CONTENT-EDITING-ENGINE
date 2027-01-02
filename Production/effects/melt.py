@@ -10,8 +10,9 @@ Before melt[0] the true letters stand. Between, they soften, run together and pu
 overshoot. A library model then takes over with its own surface: put a light hit or a letter pass on that frame.
 
 Optional, still a study (issue #16): "solver": {"align": "box", "level": "volume", "clock": "settle", "cell": .014, "memory_mb": 1024, "cache": "<folder>"}
-keeps the object's weight while it travels, and stops before a grid too big for memory. It also needs "scope" (see scene_state.py)
-and writes scene-state.json next to the frames. Without "solver" nothing changes.
+keeps the object's weight while it travels. Every frame is worked out and judged before the first is filmed; any fault stops the job.
+To film with the faults you know about, add "accept": "<why>" to solver. It also needs "scope" (see scene_state.py), writes
+scene-state.json and melt-report.json, and wants a new folder for each version. Without "solver" nothing changes.
 """
 import argparse
 import json
@@ -55,7 +56,7 @@ def triangles(objects):
     return np.concatenate(points), np.concatenate(tris)
 
 
-def solid(objects):
+def solid(objects, cell=CELL):
     """Close a model's holes so it has an inside."""
     p, t = triangles(objects)
     me = bpy.data.meshes.new("solid")
@@ -63,7 +64,7 @@ def solid(objects):
     o = bpy.data.objects.new("solid", me)
     bpy.context.collection.objects.link(o)
     m = o.modifiers.new("close", "REMESH")
-    m.mode, m.voxel_size = "VOXEL", CELL
+    m.mode, m.voxel_size = "VOXEL", cell
     out = triangles([o])
     bpy.data.objects.remove(o)
     return out
@@ -105,21 +106,22 @@ def when(f, a, b):
     return x * x * (3 - 2 * x)
 
 
-def describe(c, n, start, cam, shapes, colour):
+def describe(c, n, start, cam, shapes, colour, scale, made):
     """This shot in the shared terms, so the composite and the checks need not guess. Stops if anything does not add up."""
-    k, view = scene_state.blender_camera([list(r) for r in cam.matrix_world], 1080, 1920, cam.data.lens, cam.data.sensor_height)
+    size = 1080 * scale // 100, 1920 * scale // 100
+    k, view = scene_state.blender_camera([list(r) for r in cam.matrix_world], *size, cam.data.lens, cam.data.sensor_height)
     state = {
-        "schema": scene_state.NAME, "version": scene_state.VERSION, "id": c.get("id", "melt"), "scope": c.get("scope"), "space": scene_state.SPACE,
+        "schema": scene_state.NAME, "version": scene_state.VERSION, "id": c.get("id", "melt"), "scope": c.get("scope"), "source": None, "made_with": made, "space": scene_state.SPACE,
         "clock": {"fps": [30, 1], "timebase": [1, 30], "first": 1, "last": n, "pts": None},
-        "raster": {"width": 1080, "height": 1920, "pixel_aspect": [1, 1], "pixel_center": .5, "origin": "top-left"},
-        "color": {"primaries": "rec709", "transfer": "AgX, 8-bit PNG", "range": "full"},
+        "raster": {"width": size[0], "height": size[1], "pixel_aspect": [1, 1], "pixel_center": .5, "origin": "top-left"},
+        "color": {"primaries": "rec709", "transfer": "agx", "range": "full"},
         "camera": {"k": k, "distortion": "none", "doubt_px": 0, "poses": [{"frame": f, "world_to_camera": view} for f in range(1, n + 1)]},
         "materials": [{"id": f"{x}-metal", "base_color": list(v), "roughness": c.get("rough", .2), "metallic": c.get("metal", 1), "values": "scene-linear"}
                       for x, v in zip(("word", "object"), colour)],
         "objects": [{"id": x, "kind": kind, "material": f"{x}-metal", "to_world": scene_state.IDENTITY, "sha256": morphfield.fingerprint(*shape),
-                     "topology": "may-change", "volume": "follow", "seed": 0} for (x, kind), shape in zip((("word", "word"), ("object", "mesh")), shapes)],
+                     "topology": "may-change", "volume": "follow" if made["level"] == "volume" else "free", "seed": 0} for (x, kind), shape in zip((("word", "word"), ("object", "mesh")), shapes)],
         "layers": [], "cues": c.get("cues") or [{"id": "melt", "kind": "placeholder", "frame": start, "moves": ["word", "object"], "checked_by": None}],
-        "intervals": c.get("intervals"), "unknown": {} if c.get("intervals") else {"intervals": "no frame plan was given"}}
+        "intervals": c.get("intervals"), "unknown": {"source": "all made in Blender, no footage", **({} if c.get("intervals") else {"intervals": "no frame plan was given"})}}
     bad = scene_state.validate(state)
     if bad:
         raise SystemExit("The shot does not add up: " + "; ".join(bad))
@@ -140,10 +142,13 @@ def main():
     if not 8 <= start < end - 7 or end > n - 6:
         raise SystemExit("Give the word 8 frames to be read, the melt 8 or more, and the object 6 to settle")
     new, clock = dict(c.get("solver") or {}), when
-    if set(new) - {"align", "level", "cell", "memory_mb", "cache", "clock"} or new.get("clock", "legacy") not in ("legacy", "settle"):
-        raise SystemExit("solver takes align, level, cell, memory_mb, cache, and clock (legacy or settle)")
+    if set(new) - {"align", "level", "cell", "memory_mb", "cache", "clock", "accept"} or new.get("clock", "legacy") not in ("legacy", "settle"):
+        raise SystemExit("solver takes align, level, cell, memory_mb, cache, accept, and clock (legacy or settle)")
     if new.pop("clock", "legacy") == "settle":
         clock = morphplan.settle
+        if end > n - 12:
+            raise SystemExit("The settle clock needs 12 frames after the melt to come to rest")
+    accept = new.pop("accept", None)
     if "solver" in c and not {"align", "level"} <= set(new):
         raise SystemExit("solver needs align and level, so the record says what was used")
     for o in list(bpy.data.objects):
@@ -166,12 +171,18 @@ def main():
         world.prop(kind, (0, 0, 0), high, c.get("turn_object", 0))
         real = [o for o in bpy.data.objects if o not in had and o.type == "MESH"]
     thing = [o for o in bpy.data.objects if o not in had and o.type == "MESH"]
-    b_points, b_tris = solid(thing)
+    b_points, b_tris = solid(thing, new.get("cell", CELL))
     a_points, a_tris = triangles(letters)
     morph = low = size = goal = middle = None
     if new:
         morph = morphfield.Morph((a_points, a_tris), (b_points, b_tris), **new)
-        print("GRID " + json.dumps(morph.grid))
+        shots, rows, found = morphfield.film(morph, [(f, clock(f, start, end)) for f in range(start, n + 1)])
+        made = {"tool": "melt.py", "solver": morphplan.VERSION, "blender": bpy.app.version_string, "openvdb": ".".join(map(str, vdb.LIBRARY_VERSION)),
+                "align": morph.align, "level": morph.level, "clock": "settle" if clock is morphplan.settle else "legacy", "cell": morph.grid["cell"],
+                "band": morph.band, "samples": a.samples, "accepted": accept or "", "takes_over": kind if real else ""}
+        print("MELT " + json.dumps({"grid": morph.grid, "faults": found}))
+        if found and not (isinstance(accept, str) and accept.strip()):
+            raise SystemExit("Nothing was filmed: " + "; ".join(found))
     else:
         both = np.concatenate([a_points, b_points])
         low = both.min(0) - .12
@@ -199,11 +210,12 @@ def main():
             return
         share = None
         if morph:
-            v, tri, quad, share, _ = morph.frame(t)
+            v, tri, quad, share, _ = shots[f]
             tri, quad = tri[:, ::-1], quad[:, ::-1]  # turned back below, so these faces point outward
         else:
             v, tri, quad = between(a_points, a_tris, goal, middle, low, size, t, f)
-        v[:, 2] = np.maximum(v[:, 2], .002)
+        if not morph:
+            v[:, 2] = np.maximum(v[:, 2], .002)
         m = bpy.data.meshes.new("melt")
         m.from_pydata(v.tolist(), [], tri[:, ::-1].tolist() + quad[:, ::-1].tolist())
         m.materials.append(mat)
@@ -217,9 +229,13 @@ def main():
     cam.location, cam.rotation_euler = (0, -4.6, 1.0), (math.radians(87), 0, 0)
     if new:
         bpy.context.view_layer.update()
-        state = describe(c, n, start, cam, (morph.a, morph.b), (first, last))
+        state = describe(c, n, start, cam, (morph.a, morph.b), (first, last), a.scale, made)
         Path(a.out).mkdir(parents=True, exist_ok=True)
-        (Path(a.out) / "scene-state.json").write_text(json.dumps(state, indent=1) + "\n")
+        for name, data in (("scene-state.json", state), ("melt-report.json", {"faults": found, "accepted": accept, "grid": morph.grid, "rows": rows})):
+            path, text = Path(a.out) / name, json.dumps(data, indent=1) + "\n"
+            if path.exists() and path.read_text() != text:
+                raise SystemExit(f"{path} describes other frames. Use a new folder")
+            path.write_text(text)
     shot = rooms.render
     s.render.use_motion_blur = False
     shot(a, n)

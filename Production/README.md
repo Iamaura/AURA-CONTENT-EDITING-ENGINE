@@ -64,7 +64,7 @@ Check [what IAMAURA has decided](CREATIVE_DECISIONS.md) before proposing or revi
 
 Start world-morphing work from the [World Morphing library](visual-research/world-morphing/README.md): sequence breakdowns, Fusion guide, concepts, shoot list and backlog.
 
-**Division 04 computational VFX:** [approved research and implementation plan](visual-research/world-morphing/COMPUTATIONAL_VFX.md) and [Astra activation prompt](visual-research/world-morphing/DIVISION_04_ACTIVATION.md), tracked in [#16](https://github.com/Iamaura/AURA-CONTENT-EDITING-ENGINE/issues/16). Build the shared scene-state and generalized SDF foundation first, integrate with existing craft/verification owners; no new installs or unapproved renders.
+**Division 04 computational VFX:** [approved research and implementation plan](visual-research/world-morphing/COMPUTATIONAL_VFX.md) and [Astra activation prompt](visual-research/world-morphing/DIVISION_04_ACTIVATION.md), tracked in [#16](https://github.com/Iamaura/AURA-CONTENT-EDITING-ENGINE/issues/16). Build the shared scene-state and generalized SDF foundation first, integrate with existing craft/verification owners; no new installs or unapproved renders. [What is built and proved so far](visual-research/world-morphing/DIVISION_04_STATUS.md).
 
 ## Director’s Room pilot
 

@@ -16,7 +16,6 @@ import json
 import os
 from pathlib import Path
 import sys
-import zipfile
 
 try:
     import numpy as np
@@ -165,17 +164,19 @@ def measure(p, t):
 
     bubbles are closed pockets inside the solid: nobody sees them in metal, but glass shows them. least is the smallest piece's volume."""
     if not len(t):
-        return {"volume": 0.0, "pieces": 0, "bubbles": 0, "least": 0.0, "holes": 0, "open_edges": 0, "low": None, "high": None}
+        return {"volume": 0.0, "pieces": 0, "bubbles": 0, "least": 0.0, "holes": 0, "open_edges": 0, "twisted": 0, "low": None, "high": None}
     p, t = weld(np.asarray(p, np.float64), np.asarray(t, np.int64))
     part = cones(p, t)
     e = np.concatenate([t[:, [0, 1]], t[:, [1, 2]], t[:, [2, 0]]])
     _, n = np.unique(np.sort(e, 1), axis=0, return_counts=True)
     name = names(len(p), t)
+    _, back = np.unique(np.sort(e, 1), axis=0, return_inverse=True)
+    twisted = int((np.bincount(back.reshape(-1), np.where(e[:, 0] < e[:, 1], 1, -1)) != 0).sum())  # neighbours that face opposite ways
     used = np.unique(t)
     each = np.bincount(np.unique(name[t[:, 0]], return_inverse=True)[1], part)
     euler = len(used) - len(n) + len(t)
     return {"volume": float(part.sum()), "pieces": int((each > 0).sum()), "bubbles": int((each <= 0).sum()), "least": float(each[each > 0].min(initial=np.inf)) if (each > 0).any() else 0.0,
-            "holes": int(round(len(each) - euler / 2)), "open_edges": int((n % 2).sum()),
+            "holes": int(round(len(each) - euler / 2)), "open_edges": int((n % 2).sum()), "twisted": twisted,
             "low": p.min(0).tolist(), "high": p.max(0).tolist()}
 
 
@@ -214,6 +215,32 @@ def surface(f, grid, level):
     return p * grid["cell"] + np.float32(grid["low"]), t, q
 
 
+def nearest(tree, p):
+    return max(tree.find_nearest(v)[3] for v in p.tolist())
+
+
+def film(morph, progress):
+    """Every frame worked out, measured and judged before any is filmed. progress: [(frame, u)], starting at 0."""
+    from mathutils.bvhtree import BVHTree
+    tree = lambda p, t: BVHTree.FromPolygons(p.tolist(), t.tolist())
+    shots, rows, last, seen = {}, [], None, {}
+    for f, u in progress:
+        if u not in seen:
+            seen[u] = morph.frame(u)
+        p, t, q, share, facts = shots[f] = seen[u]
+        whole = flat(t, q)
+        now = tree(p, whole)
+        r = {"frame": f, "u": u, **measure(p, whole), **facts, "shape": fingerprint(p, whole)[:16]}
+        if last:
+            r["step"] = max(nearest(last[0], p), nearest(now, last[1]))  # both ways, so a part that appears or goes counts too
+        for at, shape in ((0, morph.a), (1, morph.b)):
+            if u == at and not any(x["u"] == at for x in rows):
+                r["gap"] = max(nearest(tree(*shape), p), nearest(now, shape[0]))
+        rows.append(r)
+        last = now, p
+    return shots, rows, morphplan.faults(rows, morph.grid["cell"], morph.ends)
+
+
 class Morph:
     """a and b are (points, triangles) in world space, metres, closed."""
 
@@ -228,24 +255,34 @@ class Morph:
             p = np.asarray(p, np.float32)
             if not len(t) or not np.isfinite(p).all():
                 raise ValueError(f"the {name} shape is empty or not finite")
+            if np.min(t) < 0 or np.max(t) >= len(p):
+                raise ValueError(f"the {name} shape has faces that name missing points")
             p, t = weld(p, np.asarray(t))
             shapes.append((p, t))
             m = measure(p, t)
             if m["open_edges"]:
                 raise ValueError(f"the {name} shape has {m['open_edges']} open edges, so inside and outside are unknown. Close it first (melt.solid)")
+            if m["twisted"]:
+                raise ValueError(f"neighbouring faces of the {name} shape point opposite ways. Close it first (melt.solid)")
             if not m["volume"] > 0:
                 raise ValueError(f"the {name} shape is turned inside out")
+            if m["bubbles"]:
+                raise ValueError(f"part of the {name} shape is a pocket or inside out. Close it first (melt.solid)")
             self.ends.append(m)
         self.a, self.b = shapes
         self.boxes = [np.float32([p.min(0), p.max(0)]) for p, _ in (self.a, self.b)]
         far = [self.box(u) for u in (0, 1, reach)] if align == "box" else self.boxes
         self.reach = reach
         # Shapes that stay where they are can be far apart, so their distances must reach across the whole grid
-        self.plan = lambda band: morphplan.plan(np.min([v[0] for v in far], 0).tolist(), np.max([v[1] for v in far], 0).tolist(), cell, pad, memory_mb, band)
+        self.plan = lambda band: morphplan.plan(np.min([v[0] for v in far], 0).tolist(), np.max([v[1] for v in far], 0).tolist(), cell, pad, memory_mb, band, sum(len(t) for _, t in shapes))
         self.grid = self.plan(None if align == "none" else 16)
         self.full, self.band = max(self.grid["size"]), self.grid["band"]
         fa, fb = self.field(*self.a), self.field(*self.b)
         self.volumes = [volume(f, cell) for f in (fa, fb)]
+        for name, m, v in zip(("first", "second"), self.ends, self.volumes):
+            if abs(v / m["volume"] - 1) > .1:
+                raise ValueError(f"the {name} shape holds {v / m['volume']:.0%} of its own volume on this grid. It overlaps itself, or is thinner than a cell")
+        self.floor = min(float(p[:, 2].min()) for p, _ in shapes)
         self.still = (fa, fb) if align == "none" else None
 
     def box(self, u):
@@ -268,7 +305,7 @@ class Morph:
             try:
                 with np.load(path, allow_pickle=False) as z:
                     f, said = z["field"], str(z["sha256"])
-            except (OSError, ValueError, KeyError, zipfile.BadZipFile):
+            except Exception:  # a damaged file can fail in many ways; all of them stop the work below
                 f, said = np.empty(0), None
             if hashlib.sha256(f.tobytes()).hexdigest() != said:
                 raise ValueError(f"{path.name} is damaged. Remove it and run again")
@@ -300,4 +337,6 @@ class Morph:
         i = tuple(np.clip(np.rint((p - np.float32(self.grid["low"])) / self.grid["cell"]).astype(int), 0, np.array(self.grid["size"]) - 1).T)
         share = material(owner(fa[i], fb[i], 4 * self.grid["cell"]), min(u, 1))
         p, t, q, keep, dust = sweep(p, t, q, self.grid["cell"] ** 3)
-        return p, t, q, share[keep], {"dust": dust, "level": level, "target": want if self.level == "volume" else None, "band": self.band}
+        lift = max(0.0, self.floor - float(p[:, 2].min()))  # it rests on the floor; raised whole, never squashed flat
+        p = p + np.float32([0, 0, lift])
+        return p, t, q, share[keep], {"lift": lift, "dust": dust, "level": level, "target": want if self.level == "volume" else None, "band": self.band}

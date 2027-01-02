@@ -69,7 +69,11 @@ class Maths(unittest.TestCase):
         at = [sum(a * b for a, b in zip(r, (.5, .5, 1))) for r in m]
         self.assertEqual(at, [.5, .5, 1])
         self.assertEqual(s.recentre(m, .5, 0), zoom)
+        self.assertEqual(s.recentre_k([9, 9, 540, 960], .5, 0), [9, 9, 539.5, 959.5])
         self.assertEqual(s.track_from({"frames": [{"matrix": zoom, "doubt_px": .2}]}, .5), [{"matrix": m, "doubt_px": .2}])
+
+    def test_d0401_a_longer_lens_sees_less(self):
+        self.assertEqual(s.blender_camera(s.IDENTITY, 1080, 1920, 60, 24)[0], [4800, 4800, 540, 960])
 
     def test_d0401_every_frame_rate_keeps_exact_time(self):
         for fps in (24, 25, 30, 60, Fraction(24000, 1001), Fraction(30000, 1001), Fraction(60000, 1001)):
@@ -115,7 +119,10 @@ class Contract(unittest.TestCase):
             (["cues", 0, "frame"], 99, "outside the shot"), (["cues", 0, "moves"], ["ghost"], "not in the scene"),
             (["cues", 0, "kind"], "lyric", "checked it by ear"), (["intervals", 1, "world"], None, "joint action"),
             (["intervals", 1, "first"], 14, "gap"), (["scope", "use"], "production", "approval"), (["scope", "rights"], "", "licence"),
-            (["surprise"], 1, "unknown fields"), (["color", "transfer"], None, "without a reason"),
+            (["surprise"], 1, "unknown fields"), (["scope", "rights"], "Unknown", "licence"), (["color", "primaries"], "banana", "is one of"), (["space", "order"], "row-major", "more than"),
+            (["camera", "k", 0], 10 ** 400, "finite"), (["camera", "k", 0], 24, "square"), (["clock", "last"], 10 ** 15, "200,000"), (["unknown", "ghost"], "x", "ghost is given"),
+            (["clock", "pts"], [*range(59), 90], "missing or the rate"), (["layers", 0], flow | {"frames": [0, 5]}, "uncovered"), (["layers", 0], flow | {"step": 0}, "step says"),
+            (["layers", 0, "covers"], "hair", "covers is one of"), (["source"], {"sha256": "x", "first_frame": 0}, "fingerprint"), (["made_with"], {}, "name the tool"), (["color", "transfer"], None, "without a reason"),
         ]
         for path, value, why in cases:
             broken = deepcopy(self.good)
@@ -127,6 +134,15 @@ class Contract(unittest.TestCase):
         ok = deepcopy(self.good)
         ok["layers"][0] = flow
         self.assertEqual(s.validate(ok), [])
+
+    def test_d0401_29_97_is_not_30(self):
+        for fps, other in (((30000, 1001), 30), ((24, 1), Fraction(24000, 1001))):
+            c = s.clock_from([Fraction(i) / other for i in range(60)], Fraction(*fps))
+            self.assertRegex("\n".join(s.validate({**self.good, "clock": {**c, "fps": list(fps)}})), "stated fps")
+            c = s.clock_from([Fraction(i) / Fraction(*fps) for i in range(60)], Fraction(*fps))
+            self.assertEqual(s.validate({**self.good, "clock": c}), [])
+        rounded = {"fps": [30000, 1001], "timebase": [1, 600], "first": 0, "last": 59, "pts": [round(i * 20.02) for i in range(60)]}
+        self.assertEqual(s.validate({**self.good, "clock": rounded}), [])
 
     def test_d0401_every_missing_part_is_noticed(self):
         for k in self.good:
@@ -158,6 +174,9 @@ class Contract(unittest.TestCase):
             p = Path(d) / "x.json"
             p.write_text(FIX.read_text().replace('"doubt_px": 0', '"doubt_px": NaN'))
             with self.assertRaisesRegex(ValueError, "NaN"):
+                s.load(p)
+            p.write_text(FIX.read_text().replace('"version": 1,', '"version": 1, "version": 1,'))
+            with self.assertRaisesRegex(ValueError, "twice"):
                 s.load(p)
 
 

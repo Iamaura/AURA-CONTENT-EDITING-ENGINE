@@ -7,10 +7,11 @@ It describes; it never approves. An approval named here still has to exist in th
 
 Fixed conventions, so nobody has to guess:
   world     right-handed, Z up, metres. Matrices are 4x4 rows and act on column vectors: p' = M p
-  camera    OpenCV axes: x right, y down, z forward. K = [fx, fy, cx, cy] in pixels
+  camera    OpenCV axes: x right, y down, z forward. K = [fx, fy, cx, cy] in pixels, counted by the picture's own pixel_center
   picture   origin top left. pixel_center 0.5: the first pixel covers 0 to 1 (Blender, typeworld.py).
             pixel_center 0: the first pixel is at 0 (OpenCV, matchmove.py). Half a pixel apart, so it must be said
-  time      fps and timebase are whole-number pairs. Frames run first to last, both included, as in shot.json
+  time      fps and timebase are whole-number pairs. Frames run first to last, both included, as in shot.json.
+            intervals count from 0 at `first`, as evolution.ledger does
   flow      pixels, pointing from the picture at `from_frame` to the picture at `to_frame`
 Anything unknown is written as null with a reason under "unknown", never left out and never filled with a guess.
 """
@@ -72,6 +73,7 @@ def trs(t=(0, 0, 0), q=(1, 0, 0, 0), s=(1, 1, 1)):
 
 def slerp(a, b, u):
     """The short way round between two turns, at a steady speed."""
+    a, b = ([v / math.sqrt(sum(k * k for k in q)) for v in q] for q in (a, b))
     d = sum(x * y for x, y in zip(a, b))
     b, d = (b, d) if d >= 0 else ([-v for v in b], -d)
     if d > .9995:
@@ -126,19 +128,27 @@ def recentre(homography, have, want):
     return mul(mul([[1, 0, d], [0, 1, d], [0, 0, 1]], homography), [[1, 0, -d], [0, 1, -d], [0, 0, 1]])
 
 
+def recentre_k(k, have, want):
+    """The same for a lens: only its centre moves."""
+    return [k[0], k[1], k[2] + want - have, k[3] + want - have]
+
+
 def seconds(clock, frame):
-    """Exact time of a frame, from its own stamp when there is one."""
+    """Exact time of a frame after the first one, from its own stamp when there is one."""
     if not clock["first"] <= frame <= clock["last"]:
         raise ValueError(f"frame {frame} is outside {clock['first']} to {clock['last']}")
     if clock["pts"] is not None:
-        return clock["pts"][frame - clock["first"]] * Fraction(*clock["timebase"])
+        return (clock["pts"][frame - clock["first"]] - clock["pts"][0]) * Fraction(*clock["timebase"])
     return (frame - clock["first"]) / Fraction(*clock["fps"])
 
 
 # ---- the contract ----
 
 def number(v):
-    return type(v) in (int, float) and math.isfinite(v)
+    try:
+        return type(v) in (int, float) and math.isfinite(v)
+    except OverflowError:
+        return False
 
 
 def matrix(v):
@@ -149,7 +159,10 @@ def text(v):
     return isinstance(v, str) and bool(v.strip())
 
 
-TOP = "schema version id scope space clock raster color camera materials objects layers cues intervals unknown".split()
+TOP = "schema version id scope source made_with space clock raster color camera materials objects layers cues intervals unknown".split()
+VAGUE = {"unknown", "none", "n/a", "na", "tbd", "todo", "?", "-"}
+COLOR = {"primaries": ("rec709", "rec2020", "p3-d65", "aces-ap0", "aces-ap1"), "range": ("full", "limited"),
+         "transfer": ("scene-linear", "srgb", "rec709", "gamma24", "agx", "hlg", "pq", "apple-log")}
 LAYER = {"matte": {"alpha": ("straight", "premultiplied"), "covers": ("foreground", "face", "core", "edge", "visible", "unknown")},
          "depth": {"measure": ("metric", "relative"), "grows": ("away", "toward")},
          "flow": {"unit": ("pixel",), "points": ("from_to",)}}
@@ -157,7 +170,7 @@ LAYER = {"matte": {"alpha": ("straight", "premultiplied"), "covers": ("foregroun
 
 def validate(s):
     """Every fault in plain words. An empty list means consistent, not true, good or approved."""
-    bad = []
+    bad, asked = [], set()
 
     def need(ok, why):
         if not ok:
@@ -185,6 +198,7 @@ def validate(s):
         return bad or ["state: missing"]
     need(s["schema"] == NAME and type(s["version"]) is int and s["version"] == VERSION, f"state: this reads {NAME} version {VERSION} only")
     need(isinstance(s["id"], str) and ID.fullmatch(s["id"]), "state: needs a simple id")
+    need(not isinstance(s["space"], dict) or not set(s["space"]) - set(SPACE), "space: says more than this contract can mean")
     for a, b in SPACE.items():
         need(isinstance(s["space"], dict) and s["space"].get(a) == b, f"space: {a} must be {b}. Convert first, never relabel")
     need(isinstance(s["unknown"], dict) and all(text(v) for v in s["unknown"].values()), "unknown: give a reason for each thing not known")
@@ -193,30 +207,42 @@ def validate(s):
     def known(v, where):
         """A null is honest only when its reason is written down."""
         if v is None:
+            asked.add(where)
             need(where in gaps, f"{where}: is null without a reason under unknown")
         return v is not None
 
     if shape(s["scope"], ("use", "reference", "rights"), "scope"):
         use = s["scope"]["use"]
         need(use in ("synthetic", "study", "production"), "scope: use is synthetic, study or production")
-        need(text(s["scope"]["rights"]), "scope: say who owns the inputs or which licence covers them")
+        need(text(s["scope"]["rights"]) and s["scope"]["rights"].strip().lower() not in VAGUE, "scope: say who owns the inputs or which licence covers them")
         ref = s["scope"]["reference"]
-        need(text(ref) or ref is None and use == "synthetic", "scope: real footage needs the approval it was given under")
+        need(text(ref) and ref.strip().lower() not in VAGUE or ref is None and use == "synthetic", "scope: real footage needs the approval it was given under")
 
+    if known(s["source"], "source") and shape(s["source"], ("sha256", "first_frame"), "source"):
+        need(isinstance(s["source"]["sha256"], str) and SHA.fullmatch(s["source"]["sha256"]), "source: sha256 is not a file fingerprint")
+        need(type(s["source"]["first_frame"]) is int and s["source"]["first_frame"] >= 0, "source: first_frame is the frame of the file this shot starts on")
+    need(isinstance(s["made_with"], dict) and s["made_with"] and all(isinstance(v, str) or number(v) for v in s["made_with"].values()),
+         "made_with: name the tool and its settings")
     c, span = s["clock"], None
     if shape(c, ("fps", "timebase", "first", "last", "pts"), "clock"):
         for k in ("fps", "timebase"):
             v = c[k]
             if not need(isinstance(v, list) and len(v) == 2 and all(type(x) is int and x > 0 for x in v), f"clock: {k} must be two whole numbers, such as [30000, 1001]"):
                 return bad
-        if need(type(c["first"]) is int and type(c["last"]) is int and 0 <= c["first"] <= c["last"], "clock: first and last must be frames in order"):
+        if need(type(c["first"]) is int and type(c["last"]) is int and 0 <= c["first"] <= c["last"] < c["first"] + 200000, "clock: first and last must be frames in order, 200,000 at most"):
             span = (c["first"], c["last"])
             if c["pts"] is not None:
                 p = c["pts"]
                 if need(isinstance(p, list) and all(type(x) is int for x in p) and len(p) == span[1] - span[0] + 1, "clock: one time stamp per frame, no more and no fewer"):
                     need(all(a < b for a, b in zip(p, p[1:])), "clock: time stamps must run forward")
+                    usual = Fraction(c["fps"][1] * c["timebase"][1], c["fps"][0] * c["timebase"][0])
+                    need(all(abs(b - a - usual) <= usual / 2 + 1 for a, b in zip(p, p[1:])), "clock: a frame is missing or the rate changes inside the shot")
                     mean = (p[-1] - p[0]) * Fraction(*c["timebase"]) / max(len(p) - 1, 1)
-                    need(len(p) < 2 or abs(mean * Fraction(*c["fps"]) - 1) < Fraction(1, 50), "clock: the time stamps do not run at the stated fps")
+                    slack = Fraction(4, 10000)  # 29.97 is not 30
+                    if usual.denominator != 1:  # stamps had to be rounded: two ticks, and only when ticks are fine enough to tell
+                        need(usual >= 10, "clock: the timebase is too coarse to show the stated fps")
+                        slack += 2 / (usual * max(len(p) - 1, 1))
+                    need(len(p) < 2 or abs(mean * Fraction(*c["fps"]) - 1) < slack, "clock: the time stamps do not run at the stated fps")
     inside = lambda f: type(f) is int and span is not None and span[0] <= f <= span[1]
 
     size = None
@@ -230,13 +256,13 @@ def validate(s):
     if shape(s["color"], ("primaries", "transfer", "range"), "color"):
         for k, v in s["color"].items():
             if known(v, f"color.{k}"):
-                need(text(v), f"color: {k} must be named")
+                need(v in COLOR[k] if k in COLOR else True, f"color: {k} is one of {', '.join(COLOR.get(k, ()))}")
 
     cam = s["camera"]
     if known(cam, "camera") and shape(cam, ("k", "distortion", "poses", "doubt_px"), "camera"):
         k = cam["k"]
         if need(isinstance(k, list) and len(k) == 4 and all(map(number, k)), "camera: k must be four finite numbers"):
-            need(k[0] > 0 and k[1] > 0, "camera: focal length must be above 0")
+            need(k[0] > 0 and k[1] > 0 and abs(k[0] / k[1] - 1) < .02, "camera: focal lengths must be above 0 and alike, because pixels are square")
             need(size is None or (0 <= k[2] <= size[0] and 0 <= k[3] <= size[1]), "camera: the centre of the lens is outside the picture")
         if known(cam["distortion"], "camera.distortion"):
             need(cam["distortion"] == "none", "camera: only an undistorted picture is supported. Undistort it first")
@@ -292,9 +318,14 @@ def validate(s):
             need(x[k] in allowed, f"{w}: {k} is one of {', '.join(allowed)}")
         f = x["frames"]
         ok = need(isinstance(f, list) and len(f) == 2 and all(map(inside, f)) and f[0] <= f[1], f"{w}: covers frames outside the shot")
+        full = f
         if kind == "flow" and need(type(x["step"]) is int and x["step"] != 0, f"{w}: step says how many frames ahead (+) or back (-) it points"):
             need(not ok or all(inside(v + x["step"]) for v in f), f"{w}: points to a frame outside the shot")
-        elif ok and kind != "flow" and f != list(span):
+            full = [span[0] + max(0, -x["step"]), span[1] - max(0, x["step"])] if span else f
+        elif kind != "flow":
+            full = list(span or ())
+        if ok and f != full:
+            asked.add(f"layer.{x['id']}.frames")
             need(f"layer.{x['id']}.frames" in gaps, f"{w}: leaves frames uncovered without a reason under unknown")
         need(text(x["invalid"]), f"{w}: say how missing pixels are marked")
         if known(x["confidence"], f"layer.{x['id']}.confidence"):
@@ -315,13 +346,24 @@ def validate(s):
             evolution.ledger({"frames": span[1] - span[0] + 1, "intervals": s["intervals"]})
         except (ValueError, KeyError, TypeError) as e:
             need(False, f"intervals: {e}")
+    for k in sorted(map(str, set(gaps) - asked)):
+        need(False, f"unknown: {k} is given, or is not part of this")
     return bad
 
 
-def load(path):
+def read(path):
     def refuse(word):
         raise ValueError(f"{word} is not a number this can use")
-    s = json.loads(Path(path).read_text(encoding="utf-8"), parse_constant=refuse)
+
+    def once(pairs):
+        if len({k for k, _ in pairs}) != len(pairs):
+            raise ValueError("the same field is written twice")
+        return dict(pairs)
+    return json.loads(Path(path).read_text(encoding="utf-8"), parse_constant=refuse, object_pairs_hook=once)
+
+
+def load(path):
+    s = read(path)
     bad = validate(s)
     if bad:
         raise ValueError("; ".join(bad))
@@ -355,7 +397,7 @@ def main():
         print(__doc__)
         return 2
     try:
-        bad = validate(json.loads(Path(sys.argv[1]).read_text(encoding="utf-8")))
+        bad = validate(read(sys.argv[1]))
     except (OSError, ValueError) as e:
         print(f"Stopped: {e}", file=sys.stderr)
         return 2

@@ -8,7 +8,7 @@
   cost --cell .014                     peak memory and time of one field pair on the word's grid
   camera                               this engine's projection against Blender's own
   film MELT.PY [--add '{"solver": ...}']  fingerprints of the shapes melt.py, or a copy of it, makes. Proves nothing moved
-  cache, refuse                        stored fields and bad shapes
+  cache, refuse, band, heavy           stored fields, bad shapes, a narrow band against a full one, memory of a dense mesh
 
 Prints one line starting LAB with the result as JSON.
 """
@@ -68,7 +68,7 @@ PAIRS = {"same": lambda: (ball((0, 0, .4), .3), ball((0, 0, .4), .3)), "balls": 
          "ring": lambda: (ball((0, 0, .4), .3), ring()), "word": lambda: (word(), ring())}
 
 
-def closest(tree, p, most=1500):
+def closest(tree, p, most=40000):
     """How far points sit from a surface: the largest and the middle distance."""
     d = [tree.find_nearest(v)[3] for v in p[::max(1, len(p) // most)].tolist()]
     return max(d), float(np.median(d))
@@ -106,9 +106,9 @@ def trial(a):
         r = {"frame": f, "u": u, "shape": mf.fingerprint(p, t)[:16], **mf.measure(p, t), "target": facts.get("target"), "band": facts.get("band"), "dust": facts.get("dust")}
         below = float(p[:, 2].min()) if len(p) else 0.0
         r["under_floor"] = max(0.0, -below)
-        if len(t) and not a.quick:
+        if len(t):
             now = BVHTree.FromPolygons(p.tolist(), t.tolist())
-            if tree and f <= start + n:  # both ways, so a part that appears or disappears counts too
+            if tree and f <= start + n and not a.quick:  # both ways, so a part that appears or disappears counts too
                 r["step"] = max(closest(tree, p)[0], closest(now, last)[0])
             for name, k, shape in (("first", start, first), ("second", start + n, second)):
                 if f == k:
@@ -120,7 +120,7 @@ def trial(a):
         else:
             tree = None
         rows.append(r)
-    allowed = morphplan.faults([r for r in rows if r["frame"] <= start + n], a.cell, ends)
+    allowed = morphplan.faults(rows, a.cell, ends)
     vols = [r["volume"] for r in rows if r["frame"] <= start + n]
     steps = [r["step"] for r in rows if "step" in r]
     return {"pair": a.pair, "way": a.way, "clock": a.clock, "cell": a.cell, "grid": grid, "ends": [[round(e["volume"], 5), e["pieces"], e["holes"]] for e in ends],
@@ -173,7 +173,7 @@ def film(a):
     spec = importlib.util.spec_from_file_location("copy_of_melt", a.file)
     m = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(m)
-    out = {"host": [bpy.app.version_string, ".".join(map(str, m.vdb.LIBRARY_VERSION))], "shapes": {}}
+    me, out = None, {"host": [bpy.app.version_string, ".".join(map(str, m.vdb.LIBRARY_VERSION))], "shapes": {}}
 
     def collect(_, count):
         for f in map(int, a.at.split(",")):
@@ -193,10 +193,15 @@ def film(a):
     with tempfile.TemporaryDirectory() as d:
         shot = {"word": "GOLD", "font": "fonts:anton", "object": "ring", "height": .8, "frames": 60, "melt": [18, 42], "light": "x", "floor": "x"}
         (Path(d) / "shot.json").write_text(json.dumps({**shot, **json.loads(a.add)}))
-        sys.argv = ["melt", "--", d + "/shot.json", "--out", d]
-        m.main()
+        sys.argv = ["melt", "--", d + "/shot.json", "--out", d, "--scale", "50"]
+        try:
+            m.main()
+        except SystemExit as e:
+            out["stopped"] = str(e)
         state = Path(d) / "scene-state.json"
-        out["state"] = scene_state.validate(json.loads(state.read_text())) if state.exists() else None
+        out["state"] = scene_state.validate(scene_state.read(state)) if state.exists() else None
+        if state.exists():
+            out["size"], out["made_with"] = [scene_state.read(state)["raster"][k] for k in ("width", "height")], scene_state.read(state)["made_with"]
     return out
 
 
@@ -221,12 +226,33 @@ def cache(a):
     return {"same": len(set(made.values())) == 1, "files": len(kept), "files_after_new_cell": after, "damaged": stopped}
 
 
+def band(a):
+    """A narrow band must give exactly the shape a full one gives."""
+    first, second = PAIRS["ring"]()
+    thin, full = (mf.Morph(first, second, cell=.04) for _ in range(2))
+    full.grid = full.plan(full.full)
+    full.band = full.grid["band"]
+    return {"same": [mf.fingerprint(*thin.frame(u)[:2]) == mf.fingerprint(*full.frame(u)[:2]) for u in (.3, .6, .9)], "bands": [thin.band, full.band]}
+
+
+def heavy(a):
+    """A dense mesh on a small grid: most of the memory is the mesh."""
+    bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=7, radius=.3)
+    shape = melt.triangles([bpy.context.object])
+    before = mb()
+    m = mf.Morph(shape, shape, cell=.03, memory_mb=1024)
+    m.frame(.5)
+    return {"planned_mb": m.grid["peak_mb"], "added_mb": round(mb() - before, 1), "triangles": len(shape[1])}
+
+
 def refuse(a):
     """Bad shapes must be named, not filmed."""
     good, out = ball((0, 0, .4), .3), {}
     p, t = good
     for name, shape, more in (("open", (p, t[:-9]), {}), ("inside_out", (p, t[:, ::-1]), {}), ("nan", (np.where(np.arange(len(p))[:, None] == 5, np.nan, p), t), {}),
-                              ("empty", (p, t[:0]), {}), ("too_big", good, {"cell": .002}), ("apart", ball((2, 0, .4), .3), {"align": "none", "level": "zero"})):
+                              ("empty", (p, t[:0]), {}), ("twisted", (p, np.where(np.arange(len(t))[:, None] % 3 == 0, t[:, ::-1], t)), {}), ("missing_point", (p, np.where(t == 4, 99999, t)), {}),
+                              ("half_inside_out", (np.concatenate([p, p + np.float32([1, 0, 0])]), np.concatenate([t, t[:, ::-1] + len(p)])), {}),
+                              ("overlap", (np.concatenate([p, p + np.float32([.1, 0, 0])]), np.concatenate([t, t + len(p)])), {}), ("too_big", good, {"cell": .002}), ("apart", ball((2, 0, .4), .3), {"align": "none", "level": "zero"})):
         try:
             mf.Morph(good, shape, **{"cell": .05, "memory_mb": 256, **more}).frame(.5)
             out[name] = None
@@ -256,8 +282,10 @@ def main():
     f.add_argument("--at", default="24,36")
     s.add_parser("cache")
     s.add_parser("refuse")
+    s.add_parser("band")
+    s.add_parser("heavy")
     a = p.parse_args(sys.argv[sys.argv.index("--") + 1:])
-    print("LAB " + json.dumps({"trial": trial, "cost": cost, "camera": camera, "film": film, "cache": cache, "refuse": refuse}[a.job](a)))
+    print("LAB " + json.dumps({"trial": trial, "cost": cost, "camera": camera, "film": film, "cache": cache, "refuse": refuse, "band": band, "heavy": heavy}[a.job](a)))
 
 
 if __name__ == "__main__":

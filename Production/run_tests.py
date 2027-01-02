@@ -65,6 +65,8 @@ BREAKS = [
     ("effects/scene_state.py", "d = want - have", "d = 0", "test_scene_state.Maths.test_d0401_half_a_pixel_between_tools_is_kept", "D04-01"),
     ("effects/scene_state.py", "and math.isfinite(v)", "", "test_scene_state.Contract.test_d0401_each_fault_is_named", "D04-01"),
     ("effects/scene_state.py", "need(where in gaps,", "need(True,", "test_scene_state.Contract.test_d0401_each_fault_is_named", "D04-01"),
+    ("effects/scene_state.py", "Fraction(4, 10000)", "Fraction(1, 50)", "test_scene_state.Contract.test_d0401_29_97_is_not_30", "D04-01"),
+    ("effects/morphplan.py", " + triangles * TRIANGLE_BYTES) /", ") /", "test_morphplan.Plan.test_d0402_a_dense_mesh_counts_too", "D04-02"),
     ("effects/morphplan.py", "if need > memory_mb:", "if False:", "test_morphplan.Plan.test_d0402_too_big_is_refused_and_never_made_coarser", "D04-02"),
     ("effects/morphplan.py", "if not r[\"pieces\"] or not r[\"volume\"] > 0:", "if False:", "test_morphplan.Judge.test_d0402_each_fault_is_named", "D04-02"),
     ("effects/morphplan.py", "1 + over * x * x *", "1 + over * x *", "test_morphplan.Time.test_d0402_the_new_clock_lands_without_a_knock", "D04-02"),

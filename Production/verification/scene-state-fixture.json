@@ -7,6 +7,8 @@
   "reference": null,
   "rights": "made for this test"
  },
+ "source": null,
+ "made_with": {"tool": "written by hand for the tests"},
  "space": {
   "handed": "right",
   "up": "+Z",
@@ -193,6 +195,7 @@
   }
  ],
  "unknown": {
+  "source": "no footage in this example",
   "object.word.sha256": "made in code, not from a file",
   "object.ring.sha256": "made in code, not from a file"
  }
