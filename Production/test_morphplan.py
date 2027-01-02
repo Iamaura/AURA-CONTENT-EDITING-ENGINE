@@ -38,19 +38,19 @@ class Plan(unittest.TestCase):
 
     def test_d0402_a_wide_band_costs_more(self):
         a, b = (m.plan((0, 0, 0), (1, 1, 1), .02, .1, 4096, k)["peak_mb"] for k in (8, 60))
-        self.assertGreater(b, 3 * a)
+        self.assertGreater(b, 2 * a)
 
     def test_d0402_a_dense_mesh_counts_too(self):
         self.assertGreater(m.plan((0, 0, 0), (.6, .6, .6), .03, .12, 1024, 16, 655360)["peak_mb"], 141.5)  # measured by the reviewer
         with self.assertRaisesRegex(ValueError, "lighter mesh"):
-            m.plan((0, 0, 0), (.6, .6, .6), .03, .12, 32, 16, 655360)
+            m.plan((0, 0, 0), (.6, .6, .6), .03, .12, 64, 16, 655360)
         for band in (-5, .5, float("nan")):
             with self.assertRaises(ValueError):
                 m.plan((0, 0, 0), (1, 1, 1), .05, .1, 99, band)
 
     def test_d0402_the_estimate_covers_what_was_measured(self):
         # cell, size in cells without the edge, band, MB once measured above Blender's own; test_morphhost.py measures afresh (morphlab.py cost, M1, Blender 5.3.1)
-        for cell, box, band, seen in ((.007, (1.6, .3322, .8), 64, 229.8), (.01, (1.6, .3322, .8), 32, 54.4), (.014, (1.6, .3322, .8), 133, 298.7), (.02, (1.6, .3322, .8), 94, 133)):
+        for cell, box, band, seen in ((.007, (1.6, .3322, .8), 64, 229.8), (.01, (1.6, .3322, .8), 32, 54.4), (.012, (1.6, .3322, .8), 32, 89.7), (.014, (1.6, .3322, .8), 133, 298.7), (.02, (1.6, .3322, .8), 94, 133)):
             self.assertGreaterEqual(m.plan((0, 0, 0), box, cell, .12, 4096, band)["peak_mb"], seen, cell)
 
     def test_d0402_nonsense_is_refused(self):

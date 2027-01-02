@@ -9,7 +9,8 @@ import math
 VERSION = 1  # raise it whenever the same input would give different geometry; old cache files then stop matching
 # Peak bytes above Blender's own, set from morphlab.py cost on the M1 with Blender 5.3.1 and OpenVDB 13 and rounded up.
 # OpenVDB fills the whole band, also outside the grid, so a wide band costs far more than the grid itself.
-GRID_BYTES, BAND_BYTES, TRIANGLE_BYTES = 30, 11, 260
+# Repeated runs of one job differ by tens of MB, so there is a fixed allowance too.
+FIXED_MB, GRID_BYTES, BAND_BYTES, TRIANGLE_BYTES = 48, 40, 16, 260
 LIMITS = {"end_cells": 2.0, "volume_off": .05, "volume_dip": .10, "speed": 3.0, "floor_cells": 1.0, "dust": 10}
 
 
@@ -36,7 +37,7 @@ def plan(low, high, cell, pad, memory_mb, band=None, triangles=0):
         cells = math.prod(size)
         band = min(band0 or max(size), max(size))
         reach = math.prod((b - a) / cell + 2 * band for a, b in zip(low, high))
-        need = (cells * GRID_BYTES + reach * BAND_BYTES + triangles * TRIANGLE_BYTES) / 2 ** 20
+        need = (cells * GRID_BYTES + reach * BAND_BYTES + triangles * TRIANGLE_BYTES) / 2 ** 20 + FIXED_MB
         out = {"low": [s * cell for s in start], "size": size, "cell": cell, "cells": cells, "band": band, "one_field_mb": round(cells * 4 / 2 ** 20, 2), "peak_mb": round(need, 1)}
         return out, need
 

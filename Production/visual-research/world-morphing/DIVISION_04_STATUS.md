@@ -46,6 +46,8 @@ Results for [issue #16](https://github.com/Iamaura/AURA-CONTENT-EDITING-ENGINE/i
 - Blender lists a shape's faces in a different order at each start, which moved the surface by up to 0.001 of a cell. Input is now sorted; nine separate runs then gave identical shapes.
 - The G of Anton closes on itself as a solid. At cell .014 GOLD starts with 4 holes, at .007 with 3; the letters have 2. A smaller cell helps in part only.
 
+**Memory plan.** The first estimate was too low: a repeated test caught 90 MB used where 54 MB was planned. It was raised from measurements; 15 runs over 5 settings then stayed inside it. It is deliberately high, up to four times real use when shapes do not share a box.
+
 **Independent review.** A separate reviewer ran its own probes on commit `3f27c06` and reported 13 findings. The worst: a frame that failed inside Blender was skipped and the shot filmed empty. Every frame is now worked out and judged before the first is filmed, and a fault stops the job unless a reason is written down. Also fixed: dense meshes missing from the memory plan, a target that ignored the chosen cell, a description that did not match the filmed size or settings, overwritten descriptions, blind spots in the judge, unclear states accepted, twisted or overlapping meshes accepted, and a suggested cell that did not fit. **These fixes have new tests but have not been reviewed again.** Limits in the judge were made stricter after the first results were seen; both methods were then measured again.
 
 **Still open**
