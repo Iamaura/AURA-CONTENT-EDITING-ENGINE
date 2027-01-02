@@ -1,5 +1,5 @@
 name: engine tests
-# Made-up fixtures only. No secrets, no media drive, nothing installed, read-only access.
+# Made-up fixtures only. No secrets, no media drive, read-only access. Only FFmpeg is installed, from Ubuntu's own packages.
 on:
   push:
   pull_request:
@@ -18,6 +18,12 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
+      - name: FFmpeg for the sound and picture tests
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q --no-install-recommends ffmpeg
+          ffmpeg -version
+          ffprobe -version
       - name: Tests that need no media drive
         run: python3 Production/run_tests.py --public --report "$RUNNER_TEMP/public.json"
       - name: Break the code on purpose
