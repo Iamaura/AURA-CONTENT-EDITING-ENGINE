@@ -49,3 +49,7 @@ The custodian keeps the key outside `screening/` under the benchmark workspaceâ€
 Successful promotion appends an exclusive generation receipt under `champions/BENCHMARK/SOURCE_DIGEST/`. No render is overwritten. Never treat a superseded vote as current. Record corrections under a fresh run. The command does not detect external revocations or malicious local rewrites.
 
 Exit 0 indicates the requested operation succeeded. Exit 1 flags calibration errors or an adverse or disputed outcome. Malformed or missing evidence, changed inputs, a stale champion, incomplete screening or repeated writes block with an error. Run `cd Production && python3 -m unittest -v test_comparison` for synthetic decisions, negative controls and a complete A/B comparison with generated motion and silence. FFmpeg and FFprobe are needed for the screening tests. Synthetic records confer no artist credit.
+
+## Division 06 reliability and study controls
+
+Use [Division 06](division06/README.md#study-protocol--no-approval-from-diagnostics) for custodian-labeled clean/defective motion calibration, source take-family separation, preregistered target/tolerance and separate counterbalanced diagnostic screenings. The original comparison receipt and sealed votes remain authoritative; do not repeat votes to chase promotion. `study critic`, `study order`, `study splits` and `study controls` compute limited diagnostics on supplied records, not actual reviewer independence or a promotion decision.

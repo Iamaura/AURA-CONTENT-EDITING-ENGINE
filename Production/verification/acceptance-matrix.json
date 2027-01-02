@@ -54,6 +54,16 @@
           "id": "RV-03",
           "criterion": "Preview copying works only as preview; unapproved artifact cannot be delivered as master; existing approved files cannot be overwritten. Test stale hashes and paths.",
           "status": "not_run"
+        },
+        {
+          "id": "RV-04",
+          "criterion": "Measure independent critic detection against custodian-labeled defective and clean complete-motion controls; preregister tolerance and performance criteria; retain missed/false defects with timecodes. Synthetic arithmetic is T1 only.",
+          "status": "not_run"
+        },
+        {
+          "id": "RV-05",
+          "criterion": "Counterbalance exact render pairs in independent repeat screenings; preserve sealed votes, normalize A/B labels, report inconsistent judgment and disagreements, and investigate memory/order effects without treating consistency as proof of authority.",
+          "status": "not_run"
         }
       ]
     },
@@ -125,6 +135,11 @@
         {
           "id": "LY-03",
           "criterion": "Director's brief derives from actual source and audio/performance observations; three divergent original concepts, approved selection, no private transcript in public reports.",
+          "status": "not_run"
+        },
+        {
+          "id": "LY-04",
+          "criterion": "On authorized unfamiliar performance and controlled changes to lyric meaning, delivery and ambiguous direction, compare three genuinely distinct source-grounded treatments and defend changes or invariants. Independent reviewer verifies actual source and feasibility.",
           "status": "not_run"
         }
       ]
@@ -215,6 +230,11 @@
           "id": "WM-03",
           "criterion": "Report earned score and pending credit separately: 90% technical independent ceiling, 10% actual artist yes as defined by exam; 100% only when every challenge meets all-4 and artist yes. Missing evidence remains pending.",
           "status": "not_run"
+        },
+        {
+          "id": "WM-04",
+          "criterion": "Transfer an existing original benchmark mechanism to a materially different authorized performance; preserve timing and signature constraints, independently screen complete motion and obtain exact scoped decision. Transfer alone does not grant exam credit.",
+          "status": "not_run"
         }
       ]
     },
@@ -297,6 +317,16 @@
           "id": "SK-03",
           "criterion": "Promotion tests reject still-only motion proof, self-review, stale hashes, missing owner approval and unsupported L4/L5 claims.",
           "status": "not_run"
+        },
+        {
+          "id": "SK-04",
+          "criterion": "Map every current specialist, craft skill and actual workflow command to its existing 14 qualification axes; freeze development/calibration/assessment fixtures, execute the capability and preserve independently inspected positive/negative and receiving-role evidence.",
+          "status": "not_run"
+        },
+        {
+          "id": "SK-05",
+          "criterion": "Reproduce a representative capability with new authorized source, constraints and independently reviewed handoff; compare against declared tolerances, demonstrate actual transfer and retain L4/L5 production and artist requirements.",
+          "status": "not_run"
         }
       ]
     },
@@ -325,6 +355,21 @@
         {
           "id": "ME-03",
           "criterion": "Two staged synthetic production iterations demonstrate a relevant retrieved lesson plus distinct new hypothesis and failure lesson; actual creative evolution claims need real feedback.",
+          "status": "not_run"
+        },
+        {
+          "id": "ME-04",
+          "criterion": "Evaluate relevant historical lessons for held-out semantic queries with vocabulary changes; report precision/recall at fixed k, misses and prohibited records against curator-annotated labels.",
+          "status": "not_run"
+        },
+        {
+          "id": "ME-05",
+          "criterion": "Exercise conflicting, stale, revoked and narrowly scoped feedback; reject contradictory labels and unauthorized elevation of praise; independently inspect the actual retrieved context and decision provenance.",
+          "status": "not_run"
+        },
+        {
+          "id": "ME-06",
+          "criterion": "Compare memory-on versus memory-off director treatments on identical authorized source and brief, randomize/blind evaluation, stratify by lesson scope, record adverse transfer, and retain artist decisions separately.",
           "status": "not_run"
         }
       ]
@@ -356,6 +401,16 @@
           "id": "OR-03",
           "criterion": "Dry-run /aura-direct through research/storyboard/lookdev/motion/critique/learn/master/audit with complete role packets; actual authorized pilot verifies handoffs and one bounded frontier experiment.",
           "status": "not_run"
+        },
+        {
+          "id": "OR-04",
+          "criterion": "Compare single-agent and actual specialist collaboration on matched tasks; log actual role/run identities, receiver usability, time/resource cost, creative preference and failures with independent evidence.",
+          "status": "not_run"
+        },
+        {
+          "id": "OR-05",
+          "criterion": "Inject conflicting recommendations, changed input, unavailable role, interruption and exhausted budget; receiver rejects stale/unsupported artifacts, resumes exactly once, protects known-good state and halts at scope boundaries.",
+          "status": "not_run"
         }
       ]
     },
@@ -376,7 +431,8 @@
         "AURA-CI-009",
         "AURA-CI-010",
         "AURA-CI-011",
-        "AURA-CI-012"
+        "AURA-CI-012",
+        "AURA-CI-014"
       ],
       "tests": [
         {
@@ -392,6 +448,66 @@
         {
           "id": "E2E-03",
           "criterion": "Independent re-run checks exact-hash deliverable, source preserved, known-good backup, reopen, delivery scope and no lost approved creative pillar. Artist decides release; final report includes defects and known limitations.",
+          "status": "not_run"
+        },
+        {
+          "id": "E2E-04",
+          "criterion": "On a versioned authorized pilot, rerun targeted and regression evidence after a material intelligence change, including exact native full-duration A/V, role handoffs, blinded review and independent reopen.",
+          "status": "not_run"
+        },
+        {
+          "id": "E2E-05",
+          "criterion": "Verify a chosen lesson transfers to a second materially distinct production without losing protected creative pillars; record independent review, scoped artist acceptance, target improvement and all regressions. No automatic release.",
+          "status": "not_run"
+        }
+      ]
+    },
+    {
+      "id": "AURA-CI-014",
+      "issue": 15,
+      "priority": "P1",
+      "title": "Blind champion comparisons, unseen evidence and evaluation-driven regression backlog",
+      "dependencies": [
+        "AURA-CI-001",
+        "AURA-CI-002",
+        "AURA-CI-003",
+        "AURA-CI-004",
+        "AURA-CI-007",
+        "AURA-CI-008",
+        "AURA-CI-009",
+        "AURA-CI-010",
+        "AURA-CI-011",
+        "AURA-CI-012"
+      ],
+      "tests": [
+        {
+          "id": "CMP-01",
+          "criterion": "Preregister target, baseline, controls and implementation; reject changed freeze or control manifests; custodian verifies artifact provenance and actual render settings.",
+          "status": "not_run"
+        },
+        {
+          "id": "CMP-02",
+          "criterion": "Split development, calibration and holdout by source take family; reject declared family and source-digest cross-partition leakage, reserve genuine unseen material separately and retire after exposure.",
+          "status": "not_run"
+        },
+        {
+          "id": "CMP-03",
+          "criterion": "Use counterbalanced exact-pair presentation in a separate diagnostic screening; preserve original votes and run identities, quantify order-dependent disagreement and investigate before relying on critic.",
+          "status": "not_run"
+        },
+        {
+          "id": "CMP-04",
+          "criterion": "Independent full-motion screening detects deliberately introduced visual/music/technical defects alongside clean controls; report timecoded misses, false positives and uncertainty.",
+          "status": "not_run"
+        },
+        {
+          "id": "CMP-05",
+          "criterion": "Keep champion on ties, inconclusive or unmet target outcomes; prove no promotion without existing compare/assess and exact artist decision. Test stale receipts and existing vetoes.",
+          "status": "not_run"
+        },
+        {
+          "id": "CMP-06",
+          "criterion": "Identify protected-feature regressions and trade-offs even if candidate improves aggregate score; inspect complete performance, source audio and frame ledger; all hard stops and exact scoped decision remain mandatory.",
           "status": "not_run"
         }
       ]

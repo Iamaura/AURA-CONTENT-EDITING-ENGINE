@@ -58,3 +58,7 @@ To find or download an asset, follow [.claude/skills/source](.claude/skills/sour
 ## Evaluation and evolution
 
 Follow [the evaluation workflow](Production/verification/EVALUATION.md) under #1 and #15. Retrieve scoped lessons before a new pitch. Record failures and a bounded next question after review. Freeze the hypothesis and source before building a challenger, separate unseen custody and independent screening, and preserve the current champion. Qualification, benchmark promotion, exam credit and artist release decisions each need their own evidence.
+
+## Division 06 — creative intelligence research and evaluation
+
+For skill/agent/command improvement, reviewer calibration, creative memory, comparative evaluation and behavioral regression, read [Division 06](Production/verification/division06/README.md), its [curriculum](Production/verification/division06/curriculum.json) and [activation instructions](Production/verification/division06/ACTIVATION.md). Use the existing acceptance matrix, qualification and compare gates. Run `python3 Production/evaluate.py study catalog` to select a research exercise; calculators are unassessed diagnostics, not artist judgments. Keep holdout custody independent, preserve prior champion and source/audio, record actual reviewer/agent runs and isolate private evidence. No documented principle, self-rating, simulated review or synthetic fixture confers mastery, signature credit, or approval.

@@ -41,3 +41,7 @@ python3.12 Production/evaluate.py qualify --summary --evidence "$INDEX"
 ```
 
 These observations concern the Python interface only. They cover benchmark listing, the typography exercise, ranking a synthetic finding, choosing an experiment, counting a sample ledger, generating blank calibration anchors and inventorying the registry. No reviewer or creative result is implied. An invocation with `interface` set to `backend` requires matching command, zero exit and decoded stdout in the receipt. It can reach only `backend_level` L2. The slash command stays blocked until it has its own evidence. Keep the index private.
+
+## SK-04–05: Division 06 transfer examinations
+
+The [Division 06 curriculum](division06/README.md#craft-academy-existing-qualification-not-a-separate-registry) adds a practical exercise for each existing specialist and a protocol for selecting capability-specific exercises against all 14 current checks. Actual transfer requires a withheld authorized context and independent proof of usable handoff. Existing L1–L5 criteria and exact invocation receipts are unchanged; a diagnostic calculator is not a qualification receipt.

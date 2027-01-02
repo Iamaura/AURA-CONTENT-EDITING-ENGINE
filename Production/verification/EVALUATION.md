@@ -31,3 +31,7 @@ Exit 2 signals invalid input on the dispatcher, 1 signals an adverse result or b
 ## Tests and limitations
 
 Run `cd Production && python3.12 -m unittest test_benchmarks test_comparison test_evolution test_qualify`. All tests use synthetic or structural evidence. The public runner also includes these suites. FFmpeg-dependent tests require the installed binaries. Inspect skips. No tool independently establishes artistic merit, whether two people are distinct, whether an operator was blind, or whether a local record was honestly authored. Keep a separate custodian and bind the review to the exact playback and decision.
+
+## Division 06 research diagnostics
+
+Read [the research protocol](division06/README.md) and [catalog](division06/curriculum.json). Run `python3 Production/evaluate.py study catalog` for case coverage; `study critic|order|retrieval|splits|controls INPUT.json` computes diagnostic results from supplied records only. Use [synthetic examples](division06/study-examples.json). Keep real evidence in the registered private project. Studies do not award artist approval, qualify an agent, infer artistic merit, grant exam points or replace compare/assess/promote.

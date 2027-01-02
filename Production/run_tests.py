@@ -22,7 +22,7 @@ import sys
 import tempfile
 
 HERE = Path(__file__).resolve().parent
-PUBLIC = ["test_evolution", "test_comparison", "test_qualify", "test_benchmarks",
+PUBLIC = ["test_creative_evaluation", "test_evolution", "test_comparison", "test_qualify", "test_benchmarks",
           "test_director_gate", "test_review", "test_guard", "test_lyrics", "test_av", "test_system", "test_workspace", "test_source"]
 LOCAL = {"test_craft": "needs OpenCV from the media drive", "test_effects": "needs OpenCV from the media drive", "test_joins": "needs OpenCV from the media drive",
          "test_typecheck": "needs OpenCV from the media drive"}
@@ -30,6 +30,9 @@ SPLIT = {"test_av": ["Sound", "Picture"], "test_guard": ["Push"]}  # classes slo
 
 # (file, exact text, broken text, the test that must notice, case)
 BREAKS = [
+    ("creative_evaluation.py", 'families.setdefault(family, part) == part', 'True', "test_creative_evaluation.Studies.test_cmp02_family_leakage", "CMP-02"),
+    ("creative_evaluation.py", 'digest(data["frozen_plan_sha256"]) == canonical(plan)', 'True', "test_creative_evaluation.Studies.test_cmp01_changed_hypothesis", "CMP-01"),
+    ("creative_evaluation.py", 'abs(a[i] - b[j]) <= tolerance', 'True', "test_creative_evaluation.Studies.test_rv04_missed_and_false_controls", "RV-04"),
     ("evolution.py", "a == end and a <= b", "True and a <= b", "test_evolution.Controls.test_ty02_cover_both_pillars", "TY-02"),
     ("evolution.py", "if key in seen or lesson", "if False or lesson", "test_evolution.Memory.test_me01_scope_and_conflicts", "ME-01"),
     ("director_gate.py", "who(entry.get(\"reviewer_id\")) not in names", "True", "test_review.Review.test_rv01_the_same_person_written_differently_is_refused", "RV-01"),
@@ -159,7 +162,7 @@ def main():
     bad = count["fail"] or any(r["exit"] for r in runs) or not count["pass"]
     cases = {}
     for t in tests:
-        m = re.search(r"test_(rv|av|ci|ly|me|ty|wm|sk|or)(\d\d)_", t["test"])
+        m = re.search(r"test_(rv|av|ci|ly|me|ty|wm|sk|or|cmp|e2e)(\d\d)_", t["test"])
         if m:
             cases.setdefault(f"{m[1].upper()}-{m[2]}", []).append(t["result"])
     print(f"{count['pass']} passed, {count['fail']} failed, {count['skipped']} skipped")

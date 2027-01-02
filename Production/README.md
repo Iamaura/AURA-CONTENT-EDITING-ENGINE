@@ -4,7 +4,7 @@ Artist and final creative approval: IAMAURA. This is a production operating syst
 
 ## Build verification and qualification
 
-The [AURA cinematic intelligence implementation epic](https://github.com/Iamaura/AURA-CONTENT-EDITING-ENGINE/issues/1) tracks the 13 dependency-linked engineering and qualification initiatives. Use the [verification standard](verification/README.md), [39-case acceptance matrix](verification/acceptance-matrix.json) and [Astra activation prompt](verification/ACTIVATION_PROMPT.md) before engine implementation. This is a test contract, not proof that the build has passed; software, actual host, creative and artist acceptance remain separate.
+The [AURA cinematic intelligence implementation epic](https://github.com/Iamaura/AURA-CONTENT-EDITING-ENGINE/issues/1) tracks the 14 dependency-linked engineering and qualification initiatives. Use the [verification standard](verification/README.md), [58-case acceptance matrix](verification/acceptance-matrix.json) and [Astra activation prompt](verification/ACTIVATION_PROMPT.md) before engine implementation. This is a test contract, not proof that the build has passed; software, actual host, creative and artist acceptance remain separate.
 
 ## Creative doctrine
 
@@ -88,3 +88,7 @@ Read the [open-source tooling policy](UPSTREAM_TOOLING.md) and [original 18-repo
 ## Production workspace and continuous improvements
 
 Follow the [workspace standard](WORKSPACE_STANDARD.md), [layout](workspace/layout.json), and [evolution roadmap](PRODUCTION_EVOLUTION.md) before producing new work. Central shared media/asset vault, per-project shot/edit/review/delivery hierarchy, separate upstream/cache and versioned published assets. All actual media remains private and ignored. Start with local inventory and dependency audit; preserve existing source code paths and run M0–M6 migration gates, including copy-only hash validation and duplicated-application relink before any cutover. Do not relocate anything on the basis of filename alone. New writes use canonical paths. Use tool/asset/preset choices to satisfy creative and technical shot gates, not as decorative complexity.
+
+## Creative intelligence research (Division 06)
+
+The [Division 06 curriculum and examination protocol](verification/division06/README.md) extends the existing verification epic, particularly #2, #5, #8 and #11–#15. It provides role exercises, controlled experiments, independent review reliability, transfer, creative memory and audience research. Activate through [the execution guide](verification/division06/ACTIVATION.md). Diagnostics never confer production or benchmark approval.

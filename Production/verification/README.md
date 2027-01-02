@@ -86,3 +86,7 @@ Start with baseline commit and current branch/worktree, actual repo/tool/drive i
 ## Comparative development
 
 [Evaluation and evolution](EVALUATION.md) extends the existing exam, test runner, role contracts and scoped learning process. [Implementation audit](EVALUATION_AUDIT.md) separates observed inventory and measured tests from pending qualification.
+
+## Division 06 — Creative Intelligence & Evaluation
+
+The [Division 06 research and practical examinations](division06/README.md) extend this matrix (58 cases, including six under [#15](https://github.com/Iamaura/AURA-CONTENT-EDITING-ENGINE/issues/15)). #15 depends on #2–#5 and #8–#13 and now explicitly feeds #14. Use its [activation guide](division06/ACTIVATION.md) and the existing evidence tiers; the read-only study calculators report derived observations, not a pass, creative judgment or approval. All newly specified cases remain not_run until their required evidence exists.

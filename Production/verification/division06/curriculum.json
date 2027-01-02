@@ -1,0 +1,315 @@
+{
+  "version": 1,
+  "programs": [
+    {
+      "id": "studio-organization",
+      "title": "Professional studio structures and receiving-role handoffs",
+      "source": "https://www.screenskills.com/job-profiles/browse/post-production",
+      "exercise": "Run one receiving-role turnover with a changed upstream input.",
+      "evidence": "Versioned work order, opened artifact, receiver defect and restart log.",
+      "reject": "Receiver cannot use output or stale revision advances.",
+      "cases": [
+        "OR-04",
+        "OR-05"
+      ]
+    },
+    {
+      "id": "computational-creativity",
+      "title": "Combinational, exploratory and transformational creativity",
+      "source": "https://doi.org/10.1016/S0004-3702(98)00055-1",
+      "exercise": "Develop three original treatments that differ in mechanism, narrative and visual logic.",
+      "evidence": "Actual source-based treatment and independent divergent-concept review.",
+      "reject": "Only colors or effect names change.",
+      "cases": [
+        "LY-04",
+        "SK-05"
+      ]
+    },
+    {
+      "id": "directorial-judgment",
+      "title": "Interpretation, metaphor, restraint and contextual decisions",
+      "source": "https://aclanthology.org/2020.acl-main.442/",
+      "exercise": "Vary meaning while holding a musical property fixed; test invariance on irrelevant changes.",
+      "evidence": "Source observations, three viable pitches, comparison and critic record.",
+      "reject": "Invented cues or indiscriminate effects.",
+      "cases": [
+        "LY-04",
+        "ME-06"
+      ]
+    },
+    {
+      "id": "deliberate-practice",
+      "title": "Targeted practice and transfer (human expertise analogy, not model training)",
+      "source": "https://doi.org/10.1037/0033-295X.100.3.363",
+      "exercise": "Isolate a weakness, revise from criticism, retest on unrelated performance.",
+      "evidence": "Invocation, negative cases, actual transfer and receiving-role proof.",
+      "reject": "Repeating the development fixture or static-only proof.",
+      "cases": [
+        "SK-04",
+        "SK-05",
+        "WM-04"
+      ]
+    },
+    {
+      "id": "knowledge-retrieval",
+      "title": "Contextual retrieval, provenance and relevance",
+      "source": "https://aclanthology.org/2020.acl-main.442/",
+      "exercise": "Evaluate keyword baseline and proposed hybrid retrieval on withheld curator-labeled query sets.",
+      "evidence": "Ranked IDs, scope restrictions, precision/recall@k and error records.",
+      "reject": "Leakage or prohibited lessons treated as approval.",
+      "cases": [
+        "ME-04",
+        "ME-05"
+      ]
+    },
+    {
+      "id": "creative-memory",
+      "title": "Scoped preferences, feedback conflicts and versioned lessons",
+      "source": "https://proceedings.neurips.cc/paper_files/paper/2015/hash/86df7dcfd896fcaf2674f757a2463eba-Abstract.html",
+      "exercise": "Compare memory enabled/disabled on matched treatments; test stale and narrow praise.",
+      "evidence": "Exact evidence, retrieved lesson provenance, sealed reviews and actual artist feedback.",
+      "reject": "Feedback scope expands without authority.",
+      "cases": [
+        "ME-05",
+        "ME-06"
+      ]
+    },
+    {
+      "id": "independent-criticism",
+      "title": "Consensual assessment, independence and judge bias",
+      "source": "https://doi.org/10.1037/0022-3514.43.5.997",
+      "exercise": "Calibrate on motion controls, assess defects with clean controls and reverse presentation.",
+      "evidence": "Independent human observations, false positives and misses, sealed review records.",
+      "reject": "Renamed self-review, written anchor alone or missed critical fault.",
+      "cases": [
+        "RV-04",
+        "RV-05",
+        "CMP-04"
+      ]
+    },
+    {
+      "id": "experimental-design",
+      "title": "Controlled variables, confounds, randomization and uncertainty",
+      "source": "https://www.itu.int/rec/R-REC-BT.500/",
+      "exercise": "Freeze a single mechanism, controls and output settings; run matched comparisons.",
+      "evidence": "Custodian receipt, source and render manifests, negative controls.",
+      "reject": "Post-hoc hypothesis or altered source/audio.",
+      "cases": [
+        "CMP-01",
+        "CMP-02"
+      ]
+    },
+    {
+      "id": "comparative-evaluation",
+      "title": "Blind paired screening and artistic trade-offs",
+      "source": "https://www.itu.int/rec/R-REC-BT.500/",
+      "exercise": "Compare complete champion and candidate and reverse order as diagnostic.",
+      "evidence": "Exact versions, independent scores, full motion, uncertainty, adjudication and artist decision.",
+      "reject": "Cosmetic improvement hides a regression.",
+      "cases": [
+        "CMP-03",
+        "CMP-05",
+        "CMP-06"
+      ]
+    },
+    {
+      "id": "behavioral-regression",
+      "title": "Minimum functionality, invariance and directional behavior",
+      "source": "https://aclanthology.org/2020.acl-main.442/",
+      "exercise": "Change irrelevant versus meaningful constraints; rerun known behavior after implementation change.",
+      "evidence": "Current contract, observed outcomes, negative controls and regression report.",
+      "reject": "Prior correct behavior disappears or unapproved stage advances.",
+      "cases": [
+        "SK-04",
+        "OR-05",
+        "E2E-04"
+      ]
+    },
+    {
+      "id": "audience-evaluation",
+      "title": "Recognition, diversity, emotional meaning and comprehension",
+      "source": "https://doi.org/10.1126/sciadv.adn5290",
+      "exercise": "Blind consenting viewers to titles where practical; test recognition separately from diversity and comprehension.",
+      "evidence": "Recruitment and viewing protocol, raw individual responses kept private, uncertainty and limitations.",
+      "reject": "Platform engagement mistaken for causal artistic merit.",
+      "cases": [
+        "CMP-06",
+        "E2E-05"
+      ]
+    },
+    {
+      "id": "continuous-governance",
+      "title": "Independent evaluation, monitoring and system-level feedback risks",
+      "source": "https://doi.org/10.6028/NIST.AI.100-1",
+      "exercise": "Requalify affected capabilities after model/tool/charter changes; compare prior and new production.",
+      "evidence": "Version manifests, exact tests, independent review and scoped decisions.",
+      "reject": "Synthetic test or self-score described as creative mastery.",
+      "cases": [
+        "E2E-04",
+        "E2E-05"
+      ]
+    }
+  ],
+  "exams": [
+    {
+      "id": "agent:creative-director",
+      "exercise": "Interpret a new performance and propose three original routes.",
+      "evidence": "Source cues, differentiated treatment, independent judgment.",
+      "reject": "Cosmetic variants or fabricated observations.",
+      "cases": [
+        "LY-04",
+        "ME-06"
+      ]
+    },
+    {
+      "id": "agent:producer",
+      "exercise": "Resume interrupted work order and preserve budget, access and scope.",
+      "evidence": "Versioned graph, actual receiver receipt, blocked stage log.",
+      "reject": "Duplicate writer or unauthorized advancement.",
+      "cases": [
+        "OR-04",
+        "OR-05"
+      ]
+    },
+    {
+      "id": "agent:camera-director",
+      "exercise": "Use motivated camera move with source constraints.",
+      "evidence": "Actual motion, parallax and cue review.",
+      "reject": "Unmotivated move or impossible view.",
+      "cases": [
+        "SK-04",
+        "SK-05"
+      ]
+    },
+    {
+      "id": "agent:world-builder",
+      "exercise": "Build original tactile environment with coherent depth and light.",
+      "evidence": "Native motion with material and perspective proof.",
+      "reject": "Flat poster or detached performance.",
+      "cases": [
+        "SK-04",
+        "WM-04"
+      ]
+    },
+    {
+      "id": "agent:character-builder",
+      "exercise": "Integrate performer through an occlusion or gesture.",
+      "evidence": "Source-supported body and contact evidence.",
+      "reject": "Invented pose or damaged identity.",
+      "cases": [
+        "SK-04",
+        "SK-05"
+      ]
+    },
+    {
+      "id": "agent:typographer",
+      "exercise": "Make physical type and world share one force and clock.",
+      "evidence": "Readable moving type, real occlusion and cue proof.",
+      "reject": "Caption-only simulation or unreadable word.",
+      "cases": [
+        "SK-04",
+        "WM-04"
+      ]
+    },
+    {
+      "id": "agent:transition-designer",
+      "exercise": "Carry visible contour through entry, peak and exit.",
+      "evidence": "Continuous full motion, frame steps and cue review.",
+      "reject": "Jump or unexplained reset.",
+      "cases": [
+        "SK-04",
+        "WM-04"
+      ]
+    },
+    {
+      "id": "agent:editor",
+      "exercise": "Build musical emotional progression on authorized source.",
+      "evidence": "Exact timeline and source audio, independent full playback.",
+      "reject": "Misplaced accent or loss of narrative intent.",
+      "cases": [
+        "LY-04",
+        "SK-05"
+      ]
+    },
+    {
+      "id": "agent:colorist",
+      "exercise": "Finish matched skin and environment at native resolution.",
+      "evidence": "Color pipeline, scopes and moving comparison.",
+      "reject": "Clipping, grade mismatch or damaged skin.",
+      "cases": [
+        "SK-04",
+        "SK-05"
+      ]
+    },
+    {
+      "id": "agent:asset-scout",
+      "exercise": "Find rights-cleared source assets and verify handoff.",
+      "evidence": "License and source provenance plus receiver compatibility.",
+      "reject": "Unsupported rights or unavailable asset.",
+      "cases": [
+        "SK-04",
+        "OR-05"
+      ]
+    },
+    {
+      "id": "agent:effect-matcher",
+      "exercise": "Extract technique rather than reproduce reference expression.",
+      "evidence": "Original test, annotated general principles and motion review.",
+      "reject": "Copied imagery or unchanged recipe despite constraints.",
+      "cases": [
+        "SK-05",
+        "WM-04"
+      ]
+    },
+    {
+      "id": "agent:lab-researcher",
+      "exercise": "Freeze controlled hypothesis and record adverse result honestly.",
+      "evidence": "Matched controls, raw results, bounded next question.",
+      "reject": "Post-hoc claim or concealed failure.",
+      "cases": [
+        "CMP-01",
+        "CMP-02"
+      ]
+    },
+    {
+      "id": "agent:post-supervisor",
+      "exercise": "Reopen and verify exact approved candidate delivery.",
+      "evidence": "Version checks, independent reopen and scope evidence.",
+      "reject": "Overwritten approved file or preview labeled master.",
+      "cases": [
+        "OR-05",
+        "E2E-04"
+      ]
+    },
+    {
+      "id": "agent:cut-critic",
+      "exercise": "Blindly identify narrative and pacing faults plus clean controls.",
+      "evidence": "Timecoded observations, miss and false-alarm report.",
+      "reject": "Self-approval or unfounded fault.",
+      "cases": [
+        "RV-04",
+        "RV-05"
+      ]
+    },
+    {
+      "id": "agent:music-critic",
+      "exercise": "Spot predeclared incorrect word accents and musical disconnects.",
+      "evidence": "Actual source clock, full sound, timecoded findings.",
+      "reject": "Guessed cue or review without original sound.",
+      "cases": [
+        "RV-04",
+        "LY-04"
+      ]
+    },
+    {
+      "id": "agent:technical-critic",
+      "exercise": "Detect injected subtle picture/audio/compositing flaws and clean controls.",
+      "evidence": "Sealed independent verdict, exact frames and defect log.",
+      "reject": "Written rubric only or unsupported defect.",
+      "cases": [
+        "RV-04",
+        "CMP-04"
+      ]
+    }
+  ]
+}

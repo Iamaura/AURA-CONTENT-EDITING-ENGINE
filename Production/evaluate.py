@@ -11,6 +11,9 @@ import workspace
 
 
 def main(argv):
+    if argv and argv[0] == 'study':
+        import creative_evaluation
+        return creative_evaluation.main(argv[1:])
     if argv and argv[0] == 'qualify':
         import qualify
         return qualify.main(argv[1:])
@@ -23,7 +26,7 @@ def main(argv):
     if argv[:2] == ['regression','run']:
         return subprocess.call([sys.executable, str(ev.HERE/'run_tests.py'), *argv[2:]])
     p = argparse.ArgumentParser(description=__doc__)
-    s = p.add_subparsers(required=True, dest='cmd', title='Also benchmark, compare, qualify, calibrate, promote')
+    s = p.add_subparsers(required=True, dest='cmd', title='Also benchmark, compare, qualify, calibrate, promote, study')
     for name in ['gap-scan', 'evolve']:
         s.add_parser(name).add_argument('evidence', nargs='+', type=Path)
     ss = s.add_parser('regression').add_subparsers(dest='mode', required=True)
