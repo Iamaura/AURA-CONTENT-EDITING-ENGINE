@@ -92,3 +92,7 @@ Follow the [workspace standard](WORKSPACE_STANDARD.md), [layout](workspace/layou
 ## Creative intelligence research (Division 06)
 
 The [Division 06 curriculum and examination protocol](verification/division06/README.md) extends the existing verification epic, particularly #2, #5, #8 and #11–#15. It provides role exercises, controlled experiments, independent review reliability, transfer, creative memory and audience research. Activate through [the execution guide](verification/division06/ACTIVATION.md). Diagnostics never confer production or benchmark approval.
+
+## Production engineering research (Division 05)
+
+[Division 05 — Professional VFX production architecture](production-engineering/README.md) and [issue #17](https://github.com/Iamaura/AURA-CONTENT-EDITING-ENGINE/issues/17) define the local-first asset resolver, shot/publish lifecycle, native-rate editorial interchange, Blender–Fusion pass and color contracts, procedural components, capture records, host/renderer performance, isolated jobs and restoration pathway. Use the [13-work-package backlog](production-engineering/IMPLEMENTATION_BACKLOG.md), [26-case acceptance register](production-engineering/acceptance-matrix.json) and [agent activation](production-engineering/ACTIVATION_PROMPT.md). These are additive proposals, not established installed capabilities; preserve current workspace/roles/QC, coordinate with existing initiatives, verify on the actual approved Free/Blender host and do not modify production media, configure services or install dependencies without separate authorization.

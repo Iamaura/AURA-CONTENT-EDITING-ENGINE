@@ -1,0 +1,387 @@
+{
+  "schema_version": 1,
+  "issue": 17,
+  "baseline_commit": "d09a6038c8951fd84ccb3839e43d4c9d9f8a628b",
+  "notice": "Proposed test register; every case initially not_run. Existing verification standard governs test evidence, allowed dispositions and closure. Host/creative proof is separate from synthetic tests.",
+  "work_packages": [
+    {
+      "id": "PE-001",
+      "priority": "P0",
+      "title": "Asset resolution and dependency graph",
+      "depends_on": [],
+      "related_issues": [
+        4,
+        13
+      ],
+      "status": "not_run"
+    },
+    {
+      "id": "PE-002",
+      "priority": "P0",
+      "title": "Shot registry and publish engine",
+      "depends_on": [
+        "PE-001"
+      ],
+      "related_issues": [
+        2,
+        13
+      ],
+      "status": "not_run"
+    },
+    {
+      "id": "PE-003",
+      "priority": "P0",
+      "title": "Native-rate editorial interchange",
+      "depends_on": [
+        "PE-001"
+      ],
+      "related_issues": [
+        3,
+        5
+      ],
+      "status": "not_run"
+    },
+    {
+      "id": "PE-004",
+      "priority": "P1",
+      "title": "Semantic asset catalog",
+      "depends_on": [
+        "PE-001",
+        "PE-002"
+      ],
+      "related_issues": [],
+      "status": "not_run"
+    },
+    {
+      "id": "PE-005",
+      "priority": "P1",
+      "title": "Blender/Fusion EXR interchange",
+      "depends_on": [
+        "PE-002",
+        "PE-003"
+      ],
+      "related_issues": [
+        6,
+        16
+      ],
+      "status": "not_run"
+    },
+    {
+      "id": "PE-006",
+      "priority": "P1",
+      "title": "Versioned color pipeline",
+      "depends_on": [
+        "PE-005"
+      ],
+      "related_issues": [
+        10
+      ],
+      "status": "not_run"
+    },
+    {
+      "id": "PE-007",
+      "priority": "P1",
+      "title": "Reusable procedural component registry",
+      "depends_on": [
+        "PE-001",
+        "PE-002",
+        "PE-005"
+      ],
+      "related_issues": [
+        9,
+        11,
+        16
+      ],
+      "status": "not_run"
+    },
+    {
+      "id": "PE-008",
+      "priority": "P1",
+      "title": "On-set capture and metadata",
+      "depends_on": [
+        "PE-001"
+      ],
+      "related_issues": [
+        7
+      ],
+      "status": "not_run"
+    },
+    {
+      "id": "PE-009",
+      "priority": "P2",
+      "title": "Cross-platform host inventory",
+      "depends_on": [
+        "PE-001"
+      ],
+      "related_issues": [
+        4
+      ],
+      "status": "not_run"
+    },
+    {
+      "id": "PE-010",
+      "priority": "P2",
+      "title": "Resumable isolated render jobs",
+      "depends_on": [
+        "PE-001",
+        "PE-002",
+        "PE-005",
+        "PE-009"
+      ],
+      "related_issues": [],
+      "status": "not_run"
+    },
+    {
+      "id": "PE-011",
+      "priority": "P2",
+      "title": "Render performance and memory research",
+      "depends_on": [
+        "PE-009",
+        "PE-010"
+      ],
+      "related_issues": [
+        15,
+        16
+      ],
+      "status": "not_run"
+    },
+    {
+      "id": "PE-012",
+      "priority": "P2",
+      "title": "Distributed render feasibility",
+      "depends_on": [
+        "PE-009",
+        "PE-010",
+        "PE-011"
+      ],
+      "related_issues": [],
+      "status": "not_run"
+    },
+    {
+      "id": "PE-013",
+      "priority": "P2",
+      "title": "Archive and restoration qualification",
+      "depends_on": [
+        "PE-001",
+        "PE-002",
+        "PE-003",
+        "PE-005",
+        "PE-006"
+      ],
+      "related_issues": [
+        14
+      ],
+      "status": "not_run"
+    }
+  ],
+  "cases": [
+    {
+      "case_id": "PE-001-A",
+      "work_package": "PE-001",
+      "tier": "T1/T2 synthetic",
+      "test": "missing, ambiguous, cycle, unsafe path, changed byte, wrong/offline drive",
+      "status": "not_run",
+      "evidence": "synthetic fixture ID, expected/observed, commit, run record and negative controls"
+    },
+    {
+      "case_id": "PE-001-B",
+      "work_package": "PE-001",
+      "tier": "T3 host / T4 creative where applicable",
+      "test": "exact dependency closure and reverse invalidation for duplicate project; measure latency.",
+      "status": "not_run",
+      "evidence": "actual authorized host/version, native formats, artifact scope, expected/observed, independent verification and blocker; real evidence private"
+    },
+    {
+      "case_id": "PE-002-A",
+      "work_package": "PE-002",
+      "tier": "T1/T2 synthetic",
+      "test": "concurrent writers, incomplete sequence, stale inputs, overwrite, absent/invalid review",
+      "status": "not_run",
+      "evidence": "synthetic fixture ID, expected/observed, commit, run record and negative controls"
+    },
+    {
+      "case_id": "PE-002-B",
+      "work_package": "PE-002",
+      "tier": "T3 host / T4 creative where applicable",
+      "test": "receiving role reopens approved duplicate publish and reverts selection.",
+      "status": "not_run",
+      "evidence": "actual authorized host/version, native formats, artifact scope, expected/observed, independent verification and blocker; real evidence private"
+    },
+    {
+      "case_id": "PE-003-A",
+      "work_package": "PE-003",
+      "tier": "T1/T2 synthetic",
+      "test": "fractional rate, duplicated names, transition, gap, off-by-one, audio trim, unsafe/missing path",
+      "status": "not_run",
+      "evidence": "synthetic fixture ID, expected/observed, commit, run record and negative controls"
+    },
+    {
+      "case_id": "PE-003-B",
+      "work_package": "PE-003",
+      "tier": "T3 host / T4 creative where applicable",
+      "test": "duplicate native Resolve import/export/relink, timing/audio/picture parity.",
+      "status": "not_run",
+      "evidence": "actual authorized host/version, native formats, artifact scope, expected/observed, independent verification and blocker; real evidence private"
+    },
+    {
+      "case_id": "PE-004-A",
+      "work_package": "PE-004",
+      "tier": "T1/T2 synthetic",
+      "test": "curated query benchmark and zero unknown-rights admits as cleared",
+      "status": "not_run",
+      "evidence": "synthetic fixture ID, expected/observed, commit, run record and negative controls"
+    },
+    {
+      "case_id": "PE-004-B",
+      "work_package": "PE-004",
+      "tier": "T3 host / T4 creative where applicable",
+      "test": "authorized library reuse in two proofs, latency/precision@k/recall@k.",
+      "status": "not_run",
+      "evidence": "actual authorized host/version, native formats, artifact scope, expected/observed, independent verification and blocker; real evidence private"
+    },
+    {
+      "case_id": "PE-005-A",
+      "work_package": "PE-005",
+      "tier": "T1/T2 synthetic",
+      "test": "synthetic sequence/channel/alpha/window/depth/vector negative controls",
+      "status": "not_run",
+      "evidence": "synthetic fixture ID, expected/observed, commit, run record and negative controls"
+    },
+    {
+      "case_id": "PE-005-B",
+      "work_package": "PE-005",
+      "tier": "T3 host / T4 creative where applicable",
+      "test": "Blender to real Fusion motion/camera/edge/color test with editable graph.",
+      "status": "not_run",
+      "evidence": "actual authorized host/version, native formats, artifact scope, expected/observed, independent verification and blocker; real evidence private"
+    },
+    {
+      "case_id": "PE-006-A",
+      "work_package": "PE-006",
+      "tier": "T1/T2 synthetic",
+      "test": "linear ramp/gray/primaries/alpha/HDR, wrong transform twice, data-map negative",
+      "status": "not_run",
+      "evidence": "synthetic fixture ID, expected/observed, commit, run record and negative controls"
+    },
+    {
+      "case_id": "PE-006-B",
+      "work_package": "PE-006",
+      "tier": "T3 host / T4 creative where applicable",
+      "test": "same chart + native motion across actual apps, output tags and independent review.",
+      "status": "not_run",
+      "evidence": "actual authorized host/version, native formats, artifact scope, expected/observed, independent verification and blocker; real evidence private"
+    },
+    {
+      "case_id": "PE-007-A",
+      "work_package": "PE-007",
+      "tier": "T1/T2 synthetic",
+      "test": "invalid params/nonfinite/seed/cache invalidation and legacy regression",
+      "status": "not_run",
+      "evidence": "synthetic fixture ID, expected/observed, commit, run record and negative controls"
+    },
+    {
+      "case_id": "PE-007-B",
+      "work_package": "PE-007",
+      "tier": "T3 host / T4 creative where applicable",
+      "test": "in-motion reuse on two distinct approved proofs with no signature loss.",
+      "status": "not_run",
+      "evidence": "actual authorized host/version, native formats, artifact scope, expected/observed, independent verification and blocker; real evidence private"
+    },
+    {
+      "case_id": "PE-008-A",
+      "work_package": "PE-008",
+      "tier": "T1/T2 synthetic",
+      "test": "reject absent/mismatched metadata and unsupported capture mode",
+      "status": "not_run",
+      "evidence": "synthetic fixture ID, expected/observed, commit, run record and negative controls"
+    },
+    {
+      "case_id": "PE-008-B",
+      "work_package": "PE-008",
+      "tier": "T3 host / T4 creative where applicable",
+      "test": "authorized track/reprojection and edge/integration comparison with and without reference.",
+      "status": "not_run",
+      "evidence": "actual authorized host/version, native formats, artifact scope, expected/observed, independent verification and blocker; real evidence private"
+    },
+    {
+      "case_id": "PE-009-A",
+      "work_package": "PE-009",
+      "tier": "T1/T2 synthetic",
+      "test": "mock Windows/macOS, absent tool, unknown VRAM/edition, unavailable drive",
+      "status": "not_run",
+      "evidence": "synthetic fixture ID, expected/observed, commit, run record and negative controls"
+    },
+    {
+      "case_id": "PE-009-B",
+      "work_package": "PE-009",
+      "tier": "T3 host / T4 creative where applicable",
+      "test": "actual authorized host report with observable installed capability.",
+      "status": "not_run",
+      "evidence": "actual authorized host/version, native formats, artifact scope, expected/observed, independent verification and blocker; real evidence private"
+    },
+    {
+      "case_id": "PE-010-A",
+      "work_package": "PE-010",
+      "tier": "T1/T2 synthetic",
+      "test": "interrupt, corrupt/missing frame, version mismatch, retry and collision",
+      "status": "not_run",
+      "evidence": "synthetic fixture ID, expected/observed, commit, run record and negative controls"
+    },
+    {
+      "case_id": "PE-010-B",
+      "work_package": "PE-010",
+      "tier": "T3 host / T4 creative where applicable",
+      "test": "authorized actual small native scene interrupted/resumed, all frames verified and motion checked.",
+      "status": "not_run",
+      "evidence": "actual authorized host/version, native formats, artifact scope, expected/observed, independent verification and blocker; real evidence private"
+    },
+    {
+      "case_id": "PE-011-A",
+      "work_package": "PE-011",
+      "tier": "T1/T2 synthetic",
+      "test": "budget/cache key and out-of-bounds preflight fixtures",
+      "status": "not_run",
+      "evidence": "synthetic fixture ID, expected/observed, commit, run record and negative controls"
+    },
+    {
+      "case_id": "PE-011-B",
+      "work_package": "PE-011",
+      "tier": "T3 host / T4 creative where applicable",
+      "test": "frozen baseline vs one challenger across actual motion, speed and quality reviewed under #15.",
+      "status": "not_run",
+      "evidence": "actual authorized host/version, native formats, artifact scope, expected/observed, independent verification and blocker; real evidence private"
+    },
+    {
+      "case_id": "PE-012-A",
+      "work_package": "PE-012",
+      "tier": "T1/T2 synthetic",
+      "test": "synthetic worker/version/path/failure scheduling checks",
+      "status": "not_run",
+      "evidence": "synthetic fixture ID, expected/observed, commit, run record and negative controls"
+    },
+    {
+      "case_id": "PE-012-B",
+      "work_package": "PE-012",
+      "tier": "T3 host / T4 creative where applicable",
+      "test": "approved actual one-vs-two worker test, pixel tolerance, storage and security evidence.",
+      "status": "not_run",
+      "evidence": "actual authorized host/version, native formats, artifact scope, expected/observed, independent verification and blocker; real evidence private"
+    },
+    {
+      "case_id": "PE-013-A",
+      "work_package": "PE-013",
+      "tier": "T1/T2 synthetic",
+      "test": "synthetic missing/hash mismatch/path conflicts/stale permission and receipt validation",
+      "status": "not_run",
+      "evidence": "synthetic fixture ID, expected/observed, commit, run record and negative controls"
+    },
+    {
+      "case_id": "PE-013-B",
+      "work_package": "PE-013",
+      "tier": "T3 host / T4 creative where applicable",
+      "test": "independent authorized duplicate restore, relink/reopen/rerender and native audiovisual parity.",
+      "status": "not_run",
+      "evidence": "actual authorized host/version, native formats, artifact scope, expected/observed, independent verification and blocker; real evidence private"
+    }
+  ]
+}

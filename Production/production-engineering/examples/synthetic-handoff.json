@@ -1,0 +1,147 @@
+{
+  "schema_version": 1,
+  "synthetic": true,
+  "project_id": "synthetic-pipeline",
+  "shot_id": "sh-020",
+  "work_order_id": "synthetic-work-order",
+  "editorial_revision": {
+    "id": "synthetic-edit",
+    "version": "v004",
+    "manifest_sha256": "3333333333333333333333333333333333333333333333333333333333333333"
+  },
+  "purpose": "work",
+  "producer": {
+    "role_id": "07-animation-fx",
+    "run_id": "synthetic-builder"
+  },
+  "receiver": {
+    "role_id": "08-compositor",
+    "run_id": "synthetic-receiver"
+  },
+  "state": "work_in_progress",
+  "clock": {
+    "fps": {
+      "numerator": 24000,
+      "denominator": 1001
+    },
+    "source_timebase": {
+      "numerator": 1,
+      "denominator": 24000
+    },
+    "editorial_range": {
+      "start": 100,
+      "end_exclusive": 124
+    },
+    "render_range": {
+      "start": 96,
+      "end_exclusive": 128
+    },
+    "frame_number_start": 1,
+    "handles_before": 4,
+    "handles_after": 4,
+    "raster": {
+      "width": 320,
+      "height": 180,
+      "pixel_aspect": {
+        "numerator": 1,
+        "denominator": 1
+      }
+    },
+    "source_media_id": "synthetic-source",
+    "audio_source_id": null
+  },
+  "dependencies": [
+    {
+      "producer_version": {
+        "id": "synthetic-source",
+        "version": "v001",
+        "manifest_sha256": "1111111111111111111111111111111111111111111111111111111111111111"
+      },
+      "role": "media",
+      "required": true,
+      "clearance": "not_applicable"
+    },
+    {
+      "producer_version": {
+        "id": "synthetic-geometry",
+        "version": "v002",
+        "manifest_sha256": "2222222222222222222222222222222222222222222222222222222222222222"
+      },
+      "role": "geometry",
+      "required": true,
+      "clearance": "not_applicable"
+    }
+  ],
+  "artifacts": [
+    {
+      "identity": {
+        "id": "synthetic-pass",
+        "version": "v001",
+        "manifest_sha256": "4444444444444444444444444444444444444444444444444444444444444444"
+      },
+      "kind": "pass_sequence",
+      "members": [
+        {
+          "logical_relative_path": "Private/Projects/synthetic-pipeline/04_Shots/sh-020/05_Passes/v001/synthetic_000001.exr",
+          "bytes": 0,
+          "sha256": "5555555555555555555555555555555555555555555555555555555555555555",
+          "role": "placeholder synthetic member; not a real file"
+        }
+      ],
+      "pass_contract": {
+        "format": "openexr",
+        "alpha": "premultiplied",
+        "working_color_space": "illustrative linear RGB; not a verified host setting",
+        "data_window": "synthetic full raster",
+        "display_window": "synthetic full raster",
+        "channel_map": [
+          {
+            "name": "R",
+            "semantic": "color",
+            "precision": "half",
+            "encoding": "linear",
+            "convention": "illustrative"
+          },
+          {
+            "name": "A",
+            "semantic": "alpha",
+            "precision": "half",
+            "encoding": "data",
+            "convention": "coverage"
+          }
+        ],
+        "coordinate_convention": "synthetic; real axis/units require explicit verification"
+      },
+      "depends_on": [
+        {
+          "id": "synthetic-source",
+          "version": "v001",
+          "manifest_sha256": "1111111111111111111111111111111111111111111111111111111111111111"
+        },
+        {
+          "id": "synthetic-geometry",
+          "version": "v002",
+          "manifest_sha256": "2222222222222222222222222222222222222222222222222222222222222222"
+        }
+      ],
+      "status": "pending"
+    }
+  ],
+  "host": {
+    "os": "synthetic",
+    "app": "Blender to Fusion",
+    "edition": null,
+    "version": null,
+    "capability_status": "unknown"
+  },
+  "review": {
+    "status": "not_run",
+    "reviewer_run_id": null,
+    "evidence_sha256": null,
+    "artist_release_status": "not_requested"
+  },
+  "limitations": [
+    "Illustrative only: fake hashes and bytes, no files, incomplete channel/sequence member list, missing host and evidence. Must fail runtime publish validation.",
+    "Schema shape success never demonstrates file existence, timing parity, rights or approval."
+  ]
+}
