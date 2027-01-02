@@ -41,6 +41,41 @@ class Effects(unittest.TestCase):
             self.assertLess(np.abs(p.frame(self.a, self.b, 0.) - self.a).mean(), .02, name)
             self.assertLess(np.abs(p.frame(self.a, self.b, 1.) - self.b).mean(), .02, name)
 
+    def test_temporal_matte_rejects_reveals_and_limits_correction(self):
+        plate = np.ascontiguousarray(self.a)
+        good = np.zeros(plate.shape[:2], np.float32)
+        good[:, :27] = 1
+        good[:, 27] = .5
+        noisy = good.copy()
+        noisy[:, 27] = .7
+        stable = looks.stabilize_matte([plate]*3, [good, noisy, good])
+        self.assertLess(stable[48, 27], .65)
+        self.assertLessEqual(np.max(np.abs(stable - noisy)), .10001)
+        np.testing.assert_array_equal(stable[good != .5], good[good != .5])
+        cut = looks.stabilize_matte([1-plate, plate, plate], [good, noisy, good])
+        np.testing.assert_array_equal(cut, noisy)
+        # Opposing neighbours at a moving boundary must not erase the gesture.
+        reveal = looks.stabilize_matte([plate]*3, [good*0, noisy, good*0+1])
+        np.testing.assert_array_equal(reveal, noisy)
+        with self.assertRaises(ValueError):
+            looks.stabilize_matte([plate]*3, [good, noisy, good[:-1]])
+
+    def test_incised_type_obeys_tool_travel_and_stays_local(self):
+        surface = np.full_like(self.a, .3)
+        text = np.zeros(surface.shape[:2], np.float32)
+        text[40:60, 6:48] = 1
+        sweep = self.a[..., 0]
+        np.testing.assert_array_equal(looks.incise(surface, text, sweep, 0), surface)
+        half = looks.incise(surface, text, sweep, .5)
+        self.assertGreater(half[49, 15, 0], .7)
+        np.testing.assert_array_equal(half[:, 40:], surface[:, 40:])
+        done = looks.incise(surface, text, sweep, 1)
+        self.assertGreater(done[49, 41, 0], .7)
+        self.assertLess(done[39, 19, 0], surface[39, 19, 0])
+        self.assertGreater(done[60, 19, 0], surface[60, 19, 0])
+        with self.assertRaises(ValueError):
+            looks.incise(surface, text, sweep[:-1], .5)
+
     def test_boundary_keeps_identity_and_thin_edges(self):
         mask = np.zeros(self.a.shape[:2], np.float32)
         mask[:, :30] = 1

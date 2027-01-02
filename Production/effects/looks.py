@@ -129,6 +129,48 @@ def relight(photo, mask, world, colour=.42, level=.35, rim=.8, toward=None):
     return display(lit + rim * glow)
 
 
+def stabilize_matte(plates, masks):
+    """Correct isolated alpha fluctuations using two registered neighbours.
+
+    Input is three consecutive float32 RGB plates and matching 2D alpha planes,
+    all 0..1 at plate resolution. Return the middle alpha. Never cross a cut.
+    """
+    if len(plates) != 3 or len(masks) != 3:
+        raise ValueError("Three consecutive plates and masks required")
+    center = masks[1]
+    if center.ndim != 2 or min(center.shape) < 48:
+        raise ValueError("Expected a matte at least 48 pixels on each axis")
+    for rgb, a in zip(plates, masks):
+        if rgb.shape != (*center.shape, 3) or a.shape != center.shape:
+            raise ValueError("Align mattes and plates before stabilizing")
+        for plane in (rgb, a):
+            if plane.dtype != np.float32 or not (plane.min() >= 0 and plane.max() <= 1):
+                raise ValueError("Expected finite float32 planes in 0..1")
+
+    h, w = center.shape
+    size = (w // 3, h // 3)
+    gray = [np.uint8(luma(cv2.resize(p, size, interpolation=cv2.INTER_AREA)) * 255)
+            for p in plates]
+    flow = cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_FAST)
+    yy, xx = np.indices(center.shape, dtype=np.float32)
+
+    def register(i):
+        delta = cv2.resize(flow.calc(gray[1], gray[i], None), (w, h))
+        x = xx + delta[..., 0] * (w / size[0])
+        y = yy + delta[..., 1] * (h / size[1])
+        valid = (x >= 0) & (x <= w - 1) & (y >= 0) & (y <= h - 1)
+        neighbour = cv2.remap(plates[i], x, y, cv2.INTER_LINEAR)
+        error = np.max(np.abs(plates[1] - neighbour), axis=2)
+        return cv2.remap(masks[i], x, y, cv2.INTER_LINEAR), valid * (1 - smooth(.025, .10, error))
+
+    left, a = register(0)
+    right, b = register(2)
+    # Require agreement on both sides. A one-sided reveal is not a flicker.
+    trust = np.minimum(a, b) * (1 - smooth(.035, .16, np.abs(left - right)))
+    correction = np.clip((left + right) * .5 - center, -.10, .10)
+    return center + correction * trust * (4 * center * (1 - center))
+
+
 def boundary_pass(photo, mask, world, *, clean=True, light=True, width=18):
     """Return straight RGB and alpha. Keep the opaque interior and exterior intact.
 
@@ -280,6 +322,30 @@ class Mosh:
         if keep is not None:
             m = np.maximum(m, keep)
         return dragged + (new - dragged) * m[..., None]
+
+
+def incise(surface, letters, sweep, progress, *, bevel=2.0):
+    """Light a groove cut through RGB material along a normalized travel map.
+
+    Surface and masks use float32 0..1. A shared travel map lets the leading
+    highlight and the cut follow the same curved path as the surrounding prop.
+    """
+    if (surface.ndim != 3 or surface.shape[2] != 3 or letters.shape != surface.shape[:2]
+            or sweep.shape != letters.shape or not 0 <= progress <= 1 or not 0 < bevel <= 32):
+        raise ValueError("Expected aligned RGB, coverage and travel map with bounded progress and bevel")
+    for plane in (surface, letters, sweep):
+        if plane.dtype != np.float32 or not (plane.min() >= 0 and plane.max() <= 1):
+            raise ValueError("Expected finite float32 arrays in 0..1")
+    front = progress * 1.08 - .04 - sweep
+    coverage = letters * smooth(-.04, .04, front)
+    relief = blur(coverage, bevel)
+    slope = cv2.Sobel(relief, cv2.CV_32F, 1, 0) + cv2.Sobel(relief, cv2.CV_32F, 0, 1)
+    # Preserve local material detail in the trough, with opposite bevels catching light.
+    foil = np.float32([.95, .74, .39])
+    glint = 1 - smooth(0, .04, np.abs(front))
+    fill = surface * .20 + foil * (.8 + .35 * glint[..., None])
+    base = surface + (fill - surface) * coverage[..., None]
+    return np.clip(base - (.22 * bevel * slope)[..., None], 0, 1)
 
 
 def engrave(photo, size, pitch=9.0, ink=(.07, .12, .09), paper=(.84, .86, .74)):
