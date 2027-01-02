@@ -115,7 +115,7 @@ Study the Academy Software Foundation tools and ACES, then test one at a time ag
 |---|---|---|
 | OpenColorIO, ACES | The same color in every app | Inside Blender. `colorflow.py`: Blender, OpenColorIO and FFmpeg agree within 0.1%. Resolve's side still needs one import by hand |
 | OpenEXR | High-quality layers between apps | Inside Blender. Written and read back in the same test |
-| OpenTimelineIO | Shot and marker exchange | `timeline.py` builds, checks and compares cuts. Importing one into Resolve is not tested |
+| OpenTimelineIO | Shot and marker exchange | `timeline.py` builds, checks and compares cuts in exact time. Importing one into Resolve is not tested |
 | OpenVDB | Smoke, fog, atmosphere | Inside Blender. `melt.py` uses it to turn a word into an object. Smoke is heavy for an 8 GB Mac |
 | OpenImageIO | Image inspection and processing | Inside Blender. Used in the color test |
 | OpenCue | Rendering across machines | Future; compare with Flamenco |

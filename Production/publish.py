@@ -57,7 +57,8 @@ def read(path):
 
 def write_new(path, data):
     """Create only, and only whole: two writers cannot both succeed, and a power cut never leaves half a record.
-    The drive's format has no links, so a folder is the lock. It is held for a moment; one left by a crash is cleared after a minute."""
+    The drive's format has no links, so a folder is the lock, held for a moment. One left by a crash is named for a person to remove: clearing it
+    by age could let two writers in."""
     path = Path(path)
     temp, lock = path.with_name(f".{path.name}.{uuid.uuid4().hex}.tmp"), path.with_name(f".{path.name}.lock")
     with open(temp, "x", encoding="utf-8") as f:
@@ -70,14 +71,9 @@ def write_new(path, data):
                 lock.mkdir()
                 break
             except FileExistsError:
-                try:
-                    if time.time() - lock.stat().st_mtime > 60:
-                        lock.rmdir()
-                except FileNotFoundError:
-                    pass
                 time.sleep(.02)
         else:
-            raise ValueError(f"{path.name} is being written by someone else. Try again in a minute")
+            raise ValueError(f"someone else is writing {path.name}. If nobody is, a crash left this empty folder behind; remove it: {lock}")
         try:
             if path.exists():
                 raise FileExistsError(str(path))
@@ -107,6 +103,8 @@ def inputs(rows, own, before=None):
         if r["manifest_sha256"] and have and have != r["manifest_sha256"]:
             bad.append(f"{r['key']} changed since this work began")
         r["manifest_sha256"] = r["manifest_sha256"] or have
+    circle = set(reg.affected([own])) & set(found["order"])
+    bad += [f"{k} needs {own}, so they would need each other" for k in sorted(circle)]
     if before is not None:  # also what lies beneath the inputs, which they may not pin themselves
         now_held = found["manifests"]
         bad += [f"{k} changed since this work began" for k in sorted(before.keys() | now_held.keys()) if before.get(k) != now_held.get(k)]
@@ -191,6 +189,8 @@ def members(work, frames):
         missing, extra = sorted(want - found.keys()), sorted(found.keys() - want)
         need(not missing, f"{len(missing)} frames are missing, first {missing[:1]}")
         need(not extra, f"{len(extra)} files do not belong to the sequence, first {extra[:1]}")
+    extra = registry.strays(work, found)
+    need(not extra, "only the files folder and its papers belong here. Move out: " + ", ".join(extra[:5]))
     return [dict(path=k, bytes=p.stat().st_size, sha256=workspace.sha256(p)) for k, p in found.items()]
 
 
@@ -299,6 +299,9 @@ def status(project, shot=None):
                 if key == used and node and (last["manifest_sha256"], last["receipt_sha256"]) != (node["manifest"], node["seal"]):
                     why.append("not the version that was chosen")
                 out.append(dict(key=key, state="needs a new check" if why else "published", used=key == used, why="; ".join(why)))
+            elif (p / "reservation.json").is_file() and not p.name.endswith(".partial"):
+                keys.append(f"{ident}@{p.name}")
+                out.append(dict(key=keys[-1], state="its receipt is missing", used=keys[-1] == used, why=""))
             elif (p / "reservation.json").is_file():
                 try:
                     state = "being made"

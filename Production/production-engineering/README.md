@@ -17,6 +17,7 @@ Build a local-first, shot-based, asset-driven independent studio. Resolve Free r
 | [Implementation backlog](IMPLEMENTATION_BACKLOG.md) | 13 dependency-linked work packages, ownership, tests and risks |
 | [Acceptance matrix](acceptance-matrix.json) | Stable test IDs and expected evidence; all initial cases not run |
 | [Draft schema](contracts/v1.schema.json) and [synthetic example](examples/synthetic-handoff.json) | Proposed additive handoff manifest (shape only; not proof of an implementation) |
+| [What is built and proved](STATUS.md) | The tools for PE-001 to PE-003, test results, real measurements and what is still open |
 | [Activation prompt](ACTIVATION_PROMPT.md) | Start the agent on #17 with test-first baseline and safe incremental delivery |
 
 ## Eight research studies

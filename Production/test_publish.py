@@ -220,6 +220,32 @@ class Publish(Drive):
         (folder / "files/a:b.comp").write_bytes(b"c")
         self.refuses("unsafe", publish.submit, folder, "run-1")
 
+    def test_pe002a_strays_stop_before_publishing(self):
+        folder = self.work()
+        (folder / "notes.txt").write_text("x")
+        self.refuses("notes.txt", publish.submit, folder, "run-1")
+        (folder / "notes.txt").unlink()
+        n = self.note(publish.submit(folder, "run-1"))
+        (folder / "later.txt").write_text("x")
+        self.refuses("later.txt", publish.review, folder, n)
+        (folder / "later.txt").unlink()
+        final = publish.review(folder, n)
+        (final / "files/more").symlink_to(self.wood)
+        self.assertEqual(self.codes("demo.sh-010.passes.beauty@v001"), ["extra_file"])
+
+    def test_pe002a_an_optional_input_that_was_used_and_is_gone(self):
+        self.done(dependencies=[dict(key="ast-wood@v1", required=False)])
+        self.wood.rename(self.drive / "gone")
+        self.assertEqual(self.codes("demo.sh-010.passes.beauty@v001"), ["missing"])
+
+    def test_pe002a_two_versions_cannot_need_each_other(self):
+        self.done("v001", dependencies=[dict(key="demo.sh-010.passes.beauty@v002", required=False)])
+        self.refuses("need each other", publish.begin, self.spec("v002", dependencies=["demo.sh-010.passes.beauty@v001"]))
+
+    def test_pe002a_a_lost_receipt_is_named(self):
+        (self.done() / "publish.json").unlink()
+        self.assertEqual([(r["key"], r["state"]) for r in publish.status("demo")], [("demo.sh-010.passes.beauty@v001", "its receipt is missing")])
+
     def test_pe002a_a_reservation_that_was_moved_or_edited(self):
         folder = self.work()
         seal = publish.submit(folder, "run-1")
@@ -245,7 +271,8 @@ class Publish(Drive):
             os.fsync = real
         self.assertFalse((folder / "review.json").exists())
         (folder / ".review.json.lock").mkdir()  # left by a crash, long ago
-        os.utime(folder / ".review.json.lock", (1, 1))
+        self.refuses(".review.json.lock", publish.review, folder, n)  # named, never cleared by itself
+        (folder / ".review.json.lock").rmdir()
         self.assertEqual(publish.review(folder, n).name, "v001")
 
     def test_pe002a_two_writers_one_record(self):

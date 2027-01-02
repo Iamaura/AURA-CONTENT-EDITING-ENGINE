@@ -77,17 +77,17 @@ BREAKS = [
     ('timeline.py', 'return best, Fraction(0) if float(best) == x else', 'return Fraction(x), Fraction(0) if float(best) == x else', 'test_timeline.Exact.test_pe003a_rates_are_exact', 'PE-003-A'),
     ('timeline.py', 'if seen[0] != seen[1] or any(', 'if any(', 'test_timeline.Exact.test_pe003a_transitions_are_read_not_skipped', 'PE-003-A'),
     ('timeline.py', 'self.note("blocked", where, f"effect {what}")', 'pass', 'test_timeline.Exact.test_pe003a_nothing_is_flattened_quietly', 'PE-003-A'),
-    ('timeline.py', 'if song[0] != song[1]:', 'if False:', 'test_timeline.Exact.test_pe003a_song_trim_at_sound_rate', 'PE-003-A'),
-    ('registry.py', 'if len(below) == 1 and below[0]["manifest"] != was:', 'if False:', 'test_publish.Publish.test_pe002a_a_quiet_change_far_below_is_seen_everywhere', 'PE-002-A'),
+    ('timeline.py', 'if heard(a) != heard(b):', 'if False:', 'test_timeline.Exact.test_pe003a_song_trim_at_sound_rate', 'PE-003-A'),
+    ('registry.py', 'elif len(below) == 1 and below[0]["manifest"] != was:', 'elif False:', 'test_publish.Publish.test_pe002a_a_quiet_change_far_below_is_seen_everywhere', 'PE-002-A'),
     ('registry.py', 'if d.get("receipt_sha256") != seal(d):', 'if False:', 'test_publish.Publish.test_pe002a_any_edit_to_a_receipt_or_folder_shows', 'PE-002-A'),
-    ('registry.py', 'for h in sorted(have - {f["path"] for f in node["files"]})]', 'for h in []]', 'test_publish.Publish.test_pe002a_any_edit_to_a_receipt_or_folder_shows', 'PE-002-A'),
+    ('registry.py', 'for h in strays(node["root"], [f["path"] for f in node["files"]])]', 'for h in []]', 'test_publish.Publish.test_pe002a_any_edit_to_a_receipt_or_folder_shows', 'PE-002-A'),
     ('registry.py', 'len({str(r["path"]).casefold() for r in rows}) != len(rows)', 'False', 'test_registry.Resolve.test_pe001a_a_file_listed_twice_and_a_take_kept_elsewhere', 'PE-001-A'),
     ('publish.py', 'if before.get(k) != now_held.get(k)]', 'if False]', 'test_publish.Publish.test_pe002a_a_quiet_change_far_below_is_seen_everywhere', 'PE-002-A'),
     ('publish.py', '(last["manifest_sha256"], last["receipt_sha256"]) != (node["manifest"], node["seal"])', 'False', 'test_publish.Publish.test_pe002a_the_choice_is_held_to_its_exact_files', 'PE-002-A'),
     ('publish.py', '            if path.exists():\n                raise', '            if False:\n                raise', 'test_publish.Publish.test_pe002a_two_writers_one_record', 'PE-002-A'),
     ('timeline.py', 'if taken > row["frames"]:', 'if False:', 'test_timeline.Exact.test_pe003a_impossible_transitions', 'PE-003-A'),
     ('timeline.py', 'if x.get("markers") != y.get("markers"):', 'if False:', 'test_timeline.Exact.test_pe003a_markers_and_notes_everywhere', 'PE-003-A'),
-    ('timeline.py', 'for r in rows(t, "Audio", "Clip", "Gap")]', 'for r in rows(t, "Audio", "Clip")]', 'test_timeline.Exact.test_pe003a_shortened_sound_is_heard', 'PE-003-A'),
+    ('timeline.py', 'elif silence(b) / b.rate', 'elif 0 * silence(b) / b.rate', 'test_timeline.Exact.test_pe003a_the_song_alarm_rings_only_for_the_song', 'PE-003-A'),
 ]
 
 

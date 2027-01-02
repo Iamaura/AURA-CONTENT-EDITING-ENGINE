@@ -240,6 +240,23 @@ class Resolve(Drive):
         with mock.patch.object(registry.os, "scandir", scan):
             self.assertEqual(sorted(p["code"] for p in registry.load().bad), ["bad_record", "unreadable"])
 
+    def test_pe001a_one_shut_folder_hides_nothing_else(self):
+        shut = self.asset("ast-mmm")
+        self.asset("ast-zzz")
+        self.asset("ast-deep")
+        deep = self.drive / "Library/Assets/Materials/ast-deep/v2/v9"
+        deep.mkdir(parents=True)
+        (deep / "asset.json").write_text("{}")
+        shut.chmod(0)
+        try:
+            code, out = self.cli(registry, "list")
+        finally:
+            shut.chmod(0o755)
+        self.assertEqual(code, 0)
+        self.assertIn("ast-zzz@v1", out)
+        self.assertIn("ast-mmm/v1", out)
+        self.assertIn("v2/v9/asset.json", out)
+
     def test_pe001a_a_misspelled_name_is_not_unused(self):
         self.asset("ast-wood")
         self.assertEqual(self.cli(registry, "affected", "ast-wood@v1")[0], 0)

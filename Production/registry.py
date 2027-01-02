@@ -65,6 +65,12 @@ def junk(name):
     return name.startswith("._") or name == ".DS_Store"
 
 
+def strays(root, files):
+    """Anything in a version's folder that is neither a listed file nor one of its own papers. Links count."""
+    have = {p.relative_to(root).as_posix() for p in root.rglob("*") if (p.is_symlink() or not p.is_dir()) and not junk(p.name)}
+    return sorted(h for h in have - set(files) if h not in PAPERS and not (h.startswith(".") and h.endswith(".tmp")))
+
+
 def inside(root, relative):
     """The real place of a listed file, or a refusal if the name leads anywhere else."""
     if not isinstance(relative, str) or "\\" in relative or ":" in relative or PurePosixPath(relative).is_absolute() \
@@ -137,9 +143,7 @@ class Registry:
             out.append(problem("record_changed", node["key"], "the record was edited after it was published"))
         out += [problem("record_changed", node["key"], f) for f in node.get("faults", [])]
         if node["kind"] == "publish":
-            have = {p.relative_to(node["root"]).as_posix() for p in node["root"].rglob("*") if not p.is_dir() and not junk(p.name)}
-            have = {h for h in have if h not in PAPERS and not (h.startswith(".") and h.endswith(".tmp"))}
-            out += [problem("extra_file", node["key"], "was added after publishing", h) for h in sorted(have - {f["path"] for f in node["files"]})]
+            out += [problem("extra_file", node["key"], "was added after publishing", h) for h in strays(node["root"], [f["path"] for f in node["files"]])]
         if not node["files"] and node["kind"] != "shot":
             out.append(problem("missing_member", node["key"], "the record lists no files"))
         for f in node["files"]:
@@ -193,7 +197,9 @@ class Registry:
                 problems += self.files(node, hashes)
                 for k, was in node.get("closure", {}).items():  # everything beneath it, as it was on the day
                     below = self.nodes.get(k, [])
-                    if len(below) == 1 and below[0]["manifest"] != was:
+                    if not below:
+                        problems.append(problem("missing", k, f"{key} was made with it, and it is gone"))
+                    elif len(below) == 1 and below[0]["manifest"] != was:
                         problems.append(problem("changed_since_pinned", k, f"not what {key} was made with"))
                 if rights and node["rights"] not in ("cleared", "not_applicable"):
                     problems.append(problem("rights", key, f"rights are {node['rights']}"))
@@ -273,30 +279,32 @@ def add_publish(reg, p, d):
 
 
 def find(reg, base, pattern):
-    """Files matching a/*/b.json. A folder that cannot be opened, or a record one level too high, is named as bad."""
+    """Files matching a/*/b.json. A folder that cannot be opened, or a record one level too high or too low, is named as bad."""
     parts, out = pattern.split("/"), []
 
     def go(folder, i):
+        try:
+            look(folder, i)
+        except OSError as e:  # this folder only; the rest is still read
+            reg.bad.append(problem("unreadable", folder.name, e.strerror or "cannot open this folder", workspace.logical(folder)))
+
+    def look(folder, i):
         if i == len(parts) - 1 or parts[i] != "*":
             p = folder / parts[i]
             if p.exists() or p.is_symlink():
                 out.append(p) if i == len(parts) - 1 else go(p, i + 1)
+            elif i == len(parts) - 1:
+                for e in os.scandir(folder):
+                    if e.is_dir() and (Path(e.path) / parts[i]).exists():
+                        reg.bad.append(problem("bad_record", e.name, "a record in the wrong place", workspace.logical(Path(e.path) / parts[i])))
             return
-        try:
-            rows = sorted(os.scandir(folder), key=lambda e: e.name)
-        except OSError as e:
-            reg.bad.append(problem("unreadable", folder.name, e.strerror or "cannot open this folder", workspace.logical(folder)))
-            return
-        for e in rows:
+        for e in sorted(os.scandir(folder), key=lambda e: e.name):
             if e.is_dir():
                 go(Path(e.path), i + 1)
             elif e.name == parts[-1]:
                 reg.bad.append(problem("bad_record", folder.name, "a record in the wrong place", workspace.logical(Path(e.path))))
-    try:
-        if base.is_dir():
-            go(base, 0)
-    except OSError as e:
-        reg.bad.append(problem("unreadable", base.name, str(e)))
+    if base.is_dir():
+        go(base, 0)
     return out
 
 

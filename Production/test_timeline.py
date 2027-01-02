@@ -179,6 +179,42 @@ class Exact(unittest.TestCase):
         c = self.save(v, track(long, kind="Audio"))
         self.assertFalse(any("SONG CHANGED" in x for x in timeline.compare(c, b)))  # a shorter cut is not another song
 
+    def test_pe003a_the_song_alarm_rings_only_for_the_song(self):
+        def save(pic, *song, name="S1"):
+            return self.save(track(clip(name, 0, pic)), track(*song, kind="Audio"))
+
+        def s(a, n, name="Song"):
+            return clip(name, a, n, file="/m/s.wav")
+
+        def rings(a, b):
+            return any(x.startswith(timeline.SONG) for x in timeline.compare(a, b))
+        base = save(50, s(0, 50))
+        self.assertTrue(rings(base, save(50, s(0, 10))))  # nothing after frame 10, and no gap to show it
+        self.assertEqual(timeline.check(save(50, s(0, 10)))[-1], "The sound ends 40 frames before the picture")
+        self.assertTrue(rings(base, save(50, s(0, 20), s(21, 30))))  # one frame skipped
+        self.assertFalse(rings(base, save(50, s(0, 20), s(20, 30))))  # split, same sound
+        self.assertFalse(rings(save(60, s(0, 50), gap(10)), save(60, s(0, 50), gap(12))))
+        self.assertFalse(rings(save(50, s(0, 50), name="SONG"), save(40, s(0, 40), name="SONG")))
+
+    def test_pe003a_nothing_slips_past_parity(self):
+        v, m = track(clip("S1", 0, 50)), {"OTIO_SCHEMA": "Marker.2", "name": "HIT", "marked_range": span(3, 1, 30)}
+        def sound(*items):
+            return self.save(v, track(*items, kind="Audio"))
+        a = sound(gap(5), clip("Song", 0, 45, markers=[m]))
+        self.assertEqual(timeline.parity(a, sound(gap(5), clip("New", 0, 45))), ["Sound Song was removed", "Sound New is new"])
+        self.assertEqual(timeline.parity(sound(dict(gap(5), markers=[m]), clip("Song", 0, 45)), sound(gap(5), clip("Song", 0, 45))), ["Silences changed"])
+        x = self.save(track(clip("S1", 0, 5), dict(gap(5), metadata={"app": 1}), clip("S2", 0, 5)))
+        self.assertIn("Empty spaces changed", timeline.parity(x, self.save(track(clip("S1", 0, 5), gap(5), clip("S2", 0, 5)))))
+        two, one = clip("S1", 0, 5), clip("S1", 0, 5)
+        two["media_references"]["proxy"] = {"OTIO_SCHEMA": "ExternalReference.1", "target_url": "file:///m/small.mov"}
+        self.assertEqual(timeline.parity(self.save(track(two)), self.save(track(one))), ["S1: made or second media changed"])
+        blur = [self.save(track(clip("S1", 0, 5, effects=[{"OTIO_SCHEMA": "Effect.1", "effect_name": "Blur", "size": n}]))) for n in (1, 2)]
+        self.assertEqual(timeline.compare(*blur), ["S1: effect settings changed"])
+        noted = clip("S1", 0, 5, markers=[dict(m, metadata={"app": 1})])
+        plain = clip("S1", 0, 5, markers=[m])
+        self.assertEqual(timeline.compare(self.save(track(plain)), self.save(track(noted))), [])
+        self.assertEqual(timeline.compare(self.save(track(noted)), self.save(track(plain))), ["S1: notes lost or changed from app"])
+
     def test_pe003a_markers_and_notes_everywhere(self):
         def mark(n=1, **more):
             return dict({"OTIO_SCHEMA": "Marker.2", "name": "OUT", "color": "RED", "comment": "", "marked_range": span(27, n, 30)}, **more)
