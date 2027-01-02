@@ -18,6 +18,8 @@ Safely synchronize current approved source while preserving uncommitted work and
 - [role handbook](roles/README.md), [execution standard](roles/ROLE_EXECUTION_STANDARD.md), [role catalog](roles/role-catalog.json), [role handoff matrix](roles/ROLE_HANDOFF_MATRIX.md), assigned departments' actual visual-reference galleries.
 - [asset registry](../StudioStudies/assets/registry.json), [physical reference index](references/visual-reference-index.md), [World Morphing research](visual-research/world-morphing/README.md), [FUSION_GUIDE](visual-research/world-morphing/FUSION_GUIDE.md), [BACKLOG](visual-research/world-morphing/BACKLOG.md), [AMGL manifest](../AMGL-Vol1/manifest.json), [analog film finishing](ANALOG_FILM_FINISHING.md).
 
+- For Resolve/Fusion, macro, grading or interoperability work, read [Division 07](resolve/README.md), [capabilities](resolve/capabilities.json), [node encyclopedia](resolve/FUSION_ENCYCLOPEDIA.md), [benchmark plan](resolve/benchmarks.json) and [activation prompt](resolve/ACTIVATION_PROMPT.md). Treat documentation as unverified until the authorized actual host passes scoped tests. Use the read-only static checker, never external scripting or Studio-only features on Free.
+
 Open the active project's actual AGENT_PROMPT, SHOTS_AND_ASSETS, REFERENCES and current private decision/approval records before selecting a task. For an active correction, respect previous approvals and do not restart the whole project. Distinguish lesson, pitch, one-proof permission, and production permission. A lesson does not authorize rendering. Do not replace earlier requirements just because a new reference omits them.
 
 ### 2. Establish actual capability and storage

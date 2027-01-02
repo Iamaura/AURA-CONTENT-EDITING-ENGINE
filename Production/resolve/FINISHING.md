@@ -1,0 +1,17 @@
+# Native-resolution film finishing research
+
+This expands, not replaces, [ANALOG_FILM_FINISHING](../ANALOG_FILM_FINISHING.md). IAMAURA wants organic 1990s hip-hop photographic character with native detail, not generic VHS/PREQUEL degradation. Resolve Free remains baseline; Studio Film Grain, Halation, Film Look Creator and DCTL are not dependencies. Develop independent original signal-processing methods, not reproductions of licensed algorithms.
+
+## Optical and photographic separation
+1. Inspect original size, frame rate, encoding, exposure, baked look/noise/compression, intended final raster and codec; preserve masters untouched. Normalize color once using verified input transform and explicit working space.
+2. Match source, CG, text and lighting; exposure and white balance, local contrast, skin and meaningful hue. Use a controlled toe/shoulder and smooth highlights, not blanket sepia/crushed shadows. Compare against neutral chart and reference.
+3. Optional highlight bloom/halation: isolate suitable bright contrast in appropriate linear space, localized spread with distinct radius/strength/color. Warm halation should be an optical edge response, not red outlines across face. Avoid applying a display transform to matte/data.
+4. Original film grain: temporally evolving seeded texture at intended output raster, separate strength/size/luminance distribution/chroma. Compare 35mm-inspired subtle, Super 16mm-inspired stronger and custom hybrid. These are artistic approximations, not calibrated film stock simulation. Grain response should stay photographic and temporally coherent, not a fixed dirty overlay or spatially moving with pasted assets. Compare full-size crops and full-speed motion.
+5. Optional gate weave/flicker/light leak only when motivated. Off by default for readability and continuity. Grain and optics apply coherently once across integrated live action/CG/words; verify one output transform and no double grade/grain.
+6. Render final full-resolution licensed supported raster; do not lower sharpness, downscale, relabel 4K, or rely on proxies. If source exceeds Free timeline/render limits, retain high-resolution source/plates and choose supported licensed deliverable, disclose limits.
+
+## Experiment design
+Use same source frame range, color/display transform, shot timing and output encode. Baseline clean vs subtle vs stronger. Compare dark/mid/highlight crops, eyes/lips/hair, lettering, fabric/metal, motion edges, phone-sized review and native raster. Measure dimensions, fps, frame counts, clipping, repeated/black frames, edge contrast, local temporal noise/flicker, encode survival; predeclare tolerance and resource budget. Negative controls: static overlay, doubled grain, blur, changed exposure, low-res proxy, double transfer, accidental changed master. Do not optimize texture metrics at expense of narrative or skin. Bind accepted variant to exact settings and artifact hash with independent QC and artist approval.
+
+## Audio and delivery
+Retain approved master as canonical locked source. Separate scratch/camera audio; do not normalize, EQ, compress, time stretch, remix or resample without documenting/requesting permission. Check full-duration channel identity, sample rate/bit depth/PCM equality when practical, timing, PTS, gaps and clipping; distinguish exact vs lossy copy. Never claim AAC is exact PCM. Existing AV tests and delivery gate are authoritative. See FIN-001 and AV-001.

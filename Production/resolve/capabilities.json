@@ -1,0 +1,641 @@
+{
+  "schema_version": 1,
+  "audit_commit": "d09a6038c8951fd84ccb3839e43d4c9d9f8a628b",
+  "default_host_status": "not_run",
+  "baseline": {
+    "edition": "Free",
+    "version": "21.2.2",
+    "build": "9",
+    "evidence": "AMGL-Vol1/manifest.json and StudioStudies/Cinema/Focus/src/GatePush.comp; historical, not current host"
+  },
+  "capabilities": [
+    {
+      "id": "edit.timeline",
+      "page": "Edit",
+      "name": "Multitrack timeline, trim, markers",
+      "classification": "documented_free",
+      "source_ids": [
+        "edition",
+        "resolve-manual"
+      ],
+      "benchmark": "RES-002",
+      "route": "Frame-accurate source-to-record check; nested timelines use separate test.",
+      "host_status": "not_run"
+    },
+    {
+      "id": "edit.compound",
+      "page": "Edit",
+      "name": "Compound clips and nested timelines",
+      "classification": "documented_free",
+      "source_ids": [
+        "edition"
+      ],
+      "benchmark": "RES-002",
+      "route": "Reopen and check start, duration, audio routing and handles.",
+      "host_status": "not_run"
+    },
+    {
+      "id": "edit.multicam",
+      "page": "Edit",
+      "name": "Conventional multicam editing",
+      "classification": "documented_free",
+      "source_ids": [
+        "edition"
+      ],
+      "benchmark": "RES-002",
+      "route": "Synthetic simultaneous camera views; sync and switch by frame.",
+      "host_status": "not_run"
+    },
+    {
+      "id": "edit.keyframes",
+      "page": "Edit",
+      "name": "Keyframes and interpolation",
+      "classification": "documented_free",
+      "source_ids": [
+        "edition"
+      ],
+      "benchmark": "RES-003",
+      "route": "Verify endpoints and duration on retime.",
+      "host_status": "not_run"
+    },
+    {
+      "id": "edit.retime",
+      "page": "Edit",
+      "name": "Standard speed changes and retiming",
+      "classification": "documented_free",
+      "source_ids": [
+        "resolve-manual"
+      ],
+      "benchmark": "RES-003",
+      "route": "Check nearest/standard interpolation separately from licensed advanced modes.",
+      "host_status": "not_run"
+    },
+    {
+      "id": "edit.beat-ai",
+      "page": "Edit",
+      "name": "AI music-beat display / Music Editor",
+      "classification": "studio_only",
+      "source_ids": [
+        "edition"
+      ],
+      "benchmark": "RES-001",
+      "route": "Use verified local cue analysis and manual lyric/beat review.",
+      "host_status": "not_run"
+    },
+    {
+      "id": "edit.transcription",
+      "page": "Edit",
+      "name": "AI transcription and automatic subtitles",
+      "classification": "studio_only",
+      "source_ids": [
+        "edition"
+      ],
+      "benchmark": "RES-001",
+      "route": "Use existing authorized local transcription and human word-time verification.",
+      "host_status": "not_run"
+    },
+    {
+      "id": "edit.speedwarp",
+      "page": "Edit",
+      "name": "Speed Warp",
+      "classification": "studio_only",
+      "source_ids": [
+        "edition"
+      ],
+      "benchmark": "RES-001",
+      "route": "Test conventional retime or independent approved optical-flow plate.",
+      "host_status": "not_run"
+    },
+    {
+      "id": "edit.scene-cut-ai",
+      "page": "Edit",
+      "name": "AI scene-cut detection",
+      "classification": "studio_only",
+      "source_ids": [
+        "edition"
+      ],
+      "benchmark": "RES-001",
+      "route": "Existing approved cuts or external detector after authorization.",
+      "host_status": "not_run"
+    },
+    {
+      "id": "fusion.merge",
+      "page": "Fusion",
+      "name": "2D compositing, Merge and masks",
+      "classification": "documented_free",
+      "source_ids": [
+        "training",
+        "fusion-manual"
+      ],
+      "benchmark": "FUS-001",
+      "route": "Known synthetic color/alpha composite.",
+      "host_status": "not_run"
+    },
+    {
+      "id": "fusion.roto",
+      "page": "Fusion",
+      "name": "Manual roto, keying, paint",
+      "classification": "documented_free",
+      "source_ids": [
+        "training"
+      ],
+      "benchmark": "FUS-001",
+      "route": "Moving synthetic edges and manual matte; no Magic Mask dependency.",
+      "host_status": "not_run"
+    },
+    {
+      "id": "fusion.tracking",
+      "page": "Fusion",
+      "name": "Standard point and planar tracking",
+      "classification": "documented_free",
+      "source_ids": [
+        "training"
+      ],
+      "benchmark": "FUS-002",
+      "route": "Known moving plane with occlusion; record tracking error.",
+      "host_status": "not_run"
+    },
+    {
+      "id": "fusion.text",
+      "page": "Fusion",
+      "name": "Text+ and native keyframes",
+      "classification": "documented_free",
+      "source_ids": [
+        "training",
+        "repo"
+      ],
+      "benchmark": "FUS-003",
+      "route": "Legibility, timing, font and frame tests.",
+      "host_status": "not_run"
+    },
+    {
+      "id": "fusion.macros",
+      "page": "Fusion",
+      "name": "Custom controls, groups, reusable macros",
+      "classification": "documented_free",
+      "source_ids": [
+        "fusion-manual",
+        "repo"
+      ],
+      "benchmark": "FUS-004",
+      "route": "Saved AMGL graph + clean scratch reopen.",
+      "host_status": "not_run"
+    },
+    {
+      "id": "fusion.3d",
+      "page": "Fusion",
+      "name": "Basic 3D scene, camera, renderer, primitives",
+      "classification": "host_check",
+      "source_ids": [
+        "fusion-manual"
+      ],
+      "benchmark": "FUS-007",
+      "route": "Confirm each exact tool ID and output on Free; fallback Blender beauty/alpha.",
+      "host_status": "not_run"
+    },
+    {
+      "id": "fusion.particles",
+      "page": "Fusion",
+      "name": "Particle operators and rendering",
+      "classification": "host_check",
+      "source_ids": [
+        "fusion-manual"
+      ],
+      "benchmark": "FUS-007",
+      "route": "Verify emitter, modifier and renderer individually; fallback Blender.",
+      "host_status": "not_run"
+    },
+    {
+      "id": "fusion.warp",
+      "page": "Fusion",
+      "name": "Individual Displace and warp operators",
+      "classification": "host_check",
+      "source_ids": [
+        "fusion-manual"
+      ],
+      "benchmark": "FUS-006",
+      "route": "Check specific tool (not a blanket entitlement to vector warping).",
+      "host_status": "not_run"
+    },
+    {
+      "id": "fusion.camera-tracker",
+      "page": "Fusion",
+      "name": "Native 3D camera tracker",
+      "classification": "studio_only",
+      "source_ids": [
+        "edition",
+        "training"
+      ],
+      "benchmark": "RES-001",
+      "route": "Blender tracking with adequate source motion and scale.",
+      "host_status": "not_run"
+    },
+    {
+      "id": "fusion.magic-mask",
+      "page": "Fusion",
+      "name": "Magic Mask",
+      "classification": "studio_only",
+      "source_ids": [
+        "edition"
+      ],
+      "benchmark": "RES-001",
+      "route": "Manual tracked roto; approved local mask tool when already tested.",
+      "host_status": "not_run"
+    },
+    {
+      "id": "fusion.deep",
+      "page": "Fusion",
+      "name": "Deep-image/deep-pixel compositing",
+      "classification": "studio_only",
+      "source_ids": [
+        "edition"
+      ],
+      "benchmark": "RES-001",
+      "route": "Flattened beauty + separate explicitly typed masks and depth.",
+      "host_status": "not_run"
+    },
+    {
+      "id": "fusion.cryptomatte",
+      "page": "Fusion",
+      "name": "Cryptomatte workflows",
+      "classification": "studio_only",
+      "source_ids": [
+        "edition"
+      ],
+      "benchmark": "RES-001",
+      "route": "Render separate object mattes with documented edge/alpha behavior.",
+      "host_status": "not_run"
+    },
+    {
+      "id": "fusion.vector-warp",
+      "page": "Fusion",
+      "name": "Specialized vector warping toolset",
+      "classification": "studio_only",
+      "source_ids": [
+        "edition"
+      ],
+      "benchmark": "RES-001",
+      "route": "Independent OpenCV/approved computational plates; check occlusions.",
+      "host_status": "not_run"
+    },
+    {
+      "id": "fusion.multilayer-pipeline",
+      "page": "Fusion",
+      "name": "Advanced multilayer pipelining",
+      "classification": "studio_only",
+      "source_ids": [
+        "edition"
+      ],
+      "benchmark": "RES-001",
+      "route": "Separate RGBA and data-pass image sequences.",
+      "host_status": "not_run"
+    },
+    {
+      "id": "fusion.usd",
+      "page": "Fusion",
+      "name": "USD scene operators",
+      "classification": "host_check",
+      "source_ids": [
+        "fusion-manual",
+        "training"
+      ],
+      "benchmark": "FUS-007",
+      "route": "Check exact operator, not the Studio training entitlement; use Blender if blocked.",
+      "host_status": "not_run"
+    },
+    {
+      "id": "fusion.fuses",
+      "page": "Fusion",
+      "name": "Specific Fuses, plugins, OFX and custom operators",
+      "classification": "host_check",
+      "source_ids": [
+        "edition",
+        "fusion-manual"
+      ],
+      "benchmark": "RES-001",
+      "route": "Check platform, license, version, provenance and install approval; no automatic execution.",
+      "host_status": "not_run"
+    },
+    {
+      "id": "color.primary",
+      "page": "Color",
+      "name": "Primary grading, scopes, serial nodes",
+      "classification": "documented_free",
+      "source_ids": [
+        "resolve-manual",
+        "training"
+      ],
+      "benchmark": "FIN-001",
+      "route": "Color chart, exposure and skin-detail synthetic/reference targets.",
+      "host_status": "not_run"
+    },
+    {
+      "id": "color.secondary",
+      "page": "Color",
+      "name": "Conventional secondary corrections/windows",
+      "classification": "documented_free",
+      "source_ids": [
+        "resolve-manual",
+        "training"
+      ],
+      "benchmark": "FIN-001",
+      "route": "Window/qualifier edge test; not AI face refinement.",
+      "host_status": "not_run"
+    },
+    {
+      "id": "color.management",
+      "page": "Color",
+      "name": "Color management and color-space transforms",
+      "classification": "documented_free",
+      "source_ids": [
+        "resolve-manual"
+      ],
+      "benchmark": "FUS-005",
+      "route": "Exact input, working and output transform; no double transform.",
+      "host_status": "not_run"
+    },
+    {
+      "id": "color.grain",
+      "page": "Color",
+      "name": "Resolve FX Film Grain",
+      "classification": "studio_only",
+      "source_ids": [
+        "edition"
+      ],
+      "benchmark": "RES-001",
+      "route": "Original procedural grain at deliverable raster.",
+      "host_status": "not_run"
+    },
+    {
+      "id": "color.halation",
+      "page": "Color",
+      "name": "Resolve FX Halation",
+      "classification": "studio_only",
+      "source_ids": [
+        "edition"
+      ],
+      "benchmark": "RES-001",
+      "route": "Original localized warm highlight diffusion.",
+      "host_status": "not_run"
+    },
+    {
+      "id": "color.filmlook",
+      "page": "Color",
+      "name": "Film Look Creator",
+      "classification": "studio_only",
+      "source_ids": [
+        "edition"
+      ],
+      "benchmark": "RES-001",
+      "route": "Original AURA curves, optics and grain.",
+      "host_status": "not_run"
+    },
+    {
+      "id": "color.nr",
+      "page": "Color",
+      "name": "Advanced temporal / AI spatial noise reduction",
+      "classification": "studio_only",
+      "source_ids": [
+        "edition"
+      ],
+      "benchmark": "RES-001",
+      "route": "Preserve detail; only separately approved external restoration.",
+      "host_status": "not_run"
+    },
+    {
+      "id": "color.dctl",
+      "page": "Color",
+      "name": "DCTL/DaVinci CTL",
+      "classification": "studio_only",
+      "source_ids": [
+        "edition"
+      ],
+      "benchmark": "RES-001",
+      "route": "Native grading or independent external processing.",
+      "host_status": "not_run"
+    },
+    {
+      "id": "fairlight.mixer",
+      "page": "Fairlight",
+      "name": "Multiple buses, mixer, automation",
+      "classification": "documented_free",
+      "source_ids": [
+        "edition"
+      ],
+      "benchmark": "AV-001",
+      "route": "Monitor approved master; no gain or effect changes unless authorized.",
+      "host_status": "not_run"
+    },
+    {
+      "id": "fairlight.elastic",
+      "page": "Fairlight",
+      "name": "Elastic Wave retiming",
+      "classification": "documented_free",
+      "source_ids": [
+        "edition"
+      ],
+      "benchmark": "AV-001",
+      "route": "Non-master source only; verify original master untouched.",
+      "host_status": "not_run"
+    },
+    {
+      "id": "fairlight.high-rate",
+      "page": "Fairlight",
+      "name": "Timeline sample rate of 96 kHz and above",
+      "classification": "studio_only",
+      "source_ids": [
+        "edition"
+      ],
+      "benchmark": "RES-001",
+      "route": "Confirm supported project rate; document any unavoidable conversion, never claim PCM exactness.",
+      "host_status": "not_run"
+    },
+    {
+      "id": "media.proxies",
+      "page": "Media",
+      "name": "Optimized media, proxies, render cache, render in place",
+      "classification": "documented_free",
+      "source_ids": [
+        "edition"
+      ],
+      "benchmark": "PERF-001",
+      "route": "Measure cache behavior; verify full-resolution output from original media.",
+      "host_status": "not_run"
+    },
+    {
+      "id": "media.sequences",
+      "page": "Media",
+      "name": "Image sequences as video",
+      "classification": "documented_free",
+      "source_ids": [
+        "edition"
+      ],
+      "benchmark": "FUS-005",
+      "route": "Test numbered files, frame start, gaps and handles.",
+      "host_status": "not_run"
+    },
+    {
+      "id": "delivery.uhd",
+      "page": "Deliver",
+      "name": "UHD or smaller timeline and up to 60 fps (general ceiling)",
+      "classification": "documented_free",
+      "source_ids": [
+        "edition",
+        "codecs"
+      ],
+      "benchmark": "RES-001",
+      "route": "Check exact raster including portrait orientation, codec and frame rate; not a universal encode guarantee.",
+      "host_status": "not_run"
+    },
+    {
+      "id": "delivery.above-uhd",
+      "page": "Deliver",
+      "name": "Timeline/render resolution higher than UHD or timeline fps >60",
+      "classification": "studio_only",
+      "source_ids": [
+        "edition"
+      ],
+      "benchmark": "RES-001",
+      "route": "Do not bypass; retain source/plates, author conforming deliverable.",
+      "host_status": "not_run"
+    },
+    {
+      "id": "delivery.alpha",
+      "page": "Deliver",
+      "name": "Alpha-bearing intermediate and profile",
+      "classification": "host_check",
+      "source_ids": [
+        "codecs"
+      ],
+      "benchmark": "FUS-005",
+      "route": "Check OS/codec/profile, actual alpha and edge behavior.",
+      "host_status": "not_run"
+    },
+    {
+      "id": "delivery.exr",
+      "page": "Deliver",
+      "name": "EXR beauty sequence and arbitrary additional channels",
+      "classification": "host_check",
+      "source_ids": [
+        "codecs",
+        "exr"
+      ],
+      "benchmark": "FUS-005",
+      "route": "Beauty and separate data passes first; prove specific channel semantics.",
+      "host_status": "not_run"
+    },
+    {
+      "id": "delivery.acceleration",
+      "page": "Deliver",
+      "name": "Hardware-assisted encode/decode, 10-bit/profile support",
+      "classification": "host_check",
+      "source_ids": [
+        "codecs",
+        "edition"
+      ],
+      "benchmark": "RES-001",
+      "route": "Confirm exact machine and encoding/decoding rather than assuming all containers.",
+      "host_status": "not_run"
+    },
+    {
+      "id": "automation.external",
+      "page": "Automation",
+      "name": "External Resolve Python/Lua API local or network connection",
+      "classification": "studio_only",
+      "source_ids": [
+        "edition",
+        "resolve-manual"
+      ],
+      "benchmark": "RES-001",
+      "route": "No connection workarounds; manual import/approved internal scripting.",
+      "host_status": "not_run"
+    },
+    {
+      "id": "automation.internal",
+      "page": "Automation",
+      "name": "Workspace > Scripts and console Lua route used by AURA",
+      "classification": "host_check",
+      "source_ids": [
+        "resolve-manual",
+        "repo"
+      ],
+      "benchmark": "AUT-001",
+      "route": "Check version-specific documented methods and permissions on a scratch project; no external scripting.",
+      "host_status": "not_run"
+    },
+    {
+      "id": "automation.otio",
+      "page": "Automation",
+      "name": "OTIO timeline import/export",
+      "classification": "host_check",
+      "source_ids": [
+        "resolve-manual",
+        "otio"
+      ],
+      "benchmark": "AUT-001",
+      "route": "Metadata exchange only; verify cuts, tracks, gaps, transitions, relinking and missing effects.",
+      "host_status": "not_run"
+    },
+    {
+      "id": "external.blender",
+      "page": "External",
+      "name": "Independent Blender geometry, render and simulation",
+      "classification": "external_route",
+      "source_ids": [
+        "blender",
+        "repo"
+      ],
+      "benchmark": "FUS-005",
+      "route": "Use installed approved route and conform to Free output limits.",
+      "host_status": "not_run"
+    },
+    {
+      "id": "external.compute",
+      "page": "External",
+      "name": "Independent image processing and approved external vision/plates",
+      "classification": "external_route",
+      "source_ids": [
+        "repo"
+      ],
+      "benchmark": "FUS-006",
+      "route": "Consult live upstream catalog; validate exact dependencies and licensing.",
+      "host_status": "not_run"
+    },
+    {
+      "id": "aura.morph",
+      "page": "AURA",
+      "name": "Shared progress, typed shot/pass recipe and world/word coupling",
+      "classification": "aura_development",
+      "source_ids": [
+        "repo"
+      ],
+      "benchmark": "FUS-006",
+      "route": "Original AURA system, prototype only until verified.",
+      "host_status": "not_run"
+    },
+    {
+      "id": "aura.finish",
+      "page": "AURA",
+      "name": "Original native-resolution film-inspired look library",
+      "classification": "aura_development",
+      "source_ids": [
+        "repo"
+      ],
+      "benchmark": "FIN-001",
+      "route": "Existing finishing standard; no recreation of proprietary algorithms.",
+      "host_status": "not_run"
+    },
+    {
+      "id": "aura.census",
+      "page": "AURA",
+      "name": "Version-bound evidence ledger and capability resolution",
+      "classification": "aura_development",
+      "source_ids": [
+        "repo"
+      ],
+      "benchmark": "RES-001",
+      "route": "This contract/checker is implemented; real host census has not run.",
+      "host_status": "not_run"
+    }
+  ]
+}
