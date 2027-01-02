@@ -223,7 +223,7 @@ class Reader:
             r = m["marked_range"]
             marks.append((m.get("name") or "", self.frames(r["start_time"], where) - zero, self.frames(r["duration"], where), m.get("color"), m.get("comment") or ""))
         return dict(extras=self.extras(x, where), settings=[self.bare(e) for e in x.get("effects") or []], markers=marks,
-                    notes=[self.meta(x, where)] + [self.meta(m, where) for m in x.get("markers") or []])
+                    notes=[self.meta(x, where)] + [self.meta(m, where) for m in (x.get("markers") or []) + (x.get("effects") or [])])
 
     @staticmethod
     def bare(x):
@@ -306,14 +306,15 @@ def check(path):
                 bad.append(f"{where}: asks for frames its file does not have")
     short = silence(t)
     if short >= 1:
-        bad.append(f"The sound ends {short} frames before the picture")
+        bad.append(f"The song ends {short} frames before the picture")
     return bad + [f"{where}: {what}" for level, where, what in t.notes if level == "blocked"]
 
 
 def silence(t):
-    """How many frames of picture come after the last sound. None of it counts when the edit has no sound at all."""
+    """How many frames of picture come after the song, which is the first sound track. None when that track is empty or absent."""
     def end(kind):
-        return max([r["at"] + r["frames"] for x in t.tracks if x["kind"] == kind for r in x["items"] if r["type"] == "Clip"] or [0])
+        return max([r["at"] + r["frames"] for x in t.tracks if x["kind"] == kind and (kind == "Video" or x["number"] == 1)
+                    for r in x["items"] if r["type"] == "Clip"] or [0])
     return max(end("Video") - end("Audio"), Fraction(0)) if end("Audio") else Fraction(0)
 
 
@@ -326,7 +327,8 @@ def heard(t):
             last, at = rows[-1] if rows else None, r["at"] / t.rate
             row = dict(file=r.get("file") if r["type"] == "Clip" else "silence", start=r["in"] / t.rate if r["type"] == "Clip" else 0, at=at, length=r["frames"] / t.rate,
                        extras=r["extras"], settings=r["settings"])
-            if last and row["file"] != "silence" and all(last[k] == row[k] for k in ("file", "extras", "settings")) and last["start"] + last["length"] == row["start"]:
+            on = last and all(last[k] == row[k] for k in ("file", "extras", "settings"))
+            if on and (row["file"] == "silence" or last["start"] + last["length"] == row["start"]):
                 last["length"] += row["length"]
             else:
                 rows.append(row)

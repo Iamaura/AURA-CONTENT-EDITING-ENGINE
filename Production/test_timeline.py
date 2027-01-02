@@ -190,9 +190,13 @@ class Exact(unittest.TestCase):
             return any(x.startswith(timeline.SONG) for x in timeline.compare(a, b))
         base = save(50, s(0, 50))
         self.assertTrue(rings(base, save(50, s(0, 10))))  # nothing after frame 10, and no gap to show it
-        self.assertEqual(timeline.check(save(50, s(0, 10)))[-1], "The sound ends 40 frames before the picture")
+        self.assertEqual(timeline.check(save(50, s(0, 10)))[-1], "The song ends 40 frames before the picture")
         self.assertTrue(rings(base, save(50, s(0, 20), s(21, 30))))  # one frame skipped
         self.assertFalse(rings(base, save(50, s(0, 20), s(20, 30))))  # split, same sound
+        deep = [self.save(track(clip("S1", 0, 50)), track(s(0, n), kind="Audio"), track(clip("Street", 0, 50), kind="Audio")) for n in (50, 10)]
+        self.assertTrue(rings(*deep))  # street noise running on does not hide it
+        self.assertIn("The song ends 40 frames before the picture", timeline.check(deep[1]))
+        self.assertFalse(rings(save(60, gap(10), s(0, 50)), save(60, gap(4), gap(6), s(0, 50))))
         self.assertFalse(rings(save(60, s(0, 50), gap(10)), save(60, s(0, 50), gap(12))))
         self.assertFalse(rings(save(50, s(0, 50), name="SONG"), save(40, s(0, 40), name="SONG")))
 
@@ -210,6 +214,8 @@ class Exact(unittest.TestCase):
         self.assertEqual(timeline.parity(self.save(track(two)), self.save(track(one))), ["S1: made or second media changed"])
         blur = [self.save(track(clip("S1", 0, 5, effects=[{"OTIO_SCHEMA": "Effect.1", "effect_name": "Blur", "size": n}]))) for n in (1, 2)]
         self.assertEqual(timeline.compare(*blur), ["S1: effect settings changed"])
+        kept = [self.save(track(clip("S1", 0, 5, effects=[{"OTIO_SCHEMA": "Effect.1", "effect_name": "Blur", "metadata": n}]))) for n in ({"app": 1}, {})]
+        self.assertEqual(timeline.compare(*kept), ["S1: notes lost or changed from app"])
         noted = clip("S1", 0, 5, markers=[dict(m, metadata={"app": 1})])
         plain = clip("S1", 0, 5, markers=[m])
         self.assertEqual(timeline.compare(self.save(track(plain)), self.save(track(noted))), [])

@@ -176,11 +176,10 @@ def opened(folder):
 def members(work, frames):
     """Every file in the work folder, hashed. Missing, extra, empty or linked files stop it."""
     found = {}
-    for p in sorted((work / "files").rglob("*")):
+    for p in sorted(registry.tree(work / "files")):
         need(not p.is_symlink(), f"{p.name} is a link, not a file")
-        if p.is_file() and not registry.junk(p.name):
-            registry.inside(work, p.relative_to(work).as_posix())
-            found[p.relative_to(work).as_posix()] = p
+        registry.inside(work, p.relative_to(work).as_posix())
+        found[p.relative_to(work).as_posix()] = p
     need(found, "the files folder is empty")
     empty = [k for k, p in found.items() if not p.stat().st_size]
     need(not empty, "empty files: " + ", ".join(empty[:5]))
@@ -278,43 +277,50 @@ def status(project, shot=None):
     root = workspace.safe_local(f"Private/Projects/{workspace.valid_id(project)}/04_Shots")
     reg, out = registry.load(), []
     spot = workspace.valid_id(shot) if shot else "*"
-    folders = {p.parent for p in root.glob(f"{spot}/*/*/*") if (p / "publish.json").is_file() or (p / "reservation.json").is_file()}
-    folders |= {p.parent for p in root.glob(f"{spot}/*/*/selection") if p.is_dir()}  # even if every version of it is gone
-    for folder in sorted(folders):
-        at = folder.relative_to(root).parts
-        ident = registry.publish_id(project, *at)
+    for folder in sorted(p for p in root.glob(f"{spot}/*/*") if p.is_dir()):
+        ident = registry.publish_id(project, *folder.relative_to(root).parts)
+        try:
+            rows = sorted(p for p in folder.iterdir() if VERSION.fullmatch(p.name.replace(".partial", "")) or p.name == "selection")
+        except OSError as e:
+            out.append(dict(key=ident, state="cannot be opened", used=True, why=e.strerror or ""))
+            continue
+        last = used = None
         try:
             last = (chosen(folder) or [None])[-1]
             used = last and last["key"]
         except (OSError, ValueError, KeyError) as e:
             out.append(dict(key=ident, state="its list of choices cannot be read", used=True, why=str(e)))
-            last = used = None
         keys = []
-        for p in sorted(folder.iterdir()):
-            if (p / "publish.json").is_file() and not p.name.endswith(".partial"):
-                key = f"{ident}@{p.name}"
-                keys.append(key)
-                why = [f"{b['key']} {b['code']}" for b in reg.check([key])["problems"]]
-                node, _ = reg.one(key)
-                if key == used and node and (last["manifest_sha256"], last["receipt_sha256"]) != (node["manifest"], node["seal"]):
-                    why.append("not the version that was chosen")
-                out.append(dict(key=key, state="needs a new check" if why else "published", used=key == used, why="; ".join(why)))
-            elif (p / "reservation.json").is_file() and not p.name.endswith(".partial"):
-                keys.append(f"{ident}@{p.name}")
-                out.append(dict(key=keys[-1], state="its receipt is missing", used=keys[-1] == used, why=""))
-            elif (p / "reservation.json").is_file():
-                try:
-                    state = "being made"
-                    if (p / "review.json").is_file():
-                        state = {"accept": "accepted, not finished publishing", "revise": "sent back", "blocked": "blocked"}[read(p / "review.json")["decision"]]
-                    elif (p / "candidate.json").is_file():
-                        state = "waiting for review"
-                except (OSError, ValueError, KeyError):
-                    state = "its review cannot be read"
-                out.append(dict(key=f"{ident}@{p.name[:-len('.partial')]}", state=state, used=False, why=""))
+        for p in rows:
+            key = f"{ident}@{p.name.replace('.partial', '')}"
+            try:
+                state, why = look(reg, p, key, last if key == used else None)
+            except (OSError, ValueError, KeyError) as e:
+                state, why = "cannot be read", str(e)
+            if state:
+                finished = not p.name.endswith(".partial")
+                keys += [key] if finished else []
+                out.append(dict(key=key, state=state, used=finished and key == used, why=why))
         if used and used not in keys:
             out.append(dict(key=used, state="chosen, but it is not there", used=True, why=""))
     return out
+
+
+def look(reg, p, key, choice):
+    """One version's state, and why it needs a look."""
+    if (p / "publish.json").is_file() and not p.name.endswith(".partial"):
+        why = [f"{b['key']} {b['code']}" for b in reg.check([key])["problems"]]
+        node, _ = reg.one(key)
+        if choice and node and (choice["manifest_sha256"], choice["receipt_sha256"]) != (node["manifest"], node["seal"]):
+            why.append("not the version that was chosen")
+        return "needs a new check" if why else "published", "; ".join(why)
+    if not (p / "reservation.json").is_file():
+        return None, ""
+    if not p.name.endswith(".partial"):
+        return "its receipt is missing", ""
+    if (p / "review.json").is_file():
+        return {"accept": "accepted, not finished publishing", "revise": "sent back", "blocked": "blocked"}[read(p / "review.json")["decision"]], ""
+    return "waiting for review" if (p / "candidate.json").is_file() else "being made", ""
 
 
 def main():

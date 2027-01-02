@@ -233,6 +233,23 @@ class Publish(Drive):
         (final / "files/more").symlink_to(self.wood)
         self.assertEqual(self.codes("demo.sh-010.passes.beauty@v001"), ["extra_file"])
 
+    def test_pe002a_shut_folders_are_named_and_hide_nothing(self):
+        self.done("v001")
+        bad = self.work("v002")
+        (bad / "files/sub").mkdir()
+        (bad / "files/sub").chmod(0)
+        final = self.done("v003")
+        try:
+            with self.assertRaises(OSError):
+                publish.submit(bad, "run-1")
+            bad.chmod(0)
+            final.chmod(0)
+            self.assertEqual([r["state"] for r in publish.status("demo")], ["published", "cannot be read", "cannot be read"])
+        finally:
+            bad.chmod(0o755)
+            final.chmod(0o755)
+            (bad / "files/sub").chmod(0o755)
+
     def test_pe002a_an_optional_input_that_was_used_and_is_gone(self):
         self.done(dependencies=[dict(key="ast-wood@v1", required=False)])
         self.wood.rename(self.drive / "gone")

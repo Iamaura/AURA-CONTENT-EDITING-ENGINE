@@ -65,9 +65,19 @@ def junk(name):
     return name.startswith("._") or name == ".DS_Store"
 
 
+def tree(root):
+    """Every file and link under a folder. A part that cannot be opened stops it, so nothing is left out quietly."""
+    def stop(e):
+        raise e
+    for base, dirs, files in os.walk(root, onerror=stop):
+        for name in sorted(files + [d for d in dirs if Path(base, d).is_symlink()]):
+            if not junk(name):
+                yield Path(base, name)
+
+
 def strays(root, files):
     """Anything in a version's folder that is neither a listed file nor one of its own papers. Links count."""
-    have = {p.relative_to(root).as_posix() for p in root.rglob("*") if (p.is_symlink() or not p.is_dir()) and not junk(p.name)}
+    have = {p.relative_to(root).as_posix() for p in tree(root)}
     return sorted(h for h in have - set(files) if h not in PAPERS and not (h.startswith(".") and h.endswith(".tmp")))
 
 
@@ -143,7 +153,10 @@ class Registry:
             out.append(problem("record_changed", node["key"], "the record was edited after it was published"))
         out += [problem("record_changed", node["key"], f) for f in node.get("faults", [])]
         if node["kind"] == "publish":
-            out += [problem("extra_file", node["key"], "was added after publishing", h) for h in strays(node["root"], [f["path"] for f in node["files"]])]
+            try:
+                out += [problem("extra_file", node["key"], "was added after publishing", h) for h in strays(node["root"], [f["path"] for f in node["files"]])]
+            except OSError as e:
+                out.append(problem("unreadable", node["key"], e.strerror or "cannot open a folder inside it"))
         if not node["files"] and node["kind"] != "shot":
             out.append(problem("missing_member", node["key"], "the record lists no files"))
         for f in node["files"]:

@@ -4,13 +4,15 @@ Results for the [test register](acceptance-matrix.json) under [#17](https://gith
 
 | Case | Result | Still open |
 |---|---|---|
-| PE-001-A exact versions | @A1@ | Nothing for the listed tests |
+| PE-001-A exact versions | Pass, 18 tests | Nothing for the listed tests |
 | PE-001-B on a real project | Blocked | No real `project.json` or `media.json` exists yet, so there is no real chain to follow. The library alone was read (below) |
-| PE-002-A publishing | @A2@ | Two computers on one drive, and a real power cut. A crash in the instant a record is saved leaves an empty lock folder; the tool names it, and a person removes it |
+| PE-002-A publishing | Pass, 27 tests | Two computers on one drive, and a real power cut. A crash in the instant a record is saved leaves an empty lock folder; the tool names it, and a person removes it |
 | PE-002-B a real handoff | Not run | A real shot published, reopened by the next role, and taken back |
-| PE-003-A exact time | @A3@ | Drop-frame timecode and sound channel layout are not read |
+| PE-003-A exact time | Pass, 20 tests | Drop-frame timecode and sound channel layout are not read |
 | PE-003-B through Resolve | Blocked | Needs a duplicate Resolve project and IAMAURA's yes. Resolve 21.2.2 is installed; its edition was not checked |
 | PE-004 to PE-013 | Not run | Not started |
+
+Each test group also has deliberate breaks: the code is broken on purpose and the named test must notice. Two reviewers who did not build this tried to break it, in three rounds. They confirmed 13, 11 and 5 faults, several of them false "ok" answers. All were then fixed and given tests. No reviewer has looked at the last five fixes again.
 
 ## The tools
 
