@@ -8,6 +8,10 @@ melt.json: {"word": "GOLD", "font": "fonts:anton", "object": "sphere" | "ring" |
             "light": "polyhaven:studio_small_05", "floor": "ambientcg:Asphalt025C", "wet": .5}
 Before melt[0] the true letters stand. Between, they soften, run together and pull toward the object. At melt[1] it lands with a small
 overshoot. A library model then takes over with its own surface: put a light hit or a letter pass on that frame.
+
+Optional, still a study (issue #16): "solver": {"align": "box", "level": "volume", "clock": "settle", "cell": .014, "memory_mb": 1024, "cache": "<folder>"}
+keeps the object's weight while it travels, and stops before a grid too big for memory. It also needs "scope" (see scene_state.py)
+and writes scene-state.json next to the frames. Without "solver" nothing changes.
 """
 import argparse
 import json
@@ -20,7 +24,10 @@ import numpy as np
 import openvdb as vdb
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import morphfield  # noqa: E402
+import morphplan  # noqa: E402
 import rooms  # noqa: E402
+import scene_state  # noqa: E402
 import simulate  # noqa: E402
 import world  # noqa: E402
 
@@ -79,6 +86,15 @@ def skin(a, low):
     return p * CELL + low, t, q
 
 
+def between(p, tris, goal, middle, low, size, t, f):
+    """The moving shape at progress t, as it has always been."""
+    q, k = p.copy(), min(t, 1)
+    q[:, 0] += (middle[0] - q[:, 0]) * .55 * k
+    q[:, 2] *= 1 - .3 * k  # it sags before it gathers
+    q[:, 0] += .035 * k * np.sin(q[:, 2] * 9 + f * .35)
+    return skin(field(q, tris, low, size) * (1 - t) + goal * t - .03 * math.sin(math.pi * k), low)
+
+
 def when(f, a, b):
     """0 to 1: holds back, runs, then lands a little too far and comes back."""
     if f <= a:
@@ -87,6 +103,27 @@ def when(f, a, b):
         return 1 + .07 * math.exp(-(f - b) / 3.5) * math.sin((f - b) * .9)
     x = (f - a) / (b - a)
     return x * x * (3 - 2 * x)
+
+
+def describe(c, n, start, cam, shapes, colour):
+    """This shot in the shared terms, so the composite and the checks need not guess. Stops if anything does not add up."""
+    k, view = scene_state.blender_camera([list(r) for r in cam.matrix_world], 1080, 1920, cam.data.lens, cam.data.sensor_height)
+    state = {
+        "schema": scene_state.NAME, "version": scene_state.VERSION, "id": c.get("id", "melt"), "scope": c.get("scope"), "space": scene_state.SPACE,
+        "clock": {"fps": [30, 1], "timebase": [1, 30], "first": 1, "last": n, "pts": None},
+        "raster": {"width": 1080, "height": 1920, "pixel_aspect": [1, 1], "pixel_center": .5, "origin": "top-left"},
+        "color": {"primaries": "rec709", "transfer": "AgX, 8-bit PNG", "range": "full"},
+        "camera": {"k": k, "distortion": "none", "doubt_px": 0, "poses": [{"frame": f, "world_to_camera": view} for f in range(1, n + 1)]},
+        "materials": [{"id": f"{x}-metal", "base_color": list(v), "roughness": c.get("rough", .2), "metallic": c.get("metal", 1), "values": "scene-linear"}
+                      for x, v in zip(("word", "object"), colour)],
+        "objects": [{"id": x, "kind": kind, "material": f"{x}-metal", "to_world": scene_state.IDENTITY, "sha256": morphfield.fingerprint(*shape),
+                     "topology": "may-change", "volume": "follow", "seed": 0} for (x, kind), shape in zip((("word", "word"), ("object", "mesh")), shapes)],
+        "layers": [], "cues": c.get("cues") or [{"id": "melt", "kind": "placeholder", "frame": start, "moves": ["word", "object"], "checked_by": None}],
+        "intervals": c.get("intervals"), "unknown": {} if c.get("intervals") else {"intervals": "no frame plan was given"}}
+    bad = scene_state.validate(state)
+    if bad:
+        raise SystemExit("The shot does not add up: " + "; ".join(bad))
+    return state
 
 
 def main():
@@ -102,6 +139,13 @@ def main():
     n, (start, end), high, s = c["frames"], c["melt"], c.get("height", .8), bpy.context.scene
     if not 8 <= start < end - 7 or end > n - 6:
         raise SystemExit("Give the word 8 frames to be read, the melt 8 or more, and the object 6 to settle")
+    new, clock = dict(c.get("solver") or {}), when
+    if set(new) - {"align", "level", "cell", "memory_mb", "cache", "clock"} or new.get("clock", "legacy") not in ("legacy", "settle"):
+        raise SystemExit("solver takes align, level, cell, memory_mb, cache, and clock (legacy or settle)")
+    if new.pop("clock", "legacy") == "settle":
+        clock = morphplan.settle
+    if "solver" in c and not {"align", "level"} <= set(new):
+        raise SystemExit("solver needs align and level, so the record says what was used")
     for o in list(bpy.data.objects):
         bpy.data.objects.remove(o)
     world.light(c["light"], c.get("turn", 0), c.get("strength", 1))
@@ -124,11 +168,16 @@ def main():
     thing = [o for o in bpy.data.objects if o not in had and o.type == "MESH"]
     b_points, b_tris = solid(thing)
     a_points, a_tris = triangles(letters)
-    both = np.concatenate([a_points, b_points])
-    low = both.min(0) - .12
-    size = tuple(int(v) for v in np.ceil((both.max(0) + .12 - low) / CELL))
-    goal = field(b_points, b_tris, low, size)
-    middle = b_points.mean(0)
+    morph = low = size = goal = middle = None
+    if new:
+        morph = morphfield.Morph((a_points, a_tris), (b_points, b_tris), **new)
+        print("GRID " + json.dumps(morph.grid))
+    else:
+        both = np.concatenate([a_points, b_points])
+        low = both.min(0) - .12
+        size = tuple(int(v) for v in np.ceil((both.max(0) + .12 - low) / CELL))
+        goal = field(b_points, b_tris, low, size)
+        middle = b_points.mean(0)
     me = bpy.data.meshes.new("melt")
     body = bpy.data.objects.new("melt", me)
     bpy.context.collection.objects.link(body)
@@ -138,7 +187,7 @@ def main():
 
     def update(scene, *_):
         f = scene.frame_current
-        t = when(f, start, end)
+        t = clock(f, start, end)
         melting = f > start and not (real and f >= end)
         for o in letters:
             o.hide_render = f > start
@@ -148,22 +197,29 @@ def main():
         shader.inputs["Base Color"].default_value = (*(x + (y - x) * min(t, 1) for x, y in zip(first, last)), 1)
         if not melting:
             return
-        q, k = a_points.copy(), min(t, 1)
-        q[:, 0] += (middle[0] - q[:, 0]) * .55 * k
-        q[:, 2] *= 1 - .3 * k  # it sags before it gathers
-        q[:, 0] += .035 * k * np.sin(q[:, 2] * 9 + f * .35)
-        mix = field(q, a_tris, low, size) * (1 - t) + goal * t - .03 * math.sin(math.pi * k)
-        v, tri, quad = skin(mix, low)
+        share = None
+        if morph:
+            v, tri, quad, share, _ = morph.frame(t)
+            tri, quad = tri[:, ::-1], quad[:, ::-1]  # turned back below, so these faces point outward
+        else:
+            v, tri, quad = between(a_points, a_tris, goal, middle, low, size, t, f)
         v[:, 2] = np.maximum(v[:, 2], .002)
         m = bpy.data.meshes.new("melt")
         m.from_pydata(v.tolist(), [], tri[:, ::-1].tolist() + quad[:, ::-1].tolist())
         m.materials.append(mat)
+        if share is not None:  # how far each point has changed material, for a shader to use
+            m.attributes.new("aura_share", "FLOAT", "POINT").data.foreach_set("value", share.astype(np.float32))
         m.shade_smooth()
         was, body.data = body.data, m
         bpy.data.meshes.remove(was)
     bpy.app.handlers.frame_change_post.append(update)
     cam = rooms.lens()
     cam.location, cam.rotation_euler = (0, -4.6, 1.0), (math.radians(87), 0, 0)
+    if new:
+        bpy.context.view_layer.update()
+        state = describe(c, n, start, cam, (morph.a, morph.b), (first, last))
+        Path(a.out).mkdir(parents=True, exist_ok=True)
+        (Path(a.out) / "scene-state.json").write_text(json.dumps(state, indent=1) + "\n")
     shot = rooms.render
     s.render.use_motion_blur = False
     shot(a, n)

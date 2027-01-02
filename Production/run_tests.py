@@ -23,9 +23,10 @@ import tempfile
 
 HERE = Path(__file__).resolve().parent
 PUBLIC = ["test_creative_evaluation", "test_evolution", "test_comparison", "test_qualify", "test_benchmarks",
-          "test_director_gate", "test_review", "test_guard", "test_lyrics", "test_av", "test_system", "test_workspace", "test_source"]
+          "test_director_gate", "test_review", "test_guard", "test_lyrics", "test_av", "test_system", "test_workspace", "test_source", "test_scene_state", "test_morphplan"]
 LOCAL = {"test_craft": "needs OpenCV from the media drive", "test_effects": "needs OpenCV from the media drive", "test_joins": "needs OpenCV from the media drive",
-         "test_typecheck": "needs OpenCV from the media drive"}
+         "test_typecheck": "needs OpenCV from the media drive", "test_morphfield": "needs numpy from the media drive",
+         "test_morphhost": "needs Blender, and the font from the media drive"}
 SPLIT = {"test_av": ["Sound", "Picture"], "test_guard": ["Push"]}  # classes slow enough to run one test at a time
 
 # (file, exact text, broken text, the test that must notice, case)
@@ -59,6 +60,14 @@ BREAKS = [
     ("lyrics.py", "elif not str(w[\"checked_by\"] or \"\").strip():", "elif False:", "test_lyrics.Align.test_ly01_only_a_person_can_clear_a_word", "LY-01"),
     ("av.py", "i = bisect_right(times,", "i = round(float(t) * 30) if True else bisect_right(times,", "test_lyrics.Time.test_ly02_uneven_clips_use_their_own_times", "LY-02"),
     ("lyrics.py", "if len(ideas) < 3:", "if False:", "test_lyrics.Brief.test_ly03_a_brief_that_does_not", "LY-03"),
+    ("effects/scene_state.py", "rigid(p[\"world_to_camera\"])", "True", "test_scene_state.Contract.test_d0401_each_fault_is_named", "D04-01"),
+    ("effects/scene_state.py", "FLIP = [[1.0, 0, 0, 0], [0, -1.0, 0, 0]", "FLIP = [[1.0, 0, 0, 0], [0, 1.0, 0, 0]", "test_scene_state.Maths.test_d0401_projection_matches_hand_arithmetic_and_comes_back", "D04-01"),
+    ("effects/scene_state.py", "d = want - have", "d = 0", "test_scene_state.Maths.test_d0401_half_a_pixel_between_tools_is_kept", "D04-01"),
+    ("effects/scene_state.py", "and math.isfinite(v)", "", "test_scene_state.Contract.test_d0401_each_fault_is_named", "D04-01"),
+    ("effects/scene_state.py", "need(where in gaps,", "need(True,", "test_scene_state.Contract.test_d0401_each_fault_is_named", "D04-01"),
+    ("effects/morphplan.py", "if need > memory_mb:", "if False:", "test_morphplan.Plan.test_d0402_too_big_is_refused_and_never_made_coarser", "D04-02"),
+    ("effects/morphplan.py", "if not r[\"pieces\"] or not r[\"volume\"] > 0:", "if False:", "test_morphplan.Judge.test_d0402_each_fault_is_named", "D04-02"),
+    ("effects/morphplan.py", "1 + over * x * x *", "1 + over * x *", "test_morphplan.Time.test_d0402_the_new_clock_lands_without_a_knock", "D04-02"),
 ]
 
 
