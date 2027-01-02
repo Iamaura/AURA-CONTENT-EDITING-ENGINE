@@ -6,7 +6,7 @@
 melt.json: {"word": "GOLD", "font": "fonts:anton", "object": "sphere" | "ring" | "<library model id>", "height": 0.8, "frames": 60, "melt": [18, 42],
             "colour": [.8,.45,.08], "to_colour": [.8,.45,.08], "rough": .2, "metal": 1, "turn_object": 0,
             "light": "polyhaven:studio_small_05", "floor": "ambientcg:Asphalt025C", "wet": .5}
-Before melt[0] the true letters stand. Between, they soften, run together and pull toward the object. At melt[1] it lands with a small
+Instead of "word" and "font", "ball": <radius in metres> starts from a ball on the floor, for tests. Before melt[0] the true letters stand. Between, they soften, run together and pull toward the object. At melt[1] it lands with a small
 overshoot. A library model then takes over with its own surface: put a light hit or a letter pass on that frame.
 
 Optional, still a study (issue #16): "solver": {"align": "box", "level": "volume", "clock": "settle", "cell": .014, "memory_mb": 1024, "cache": "<folder>"}
@@ -122,6 +122,11 @@ def describe(c, n, start, cam, shapes, colour, scale, made):
                      "topology": "may-change", "volume": "follow" if made["level"] == "volume" else "free", "seed": 0} for (x, kind), shape in zip((("word", "word"), ("object", "mesh")), shapes)],
         "layers": [], "cues": c.get("cues") or [{"id": "melt", "kind": "placeholder", "frame": start, "moves": ["word", "object"], "checked_by": None}],
         "intervals": c.get("intervals"), "unknown": {"source": "all made in Blender, no footage", **({} if c.get("intervals") else {"intervals": "no frame plan was given"})}}
+    if "ball" in c:
+        state["objects"][0].update(id="ball", kind="mesh", material="ball-metal")
+        state["materials"][0]["id"] = "ball-metal"
+        for cue in state["cues"] if not c.get("cues") else []:
+            cue["moves"] = ["ball", "object"]
     bad = scene_state.validate(state)
     if bad:
         raise SystemExit("The shot does not add up: " + "; ".join(bad))
@@ -159,7 +164,15 @@ def main():
     first, last = c.get("colour", (.8, .45, .08)), c.get("to_colour", c.get("colour", (.8, .45, .08)))
     mat = rooms.tint(first, c.get("rough", .2), c.get("metal", 1))
     shader = mat.node_tree.nodes["Principled BSDF"]
-    letters = simulate.glyphs(c, mat)
+    if "ball" in c:
+        if "word" in c:
+            raise SystemExit("Start from a word or a ball, not both")
+        bpy.ops.mesh.primitive_uv_sphere_add(segments=96, ring_count=48, radius=c["ball"], location=(0, 0, c["ball"]))
+        bpy.ops.object.shade_smooth()
+        letters = [bpy.context.object]
+        letters[0].data.materials.append(mat)
+    else:
+        letters = simulate.glyphs(c, mat)
     had = set(bpy.data.objects)
     kind, real = c["object"], []
     if kind == "sphere":
@@ -216,6 +229,11 @@ def main():
             v, tri, quad = between(a_points, a_tris, goal, middle, low, size, t, f)
         if not morph:
             v[:, 2] = np.maximum(v[:, 2], .002)
+        if len(v) == len(body.data.vertices):
+            # With as many points as the frame before, Blender 5.3.1 draws some of that frame's faces on these points: a cracked frame.
+            # One more point, used by no face, makes it start afresh.
+            v = np.concatenate([v, v[:1]])
+            share = None if share is None else np.append(share, share[0])
         m = bpy.data.meshes.new("melt")
         m.from_pydata(v.tolist(), [], tri[:, ::-1].tolist() + quad[:, ::-1].tolist())
         m.materials.append(mat)

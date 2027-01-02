@@ -12,6 +12,7 @@ SOLVER = {"scope": {"use": "synthetic", "reference": None, "rights": "made for t
 JOBS = {"camera": ["camera"], "cache": ["cache"], "refuse": ["refuse"], "band": ["band"], "heavy": ["heavy"], "cost": ["cost", "--cell", ".012"],
         "judged": ["film", "effects/melt.py", "--add", json.dumps({**SOLVER, "solver": {"align": "box", "level": "volume", "cell": .02}})],
         "starved": ["film", "effects/melt.py", "--add", json.dumps({**SOLVER, "solver": {**SOLVER["solver"], "cell": .02, "memory_mb": 60}})], "old": ["film", "effects/melt.py"], "new": ["film", "effects/melt.py", "--add", json.dumps(SOLVER)],
+        "ball": ["film", "effects/melt.py", "--at", "41,42,43,44,55,56,57,58", "--add", json.dumps({**SOLVER, "ball": .3, "solver": {"align": "box", "level": "volume", "clock": "legacy", "cell": .014, "accept": "the hole opens fast"}})],
         "balls_old": ["trial", "balls", "champion", "--frames", "8", "--cell", ".03"], "balls": ["trial", "balls", "box+volume", "--frames", "8", "--cell", ".03"],
         "ring": ["trial", "ring", "box+volume", "--frames", "10"], "again": ["trial", "ring", "box+volume", "--frames", "10"]}
 # What melt.py made before D04-02 (commit 3a52bc1) on Blender 5.3.1 with OpenVDB 13.0.0: word to ring, two frames
@@ -63,6 +64,14 @@ class Host(unittest.TestCase):
         self.assertEqual(r["state"], [])
         self.assertEqual(r["size"], [540, 960])  # filmed at half size, so described at half size
         self.assertEqual([r["made_with"][k] for k in ("align", "level", "clock", "accepted")], ["box", "volume", "settle", "the letter G touches itself"])
+
+    def test_d0402_two_frames_running_never_have_as_many_points(self):
+        r = self.job("ball")  # Blender drew frames 42, 44, 56, 57 and 58 of this shot cracked when they did
+        self.assertNotIn("stopped", r)
+        n = [points for _, _, points in r["shapes"].values()]
+        self.assertEqual(len(n), 8)
+        self.assertTrue(all(a != b for a, b in zip(n, n[1:])), n)
+        self.assertEqual(r["state"], [])
 
     def test_d0402_a_fault_or_a_failed_frame_stops_the_film(self):
         for name, why in (("judged", "Nothing was filmed"), ("starved", "limit is 60 MB")):

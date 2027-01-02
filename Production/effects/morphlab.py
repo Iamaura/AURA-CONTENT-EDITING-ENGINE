@@ -192,7 +192,10 @@ def film(a):
     m.world.material = lambda *_: rooms.tint((.1, .1, .1))
     with tempfile.TemporaryDirectory() as d:
         shot = {"word": "GOLD", "font": "fonts:anton", "object": "ring", "height": .8, "frames": 60, "melt": [18, 42], "light": "x", "floor": "x"}
-        (Path(d) / "shot.json").write_text(json.dumps({**shot, **json.loads(a.add)}))
+        shot.update(json.loads(a.add))
+        if "ball" in shot:
+            del shot["word"], shot["font"]
+        (Path(d) / "shot.json").write_text(json.dumps(shot))
         sys.argv = ["melt", "--", d + "/shot.json", "--out", d, "--scale", "50"]
         try:
             m.main()

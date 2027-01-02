@@ -1,6 +1,6 @@
 # Division 04: what is real, what is proved
 
-Results for [issue #16](https://github.com/Iamaura/AURA-CONTENT-EDITING-ENGINE/issues/16), D04-01 and D04-02, measured 2027-01-01 on an M1 with 8 GB, Blender 5.3.1 and OpenVDB 13.0.0. Geometry only: **nothing was rendered, so nothing here says the picture is better.** The plan is in [COMPUTATIONAL_VFX.md](COMPUTATIONAL_VFX.md).
+Results for [issue #16](https://github.com/Iamaura/AURA-CONTENT-EDITING-ENGINE/issues/16), D04-01 and D04-02, measured 2027-01-01 on an M1 with 8 GB, Blender 5.3.1 and OpenVDB 13.0.0. The engine was measured on geometry; one small motion test has since been rendered, below. **That is one ball and one ring, not proof for words, places or a finished video.** The plan is in [COMPUTATIONAL_VFX.md](COMPUTATIONAL_VFX.md).
 
 ## Audit of what we already have
 
@@ -8,7 +8,7 @@ Results for [issue #16](https://github.com/Iamaura/AURA-CONTENT-EDITING-ENGINE/i
 
 | Tool | Exists and runs | Automatic tests | Motion proof | Production-qualified |
 |---|---|---|---|---|
-| melt.py | Yes | New: old output pinned on two frames | No; small set frames only | No |
+| melt.py | Yes | New: old output pinned on two frames | One small ball-to-ring test | No |
 | typeworld.py, typeworld_comp.py | Yes | Only typecheck.py, on drawn shapes | One benchmark shot | No |
 | worldbreak.py, mp_fx.py | Yes | None | 65 frames | No |
 | matte.swift | Yes | None | 65 frames; fast fingers need a hand check | No |
@@ -67,14 +67,19 @@ $BLENDER -b --factory-startup --disable-autoexec --python-exit-code 1 --python P
 
 GitHub has no Blender or numpy, so the engine itself is tested only on the Mac.
 
-## Next experiment, waiting for IAMAURA's yes
+## First motion test: ball to ring, old against new
 
-One question: in motion, does the new change look more like heavy metal moving than the old one?
+Approved by IAMAURA. 60 frames at 30 fps, 270x480, same camera, light, metal and clock. All shapes made by us; the renders stay on the media drive.
 
-- **Shot:** ball to ring. All made by us: no artist, footage or lyric. 60 frames at 30 fps, 270x480. Still to frame 18, change to 42, settle to 60.
-- **Compared:** the old way and the new, with the same camera, light, metal and clock. Two renders of 60 frames, kept on the media drive.
-- **Before rendering:** melt.py can only start from a word, so a ball start has to be added.
-- **Judged by:** a reviewer who is not told which is which, every frame and at full speed, then IAMAURA.
-- **Fails if:** the landing pops, the metal flickers, or the reviewer cannot tell them apart or prefers the old one.
-- **Render time:** not measured. The first five frames will tell, and the job stops there if the whole would pass 30 minutes.
-- **After it:** the word, once the letters start clean.
+- **Blind result:** one independent reviewer, given shuffled clips, chose the new way with high confidence. It worked from enlarged frames and frame-to-frame change, not from watching at speed. IAMAURA has not judged it yet.
+- **Scores out of 10, new then old:** weight 7 and 3, continuity 6 and 2, surface 7 and 4, landing 5 and 3.
+- **Neither is good enough for a finished video.** In the new way the hole snaps open over frames 31 to 33, which the geometry check had flagged (5 cells in one frame; filmed with a written reason). The size also pops at frame 43 and shrinks back by 46, because both clips used the old clock to keep the test fair.
+- **Time:** about 80 seconds for the new way and 3 to 3.5 minutes for the old, two jobs at once.
+
+**Two faults only rendering could show**
+- *Cracked frames.* Five frames of the first new render (42, 44, 56, 57, 58) came out torn though their geometry was sound. Each had exactly as many points as the frame before, and Blender 5.3.1 then drew stale faces. melt.py now adds one unused point when that happens. Frames rendered in order and every other frame now match exactly, and a test covers it. The first render is not part of the comparison.
+- *A hang.* One old-way job stopped for good inside OpenVDB, which the old way calls during the render. Seen once; the frames were rendered again. The new way does that work before filming. Not fixed in the old way.
+
+## Next experiment, needs IAMAURA's yes
+
+Same shot, new way only: settle clock, and the hole opened over 6 to 8 frames instead of about 3. Passes if the hole widens in similar steps, nothing pops after landing, and a blind reviewer prefers it. After that, the word, once the letters start clean.
