@@ -11,7 +11,7 @@ APP = next((p for p in (shutil.which("blender"), "/Applications/Blender.app/Cont
 SOLVER = {"scope": {"use": "synthetic", "reference": None, "rights": "made for this test"}, "solver": {"align": "box", "level": "volume", "clock": "settle", "cell": .025, "accept": "the letter G touches itself"}}
 JOBS = {"camera": ["camera"], "cache": ["cache"], "refuse": ["refuse"], "band": ["band"], "heavy": ["heavy"], "cost": ["cost", "--cell", ".012"],
         "judged": ["film", "effects/melt.py", "--add", json.dumps({**SOLVER, "solver": {"align": "box", "level": "volume", "cell": .02}})],
-        "starved": ["film", "effects/melt.py", "--add", json.dumps({**SOLVER, "solver": {**SOLVER["solver"], "cell": .02, "memory_mb": 30}})], "old": ["film", "effects/melt.py"], "new": ["film", "effects/melt.py", "--add", json.dumps(SOLVER)],
+        "starved": ["film", "effects/melt.py", "--add", json.dumps({**SOLVER, "solver": {**SOLVER["solver"], "cell": .02, "memory_mb": 18}})], "old": ["film", "effects/melt.py"], "new": ["film", "effects/melt.py", "--add", json.dumps(SOLVER)],
         "balls_old": ["trial", "balls", "champion", "--frames", "8", "--cell", ".03"], "balls": ["trial", "balls", "box+volume", "--frames", "8", "--cell", ".03"],
         "ring": ["trial", "ring", "box+volume", "--frames", "10"], "again": ["trial", "ring", "box+volume", "--frames", "10"]}
 # What melt.py made before D04-02 (commit 3a52bc1) on Blender 5.3.1 with OpenVDB 13.0.0: word to ring, two frames
@@ -65,7 +65,7 @@ class Host(unittest.TestCase):
         self.assertEqual([r["made_with"][k] for k in ("align", "level", "clock", "accepted")], ["box", "volume", "settle", "the letter G touches itself"])
 
     def test_d0402_a_fault_or_a_failed_frame_stops_the_film(self):
-        for name, why in (("judged", "Nothing was filmed"), ("starved", "limit is 30 MB")):
+        for name, why in (("judged", "Nothing was filmed"), ("starved", "limit is 18 MB")):
             r = self.job_stopped(name)
             self.assertIn(why, r["stopped"] if "stopped" in r else r["broken"])
             self.assertFalse(r.get("shapes"))
