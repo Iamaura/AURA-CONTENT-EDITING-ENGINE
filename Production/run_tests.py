@@ -23,7 +23,8 @@ import tempfile
 
 HERE = Path(__file__).resolve().parent
 PUBLIC = ["test_creative_evaluation", "test_evolution", "test_comparison", "test_qualify", "test_benchmarks",
-          "test_director_gate", "test_review", "test_guard", "test_lyrics", "test_av", "test_system", "test_workspace", "test_source", "test_resolve_lab"]
+          "test_director_gate", "test_review", "test_guard", "test_lyrics", "test_av", "test_system", "test_workspace", "test_source", "test_resolve_lab",
+          "test_registry", "test_publish", "test_timeline"]
 LOCAL = {"test_craft": "needs OpenCV from the media drive", "test_effects": "needs OpenCV from the media drive", "test_joins": "needs OpenCV from the media drive",
          "test_typecheck": "needs OpenCV from the media drive"}
 SPLIT = {"test_av": ["Sound", "Picture"], "test_guard": ["Push"]}  # classes slow enough to run one test at a time
@@ -60,6 +61,38 @@ BREAKS = [
     ("lyrics.py", "elif not str(w[\"checked_by\"] or \"\").strip():", "elif False:", "test_lyrics.Align.test_ly01_only_a_person_can_clear_a_word", "LY-01"),
     ("av.py", "i = bisect_right(times,", "i = round(float(t) * 30) if True else bisect_right(times,", "test_lyrics.Time.test_ly02_uneven_clips_use_their_own_times", "LY-02"),
     ("lyrics.py", "if len(ideas) < 3:", "if False:", "test_lyrics.Brief.test_ly03_a_brief_that_does_not", "LY-03"),
+    ('registry.py', 'hashes and workspace.sha256(path) != f["sha256"]', 'False', 'test_registry.Resolve.test_pe001a_changed_byte_blocks_everything_above_it', 'PE-001-A'),
+    ('registry.py', 'if len(found) > 1:\n            return None', 'if False:\n            return None', 'test_registry.Resolve.test_pe001a_two_records_for_one_version_are_never_chosen_between', 'PE-001-A'),
+    ('registry.py', 'if path.resolve() != root.resolve().joinpath(*relative.split("/")):', 'if False:', 'test_registry.Resolve.test_pe001a_names_that_lead_outside', 'PE-001-A'),
+    ('registry.py', 'if pin and pin != node["manifest"]:', 'if False:', 'test_registry.Resolve.test_pe001a_a_pinned_input_that_changed', 'PE-001-A'),
+    ('registry.py', 'problems.append(problem("cycle"', 'notes.append(problem("cycle"', 'test_registry.Resolve.test_pe001a_circles_are_found_and_end', 'PE-001-A'),
+    ('registry.py', 'node["rights"] not in ("cleared", "not_applicable")', 'False', 'test_registry.Resolve.test_pe001a_unclear_rights_block', 'PE-001-A'),
+    ('workspace.py', '.get("id") != config["id"]', '.get("id") is None', 'test_registry.Resolve.test_pe001a_offline_and_wrong_drive_stop', 'PE-001-A'),
+    ('publish.py', 'work.mkdir()  # only', 'work.mkdir(exist_ok=True)  # only', 'test_publish.Publish.test_pe002a_only_one_writer_gets_a_version', 'PE-002-A'),
+    ('publish.py', 'need(not missing,', 'need(True,', 'test_publish.Publish.test_pe002a_broken_sequences_stop', 'PE-002-A'),
+    ('publish.py', 'who(r["reviewer_id"]) != who(c["producer"]["agent_id"])', 'True', 'test_publish.Publish.test_pe002a_absent_or_invalid_reviews_publish_nothing', 'PE-002-A'),
+    ('publish.py', 'need(members(work, c["frames"]) == c["files"],', 'need(True,', 'test_publish.Publish.test_pe002a_absent_or_invalid_reviews_publish_nothing', 'PE-002-A'),
+    ('publish.py', 'if r["manifest_sha256"] and have and have != r["manifest_sha256"]:', 'if False:', 'test_publish.Publish.test_pe002a_a_wrong_fingerprint_in_the_request', 'PE-002-A'),
+    ('publish.py', 'need(not final.exists(), f"{version} is already published.', 'need(True, f"{version} is already published.', 'test_publish.Publish.test_pe002a_published_versions_are_never_written_again', 'PE-002-A'),
+    ('timeline.py', 'return best, Fraction(0) if float(best) == x else', 'return Fraction(x), Fraction(0) if float(best) == x else', 'test_timeline.Exact.test_pe003a_rates_are_exact', 'PE-003-A'),
+    ('timeline.py', 'if seen[0] != seen[1] or any(lost(', 'if any(lost(', 'test_timeline.Exact.test_pe003a_transitions_are_read_not_skipped', 'PE-003-A'),
+    ('timeline.py', 'self.note("blocked", where, f"effect {what}")', 'pass', 'test_timeline.Exact.test_pe003a_nothing_is_flattened_quietly', 'PE-003-A'),
+    ('timeline.py', 'if heard(a) != heard(b):', 'if False:', 'test_timeline.Exact.test_pe003a_song_trim_at_sound_rate', 'PE-003-A'),
+    ('registry.py', 'elif len(below) == 1 and below[0]["manifest"] != was:', 'elif False:', 'test_publish.Publish.test_pe002a_a_quiet_change_far_below_is_seen_everywhere', 'PE-002-A'),
+    ('registry.py', 'if d.get("receipt_sha256") != seal(d):', 'if False:', 'test_publish.Publish.test_pe002a_any_edit_to_a_receipt_or_folder_shows', 'PE-002-A'),
+    ('registry.py', 'for h in strays(node["root"], [f["path"] for f in node["files"]])]', 'for h in []]', 'test_publish.Publish.test_pe002a_any_edit_to_a_receipt_or_folder_shows', 'PE-002-A'),
+    ('registry.py', 'len({str(r["path"]).casefold() for r in rows}) != len(rows)', 'False', 'test_registry.Resolve.test_pe001a_a_file_listed_twice_and_a_take_kept_elsewhere', 'PE-001-A'),
+    ('publish.py', 'if before.get(k) != now_held.get(k)]', 'if False]', 'test_publish.Publish.test_pe002a_a_quiet_change_far_below_is_seen_everywhere', 'PE-002-A'),
+    ('publish.py', '(choice["manifest_sha256"], choice["receipt_sha256"]) != (node["manifest"], node["seal"])', 'False', 'test_publish.Publish.test_pe002a_the_choice_is_held_to_its_exact_files', 'PE-002-A'),
+    ('publish.py', '            if path.exists():\n                raise', '            if False:\n                raise', 'test_publish.Publish.test_pe002a_two_writers_one_record', 'PE-002-A'),
+    ('timeline.py', 'if taken > row["frames"]:', 'if False:', 'test_timeline.Exact.test_pe003a_impossible_transitions', 'PE-003-A'),
+    ('timeline.py', 'if x.get("markers") != y.get("markers"):', 'if False:', 'test_timeline.Exact.test_pe003a_markers_and_notes_everywhere', 'PE-003-A'),
+    ('timeline.py', 'elif silence(b) / b.rate', 'elif 0 * silence(b) / b.rate', 'test_timeline.Exact.test_pe003a_the_song_alarm_rings_only_for_the_song', 'PE-003-A'),
+    ('timeline.py', 'if resting(e):\n                self.note("mapped"', 'if False:\n                self.note("mapped"', 'test_timeline.Exact.test_pe003b_an_effect_resolve_left_switched_off', 'PE-003-B'),
+    ('timeline.py', 'if any(e not in y.get("resting", [])', 'if False and any(e not in y.get("resting", [])', 'test_timeline.Exact.test_pe003b_an_effect_resolve_left_switched_off', 'PE-003-B'),
+    ('timeline.py', 'return unquote(u.path) if u.scheme == "file"', 'return url if u.scheme == "file"', 'test_timeline.Exact.test_pe003b_one_file_written_two_ways', 'PE-003-B'),
+    ('timeline.py', 'if have and not held:', 'if have:', 'test_timeline.Exact.test_pe003b_a_still_can_be_held', 'PE-003-B'),
+    ('timeline.py', 'd = [f"renamed to', 'd = [] and [f"renamed to', 'test_timeline.Exact.test_pe003b_a_renamed_clip_is_not_a_lost_clip', 'PE-003-B'),
 ]
 
 
@@ -166,6 +199,9 @@ def main():
         m = re.search(r"test_(rv|av|ci|ly|me|ty|wm|sk|or|cmp|e2e)(\d\d)_", t["test"])
         if m:
             cases.setdefault(f"{m[1].upper()}-{m[2]}", []).append(t["result"])
+        m = re.search(r"test_pe(\d{3})(a|b)_", t["test"])  # Division 05 numbers its cases PE-001-A
+        if m:
+            cases.setdefault(f"PE-{m[1]}-{m[2].upper()}", []).append(t["result"])
     print(f"{count['pass']} passed, {count['fail']} failed, {count['skipped']} skipped")
     for why in sorted({t["note"] for t in tests if t["result"] == "skipped"}):
         print(f"NOT TESTED HERE  {sum(t.get('note') == why for t in tests)} x {why}")

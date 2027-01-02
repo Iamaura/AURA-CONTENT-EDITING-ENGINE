@@ -45,6 +45,14 @@ ASSET_TYPES = {
 }
 BY_EXT = {ext: category for category, vals in ASSET_TYPES.items() for ext in vals.split()}
 
+class DriveOffline(ValueError):
+    """The media drive is not connected."""
+
+
+class WrongDrive(ValueError):
+    """A folder is there, but it is not the registered media drive."""
+
+
 def sha256(path):
     digest = hashlib.sha256()
     with path.open("rb") as handle:
@@ -60,9 +68,9 @@ def media_root():
     root = Path(config["media_root"])
     marker = root / MARKER
     if not marker.is_file():
-        raise ValueError(f"External media drive not found at {root}. Connect it and retry. Nothing was written.")
+        raise DriveOffline(f"External media drive not found at {root}. Connect it and retry. Nothing was written.")
     if json.loads(marker.read_text(encoding="utf-8")).get("id") != config["id"]:
-        raise ValueError(f"{root} is not the registered AURA media folder. Nothing was written.")
+        raise WrongDrive(f"{root} is not the registered AURA media folder. Nothing was written.")
     return root
 
 def logical(path):
