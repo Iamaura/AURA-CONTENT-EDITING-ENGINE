@@ -4,13 +4,17 @@ This is the canonical map from the research chats to repository packets, impleme
 
 | Division | Repository packet | Primary issue / owner | Status |
 |---|---|---|---|
-| 01 Artistic Intelligence | [artistic-intelligence](artistic-intelligence/README.md) | #1, #12, #13, #15 | Research packet consolidated; qualification remains open |
-| 02 Human Perception & Musical Intelligence | [human-perception](human-perception/README.md) | #1, #2–#5, #15 | Research packet consolidated; real-motion perceptual validation remains open |
-| 03 Cinematography & Visual Design | [cinematography](cinematography/README.md) | #1, #6, #7, #10, #15 | Research packet consolidated; photographic qualification remains open |
+| 01 Artistic Intelligence | [artistic-intelligence](artistic-intelligence/README.md) | [#19](https://github.com/Iamaura/AURA-CONTENT-EDITING-ENGINE/issues/19), #12, #13, #15 | Research packet consolidated; qualification remains open |
+| 02 Human Perception & Musical Intelligence | [human-perception](human-perception/README.md) | [#20](https://github.com/Iamaura/AURA-CONTENT-EDITING-ENGINE/issues/20), #2–#5, #15 | Research packet consolidated; real-motion perceptual validation remains open |
+| 03 Cinematography & Visual Design | [cinematography](cinematography/README.md) | [#21](https://github.com/Iamaura/AURA-CONTENT-EDITING-ENGINE/issues/21), #6, #7, #10, #15 | Research packet consolidated; photographic qualification remains open |
 | 04 Computational Visual Effects | [world-morphing](visual-research/world-morphing/README.md) | #16 | Research and implementation plan present |
 | 05 Production Engineering | [production-engineering](production-engineering/README.md) | #17 | Research and acceptance register present; cases unrun |
 | 06 Creative Intelligence & Evaluation | [division06](verification/division06/README.md) | #1, #11–#15 | Curriculum and diagnostics present; qualification remains open |
 | 07 DaVinci Resolve & Fusion | [resolve](resolve/README.md) | #1, #6, #10, #17 | Capability registry and benchmarks present; host validation remains open |
+
+## Consolidation issue
+
+Use [Issue #22](https://github.com/Iamaura/AURA-CONTENT-EDITING-ENGINE/issues/22) as the catch-up and coverage audit entry point for a new agent.
 
 ## Shared evidence rule
 
