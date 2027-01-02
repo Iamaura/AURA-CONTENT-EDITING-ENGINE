@@ -1,0 +1,743 @@
+{
+  "schema_version": 1,
+  "default_host_status": "not_run",
+  "note": "id is AURA registry key, not Fusion internal tool ID. Display names are study targets. Only Transform internal ID observed in saved source. Verify all other IDs, exact ports and entitlement in host.",
+  "nodes": [
+    {
+      "id": "media-in",
+      "family": "I/O",
+      "display_name": "MediaIn",
+      "internal_id": null,
+      "capability_id": "media.sequences",
+      "input": "timeline media",
+      "output": "RGBA / data",
+      "principle": "Bind timeline raster, clip range and source color; inspect local time and resolution.",
+      "fixture": "Use a color chart with numbered frames.",
+      "source_ids": [
+        "fusion-manual"
+      ],
+      "host_status": "not_run"
+    },
+    {
+      "id": "media-out",
+      "family": "I/O",
+      "display_name": "MediaOut",
+      "internal_id": null,
+      "capability_id": "media.sequences",
+      "input": "RGBA",
+      "output": "timeline comp",
+      "principle": "Final comp output; no unintended sizing or display transform.",
+      "fixture": "Compare start/end and pixel count.",
+      "source_ids": [
+        "fusion-manual"
+      ],
+      "host_status": "not_run"
+    },
+    {
+      "id": "loader",
+      "family": "I/O",
+      "display_name": "Loader",
+      "internal_id": null,
+      "capability_id": "delivery.exr",
+      "input": "file/sequence",
+      "output": "RGBA / channels",
+      "principle": "Path mapping; alpha interpretation; availability in embedded host differs.",
+      "fixture": "Missing frame and relocated asset.",
+      "source_ids": [
+        "fusion-manual"
+      ],
+      "host_status": "not_run"
+    },
+    {
+      "id": "saver",
+      "family": "I/O",
+      "display_name": "Saver",
+      "internal_id": null,
+      "capability_id": "delivery.exr",
+      "input": "RGBA / channels",
+      "output": "file/sequence",
+      "principle": "Check installed host and output permissions; no write to production project.",
+      "fixture": "Scratch lossless RGB/alpha sequence; missing path negative.",
+      "source_ids": [
+        "fusion-manual"
+      ],
+      "host_status": "not_run"
+    },
+    {
+      "id": "merge",
+      "family": "Composite",
+      "display_name": "Merge",
+      "internal_id": null,
+      "capability_id": "fusion.merge",
+      "input": "FG, BG, effect mask",
+      "output": "RGBA",
+      "principle": "Port semantics; over operation; preserve image domain and alpha association.",
+      "fixture": "Known red/blue colors, .5 alpha, black/white backgrounds.",
+      "source_ids": [
+        "fusion-manual"
+      ],
+      "host_status": "not_run"
+    },
+    {
+      "id": "multi-merge",
+      "family": "Composite",
+      "display_name": "MultiMerge",
+      "internal_id": null,
+      "capability_id": "fusion.merge",
+      "input": "multiple layers",
+      "output": "RGBA",
+      "principle": "Layer order and masks; verify compatibility; prefer ordinary Merge if unavailable.",
+      "fixture": "Reorder overlapping semi-transparent shapes.",
+      "source_ids": [
+        "fusion-manual"
+      ],
+      "host_status": "not_run"
+    },
+    {
+      "id": "polygon",
+      "family": "Mask",
+      "display_name": "Polygon",
+      "internal_id": null,
+      "capability_id": "fusion.roto",
+      "input": "animated points",
+      "output": "mask",
+      "principle": "Spline path, soft edge and motion blur; maintain edge topology.",
+      "fixture": "Moving shape with deliberate occlusion.",
+      "source_ids": [
+        "fusion-manual"
+      ],
+      "host_status": "not_run"
+    },
+    {
+      "id": "bspline",
+      "family": "Mask",
+      "display_name": "B-Spline",
+      "internal_id": null,
+      "capability_id": "fusion.roto",
+      "input": "animated control points",
+      "output": "mask",
+      "principle": "Smooth boundaries; check vertex interpolation and handles.",
+      "fixture": "Curving edge, hair-like filaments.",
+      "source_ids": [
+        "fusion-manual"
+      ],
+      "host_status": "not_run"
+    },
+    {
+      "id": "rectangle",
+      "family": "Mask",
+      "display_name": "Rectangle",
+      "internal_id": null,
+      "capability_id": "fusion.roto",
+      "input": "center, size, angle",
+      "output": "mask",
+      "principle": "Normalized coordinates; aspect ratio; cropping vs mask.",
+      "fixture": "Portrait and landscape identical intended geometry.",
+      "source_ids": [
+        "fusion-manual"
+      ],
+      "host_status": "not_run"
+    },
+    {
+      "id": "ellipse",
+      "family": "Mask",
+      "display_name": "Ellipse",
+      "internal_id": null,
+      "capability_id": "fusion.roto",
+      "input": "center, radius, feather",
+      "output": "mask",
+      "principle": "Feather, aspect and falloff.",
+      "fixture": "Circular mask on non-square raster.",
+      "source_ids": [
+        "fusion-manual"
+      ],
+      "host_status": "not_run"
+    },
+    {
+      "id": "matte-control",
+      "family": "Matte",
+      "display_name": "Matte Control",
+      "internal_id": null,
+      "capability_id": "fusion.roto",
+      "input": "RGBA, masks",
+      "output": "RGBA",
+      "principle": "Combine and refine matte; avoid duplicate premultiplication.",
+      "fixture": "Switch dark/light backgrounds and compare edges.",
+      "source_ids": [
+        "fusion-manual"
+      ],
+      "host_status": "not_run"
+    },
+    {
+      "id": "erode-dilate",
+      "family": "Matte",
+      "display_name": "Erode/Dilate",
+      "internal_id": null,
+      "capability_id": "fusion.roto",
+      "input": "mask / channels",
+      "output": "mask / channels",
+      "principle": "Expand/contract edges; specify units and operation channel.",
+      "fixture": "Thin line retention vs edge spill.",
+      "source_ids": [
+        "fusion-manual"
+      ],
+      "host_status": "not_run"
+    },
+    {
+      "id": "channel-booleans",
+      "family": "Matte",
+      "display_name": "Channel Booleans",
+      "internal_id": null,
+      "capability_id": "fusion.roto",
+      "input": "RGBA/data",
+      "output": "RGBA/data",
+      "principle": "Route channels; keep data values distinct from display colors.",
+      "fixture": "Pack known independent channel values.",
+      "source_ids": [
+        "fusion-manual"
+      ],
+      "host_status": "not_run"
+    },
+    {
+      "id": "delta-keyer",
+      "family": "Matte",
+      "display_name": "Delta Keyer",
+      "internal_id": null,
+      "capability_id": "fusion.roto",
+      "input": "RGBA + clean plate",
+      "output": "RGBA",
+      "principle": "Key, despill and matte refinement; verify core training route.",
+      "fixture": "Synthetic green background, fine translucent edge.",
+      "source_ids": [
+        "fusion-manual"
+      ],
+      "host_status": "not_run"
+    },
+    {
+      "id": "paint",
+      "family": "Paint",
+      "display_name": "Paint",
+      "internal_id": null,
+      "capability_id": "fusion.roto",
+      "input": "RGBA, strokes",
+      "output": "RGBA",
+      "principle": "Cleanup, clone and tracked patches; preserve grain.",
+      "fixture": "Remove synthetic marker; temporal consistency.",
+      "source_ids": [
+        "fusion-manual"
+      ],
+      "host_status": "not_run"
+    },
+    {
+      "id": "color-corrector",
+      "family": "Color",
+      "display_name": "Color Corrector",
+      "internal_id": null,
+      "capability_id": "color.management",
+      "input": "RGBA",
+      "output": "RGBA",
+      "principle": "Match black, white and chroma in correct working space.",
+      "fixture": "Chart/skin-like synthetic swatches.",
+      "source_ids": [
+        "fusion-manual"
+      ],
+      "host_status": "not_run"
+    },
+    {
+      "id": "brightness-contrast",
+      "family": "Color",
+      "display_name": "Brightness/Contrast",
+      "internal_id": null,
+      "capability_id": "color.management",
+      "input": "RGBA",
+      "output": "RGBA",
+      "principle": "Tone/threshold behavior; avoid clipping and accidental alpha changes.",
+      "fixture": "Ramp and HDR value preservation.",
+      "source_ids": [
+        "fusion-manual"
+      ],
+      "host_status": "not_run"
+    },
+    {
+      "id": "curves",
+      "family": "Color",
+      "display_name": "Color Curves",
+      "internal_id": null,
+      "capability_id": "color.management",
+      "input": "RGBA",
+      "output": "RGBA",
+      "principle": "Smooth toe and shoulder; separate luminance/color; verify display name.",
+      "fixture": "Ramp monotonicity and neutral axis.",
+      "source_ids": [
+        "fusion-manual"
+      ],
+      "host_status": "not_run"
+    },
+    {
+      "id": "gamut",
+      "family": "Color",
+      "display_name": "Gamut / color transform tools",
+      "internal_id": null,
+      "capability_id": "color.management",
+      "input": "RGBA",
+      "output": "RGBA",
+      "principle": "Input/working/output transform, alpha association, no double transfer.",
+      "fixture": "Known linear and display-referred patches.",
+      "source_ids": [
+        "fusion-manual"
+      ],
+      "host_status": "not_run"
+    },
+    {
+      "id": "transform",
+      "family": "Transform",
+      "display_name": "Transform",
+      "internal_id": "Transform",
+      "capability_id": "fusion.merge",
+      "input": "RGBA",
+      "output": "RGBA",
+      "principle": "Center, size, angle, pivot, edge mode, filtering; internal ID Transform observed in GatePush.comp.",
+      "fixture": "Check translation and scale at two rasters.",
+      "source_ids": [
+        "fusion-manual",
+        "repo"
+      ],
+      "host_status": "not_run"
+    },
+    {
+      "id": "corner-positioner",
+      "family": "Transform",
+      "display_name": "Corner Positioner",
+      "internal_id": null,
+      "capability_id": "fusion.merge",
+      "input": "RGBA, four corners",
+      "output": "RGBA",
+      "principle": "Projective mapping; avoid folded/collapsed quadrilateral.",
+      "fixture": "Tracked moving rectangle with test grid.",
+      "source_ids": [
+        "fusion-manual"
+      ],
+      "host_status": "not_run"
+    },
+    {
+      "id": "crop",
+      "family": "Transform",
+      "display_name": "Crop",
+      "internal_id": null,
+      "capability_id": "fusion.merge",
+      "input": "RGBA",
+      "output": "RGBA",
+      "principle": "Domain/raster relationship; preserve coordinates; compare black borders.",
+      "fixture": "Explicit crop and overscan.",
+      "source_ids": [
+        "fusion-manual"
+      ],
+      "host_status": "not_run"
+    },
+    {
+      "id": "resize",
+      "family": "Transform",
+      "display_name": "Resize",
+      "internal_id": null,
+      "capability_id": "fusion.merge",
+      "input": "RGBA",
+      "output": "RGBA",
+      "principle": "Filtering and pixel aspect; no gratuitous resampling.",
+      "fixture": "Zone plate or checkerboard.",
+      "source_ids": [
+        "fusion-manual"
+      ],
+      "host_status": "not_run"
+    },
+    {
+      "id": "displace",
+      "family": "Warp",
+      "display_name": "Displace",
+      "internal_id": null,
+      "capability_id": "fusion.warp",
+      "input": "RGBA, displacement map",
+      "output": "RGBA",
+      "principle": "Map channel, coordinate/sign/strength contract, edges and face-protection.",
+      "fixture": "Known gradient moves grid prescribed direction.",
+      "source_ids": [
+        "fusion-manual"
+      ],
+      "host_status": "not_run"
+    },
+    {
+      "id": "grid-warp",
+      "family": "Warp",
+      "display_name": "Grid Warp",
+      "internal_id": null,
+      "capability_id": "fusion.warp",
+      "input": "RGBA, control grid",
+      "output": "RGBA",
+      "principle": "Mesh correspondence, folding and texture continuity; host-check specific tool.",
+      "fixture": "Stretch grid, reject nonfinite/folded cells.",
+      "source_ids": [
+        "fusion-manual"
+      ],
+      "host_status": "not_run"
+    },
+    {
+      "id": "fast-noise",
+      "family": "Generator",
+      "display_name": "Fast Noise",
+      "internal_id": null,
+      "capability_id": "fusion.merge",
+      "input": "seed/time/scale",
+      "output": "RGBA/data",
+      "principle": "Procedural pattern, temporal evolution, deterministic output if possible.",
+      "fixture": "Repeat same seed and frame; compare changed seed.",
+      "source_ids": [
+        "fusion-manual"
+      ],
+      "host_status": "not_run"
+    },
+    {
+      "id": "background",
+      "family": "Generator",
+      "display_name": "Background",
+      "internal_id": null,
+      "capability_id": "fusion.merge",
+      "input": "color/gradient + mask",
+      "output": "RGBA",
+      "principle": "Specifies canvas/color/alpha; check frame format and display conversion.",
+      "fixture": "Transparent black/opaque chart.",
+      "source_ids": [
+        "fusion-manual"
+      ],
+      "host_status": "not_run"
+    },
+    {
+      "id": "text-plus",
+      "family": "Typography",
+      "display_name": "Text+",
+      "internal_id": null,
+      "capability_id": "fusion.text",
+      "input": "text, font, styling, animation",
+      "output": "RGBA",
+      "principle": "Licensed font; readability, safe area, anchor, character styling.",
+      "fixture": "Short and long original sample strings; duration/reframe.",
+      "source_ids": [
+        "fusion-manual"
+      ],
+      "host_status": "not_run"
+    },
+    {
+      "id": "text-3d",
+      "family": "Typography",
+      "display_name": "Text3D",
+      "internal_id": null,
+      "capability_id": "fusion.3d",
+      "input": "text, font, extrusion",
+      "output": "3D scene",
+      "principle": "Material, scale, edge bevel, occlusion and shadow; host-check.",
+      "fixture": "One text mesh integrated in lighting.",
+      "source_ids": [
+        "fusion-manual"
+      ],
+      "host_status": "not_run"
+    },
+    {
+      "id": "tracker",
+      "family": "Tracking",
+      "display_name": "Tracker",
+      "internal_id": null,
+      "capability_id": "fusion.tracking",
+      "input": "plate/feature",
+      "output": "tracked coordinates / image",
+      "principle": "Point accuracy and drift; reject fast occluded feature.",
+      "fixture": "Known path and holdout point.",
+      "source_ids": [
+        "fusion-manual"
+      ],
+      "host_status": "not_run"
+    },
+    {
+      "id": "planar-tracker",
+      "family": "Tracking",
+      "display_name": "Planar Tracker",
+      "internal_id": null,
+      "capability_id": "fusion.tracking",
+      "input": "plate / planar region",
+      "output": "planar track",
+      "principle": "Homography; requires surface evidence; not 3D reconstruction.",
+      "fixture": "Oblique rectangle moving in perspective.",
+      "source_ids": [
+        "fusion-manual"
+      ],
+      "host_status": "not_run"
+    },
+    {
+      "id": "planar-transform",
+      "family": "Tracking",
+      "display_name": "Planar Transform",
+      "internal_id": null,
+      "capability_id": "fusion.tracking",
+      "input": "RGBA, saved track",
+      "output": "RGBA",
+      "principle": "Apply validated planar track to text/material; check reference frame.",
+      "fixture": "Overlay anchor crosses correct corners.",
+      "source_ids": [
+        "fusion-manual"
+      ],
+      "host_status": "not_run"
+    },
+    {
+      "id": "time-speed",
+      "family": "Temporal",
+      "display_name": "Time Speed / time remapping",
+      "internal_id": null,
+      "capability_id": "edit.retime",
+      "input": "RGBA/time",
+      "output": "RGBA",
+      "principle": "Local frame vs source time; end handles; interpolation host-check.",
+      "fixture": "Numbered frames, reverse and hold.",
+      "source_ids": [
+        "fusion-manual"
+      ],
+      "host_status": "not_run"
+    },
+    {
+      "id": "blur",
+      "family": "Optics",
+      "display_name": "Blur",
+      "internal_id": null,
+      "capability_id": "fusion.merge",
+      "input": "RGBA, radius/mask",
+      "output": "RGBA",
+      "principle": "Kernel, edge behavior, alpha treatment, radius relative to raster.",
+      "fixture": "Impulse radius and transparent edge.",
+      "source_ids": [
+        "fusion-manual"
+      ],
+      "host_status": "not_run"
+    },
+    {
+      "id": "directional-blur",
+      "family": "Optics",
+      "display_name": "Directional Blur",
+      "internal_id": null,
+      "capability_id": "fusion.merge",
+      "input": "RGBA, angle/length",
+      "output": "RGBA",
+      "principle": "Match observed motion direction and shutter; not arbitrary blur.",
+      "fixture": "Moving high-contrast stripe.",
+      "source_ids": [
+        "fusion-manual"
+      ],
+      "host_status": "not_run"
+    },
+    {
+      "id": "glow",
+      "family": "Optics",
+      "display_name": "Glow",
+      "internal_id": null,
+      "capability_id": "fusion.merge",
+      "input": "RGBA, threshold/strength",
+      "output": "RGBA",
+      "principle": "Restrict highlights, preserve skin, avoid double bloom.",
+      "fixture": "Dark/mid/bright chart; no global haze.",
+      "source_ids": [
+        "fusion-manual"
+      ],
+      "host_status": "not_run"
+    },
+    {
+      "id": "image-plane-3d",
+      "family": "3D",
+      "display_name": "ImagePlane3D",
+      "internal_id": null,
+      "capability_id": "fusion.3d",
+      "input": "RGBA, transform",
+      "output": "3D scene",
+      "principle": "Card geometry, parallax limits, texture mapping; check host.",
+      "fixture": "Moving camera against planar card.",
+      "source_ids": [
+        "fusion-manual"
+      ],
+      "host_status": "not_run"
+    },
+    {
+      "id": "shape-3d",
+      "family": "3D",
+      "display_name": "Shape3D",
+      "internal_id": null,
+      "capability_id": "fusion.3d",
+      "input": "primitive, material",
+      "output": "3D scene",
+      "principle": "Dimensions, normal, material and light response; check host.",
+      "fixture": "Cast shadow and scale witness.",
+      "source_ids": [
+        "fusion-manual"
+      ],
+      "host_status": "not_run"
+    },
+    {
+      "id": "camera-3d",
+      "family": "3D",
+      "display_name": "Camera3D",
+      "internal_id": null,
+      "capability_id": "fusion.3d",
+      "input": "lens/pose",
+      "output": "3D scene",
+      "principle": "FOV, sensor, axes and units; do not equate it with Studio camera solve.",
+      "fixture": "Reproject grid at two focal lengths.",
+      "source_ids": [
+        "fusion-manual"
+      ],
+      "host_status": "not_run"
+    },
+    {
+      "id": "merge-3d",
+      "family": "3D",
+      "display_name": "Merge3D",
+      "internal_id": null,
+      "capability_id": "fusion.3d",
+      "input": "3D inputs",
+      "output": "3D scene",
+      "principle": "Scene combination, transform hierarchy, camera/light scope.",
+      "fixture": "Two overlapping cards with one camera.",
+      "source_ids": [
+        "fusion-manual"
+      ],
+      "host_status": "not_run"
+    },
+    {
+      "id": "renderer-3d",
+      "family": "3D",
+      "display_name": "Renderer3D",
+      "internal_id": null,
+      "capability_id": "fusion.3d",
+      "input": "3D scene",
+      "output": "RGBA / optional channels",
+      "principle": "Render 3D to 2D; verify exact backends and channel export.",
+      "fixture": "Shadow, z order, alpha; separate passes if needed.",
+      "source_ids": [
+        "fusion-manual"
+      ],
+      "host_status": "not_run"
+    },
+    {
+      "id": "p-emitter",
+      "family": "Particles",
+      "display_name": "pEmitter",
+      "internal_id": null,
+      "capability_id": "fusion.particles",
+      "input": "seed, region, motion",
+      "output": "particle stream",
+      "principle": "Spawn timing, units, seed and count; verify exact tool.",
+      "fixture": "Known count/timing, deterministic replay when supported.",
+      "source_ids": [
+        "fusion-manual"
+      ],
+      "host_status": "not_run"
+    },
+    {
+      "id": "p-turbulence",
+      "family": "Particles",
+      "display_name": "pTurbulence",
+      "internal_id": null,
+      "capability_id": "fusion.particles",
+      "input": "particle stream",
+      "output": "particle stream",
+      "principle": "Force/noise scale; avoid instability; verify actual tool.",
+      "fixture": "Same seed with varied force.",
+      "source_ids": [
+        "fusion-manual"
+      ],
+      "host_status": "not_run"
+    },
+    {
+      "id": "p-render",
+      "family": "Particles",
+      "display_name": "pRender",
+      "internal_id": null,
+      "capability_id": "fusion.particles",
+      "input": "particle stream",
+      "output": "RGBA or 3D as supported",
+      "principle": "Render and composite at native raster; verify modes.",
+      "fixture": "Edges, occlusion and temporal count.",
+      "source_ids": [
+        "fusion-manual"
+      ],
+      "host_status": "not_run"
+    },
+    {
+      "id": "expression",
+      "family": "Controls",
+      "display_name": "Expressions",
+      "internal_id": null,
+      "capability_id": "fusion.macros",
+      "input": "time, linked controls",
+      "output": "scalar/parameter",
+      "principle": "Unit conventions, duration guard, endpoint behavior; no hidden wall-clock.",
+      "fixture": "0, midpoint, end, one-frame case.",
+      "source_ids": [
+        "fusion-manual"
+      ],
+      "host_status": "not_run"
+    },
+    {
+      "id": "modifier",
+      "family": "Controls",
+      "display_name": "Modifiers / animation spline",
+      "internal_id": null,
+      "capability_id": "fusion.macros",
+      "input": "keyframes/input",
+      "output": "parameter",
+      "principle": "Easing, interpolation, overshoot; re-time test.",
+      "fixture": "Compare endpoints and tangent continuity.",
+      "source_ids": [
+        "fusion-manual"
+      ],
+      "host_status": "not_run"
+    },
+    {
+      "id": "macro",
+      "family": "Packaging",
+      "display_name": "Group / Macro / setting",
+      "internal_id": null,
+      "capability_id": "fusion.macros",
+      "input": "typed graph ports",
+      "output": "published graph",
+      "principle": "Stable internal IDs, default values, source graph, no absolute paths.",
+      "fixture": "Clean scratch reopen, missing font/tool negative.",
+      "source_ids": [
+        "fusion-manual"
+      ],
+      "host_status": "not_run"
+    },
+    {
+      "id": "camera-tracker",
+      "family": "3D",
+      "display_name": "3D Camera Tracker",
+      "internal_id": null,
+      "capability_id": "fusion.camera-tracker",
+      "input": "footage",
+      "output": "reconstructed camera",
+      "principle": "Studio-restricted; Blender independent solve is alternative.",
+      "fixture": "Document restriction; no Free use.",
+      "source_ids": [
+        "fusion-manual"
+      ],
+      "host_status": "not_run"
+    },
+    {
+      "id": "deep-image",
+      "family": "Composite",
+      "display_name": "Deep image/cryptomatte toolsets",
+      "internal_id": null,
+      "capability_id": "fusion.deep",
+      "input": "deep samples / IDs",
+      "output": "deep or matte",
+      "principle": "Studio-restricted categories, do not assume ordinary EXR implies support.",
+      "fixture": "Separate RGBA and explicit masks fallback.",
+      "source_ids": [
+        "fusion-manual"
+      ],
+      "host_status": "not_run"
+    }
+  ]
+}

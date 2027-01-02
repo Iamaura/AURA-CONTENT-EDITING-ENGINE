@@ -1,0 +1,258 @@
+{
+  "schema_version": 1,
+  "default_status": "not_run",
+  "note": "Division-specific supplement to Production/verification; no execution or qualification results.",
+  "benchmarks": [
+    {
+      "id": "RES-001",
+      "priority": "P0",
+      "title": "Host and licensing census",
+      "depends_on": [],
+      "verification_cases": [
+        "SK-01",
+        "CI-03"
+      ],
+      "tier": "T3",
+      "fixture": "Read-only inventory, About dialog, edition comparison, Effects Library and documented codec choices; no production timeline.",
+      "acceptance": "Record exact edition/version/build/distribution, OS/GPU/RAM, host-visible tools, codec/profile evidence; unknown and restricted remain blocked.",
+      "negative_control": "False historical version, missing evidence, Free snapshot claims Studio-only operation passed.",
+      "status": "not_run"
+    },
+    {
+      "id": "RES-002",
+      "priority": "P0",
+      "title": "Frame-accurate timeline assembly",
+      "depends_on": [
+        "RES-001"
+      ],
+      "verification_cases": [
+        "LY-02",
+        "AV-02"
+      ],
+      "tier": "T3",
+      "fixture": "Numbered synthetic plates and click/flash sync fixtures; include nonzero timeline start and gaps.",
+      "acceptance": "Every half-open source/record range, duration, first/last frame and marker matches plan; no cumulative drift; nested and multicam cases documented separately.",
+      "negative_control": "Off-by-one end frame, wrong start offset, mixed timebases and missing handles.",
+      "status": "not_run"
+    },
+    {
+      "id": "RES-003",
+      "priority": "P0",
+      "title": "Retiming and expression timing",
+      "depends_on": [
+        "RES-001"
+      ],
+      "verification_cases": [
+        "LY-02",
+        "TY-02"
+      ],
+      "tier": "T3",
+      "fixture": "Frame-numbered footage, 1-frame, short, long and trimmed instances.",
+      "acceptance": "Correct endpoints and intended holds/speed; record interpolation and unsupported modes; preserve performance source.",
+      "negative_control": "Hard-coded duration, zero denominator, wrong local frame offset and hidden source audio retime.",
+      "status": "not_run"
+    },
+    {
+      "id": "FUS-001",
+      "priority": "P0",
+      "title": "Alpha, matte and channel integrity",
+      "depends_on": [
+        "RES-001"
+      ],
+      "verification_cases": [
+        "CP-01",
+        "CP-02"
+      ],
+      "tier": "T3",
+      "fixture": "Synthetic RGBA chart, moving thin edges, translucent strands and black/white/saturated BGs.",
+      "acceptance": "Over operation matches defined linear values within fixture precision; no unexplained halos; correct channel association and temporal edge stability.",
+      "negative_control": "Double premultiply, wrong mask polarity, clipped transparent edge, color transform applied to matte.",
+      "status": "not_run"
+    },
+    {
+      "id": "FUS-002",
+      "priority": "P0",
+      "title": "Point and planar tracking",
+      "depends_on": [
+        "RES-001",
+        "FUS-001"
+      ],
+      "verification_cases": [
+        "CP-02",
+        "DD-01"
+      ],
+      "tier": "T3",
+      "fixture": "Synthetic perspective grid with ground truth corners, moving obstruction and low-texture segment.",
+      "acceptance": "Record per-frame reprojection residual (median/max), drift, lost frames, holdout anchors and error tolerance set before test; fail visibly poor anchor even if solver reports success.",
+      "negative_control": "Wrong reference frame, occluded marker, tracker drift and planar target mistaken for 3D.",
+      "status": "not_run"
+    },
+    {
+      "id": "FUS-003",
+      "priority": "P0",
+      "title": "Duration-independent animation",
+      "depends_on": [
+        "RES-003"
+      ],
+      "verification_cases": [
+        "TY-01",
+        "TY-02"
+      ],
+      "tier": "T3",
+      "fixture": "Original placeholder lettering and transform control at 24/30/60fps if supported, trimmed and varied lengths.",
+      "acceptance": "Progress 0/1 at intended frames (one-frame policy explicit), smooth endpoint curves, reading window survives trims and raster changes.",
+      "negative_control": "Negative local range, one-frame divide by zero, clipping, lost text on retime.",
+      "status": "not_run"
+    },
+    {
+      "id": "FUS-004",
+      "priority": "P1",
+      "title": "Macro portability and controls",
+      "depends_on": [
+        "FUS-001",
+        "FUS-003"
+      ],
+      "verification_cases": [
+        "SK-02",
+        "TY-03"
+      ],
+      "tier": "T3",
+      "fixture": "Source graph and packaging, licensed test font, duplicate scratch project with different root.",
+      "acceptance": "Reopen saved graph/setting; published controls and defaults identical, all dependencies accounted, no hard-coded production paths.",
+      "negative_control": "Missing font, unsupported node, stale manifest, invalid control range, path not relinked.",
+      "status": "not_run"
+    },
+    {
+      "id": "FUS-005",
+      "priority": "P1",
+      "title": "Blender–Fusion color/alpha/pass interchange",
+      "depends_on": [
+        "FUS-001"
+      ],
+      "verification_cases": [
+        "CP-03",
+        "CL-01"
+      ],
+      "tier": "T3",
+      "fixture": "Synthetic Blender chart/geometry, beauty RGBA, separate masks/depth, known camera and numbered handles.",
+      "acceptance": "Document input/working/output transforms, alpha, frame/axis/units; compare linear numeric chart and display preview; prove exact supported profile/raster.",
+      "negative_control": "Wrong gamma, depth scaled as color, flipped axes, missing frame, double look or wrong alpha.",
+      "status": "not_run"
+    },
+    {
+      "id": "FUS-006",
+      "priority": "P1",
+      "title": "Fluid Aperture world/word motion challenge",
+      "depends_on": [
+        "FUS-001",
+        "FUS-002",
+        "FUS-003",
+        "FUS-004",
+        "FUS-005"
+      ],
+      "verification_cases": [
+        "WM-01",
+        "WM-02",
+        "TY-01",
+        "TY-03",
+        "CP-03"
+      ],
+      "tier": "T4",
+      "fixture": "First synthetic plates, then only approved owned performance under motion-proof permission; existing fluid-aperture recipe.",
+      "acceptance": "Frame-aligned transition; shared progress, protected face/hands/mic, text reads, optical continuity, independently reviewed motion and exact-version artist decision.",
+      "negative_control": "Mask erosion, hidden face, clipped text, disjoint typography, wrong displacement, missing entry/exit.",
+      "status": "not_run"
+    },
+    {
+      "id": "FUS-007",
+      "priority": "P1",
+      "title": "Basic 3D and particles availability",
+      "depends_on": [
+        "RES-001",
+        "FUS-001"
+      ],
+      "verification_cases": [
+        "SK-01",
+        "DD-01"
+      ],
+      "tier": "T3",
+      "fixture": "Scratch card, shape, camera, light, render, particles with seed/count where supported.",
+      "acceptance": "Actual individual tool ID, port and render result; clean time/raster behavior; unsupported operators get Blender fallback.",
+      "negative_control": "Studio camera-tracker confusion, missing renderer, unavailable channel, wrong sample/seed.",
+      "status": "not_run"
+    },
+    {
+      "id": "FIN-001",
+      "priority": "P1",
+      "title": "Native-resolution film-inspired look",
+      "depends_on": [
+        "FUS-005"
+      ],
+      "verification_cases": [
+        "CL-01",
+        "CL-02",
+        "CL-03"
+      ],
+      "tier": "T4",
+      "fixture": "Same high-resolution synthetic chart then approved owned shot, matched exposure; clean vs subtle vs stronger.",
+      "acceptance": "Correct raster/color pipeline, stable grain seed/time, preserved skin/type/material detail, no unwanted flicker/clipping, encode check; independent review and approved look.",
+      "negative_control": "Downscaled texture, double grain, excessive blur, static overlay, double transform.",
+      "status": "not_run"
+    },
+    {
+      "id": "AV-001",
+      "priority": "P0",
+      "title": "Approved master and picture integrity",
+      "depends_on": [
+        "RES-002"
+      ],
+      "verification_cases": [
+        "AV-01",
+        "AV-02",
+        "AV-03"
+      ],
+      "tier": "T3",
+      "fixture": "Existing public synthetic AV fixtures then authorized original master where required.",
+      "acceptance": "Full duration and correct PTS/frame counts, unchanged approved PCM where feasible with exact proof; lossy deliverable honestly marked, drift/channel/clipping checked.",
+      "negative_control": "Muted/swapped/inverted audio, silent late segment, frame gaps, offset, changed master.",
+      "status": "not_run"
+    },
+    {
+      "id": "AUT-001",
+      "priority": "P0",
+      "title": "Internal Lua and OTIO round trip",
+      "depends_on": [
+        "RES-001",
+        "RES-002"
+      ],
+      "verification_cases": [
+        "CI-02",
+        "SK-02",
+        "AV-02"
+      ],
+      "tier": "T3",
+      "fixture": "Duplicate scratch project, manually approved Workspace Scripts or OTIO import/export; no external Resolve connection.",
+      "acceptance": "Exact independently inspected method support, cuts/durations, paths, track arrangement, transitions/gaps, unsupported effects recorded; production never overwritten.",
+      "negative_control": "Wrong project, repeated execution, API returns nil, off-by-one, missing media or effect loss.",
+      "status": "not_run"
+    },
+    {
+      "id": "PERF-001",
+      "priority": "P2",
+      "title": "Native-resolution performance and caches",
+      "depends_on": [
+        "FUS-005",
+        "FUS-007"
+      ],
+      "verification_cases": [
+        "SK-03",
+        "CL-03"
+      ],
+      "tier": "T3",
+      "fixture": "Same synthetic graph/version and output raster; cold/warm runs and proxy disabled for final.",
+      "acceptance": "Record p50/p95 frame render time, total seconds, cache mode, memory/VRAM/disk and hardware; predeclare budget; final output numerically/visually equivalent within tolerance.",
+      "negative_control": "Proxy accidentally rendered, missing cache invalidation, silent reduced resolution, non-deterministic result.",
+      "status": "not_run"
+    }
+  ]
+}

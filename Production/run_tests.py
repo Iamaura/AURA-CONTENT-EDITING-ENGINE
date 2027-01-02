@@ -23,7 +23,8 @@ import tempfile
 
 HERE = Path(__file__).resolve().parent
 PUBLIC = ["test_creative_evaluation", "test_evolution", "test_comparison", "test_qualify", "test_benchmarks",
-          "test_director_gate", "test_review", "test_guard", "test_lyrics", "test_av", "test_system", "test_workspace", "test_source", "test_scene_state", "test_morphplan"]
+          "test_director_gate", "test_review", "test_guard", "test_lyrics", "test_av", "test_system", "test_workspace", "test_source", "test_resolve_lab",
+          "test_scene_state", "test_morphplan"]
 LOCAL = {"test_craft": "needs OpenCV from the media drive", "test_effects": "needs OpenCV from the media drive", "test_joins": "needs OpenCV from the media drive",
          "test_typecheck": "needs OpenCV from the media drive", "test_morphfield": "needs numpy from the media drive",
          "test_morphhost": "needs Blender, and the font from the media drive"}
@@ -31,6 +32,7 @@ SPLIT = {"test_av": ["Sound", "Picture"], "test_guard": ["Push"]}  # classes slo
 
 # (file, exact text, broken text, the test that must notice, case)
 BREAKS = [
+    ("resolve_lab.py", 'not (host["edition"] == "Free" and classification == "studio_only")', "True", "test_resolve_lab.Evidence.test_studio_only_free_pass_refused", "D07"),
     ("creative_evaluation.py", 'families.setdefault(family, part) == part', 'True', "test_creative_evaluation.Studies.test_cmp02_family_leakage", "CMP-02"),
     ("creative_evaluation.py", 'digest(data["frozen_plan_sha256"]) == canonical(plan)', 'True', "test_creative_evaluation.Studies.test_cmp01_changed_hypothesis", "CMP-01"),
     ("creative_evaluation.py", 'abs(a[i] - b[j]) <= tolerance', 'True', "test_creative_evaluation.Studies.test_rv04_missed_and_false_controls", "RV-04"),

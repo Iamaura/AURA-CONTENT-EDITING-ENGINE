@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "record_type": "actual_host",
+  "run_id": null,
+  "observed_at": null,
+  "implementation_commit": null,
+  "host": {
+    "edition": null,
+    "version": null,
+    "build": null,
+    "distribution": null,
+    "os": null,
+    "gpu": null,
+    "memory_gb": null
+  },
+  "results": [],
+  "note": "Copy into approved ignored Private workspace; never fill with the historical baseline or commit local paths, screenshots, private media or personal machine identifiers. Empty means unverified."
+}

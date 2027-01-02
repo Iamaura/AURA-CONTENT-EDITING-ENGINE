@@ -6,6 +6,10 @@ Artist and final creative approval: IAMAURA. This is a production operating syst
 
 The [AURA cinematic intelligence implementation epic](https://github.com/Iamaura/AURA-CONTENT-EDITING-ENGINE/issues/1) tracks the 14 dependency-linked engineering and qualification initiatives. Use the [verification standard](verification/README.md), [58-case acceptance matrix](verification/acceptance-matrix.json) and [Astra activation prompt](verification/ACTIVATION_PROMPT.md) before engine implementation. This is a test contract, not proof that the build has passed; software, actual host, creative and artist acceptance remain separate.
 
+## Division 07 — DaVinci Resolve Free and Fusion mastery
+
+Use the [research and engineering package](resolve/README.md), [capability map](resolve/CAPABILITY_MAP.md), [Fusion encyclopedia](resolve/FUSION_ENCYCLOPEDIA.md), [interoperability contract](resolve/INTEROPERABILITY.md), [benchmarks](resolve/BENCHMARKS.md) and [activation prompt](resolve/ACTIVATION_PROMPT.md) for applicable workstation and production research. Version-scoped host evidence is separate from static contracts, and Studio-only capabilities are not Free dependencies. Existing quality, artist and workspace gates apply.
+
 ## Creative doctrine
 
 **Long-term direction:** [Cinematic Intelligence System](CINEMATIC_INTELLIGENCE_SYSTEM.md), with what exists today and what is only proposed.

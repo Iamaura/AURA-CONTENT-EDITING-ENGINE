@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "reviewed_date": "2027-01-01",
+  "sources": [
+    {
+      "id": "edition",
+      "title": "Blackmagic Design — Resolve 21.1 Studio and iPad feature comparison",
+      "url": "https://documents.blackmagicdesign.com/SupportNotes/DaVinci_Resolve_Studio_21_Features.pdf",
+      "scope": "pp. 3–11: edition boundaries; exact patch/OS test still required"
+    },
+    {
+      "id": "codecs",
+      "title": "Blackmagic Design — Resolve 21.1 supported codecs",
+      "url": "https://documents.blackmagicdesign.com/SupportNotes/DaVinci_Resolve_21_Supported_Codec_List.pdf",
+      "scope": "Platform, profile, alpha, hardware and encode limits; do not generalize container support"
+    },
+    {
+      "id": "resolve-manual",
+      "title": "DaVinci Resolve 21.1 reference manual",
+      "url": "https://documents.blackmagicdesign.com/UserManuals/DaVinci_Resolve_21.1_Reference_Manual.pdf",
+      "scope": "Setup/preferences, edit, color, media and delivery; match actual installed build"
+    },
+    {
+      "id": "fusion-manual",
+      "title": "Fusion 21 reference manual",
+      "url": "https://documents.blackmagicdesign.com/UserManuals/Fusion21_Manual.pdf",
+      "scope": "Ch. 5–12, 16–28 and effects chapters; covers both embedded Fusion and standalone Studio, not a Free entitlement list"
+    },
+    {
+      "id": "training",
+      "title": "Official Blackmagic training",
+      "url": "https://www.blackmagicdesign.com/products/davinciresolve/training",
+      "scope": "Core VFX guide is Free-compatible; advanced VFX curriculum contains Studio-specific features"
+    },
+    {
+      "id": "releases",
+      "title": "Blackmagic support and release notes",
+      "url": "https://www.blackmagicdesign.com/support/",
+      "scope": "21.2.2 release exists; release changes can invalidate a previous host result"
+    },
+    {
+      "id": "otio",
+      "title": "OpenTimelineIO timeline structure",
+      "url": "https://opentimelineio.readthedocs.io/en/latest/tutorials/otio-timeline-structure.html",
+      "scope": "Tracks, clips, gaps, transitions; effect semantics application-specific"
+    },
+    {
+      "id": "blender",
+      "title": "Blender manual",
+      "url": "https://docs.blender.org/manual/en/latest/",
+      "scope": "Camera reconstruction, render layers and compositing; use installed version documentation"
+    },
+    {
+      "id": "exr",
+      "title": "OpenEXR scene-linear documentation",
+      "url": "https://openexr.com/en/latest/SceneLinear.html",
+      "scope": "Channel/color contracts; file format alone does not establish scene linearity"
+    },
+    {
+      "id": "ocio",
+      "title": "OpenColorIO",
+      "url": "https://opencolorio.org/",
+      "scope": "Document and test exact configuration/display and view transforms"
+    },
+    {
+      "id": "repo",
+      "title": "AURA audited source",
+      "url": "https://github.com/Iamaura/AURA-CONTENT-EDITING-ENGINE/commit/d09a6038c8951fd84ccb3839e43d4c9d9f8a628b",
+      "scope": "Repository evidence only; not a current authoring workstation test"
+    }
+  ]
+}

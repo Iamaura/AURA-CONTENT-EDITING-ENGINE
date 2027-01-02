@@ -4,6 +4,10 @@
 
 Start with [AGENTS](../AGENTS.md), the [editor playbook](EDITOR_PLAYBOOK.md), [Director's Room](DIRECTOR_ROOM.md), [quality gates](QUALITY_GATES.md) and [master activation prompt](MASTER_ACTIVATION_PROMPT.md). IAMAURA's performance, faith-informed artistic identity and the narrative lead. Industry-leading experimental music video craft is a quality target, not a guaranteed budget or permission to copy specific works. AURA should build its own recognizable world.
 
+## Resolve/Fusion capability selection
+
+Consult [Division 07](resolve/README.md) and its [machine-readable capability map](resolve/capabilities.json), [node encyclopedia](resolve/nodes.json) and [benchmark contract](resolve/benchmarks.json) for post-production decisions. These are version-aware research targets; actual host tests and artist qualification remain distinct. The January 1 audit in [CAPABILITY_MAP](resolve/CAPABILITY_MAP.md) records newer registry counts; inspect the live catalogs instead of relying on either historical snapshot.
+
 ## Repository audit: documented capability versus actual readiness
 
 Audit snapshot against main at `0ce534c23c017338fa3108f4211c7007905fd5cd` (2026-12-31). The repository is public; workstation contents, source media, captures, installed software and render quality were not independently verified in this audit. Use the live registries and local inventory for operational decisions; these numbers are historical, not a quota.
