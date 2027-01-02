@@ -4,6 +4,8 @@ description: Let real weight move a word or object - letters dropping, being kno
 ---
 # Weight you can feel
 
+**Start here:** run `python3.12 Production/connect.py brief physics` from the engine folder. It shows the research, references, tools, owned assets and past lessons for this job. Read the parts it names before you begin.
+
 1. Name the force and who makes it. The artist's hand, a kick drum, gravity. The hit frame is the gesture's frame.
 2. Name the stuff: stone is slow and does not bounce, rubber bounces, steel slides and rings.
 3. Run it:

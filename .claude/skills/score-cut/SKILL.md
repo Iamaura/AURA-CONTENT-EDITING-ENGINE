@@ -4,6 +4,8 @@ description: Score a finished AURA cut or shot out of 40 against its references 
 ---
 # Score a cut
 
+**Start here:** run `python3.12 Production/connect.py brief score-cut` from the engine folder. It shows the research, references, tools, owned assets and past lessons for this job. Read the parts it names before you begin.
+
 1. Play it at speed with sound, then silent, then step every third frame through fast parts. Look at it phone-sized too.
 2. Put each scene beside its reference still from the World Morphing boards.
 3. Score the ten categories 0-4 with one visible reason and a time each: narrative, performance, art direction, composition, light and material, motion, typography, integration, musical timing, originality.

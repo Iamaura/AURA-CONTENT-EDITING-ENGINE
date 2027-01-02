@@ -4,6 +4,8 @@ description: Turn a verse into what the picture should do - meaning, the words t
 ---
 # Read the lyric
 
+**Start here:** run `python3.12 Production/connect.py brief lyric-reading` from the engine folder. It shows the research, references, tools, owned assets and past lessons for this job. Read the parts it names before you begin.
+
 1. Get the words from IAMAURA or a lyric file. Never write them from listening alone. Keep lyrics off GitHub.
 2. Play the section three times: once for feeling, once for words, once watching the body.
 3. For each line write: what it says, what it means, what the artist wants, what changes by the end.

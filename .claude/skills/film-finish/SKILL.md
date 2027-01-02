@@ -4,6 +4,8 @@ description: Finish a whole video as one film - balance, match, look, grain, glo
 ---
 # One film
 
+**Start here:** run `python3.12 Production/connect.py brief film-finish` from the engine folder. It shows the research, references, tools, owned assets and past lessons for this job. Read the parts it names before you begin.
+
 Follow [analog film finishing](../../../Production/ANALOG_FILM_FINISHING.md). [grade](../grade/SKILL.md) makes the look; this makes it consistent.
 
 Order: balance each shot, match neighbours, one look, then glow, then grain, then sharpening if any. Each once. Render effects shots with `--clean` so they are not finished twice.

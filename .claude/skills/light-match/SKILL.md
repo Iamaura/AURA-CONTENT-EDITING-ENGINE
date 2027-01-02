@@ -4,6 +4,8 @@ description: Light the artist with the world they stand in - direction, colour, 
 ---
 # One light for everyone
 
+**Start here:** run `python3.12 Production/connect.py brief light-match` from the engine folder. It shows the research, references, tools, owned assets and past lessons for this job. Read the parts it names before you begin.
+
 Test: cover the background. Can you still guess the place from the skin?
 
 1. Find the strongest light in the world: direction, colour, size, height. Write it down.

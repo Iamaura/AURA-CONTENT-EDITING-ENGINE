@@ -4,6 +4,8 @@ description: Add haze, dust, rain, smoke, sparks or falling paper with depth, so
 ---
 # Air between things
 
+**Start here:** run `python3.12 Production/connect.py brief atmosphere` from the engine folder. It shows the research, references, tools, owned assets and past lessons for this job. Read the parts it names before you begin.
+
 - Three layers: near the lens (large, soft, few), around the artist, far away. One flat layer looks like an overlay.
 - Everything reacts: to the gesture, the break, the camera move. Random drift is wallpaper.
 - Light shows air. Put haze where a lamp passes through it, not everywhere. In the benchmark, haze over .01 turned night to fog.

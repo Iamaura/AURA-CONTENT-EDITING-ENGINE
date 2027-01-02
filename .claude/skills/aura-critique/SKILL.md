@@ -4,6 +4,8 @@ description: Get three independent reviews of a shot or cut. Runs when IAMAURA t
 ---
 # Critique
 
+**Start here:** run `python3.12 Production/connect.py brief aura-critique` from the engine folder. It shows the research, references, tools, owned assets and past lessons for this job. Read the parts it names before you begin.
+
 Start three agents at once, each with only the video and the reference stills, never the plan, the maker's notes or each other's view:
 
 - `cut-critic`: originality, emotion, composition, identity. Uses [score-cut](../score-cut/SKILL.md).

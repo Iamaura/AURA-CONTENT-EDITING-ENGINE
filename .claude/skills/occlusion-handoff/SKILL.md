@@ -4,6 +4,8 @@ description: Hide the change behind something that passes the lens - a giant let
 ---
 # Occlusion Handoff
 
+**Start here:** run `python3.12 Production/connect.py brief occlusion-handoff` from the engine folder. It shows the research, references, tools, owned assets and past lessons for this job. Read the parts it names before you begin.
+
 **When:** momentum, moving on, no looking back
 
 **How:** One giant letter crosses. World A is ahead of its stem, B behind. With real footage, use the forearm or mic the same way: track it and split the world along it.

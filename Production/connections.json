@@ -1,0 +1,689 @@
+{
+ "schema_version": "1",
+ "note": "Which research, references, effects, Resolve notes, tools and owned assets each skill, command and agent starts from. connect.py reads this; connect.py check fails when something is left out or wrong. Headings may be shortened.",
+ "divisions": {
+  "01": {
+   "name": "Artistic intelligence",
+   "packet": "artistic-intelligence/README.md",
+   "issue": 19
+  },
+  "02": {
+   "name": "Human perception and music",
+   "packet": "human-perception/README.md",
+   "issue": 20
+  },
+  "03": {
+   "name": "Cinematography and visual design",
+   "packet": "cinematography/README.md",
+   "issue": 21
+  },
+  "04": {
+   "name": "Computational visual effects",
+   "packet": "visual-research/world-morphing/README.md",
+   "issue": 16
+  },
+  "05": {
+   "name": "Production engineering",
+   "packet": "production-engineering/README.md",
+   "issue": 17
+  },
+  "06": {
+   "name": "Creative intelligence and evaluation",
+   "packet": "verification/division06/README.md",
+   "issue": 15
+  },
+  "07": {
+   "name": "Resolve and Fusion",
+   "packet": "resolve/README.md",
+   "issue": 10
+  }
+ },
+ "not_for_briefs": {
+  "README.md": "The front door. AGENTS.md already sends every agent here.",
+  "production-engineering/ACTIVATION_PROMPT.md": "For whoever builds Division 05 itself.",
+  "production-engineering/IMPLEMENTATION_BACKLOG.md": "Engineering work list for issue #17.",
+  "resolve/DEVELOPMENT_PACKETS.md": "Engineering work list for Division 07.",
+  "verification/ACTIVATION_PROMPT.md": "For whoever builds the verification system.",
+  "verification/division06/ACTIVATION.md": "For whoever builds Division 06."
+ },
+ "briefs": {
+  "asset-scout": {
+   "divisions": ["03", "05"],
+   "read": ["BLENDER_ASSET_ACQUISITION.md", "production-engineering/ASSET_AND_PUBLISH_CONTRACTS.md#Semantic asset", "RESEARCH_SOURCES.md#Production research curriculum"],
+   "roles": ["03-art-director-research"],
+   "tools": ["polyhaven-api", "google-fonts"],
+   "library": ["model", "material", "hdri", "font", "overlay", "video", "image", "transition", "look"],
+   "lessons": ["assets"]
+  },
+  "atmosphere": {
+   "divisions": ["03", "04"],
+   "read": ["resolve/FUSION_ENCYCLOPEDIA.md#3D and particles"],
+   "effects": ["streak-flare", "light-leak"],
+   "nodes": ["fast-noise", "p-emitter"],
+   "resolve": ["fusion.particles"],
+   "library": ["hdri:tunnel night", "model:lamp lantern searchlight"],
+   "lessons": ["light", "world"]
+  },
+  "aura-audit": {
+   "divisions": ["05", "06", "07"],
+   "read": ["CATCH_UP.md", "RESEARCH_COVERAGE_MAP.md", "CINEMATIC_INTELLIGENCE_SYSTEM.md", "resolve/README.md", "verification/README.md", "production-engineering/README.md", "PRODUCTION_EVOLUTION.md"],
+   "resolve": ["aura.census"],
+   "lenses": ["technical"],
+   "lessons": ["camera", "type", "world"]
+  },
+  "aura-benchmark": {
+   "divisions": ["06"],
+   "read": ["verification/EVALUATION.md", "verification/COMPARISON.md"],
+   "programs": ["experimental-design"]
+  },
+  "aura-build-shot": {
+   "divisions": ["03", "04", "05"],
+   "read": ["production-engineering/ASSET_AND_PUBLISH_CONTRACTS.md#Publish protocol", "production-engineering/PERFORMANCE_AND_RECOVERY.md#Sampling", "QUALITY_GATES.md#Acceptance"],
+   "resolve": ["external.compute"],
+   "lessons": ["camera", "type", "world", "integration"]
+  },
+  "aura-calibrate": {
+   "divisions": ["06"],
+   "read": ["verification/EVALUATION.md", "verification/division06/README.md#Research curriculum"],
+   "programs": ["independent-criticism"]
+  },
+  "aura-compare": {
+   "divisions": ["06"],
+   "read": ["verification/EVALUATION.md", "verification/COMPARISON.md"],
+   "programs": ["comparative-evaluation"]
+  },
+  "aura-critique": {
+   "divisions": ["06"],
+   "read": ["verification/division06/README.md#Director examination", "verification/COMPARISON.md"],
+   "programs": ["independent-criticism"]
+  },
+  "aura-curriculum": {
+   "divisions": ["06", "01", "02", "03"],
+   "read": ["verification/EVALUATION.md", "verification/division06/README.md#Research curriculum", "artistic-intelligence/README.md", "human-perception/README.md", "cinematography/README.md"],
+   "programs": ["deliberate-practice", "studio-organization"]
+  },
+  "aura-dailies": {
+   "divisions": ["05", "06"],
+   "read": ["production-engineering/STATUS.md", "verification/STATUS.md"],
+   "lessons": ["camera", "type", "world", "color", "edit"]
+  },
+  "aura-direct": {
+   "divisions": ["01", "02"],
+   "read": ["MASTER_ACTIVATION_PROMPT.md", "artistic-intelligence/README.md", "director-personality/ACTIVATION_PROMPT.md"],
+   "programs": ["directorial-judgment"],
+   "lessons": ["story", "world", "camera", "type"]
+  },
+  "aura-evolve": {
+   "divisions": ["06"],
+   "read": ["verification/EVALUATION.md", "verification/division06/README.md"],
+   "programs": ["deliberate-practice"]
+  },
+  "aura-experiment": {
+   "divisions": ["06", "04"],
+   "read": ["verification/division06/README.md#First experiment", "visual-research/world-morphing/BACKLOG.md"],
+   "programs": ["experimental-design"],
+   "lessons": ["effects"]
+  },
+  "aura-frontier": {
+   "divisions": ["06", "01"],
+   "read": ["verification/EVALUATION.md", "verification/division06/README.md#Audience and identity"],
+   "programs": ["creative-memory", "knowledge-retrieval"],
+   "lessons": ["effects", "world"]
+  },
+  "aura-gap-scan": {
+   "divisions": ["06"],
+   "read": ["verification/EVALUATION.md", "verification/EVALUATION_AUDIT.md"],
+   "programs": ["behavioral-regression"]
+  },
+  "aura-learn": {
+   "divisions": ["06", "01"],
+   "read": ["director-personality/ACTIVATION_PROMPT.md", "EDITOR_PLAYBOOK.md"],
+   "programs": ["creative-memory"],
+   "lessons": ["camera", "type", "world", "color", "edit"]
+  },
+  "aura-lookdev": {
+   "divisions": ["03", "05"],
+   "read": ["cinematography/README.md#Required research outputs", "ANALOG_FILM_FINISHING.md#Artistic routes"],
+   "resolve": ["external.blender"],
+   "lenses": ["light_material", "art_direction"],
+   "library": ["hdri", "material"],
+   "lessons": ["light", "color", "world"]
+  },
+  "aura-master": {
+   "divisions": ["05", "07"],
+   "read": ["production-engineering/PERFORMANCE_AND_RECOVERY.md#Delivery and recovery", "resolve/FINISHING.md#Audio and delivery", "QUALITY_GATES.md"],
+   "nodes": ["saver"],
+   "resolve": ["fairlight.mixer", "fairlight.elastic", "fairlight.high-rate", "delivery.uhd", "delivery.above-uhd", "delivery.acceleration"],
+   "tools": ["ffmpeg"],
+   "lessons": ["release"]
+  },
+  "aura-morph": {
+   "divisions": ["04", "02"],
+   "read": ["visual-research/world-morphing/COMPUTATIONAL_VFX.md", "visual-research/world-morphing/DIVISION_04_ACTIVATION.md", "visual-research/world-morphing/CONCEPTS.md"],
+   "lenses": ["motion_transition", "typography"],
+   "resolve": ["aura.morph"],
+   "lessons": ["world", "type", "camera", "transition"]
+  },
+  "aura-promote": {
+   "divisions": ["06"],
+   "read": ["verification/EVALUATION.md", "verification/qualification.md"],
+   "programs": ["continuous-governance"]
+  },
+  "aura-push": {
+   "divisions": ["01", "06"],
+   "read": ["DIRECTOR_ROOM.md#What does", "DIRECTOR_PERSONALITY.md", "visual-research/world-morphing/CONCEPTS.md"],
+   "programs": ["computational-creativity"],
+   "lenses": ["originality_reuse"],
+   "lessons": ["camera", "type", "world"]
+  },
+  "aura-qualify": {
+   "divisions": ["06"],
+   "read": ["verification/EVALUATION.md", "verification/qualification.md", "verification/division06/README.md#Craft Academy"],
+   "programs": ["continuous-governance", "behavioral-regression"]
+  },
+  "aura-regression": {
+   "divisions": ["06"],
+   "read": ["verification/EVALUATION.md", "verification/README.md"],
+   "programs": ["behavioral-regression"]
+  },
+  "aura-research": {
+   "divisions": ["01", "02", "03", "04", "05", "06", "07"],
+   "read": ["RESEARCH_COVERAGE_MAP.md", "RESEARCH_SOURCES.md", "UPSTREAM_TOOLING.md#Curated registry", "visual-research/world-morphing/README.md"],
+   "programs": ["knowledge-retrieval"],
+   "tools": ["depth-anything-v2-small", "moderngl"],
+   "lessons": ["effects", "assets"]
+  },
+  "aura-storyboard": {
+   "divisions": ["01", "03"],
+   "read": ["DIRECTOR_ROOM.md#Directed execution", "cinematography/README.md#Required research outputs"],
+   "lessons": ["camera", "story"]
+  },
+  "camera-director": {
+   "divisions": ["03"],
+   "read": ["cinematography/README.md", "visual-research/world-morphing/PRODUCTION.md"],
+   "roles": ["04-cinematographer"],
+   "lenses": ["composition"],
+   "tools": ["fspy"],
+   "nodes": ["camera-3d"],
+   "lessons": ["camera"]
+  },
+  "camera-move": {
+   "divisions": ["03", "04"],
+   "read": ["cinematography/README.md#Operating contract", "cinematography/README.md#Required research outputs", "visual-research/world-morphing/PRODUCTION.md#What our current footage"],
+   "nodes": ["camera-3d", "expression"],
+   "resolve": ["edit.keyframes", "fusion.3d"],
+   "lenses": ["composition"],
+   "tools": ["depth-anything-v2", "depth-anything-v2-small"],
+   "lessons": ["camera"]
+  },
+  "camera-track": {
+   "divisions": ["03", "07"],
+   "read": ["resolve/FUSION_ENCYCLOPEDIA.md#Tracking and projective", "visual-research/world-morphing/PRODUCTION.md#Tracking marks"],
+   "effects": ["stuck-to-wall"],
+   "nodes": ["tracker", "planar-tracker", "planar-transform", "camera-tracker"],
+   "resolve": ["fusion.tracking", "fusion.camera-tracker"],
+   "tools": ["opencv", "fspy", "colmap"],
+   "lessons": ["camera", "integration"]
+  },
+  "character-builder": {
+   "divisions": ["03", "04"],
+   "read": ["production-engineering/INTEROPERABILITY.md#4. On-set", "visual-research/world-morphing/PRODUCTION.md#Capture for every"],
+   "roles": ["07-animation-fx"],
+   "lenses": ["performance"],
+   "tools": ["freemocap", "colmap"],
+   "lessons": ["performance", "camera"]
+  },
+  "clean-cutout": {
+   "divisions": ["03", "07"],
+   "read": ["resolve/FUSION_ENCYCLOPEDIA.md#Alpha and channels", "resolve/FUSION_ENCYCLOPEDIA.md#Rotoscope"],
+   "effects": ["clean-cutout"],
+   "nodes": ["matte-control", "erode-dilate", "delta-keyer", "channel-booleans", "bspline"],
+   "resolve": ["fusion.roto", "fusion.magic-mask", "fusion.merge", "fusion.cryptomatte"],
+   "lenses": ["integration"],
+   "tools": ["sam2"],
+   "lessons": ["integration"]
+  },
+  "clean-plate": {
+   "divisions": ["03", "07"],
+   "read": ["resolve/FUSION_ENCYCLOPEDIA.md#Rotoscope"],
+   "nodes": ["paint", "merge"],
+   "resolve": ["fusion.merge"],
+   "lessons": ["integration"]
+  },
+  "color-pipeline": {
+   "divisions": ["05", "07"],
+   "read": ["production-engineering/INTEROPERABILITY.md#3. Color", "production-engineering/INTEROPERABILITY.md#2. Blender"],
+   "nodes": ["gamut", "loader", "saver", "deep-image"],
+   "resolve": ["color.management", "delivery.exr", "delivery.alpha", "fusion.multilayer-pipeline", "fusion.deep"],
+   "tools": ["opencolorio", "openexr"],
+   "lessons": ["color"]
+  },
+  "colorist": {
+   "divisions": ["03", "07"],
+   "read": ["resolve/FINISHING.md", "ANALOG_FILM_FINISHING.md", "production-engineering/INTEROPERABILITY.md#3. Color"],
+   "roles": ["12-color-finishing"],
+   "nodes": ["color-corrector", "resize"],
+   "resolve": ["color.primary", "color.management"],
+   "lenses": ["light_material"],
+   "library": ["look"],
+   "lessons": ["color", "grade"]
+  },
+  "contact-sheet": {
+   "divisions": ["04", "01"],
+   "read": ["visual-research/world-morphing/FUSION_GUIDE.md#Living Contact Sheet"],
+   "systems": ["strip"],
+   "effects": ["film-strip"],
+   "nodes": ["multi-merge"],
+   "library": ["model:filmstrip camera", "material:scratches"],
+   "lessons": ["transition"]
+  },
+  "creative-director": {
+   "divisions": ["01", "02"],
+   "read": ["artistic-intelligence/README.md", "DIRECTOR_PERSONALITY.md", "roles/ROLE_EXECUTION_STANDARD.md"],
+   "roles": ["01-creative-director"],
+   "programs": ["directorial-judgment", "computational-creativity"],
+   "lessons": ["story", "world", "camera", "type"]
+  },
+  "cut-critic": {
+   "divisions": ["06", "01", "02", "03"],
+   "read": ["QUALITY_GATES.md#Acceptance", "artistic-intelligence/README.md#Acceptance", "human-perception/README.md#Acceptance", "cinematography/README.md#Acceptance"],
+   "roles": ["10-quality-supervisor"],
+   "programs": ["independent-criticism"]
+  },
+  "digital-double": {
+   "divisions": ["03", "04"],
+   "read": ["production-engineering/INTEROPERABILITY.md#4. On-set", "visual-research/world-morphing/COMPUTATIONAL_VFX.md#3. Shared scene-state", "visual-research/world-morphing/PRODUCTION.md#The orbit rig"],
+   "lenses": ["performance"],
+   "tools": ["freemocap", "colmap"],
+   "lessons": ["camera", "performance"]
+  },
+  "edit-structure": {
+   "divisions": ["02", "07"],
+   "read": ["human-perception/README.md#Mission", "EDITOR_PLAYBOOK.md", "production-engineering/INTEROPERABILITY.md#1. Editorial"],
+   "resolve": ["edit.timeline", "edit.compound", "edit.multicam", "edit.scene-cut-ai", "automation.otio"],
+   "lenses": ["narrative"],
+   "tools": ["opentimelineio", "pyscenedetect"],
+   "lessons": ["edit", "story"]
+  },
+  "editor": {
+   "divisions": ["02", "07"],
+   "read": ["human-perception/README.md", "production-engineering/INTEROPERABILITY.md#1. Editorial", "resolve/INTEROPERABILITY.md#Version-specific"],
+   "roles": ["09-editor-colorist"],
+   "resolve": ["edit.timeline", "edit.multicam", "media.proxies", "media.sequences", "automation.internal", "automation.external"],
+   "nodes": ["media-in", "media-out"],
+   "lenses": ["narrative"],
+   "lessons": ["edit", "story"]
+  },
+  "editorial-world": {
+   "divisions": ["01", "03"],
+   "read": ["visual-research/iamaura-universe/README.md#Aura Press", "artistic-intelligence/README.md#Research disciplines"],
+   "effects": ["halftone-print", "engraved-portrait"],
+   "nodes": ["background", "text-plus"],
+   "lenses": ["art_direction"],
+   "library": ["material:paper cardboard", "model:book postcard binder", "font", "image"],
+   "lessons": ["type", "world"]
+  },
+  "effect-matcher": {
+   "divisions": ["04", "07"],
+   "read": ["resolve/ACTIVATION_PROMPT.md", "resolve/EFFECT_IMPLEMENTATION.md", "visual-research/world-morphing/COMPUTATIONAL_VFX.md#6. Tool readiness"],
+   "roles": ["05-vfx-supervisor", "08-compositor"],
+   "resolve": ["fusion.macros", "fusion.fuses"],
+   "tools": ["reactor", "mp-comp"],
+   "lessons": ["effects", "corruption"]
+  },
+  "experiment": {
+   "divisions": ["06", "04"],
+   "read": ["verification/division06/README.md#Study protocol", "visual-research/world-morphing/BACKLOG.md"],
+   "programs": ["experimental-design"],
+   "tools": ["moderngl"],
+   "lessons": ["effects"]
+  },
+  "film-finish": {
+   "divisions": ["03", "07"],
+   "read": ["ANALOG_FILM_FINISHING.md", "resolve/FINISHING.md"],
+   "effects": ["film-grain", "halation", "film-damage"],
+   "nodes": ["glow", "fast-noise"],
+   "resolve": ["color.grain", "color.halation", "color.filmlook", "aura.finish"],
+   "library": ["material:scratches", "video:film"],
+   "lessons": ["color", "grade", "grain"]
+  },
+  "frame-portal": {
+   "divisions": ["04", "03"],
+   "read": ["visual-research/world-morphing/FUSION_GUIDE.md#Frame Portal"],
+   "systems": ["frame"],
+   "effects": ["object-portal"],
+   "nodes": ["corner-positioner", "planar-tracker"],
+   "resolve": ["fusion.tracking"],
+   "library": ["model:television mirror postcard projector"],
+   "lessons": ["transition", "world"]
+  },
+  "grade": {
+   "divisions": ["03", "07"],
+   "read": ["resolve/FINISHING.md#Experiment design", "VISUAL_SIGNATURE.md", "cinematography/README.md#Research disciplines"],
+   "effects": ["grade-match", "bleach-bypass"],
+   "nodes": ["color-corrector", "brightness-contrast", "curves"],
+   "resolve": ["color.primary", "color.secondary", "color.dctl", "color.nr"],
+   "lenses": ["light_material"],
+   "tools": ["hald-clut"],
+   "library": ["look"],
+   "lessons": ["color", "grade"]
+  },
+  "gravity-orbit": {
+   "divisions": ["04", "03"],
+   "read": ["visual-research/world-morphing/FUSION_GUIDE.md#Gravity Orbit", "cinematography/README.md#Required research outputs"],
+   "systems": ["orbit"],
+   "effects": ["gravity-turn"],
+   "nodes": ["transform", "directional-blur"],
+   "library": ["hdri:hall tunnel"],
+   "lessons": ["camera", "world"]
+  },
+  "lab-researcher": {
+   "divisions": ["06", "04", "07"],
+   "read": ["verification/division06/README.md", "visual-research/world-morphing/BACKLOG.md", "resolve/BENCHMARKS.md"],
+   "programs": ["experimental-design", "deliberate-practice"],
+   "tools": ["shaderfuse", "moderngl"],
+   "lessons": ["effects"]
+  },
+  "lens-language": {
+   "divisions": ["03"],
+   "read": ["cinematography/README.md#Research disciplines", "resolve/FINISHING.md#Optical and photographic"],
+   "effects": ["bent-glass", "lens-dirt"],
+   "nodes": ["blur"],
+   "lessons": ["camera"]
+  },
+  "light-match": {
+   "divisions": ["03"],
+   "read": ["cinematography/README.md#Required research outputs", "resolve/FUSION_ENCYCLOPEDIA.md#3D and particles"],
+   "effects": ["set-light"],
+   "nodes": ["curves"],
+   "lenses": ["light_material"],
+   "library": ["hdri"],
+   "lessons": ["light", "integration"]
+  },
+  "liquid-world": {
+   "divisions": ["04", "07"],
+   "read": ["visual-research/world-morphing/FUSION_GUIDE.md#Fluid Aperture", "resolve/EFFECT_IMPLEMENTATION.md#First bounded macro"],
+   "systems": ["fluid"],
+   "effects": ["liquid-opening", "liquid-contour", "iridescent-foil"],
+   "nodes": ["displace", "fast-noise"],
+   "resolve": ["fusion.warp"],
+   "library": ["material:foil leaking ice", "overlay:leaking"],
+   "lessons": ["world", "liquid"]
+  },
+  "lyric-reading": {
+   "divisions": ["01", "02"],
+   "read": ["artistic-intelligence/README.md#Mission", "human-perception/README.md#Research disciplines"],
+   "programs": ["audience-evaluation"],
+   "lenses": ["narrative"],
+   "lessons": ["lyric", "story"]
+  },
+  "lyric-transcribe": {
+   "divisions": ["02"],
+   "read": ["human-perception/README.md#Operating contract"],
+   "resolve": ["edit.transcription"],
+   "lessons": ["lyric"]
+  },
+  "match-effect": {
+   "divisions": ["04", "07"],
+   "read": ["resolve/CAPABILITY_MAP.md#Operational decision", "resolve/EFFECT_IMPLEMENTATION.md#Shared architecture", "PRODUCTION_INTELLIGENCE.md#Tool choice record"],
+   "effects": ["vhs-crt", "halftone-print", "film-damage", "grade-match"],
+   "nodes": ["macro", "modifier", "rectangle", "ellipse"],
+   "resolve": ["fusion.macros", "fusion.fuses"],
+   "tools": ["mp-comp", "reactor", "fusion-title-macros"],
+   "library": ["overlay", "material:scratches smear fingerprints imperfections"],
+   "lessons": ["effects", "corruption"]
+  },
+  "melt-to-object": {
+   "divisions": ["04", "07"],
+   "read": ["visual-research/world-morphing/FUSION_GUIDE.md#Melt to Object", "visual-research/world-morphing/COMPUTATIONAL_VFX.md#4. Generalized volumetric"],
+   "systems": ["melt"],
+   "effects": ["chrome-type"],
+   "resolve": ["aura.morph", "external.blender"],
+   "library": ["hdri:studio", "material:metal foil", "font:anton"],
+   "lessons": ["type", "world"]
+  },
+  "motion-mosh": {
+   "divisions": ["04", "02"],
+   "read": ["visual-research/world-morphing/FUSION_GUIDE.md#Motion Mosh"],
+   "systems": ["mosh"],
+   "effects": ["corruption", "color-drag", "pixel-sort"],
+   "nodes": ["time-speed"],
+   "resolve": ["fusion.vector-warp"],
+   "tools": ["raft", "vision-raft", "mp-comp"],
+   "library": ["video:mp"],
+   "lessons": ["corruption", "world"]
+  },
+  "music-critic": {
+   "divisions": ["06", "02"],
+   "read": ["human-perception/README.md#Required research outputs", "human-perception/README.md#Acceptance"],
+   "roles": ["10-quality-supervisor"],
+   "lenses": ["musical_timing"]
+  },
+  "occlusion-handoff": {
+   "divisions": ["04", "03"],
+   "read": ["visual-research/world-morphing/FUSION_GUIDE.md#Occlusion Handoff", "visual-research/world-morphing/COMPUTATIONAL_VFX.md#5. Eight original"],
+   "systems": ["occlusion"],
+   "effects": ["lens-pass"],
+   "nodes": ["polygon", "bspline"],
+   "library": ["model:chess pole lamp statue"],
+   "lessons": ["transition", "camera"]
+  },
+  "optical-distortion": {
+   "divisions": ["03", "04"],
+   "read": ["resolve/FUSION_ENCYCLOPEDIA.md#Dataflow"],
+   "effects": ["bent-glass", "ripple", "glass-skin"],
+   "nodes": ["grid-warp", "displace"],
+   "resolve": ["fusion.warp"],
+   "tools": ["moderngl", "shaderfuse"],
+   "library": ["hdri:mirror glass", "material:ice plastic"],
+   "lessons": ["effects"]
+  },
+  "performance-select": {
+   "divisions": ["02", "01"],
+   "read": ["human-perception/README.md#Acceptance"],
+   "lenses": ["performance"],
+   "lessons": ["performance"]
+  },
+  "photo-collage": {
+   "divisions": ["01", "03"],
+   "read": ["visual-research/iamaura-universe/README.md#Aura Press"],
+   "effects": ["cut-paper", "halftone-print"],
+   "nodes": ["merge"],
+   "library": ["material:paper cardboard", "image", "overlay:cardboard"],
+   "lessons": ["type"]
+  },
+  "physics": {
+   "divisions": ["04"],
+   "read": ["visual-research/world-morphing/COMPUTATIONAL_VFX.md#2. Scientific methods"],
+   "effects": ["real-weight"],
+   "nodes": ["p-emitter", "p-turbulence", "p-render"],
+   "resolve": ["fusion.particles"],
+   "library": ["material:velvet satin fabric"],
+   "lessons": ["type"]
+  },
+  "post-supervisor": {
+   "divisions": ["05", "07"],
+   "read": ["WORKSPACE_STANDARD.md", "production-engineering/ARCHITECTURE.md", "production-engineering/PERFORMANCE_AND_RECOVERY.md", "production-engineering/ASSET_AND_PUBLISH_CONTRACTS.md"],
+   "roles": ["13-post-supervisor"],
+   "lenses": ["technical"],
+   "resolve": ["delivery.uhd", "media.proxies"],
+   "lessons": ["release"]
+  },
+  "producer": {
+   "divisions": ["05", "06"],
+   "read": ["DIRECTOR_ROOM.md#How to orchestrate", "roles/README.md", "roles/ROLE_HANDOFF_MATRIX.md", "director-room/README.md"],
+   "roles": ["02-director-producer"],
+   "programs": ["studio-organization"],
+   "tools": ["blender-studio-tools", "flamenco"],
+   "lessons": ["camera", "type", "world"]
+  },
+  "production-report": {
+   "divisions": ["05", "06"],
+   "read": ["RESEARCH_COVERAGE_MAP.md", "CINEMATIC_PROTOCOL.md", "PRODUCTION_INTELLIGENCE.md#Resource-aware", "CREATIVE_DECISIONS.md"],
+   "resolve": ["aura.census"],
+   "lessons": ["camera", "type", "world", "color", "edit"]
+  },
+  "quiet-impossible": {
+   "divisions": ["04", "03"],
+   "read": ["visual-research/world-morphing/FUSION_GUIDE.md#Quiet Impossible", "visual-research/world-morphing/PRODUCTION.md#Shoot these connector"],
+   "systems": ["practical"],
+   "effects": ["quiet-impossible"],
+   "library": ["model:chair car lamp door"],
+   "lessons": ["world", "integration"]
+  },
+  "room-train": {
+   "divisions": ["04", "03"],
+   "read": ["visual-research/world-morphing/FUSION_GUIDE.md#Room Train"],
+   "systems": ["wall"],
+   "effects": ["room-train"],
+   "nodes": ["image-plane-3d"],
+   "library": ["material:velvet marble carpet", "hdri:lounge cinema"],
+   "lessons": ["camera", "world"]
+  },
+  "score-cut": {
+   "divisions": ["06", "01", "02", "03"],
+   "read": ["FORTY_PLAN.md", "QUALITY_GATES.md", "DIRECTOR_ROOM.md#Visual scorecard", "artistic-intelligence/README.md#Acceptance", "human-perception/README.md#Acceptance", "cinematography/README.md#Acceptance"],
+   "programs": ["independent-criticism"]
+  },
+  "shoot-plan": {
+   "divisions": ["03", "05"],
+   "read": ["visual-research/world-morphing/PRODUCTION.md", "production-engineering/INTEROPERABILITY.md#4. On-set"],
+   "library": ["model:camera"],
+   "lessons": ["camera", "performance"]
+  },
+  "source": {
+   "divisions": ["05"],
+   "read": ["BLENDER_ASSET_ACQUISITION.md", "production-engineering/ASSET_AND_PUBLISH_CONTRACTS.md#Semantic asset", "RESEARCH_SOURCES.md#Production research curriculum"],
+   "tools": ["polyhaven-assets", "polyhaven-api", "google-fonts"],
+   "library": ["model", "material", "hdri", "font", "overlay", "video", "image", "transition", "look"],
+   "lessons": ["assets"]
+  },
+  "still-point": {
+   "divisions": ["04", "02"],
+   "read": ["visual-research/world-morphing/FUSION_GUIDE.md#Still Point"],
+   "systems": ["held"],
+   "effects": ["still-point", "colour-cycle"],
+   "nodes": ["merge", "background"],
+   "library": ["hdri:studio"],
+   "lessons": ["camera", "performance"]
+  },
+  "storyboard": {
+   "divisions": ["01", "02", "03"],
+   "read": ["cinematography/README.md#Required research outputs", "human-perception/README.md#Required research outputs", "visual-research/world-morphing/README.md"],
+   "lenses": ["narrative", "composition"],
+   "lessons": ["camera", "story"]
+  },
+  "technical-critic": {
+   "divisions": ["06", "03", "07"],
+   "read": ["cinematography/README.md#Acceptance", "resolve/FUSION_ENCYCLOPEDIA.md#Alpha and channels"],
+   "roles": ["10-quality-supervisor"],
+   "lenses": ["integration", "technical"]
+  },
+  "time-play": {
+   "divisions": ["02", "04"],
+   "read": ["human-perception/README.md#Research disciplines", "visual-research/world-morphing/COMPUTATIONAL_VFX.md#2. Scientific methods"],
+   "effects": ["time-bend"],
+   "nodes": ["time-speed"],
+   "resolve": ["edit.retime", "edit.speedwarp"],
+   "tools": ["raft"],
+   "library": ["model:clock watch"],
+   "lessons": ["effects", "performance"]
+  },
+  "transition": {
+   "divisions": ["04", "07"],
+   "read": ["visual-research/world-morphing/README.md", "resolve/MACRO_STANDARD.md"],
+   "effects": ["corruption", "whip", "light-leak"],
+   "nodes": ["merge", "macro"],
+   "resolve": ["edit.keyframes"],
+   "lenses": ["motion_transition"],
+   "tools": ["gl-transitions"],
+   "library": ["transition"],
+   "lessons": ["transition", "corruption"]
+  },
+  "transition-designer": {
+   "divisions": ["04", "07"],
+   "read": ["visual-research/world-morphing/FUSION_GUIDE.md#Shared rules", "visual-research/world-morphing/README.md"],
+   "roles": ["07-animation-fx"],
+   "lenses": ["motion_transition"],
+   "tools": ["gl-transitions"],
+   "library": ["transition"],
+   "lessons": ["transition", "corruption"]
+  },
+  "treatment": {
+   "divisions": ["01", "06"],
+   "read": ["artistic-intelligence/README.md#Required research outputs", "DIRECTOR_PERSONALITY.md", "DIRECTOR_ROOM.md#Visual scorecard", "visual-research/world-morphing/CONCEPTS.md"],
+   "programs": ["directorial-judgment", "computational-creativity"],
+   "lessons": ["story", "world", "camera", "type"]
+  },
+  "twin-worlds": {
+   "divisions": ["04", "01"],
+   "read": ["visual-research/world-morphing/FUSION_GUIDE.md#Twin Worlds"],
+   "systems": ["split"],
+   "effects": ["two-cities", "opening-architecture"],
+   "nodes": ["crop"],
+   "library": ["hdri:rooftop street night"],
+   "lessons": ["world"]
+  },
+  "type-morph": {
+   "divisions": ["04", "02", "07"],
+   "read": ["visual-research/world-morphing/FUSION_GUIDE.md#Joining the word to the world", "human-perception/README.md#Research disciplines", "resolve/FUSION_ENCYCLOPEDIA.md#Animation and timing", "VISUAL_SIGNATURE.md"],
+   "effects": ["type-shatter", "cut-type", "chrome-type"],
+   "nodes": ["text-plus", "text-3d"],
+   "resolve": ["fusion.text"],
+   "lenses": ["typography"],
+   "library": ["font", "hdri:studio tunnel"],
+   "lessons": ["type", "world", "camera"]
+  },
+  "typographer": {
+   "divisions": ["02", "04", "01"],
+   "read": ["human-perception/README.md#Research disciplines", "visual-research/world-morphing/FUSION_GUIDE.md#Joining the word to the world", "VISUAL_SIGNATURE.md"],
+   "roles": ["11-motion-typography"],
+   "lenses": ["typography"],
+   "library": ["font"],
+   "lessons": ["type", "world"]
+  },
+  "visual-mythology": {
+   "divisions": ["01"],
+   "read": ["artistic-intelligence/README.md#Research disciplines", "visual-research/iamaura-universe/README.md#Original moving-world", "visual-research/world-morphing/CONCEPTS.md"],
+   "lenses": ["originality_reuse"],
+   "library": ["model:statue clock chess treasure trunk flower tecumseh"],
+   "lessons": ["motif", "story", "world"]
+  },
+  "whip-chain": {
+   "divisions": ["04", "02"],
+   "read": ["visual-research/world-morphing/FUSION_GUIDE.md#Whip Chain"],
+   "systems": ["whip"],
+   "effects": ["whip"],
+   "nodes": ["directional-blur", "blur"],
+   "resolve": ["edit.retime"],
+   "lessons": ["transition", "camera"]
+  },
+  "word-sync": {
+   "divisions": ["02"],
+   "read": ["human-perception/README.md#Required research outputs", "human-perception/README.md#Operating contract"],
+   "resolve": ["edit.beat-ai", "edit.transcription"],
+   "lenses": ["musical_timing"],
+   "tools": ["librosa"],
+   "lessons": ["timing", "word"]
+  },
+  "world": {
+   "divisions": ["03", "04", "05"],
+   "read": ["cinematography/README.md#Research disciplines", "BLENDER_ASSET_ACQUISITION.md#Acquisition and ingestion", "production-engineering/INTEROPERABILITY.md#2. Blender"],
+   "effects": ["wet-street", "opening-architecture"],
+   "nodes": ["shape-3d", "merge-3d", "renderer-3d"],
+   "resolve": ["external.blender", "fusion.usd"],
+   "tools": ["blenderproc", "blender-mcp", "polyhaven-assets"],
+   "library": ["model", "material", "hdri"],
+   "lessons": ["world", "light"]
+  },
+  "world-builder": {
+   "divisions": ["03", "04", "05"],
+   "read": ["cinematography/README.md", "production-engineering/INTEROPERABILITY.md#2. Blender", "production-engineering/PERFORMANCE_AND_RECOVERY.md#Sampling"],
+   "roles": ["06-asset-lookdev"],
+   "resolve": ["external.blender"],
+   "lenses": ["art_direction"],
+   "library": ["model", "material", "hdri"],
+   "lessons": ["world", "light"]
+  }
+ }
+}

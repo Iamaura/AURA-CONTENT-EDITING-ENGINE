@@ -4,6 +4,8 @@ description: Name what is holding an edit back from unforgettable and propose th
 ---
 # Push it
 
+**Start here:** run `python3.12 Production/connect.py brief aura-push` from the engine folder. It shows the research, references, tools, owned assets and past lessons for this job. Read the parts it names before you begin.
+
 1. Watch it cold. Where would a stranger scroll away? That moment is the subject.
 2. Name the safe choice made there.
 3. Offer three pushes: **simpler** (remove the thing doing nothing), **stranger** (break the rule the viewer now expects), **truer** (go closer to what the line means).

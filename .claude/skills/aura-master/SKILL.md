@@ -4,6 +4,8 @@ description: Check approvals, colour, timing, sound and export, then deliver. Ru
 ---
 # Master
 
+**Start here:** run `python3.12 Production/connect.py brief aura-master` from the engine folder. It shows the research, references, tools, owned assets and past lessons for this job. Read the parts it names before you begin.
+
 Stop at the first failure and say what it is.
 
 1. IAMAURA's yes for this exact version. A yes to an earlier version does not count.

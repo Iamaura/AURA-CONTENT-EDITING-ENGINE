@@ -4,10 +4,13 @@ description: Find techniques, references and cleared assets for a shot or idea. 
 ---
 # Research
 
-1. Say what the shot must do. Look in our own library first: 48 sequences, `effects.json`, `learn.py find <subject>`.
+**Start here:** run `python3.12 Production/connect.py brief aura-research` from the engine folder. It shows the research, references, tools, owned assets and past lessons for this job. Read the parts it names before you begin.
+
+1. Say what the shot must do. Look in what we have first: `python3.12 Production/connect.py find "<two or three plain words>"` searches the seven research divisions, 48 sequences, effects, Resolve notes, owned assets and lessons at once.
 2. Then outside. Use primary sources: the crew, the maker, the manual. Say what is confirmed and what is our reading.
 3. Assets through [source](../source/SKILL.md), with the licence recorded.
-4. Return up to five findings: what it is, why it helps **this** shot, what it costs, how to test it. Then one recommendation.
+4. If something new is worth keeping, add it to the right research file and name it in `Production/connections.json`. `connect.py check` must stay clean.
+5. Return up to five findings: what it is, why it helps **this** shot, what it costs, how to test it. Then one recommendation.
 
 Reference stills stay on the media drive. No download of music or videos. Installs and purchases need a yes.
 

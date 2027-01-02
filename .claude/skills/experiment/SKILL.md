@@ -4,6 +4,8 @@ description: Run one small, controlled visual experiment in the AURA lab - world
 ---
 # One experiment
 
+**Start here:** run `python3.12 Production/connect.py brief experiment` from the engine folder. It shows the research, references, tools, owned assets and past lessons for this job. Read the parts it names before you begin.
+
 Needs IAMAURA's go-ahead. Four labs: **world morphing, optical, material, temporal**.
 
 1. Write one question: *Can ___ make a viewer feel ___?*

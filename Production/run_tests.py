@@ -24,13 +24,18 @@ import tempfile
 HERE = Path(__file__).resolve().parent
 PUBLIC = ["test_creative_evaluation", "test_evolution", "test_comparison", "test_qualify", "test_benchmarks",
           "test_director_gate", "test_review", "test_guard", "test_lyrics", "test_av", "test_system", "test_workspace", "test_source", "test_resolve_lab",
-          "test_registry", "test_publish", "test_timeline"]
+          "test_registry", "test_publish", "test_timeline", "test_connect"]
 LOCAL = {"test_craft": "needs OpenCV from the media drive", "test_effects": "needs OpenCV from the media drive", "test_joins": "needs OpenCV from the media drive",
          "test_typecheck": "needs OpenCV from the media drive"}
 SPLIT = {"test_av": ["Sound", "Picture"], "test_guard": ["Push"]}  # classes slow enough to run one test at a time
 
 # (file, exact text, broken text, the test that must notice, case)
 BREAKS = [
+    ("connect.py", 'if f not in used and f not in plan["not_for_briefs"]]', "if False]", "test_connect.Connected.test_unused_research_is_noticed", "RC-22"),
+    ("connect.py", "for i in known[k] if i not in taken[k]]", "for i in known[k] if False]", "test_connect.Connected.test_unused_cards_are_noticed", "RC-22"),
+    ("connect.py", "if len(hits) != 1:", "if not hits:", "test_connect.Connected.test_wrong_pointers_are_noticed", "RC-22"),
+    ("connect.py", "    if name in FRESH:", "    if False:", "test_connect.Connected.test_critics_never_see_lessons", "RC-22"),
+    ("connect.py", "if name in have and f", "if False and f", "test_connect.Connected.test_a_brief_that_skips_the_tool_is_noticed", "RC-22"),
     ("resolve_lab.py", 'not (host["edition"] == "Free" and classification == "studio_only")', "True", "test_resolve_lab.Evidence.test_studio_only_free_pass_refused", "D07"),
     ("creative_evaluation.py", 'families.setdefault(family, part) == part', 'True', "test_creative_evaluation.Studies.test_cmp02_family_leakage", "CMP-02"),
     ("creative_evaluation.py", 'digest(data["frozen_plan_sha256"]) == canonical(plan)', 'True', "test_creative_evaluation.Studies.test_cmp01_changed_hypothesis", "CMP-01"),

@@ -4,6 +4,8 @@ description: Keep colour the same from phone to Blender to edit to export, with 
 ---
 # Colour that survives the trip
 
+**Start here:** run `python3.12 Production/connect.py brief color-pipeline` from the engine folder. It shows the research, references, tools, owned assets and past lessons for this job. Read the parts it names before you begin.
+
 | Step | What the file is |
 |---|---|
 | Phone take | Read its tags first with `checks.py source`. HDR or log is converted once, on purpose |

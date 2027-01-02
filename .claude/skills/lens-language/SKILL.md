@@ -4,6 +4,8 @@ description: Choose how the glass sees the artist - focal length, distance, bend
 ---
 # The lens is a point of view
 
+**Start here:** run `python3.12 Production/connect.py brief lens-language` from the engine folder. It shows the research, references, tools, owned assets and past lessons for this job. Read the parts it names before you begin.
+
 1. Say what the lens feels about the artist: close and involved, far and watching, wide and unstable.
 2. Distance shapes a face, not the lens alone. The take was filmed from one place, so its face cannot become a true wide or long-lens face. Choose the **world's** lens to agree with it.
 3. Build sets with the phone's own view (`rooms.lens` and `double.py` start there). A different lens behind the artist is why composites float.

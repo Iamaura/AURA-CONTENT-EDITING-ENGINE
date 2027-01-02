@@ -4,6 +4,8 @@ description: Find the exact frame each word is sung and plan how type and pictur
 ---
 # Land on the word
 
+**Start here:** run `python3.12 Production/connect.py brief word-sync` from the engine folder. It shows the research, references, tools, owned assets and past lessons for this job. Read the parts it names before you begin.
+
 1. Listen and mark by hand: start of the word, the vowel, the release. `cues.py` gives a beat grid only; it failed our vocal test.
 2. Confirm with the mouth: lips close on m, b, p; open on vowels. Sound and lips must agree.
 3. Record frames in the source clip's own count, with an offset to the timeline. Never mix them.

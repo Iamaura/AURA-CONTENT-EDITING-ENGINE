@@ -4,6 +4,8 @@ description: Build cut-paper collage with real edges, glue shadow, halftone and 
 ---
 # Made by a hand
 
+**Start here:** run `python3.12 Production/connect.py brief photo-collage` from the engine folder. It shows the research, references, tools, owned assets and past lessons for this job. Read the parts it names before you begin.
+
 1. What does putting these pictures together say that one alone does not? No answer, no collage.
 2. Use our own takes, library engravings and cleared pictures. No one else's photos.
 3. Write `layout.json`, biggest idea first, then:

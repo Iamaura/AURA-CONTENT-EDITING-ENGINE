@@ -4,6 +4,8 @@ description: Pick the best moments from takes by truth, not by technical cleanne
 ---
 # Find the true moments
 
+**Start here:** run `python3.12 Production/connect.py brief performance-select` from the engine folder. It shows the research, references, tools, owned assets and past lessons for this job. Read the parts it names before you begin.
+
 Watch every take once without stopping, then mark:
 
 - the breath before a line, a look that changes, a hand that starts something

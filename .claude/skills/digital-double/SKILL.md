@@ -4,6 +4,8 @@ description: Turn the artist into a 3D CGI character that repeats the recorded p
 ---
 # The artist as a 3D character
 
+**Start here:** run `python3.12 Production/connect.py brief digital-double` from the engine folder. It shows the research, references, tools, owned assets and past lessons for this job. Read the parts it names before you begin.
+
 The phone saw one side of half a body. A real pull-out or orbit needs a body that exists in 3D. The character repeats the recorded gesture; the real footage stays for the close shots.
 
 ## Pipeline

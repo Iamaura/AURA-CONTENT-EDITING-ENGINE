@@ -4,6 +4,8 @@ description: Show time bending in the picture - ghosts of earlier moments, a pla
 ---
 # Bend time, never the song
 
+**Start here:** run `python3.12 Production/connect.py brief time-play` from the engine folder. It shows the research, references, tools, owned assets and past lessons for this job. Read the parts it names before you begin.
+
 1. What does time do in this line: repeat, stop, lag, split? Choose one.
 2. The artist's own frames are never retimed on sung words. The **world** changes time around them.
 

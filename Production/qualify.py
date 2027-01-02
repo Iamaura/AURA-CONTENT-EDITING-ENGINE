@@ -95,6 +95,8 @@ def describe(path, kind, name, agents):
                 issues.append("Missing backend dependency " + rel)
             else:
                 paths.add(HERE / rel)
+    if HERE / "connect.py" in paths:  # what a brief points at is part of the brief
+        paths.add(HERE / "connections.json")
     for p in paths:
         if p.suffix == ".md" and p != path:
             issues.extend(checks.links(p))

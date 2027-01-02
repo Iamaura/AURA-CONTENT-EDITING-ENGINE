@@ -4,6 +4,8 @@ description: Swing the camera from straight overhead down to street level while 
 ---
 # Gravity Orbit
 
+**Start here:** run `python3.12 Production/connect.py brief gravity-orbit` from the engine folder. It shows the research, references, tools, owned assets and past lessons for this job. Read the parts it names before you begin.
+
 **When:** surrender, rising, losing the ground
 
 **How:** The word lies on the ground. The lens arcs down as the word stands. Ground A becomes ground B in a ring from the word while only ground is in view. Put the artist in with `digital-double`, or cut to the take when the arc lands.

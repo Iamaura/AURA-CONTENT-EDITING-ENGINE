@@ -4,6 +4,8 @@ description: Build the recurring objects, places and symbols that make IAMAURA v
 ---
 # One universe
 
+**Start here:** run `python3.12 Production/connect.py brief visual-mythology` from the engine folder. It shows the research, references, tools, owned assets and past lessons for this job. Read the parts it names before you begin.
+
 Read [the visual signature](../../../Production/VISUAL_SIGNATURE.md) and [the universe archive](../../../Production/visual-research/iamaura-universe/README.md).
 
 - A motif has a meaning, a material, a way of moving and a first appearance. Without those it is decoration.

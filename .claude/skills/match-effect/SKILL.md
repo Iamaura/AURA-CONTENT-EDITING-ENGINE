@@ -4,6 +4,8 @@ description: Recreate the look of a reference effect on IAMAURA's own footage - 
 ---
 # Match an effect
 
+**Start here:** run `python3.12 Production/connect.py brief match-effect` from the engine folder. It shows the research, references, tools, owned assets and past lessons for this job. Read the parts it names before you begin.
+
 Run from the engine folder. Read `Production/CREATIVE_DECISIONS.md` and `Production/VISUAL_SIGNATURE.md` first.
 
 1. **Look.** Open the reference still or frames. Write down what you can see: what changes, what stays, where the light comes from, black level, colours, grain, edge. Mark guesses as guesses.

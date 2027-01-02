@@ -4,6 +4,8 @@ description: Retrieve scoped creative memory and record a bounded experiment. Us
 ---
 # Retrieve scoped creative memory and record a bounded experiment
 
+**Start here:** run `python3.12 Production/connect.py brief aura-frontier` from the engine folder. It shows the research, references, tools, owned assets and past lessons for this job. Read the parts it names before you begin.
+
 Read [the evaluation guide](../../../Production/verification/EVALUATION.md). Use the existing project and verify the scope. Keep private reports local.
 
 Run `python3.12 Production/evaluate.py frontier recall QUERY` with actual inputs. recall QUERY [--project ID] or record PROJECT_JSON.

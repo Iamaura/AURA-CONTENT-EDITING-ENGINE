@@ -4,6 +4,8 @@ description: Plan a video shot by shot with the word, force, camera and light fo
 ---
 # Shot-by-shot plan
 
+**Start here:** run `python3.12 Production/connect.py brief storyboard` from the engine folder. It shows the research, references, tools, owned assets and past lessons for this job. Read the parts it names before you begin.
+
 One row per shot: id, frames, word, **force** (what the artist does), world from and to, word behaviour, camera and its reason, artist size (close, chest, full), light, join (one of the twelve), tool, what stays the same, risk.
 
 Check the whole sheet, not only the rows:

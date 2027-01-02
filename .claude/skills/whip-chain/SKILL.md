@@ -4,6 +4,8 @@ description: Throw the camera so fast that one world smears into the next. Use f
 ---
 # Whip Chain
 
+**Start here:** run `python3.12 Production/connect.py brief whip-chain` from the engine folder. It shows the research, references, tools, owned assets and past lessons for this job. Read the parts it names before you begin.
+
 **When:** speed, chaos, a list
 
 **How:** One whip is 5 to 8 frames. Chain three in the same direction with a 6 to 10 frame look between. Direction follows the hand.

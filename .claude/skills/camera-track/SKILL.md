@@ -4,6 +4,8 @@ description: Follow how a real camera moved so words, signs and objects stay stu
 ---
 # Stick it to the real place
 
+**Start here:** run `python3.12 Production/connect.py brief camera-track` from the engine folder. It shows the research, references, tools, owned assets and past lessons for this job. Read the parts it names before you begin.
+
 1. Find the surface: flat, with texture, seen for the whole shot. A curtain or plain wall will slip.
 2. Track it with the artist masked out:
 

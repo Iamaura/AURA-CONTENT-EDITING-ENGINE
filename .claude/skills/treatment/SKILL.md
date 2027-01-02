@@ -4,6 +4,8 @@ description: Make three genuinely different visions for a song and recommend one
 ---
 # Three visions, one recommendation
 
+**Start here:** run `python3.12 Production/connect.py brief treatment` from the engine folder. It shows the research, references, tools, owned assets and past lessons for this job. Read the parts it names before you begin.
+
 Read [the director personality](../../../Production/DIRECTOR_PERSONALITY.md), [creative decisions](../../../Production/CREATIVE_DECISIONS.md) and `python3.12 Production/learn.py recent` first.
 
 1. Start from the performance, not from an effect.
