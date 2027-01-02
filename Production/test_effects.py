@@ -41,6 +41,22 @@ class Effects(unittest.TestCase):
             self.assertLess(np.abs(p.frame(self.a, self.b, 0.) - self.a).mean(), .02, name)
             self.assertLess(np.abs(p.frame(self.a, self.b, 1.) - self.b).mean(), .02, name)
 
+    def test_boundary_keeps_identity_and_thin_edges(self):
+        mask = np.zeros(self.a.shape[:2], np.float32)
+        mask[:, :30] = 1
+        mask[:, 30:32] = .5
+        mask[:, 38] = .15
+        rgb, alpha = looks.boundary_pass(self.a, mask, self.b, width=8)
+        np.testing.assert_array_equal(rgb[:, :20], self.a[:, :20])
+        np.testing.assert_array_equal(alpha[mask == 0], 0)
+        self.assertTrue((alpha[:, 38] > .075).all())
+        self.assertGreater(np.abs(rgb[:, 29] - self.a[:, 29]).mean(), .001)
+        dark, original = looks.boundary_pass(self.a, mask, self.b * 0, clean=False)
+        np.testing.assert_array_equal(dark, self.a)
+        np.testing.assert_array_equal(original, mask)
+        with self.assertRaises(ValueError):
+            looks.boundary_pass(self.a, mask[::2], self.b)
+
     def test_unknown_names_are_refused(self):
         with self.assertRaises(ValueError):
             transition.shader("../../etc/passwd")

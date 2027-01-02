@@ -218,6 +218,21 @@ class Picture(Base):
                 t = av.clock(p)
                 self.assertLess(abs(float(t[-1] - t[0]) - (self.N - 1) / float(av.Fraction(rate))), .0011, rate)
 
+    def test_av02_statistics_across_output_buffers(self):
+        from unittest.mock import patch
+        movie = self.make("long.mp4", self.pics * 20, "30", "-c:v", "libx264")
+        self.assertEqual(av.picture(movie, 1200), [])
+        original = av.call
+
+        def damaged(cmd, **kwargs):
+            result = original(cmd, **kwargs)
+            if "signalstats" in str(cmd):
+                result.stdout = result.stdout.replace("YDIF=", "YD", 1)
+            return result
+
+        with patch.object(av, "call", damaged):
+            self.assertIn("damage", [f["kind"] for f in av.picture(movie, 1200)])
+
     def test_av02_wrong_pictures_are_found(self):
         light = bytes([235]) * (96 * 160)
         for name, pics, text in (

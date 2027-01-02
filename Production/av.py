@@ -101,11 +101,20 @@ def picture(path, count=None, like=None):
         return [dict(kind="file", a=0, b=0, text="No picture in this file")]
     times = clock(path)
     found = uneven(times, Fraction(v["time_base"]))
+    # Two buffered metadata filters sharing stdout can interleave mid-number.
+    # Keep both statistics in a single per-frame record.
     r = call(["ffmpeg", "-nostdin", "-hide_banner", "-nostats", "-loglevel", "level+info", "-i", path, "-map", "0:v:0", "-vf",
-              "format=yuv420p,signalstats,metadata=print:key=lavfi.signalstats.YAVG:file=-,metadata=print:key=lavfi.signalstats.YDIF:file=-,"
+              "format=yuv420p,signalstats,metadata=print:file=-,"
               "blackdetect=d=0.001:pix_th=0.025,freezedetect=n=0.0005:d=0.3", "-fps_mode", "passthrough", "-an", "-f", "null", "-"], text=True)
-    light = [float(x) for x in re.findall(r"YAVG=([\d.]+)", r.stdout)]
-    change = [float(x) for x in re.findall(r"YDIF=([\d.]+)", r.stdout)]
+    light, change = [], []
+    for index, block in enumerate(re.split(r"(?m)^frame:", r.stdout)[1:]):
+        pair = re.findall(r"(?m)^lavfi[.]signalstats[.](YAVG|YDIF)=([0-9]+(?:[.][0-9]+)?)$", block)
+        values = dict(pair)
+        if (len(pair) != 2 or set(values) != {"YAVG", "YDIF"}
+                or block.split(maxsplit=1)[:1] != [str(index)]):
+            return found + [dict(kind="damage", a=index, b=index, text="Incomplete or misordered frame statistics")]
+        light.append(float(values["YAVG"]))
+        change.append(float(values["YDIF"]))
     broken = [x for x in r.stderr.splitlines() if "[error]" in x or "[fatal]" in x]
     if broken or r.returncode:
         found.append(dict(kind="damage", a=0, b=len(light), text=f"Damaged: {len(broken) or 1} decoding errors. Export it again"))

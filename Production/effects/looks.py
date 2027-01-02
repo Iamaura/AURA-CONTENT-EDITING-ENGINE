@@ -103,6 +103,8 @@ def shape(mask, photo, reach=170):
 def relight(photo, mask, world, colour=.42, level=.35, rim=.8, toward=None):
     """Light the artist with the world behind them. `toward` (x, y) overrides the brightest direction."""
     h, w = mask.shape
+    if not np.any(world):
+        return photo.copy()  # No direction or colour can be inferred from black.
     n = shape(mask, photo)
     env = linear(blur(cv2.resize(world, (w // 20, h // 20), interpolation=cv2.INTER_AREA), 8))
     eh, ew = env.shape[:2]
@@ -125,6 +127,30 @@ def relight(photo, mask, world, colour=.42, level=.35, rim=.8, toward=None):
     lit = base * (1 + colour * (tint.clip(0, 2.4) - 1)) * (1 + level * ((lum / mean).clip(.35, 2) - 1))
     glow = (edge * facing)[..., None] * np.minimum(light / mean, 3) * (.05 + .55 * base)
     return display(lit + rim * glow)
+
+
+def boundary_pass(photo, mask, world, *, clean=True, light=True, width=18):
+    """Return straight RGB and alpha. Keep the opaque interior and exterior intact.
+
+    Supply a native plate and registered float matte. Restrict borrowed light to
+    a narrow inward band so changing titles cannot pump exposure across a face.
+    """
+    if photo.shape != world.shape or photo.shape[:2] != mask.shape or width <= 0:
+        raise ValueError("Expected aligned plate, matte and world with positive band width")
+    rgb, alpha = photo, mask
+    if clean:
+        guided = refine(mask, photo)
+        mixed = 4 * mask * (1 - mask)
+        # Bound erosion of faint or narrow features, even against strong texture.
+        alpha = mask + mixed * np.clip(guided - mask, -.12, .12)
+        inside = clean_edge(photo, mask)
+        rgb = photo + (inside - photo) * mixed[..., None]
+    if light:
+        distance = cv2.distanceTransform(np.uint8(mask >= .99), cv2.DIST_L2, 5)
+        weight = (1 - smooth(0, width, distance)) * smooth(0, .25, mask)
+        lit = relight(rgb, alpha, world, colour=.19, level=.16, rim=.32)
+        rgb = rgb + (lit - rgb) * weight[..., None]
+    return rgb, alpha
 
 
 def comp(photo, world, mask, wrap=.4, size=14):

@@ -4,7 +4,9 @@
   "cases": [
     "SK-01",
     "SK-02",
-    "SK-03"
+    "SK-03",
+    "SK-04",
+    "SK-05"
   ],
   "levels": {
     "L1": "Documented. No verified execution required.",
