@@ -4,6 +4,8 @@ description: Design invented magazines, newspapers, posters, covers and printed 
 ---
 # Aura Press
 
+**Start here:** run `python3.12 Production/connect.py brief editorial-world` from the engine folder. It shows the research, references, tools, owned assets and past lessons for this job. Read the parts it names before you begin.
+
 Printed matter with weight, light and a job in the story. Read `VISUAL_SIGNATURE.md` and the priority on Aura Press in `CREATIVE_DECISIONS.md`.
 
 1. What does the page report? Write the headline from what the verse just did.

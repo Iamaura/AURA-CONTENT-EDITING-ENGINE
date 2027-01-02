@@ -4,6 +4,8 @@ description: Shrink the shot into one frame of moving film, slide the strip and 
 ---
 # Living Contact Sheet
 
+**Start here:** run `python3.12 Production/connect.py brief contact-sheet` from the engine folder. It shows the research, references, tools, owned assets and past lessons for this job. Read the parts it names before you begin.
+
 **When:** choices, other lives, looking back
 
 **How:** Pull out to the strip, slide, enter another frame. Fill the other frames with other takes and grades so each is worth seeing.

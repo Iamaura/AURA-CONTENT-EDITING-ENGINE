@@ -4,6 +4,8 @@ description: Rebuild the empty place behind the artist from a steady take, and k
 ---
 # The room without the artist
 
+**Start here:** run `python3.12 Production/connect.py brief clean-plate` from the engine folder. It shows the research, references, tools, owned assets and past lessons for this job. Read the parts it names before you begin.
+
 1. Best: film it. Ten seconds of the empty place, same spot ([shoot-plan](../shoot-plan/SKILL.md)). Nothing rebuilt is as good.
 2. The camera must be still. If it drifts, use `matchmove.py steady` first.
 

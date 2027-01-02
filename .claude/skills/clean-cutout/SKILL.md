@@ -4,6 +4,8 @@ description: Cut the artist out of a take at full quality and check the edges - 
 ---
 # A clean cutout
 
+**Start here:** run `python3.12 Production/connect.py brief clean-cutout` from the engine folder. It shows the research, references, tools, owned assets and past lessons for this job. Read the parts it names before you begin.
+
 1. `matte.swift <movie> <folder> <first> <last>` for the accurate macOS cutout.
 2. `looks.refine` pulls it to the real edge; `looks.clean_edge` removes the old background's colour.
 3. Check full size, every third frame: fingers, hair, cap brim, headphone cable, gaps between arm and body, fast hands.

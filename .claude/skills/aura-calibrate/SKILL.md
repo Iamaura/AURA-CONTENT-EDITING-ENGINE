@@ -4,6 +4,8 @@ description: Check reviewer responses to shared examples. Use for /aura-calibrat
 ---
 # Check reviewer responses to shared examples
 
+**Start here:** run `python3.12 Production/connect.py brief aura-calibrate` from the engine folder. It shows the research, references, tools, owned assets and past lessons for this job. Read the parts it names before you begin.
+
 Read [the evaluation guide](../../../Production/verification/EVALUATION.md). Use the existing project and verify the scope. Keep private reports local.
 
 Run `python3.12 Production/evaluate.py calibrate INPUT` with actual inputs. Reviewer identity, run and JSON answers.

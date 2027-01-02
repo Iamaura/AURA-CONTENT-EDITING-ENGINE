@@ -4,6 +4,8 @@ description: Develop the light, material and photographic look of a world before
 ---
 # Look development
 
+**Start here:** run `python3.12 Production/connect.py brief aura-lookdev` from the engine folder. It shows the research, references, tools, owned assets and past lessons for this job. Read the parts it names before you begin.
+
 1. Name the feeling, the time of day, the one strong light and two materials.
 2. Build the place with [world](../world/SKILL.md); dress it with `asset-scout`.
 3. One lens per world: [lens-language](../lens-language/SKILL.md). [light-match](../light-match/SKILL.md) on a real frame of the artist. Then [grade](../grade/SKILL.md).

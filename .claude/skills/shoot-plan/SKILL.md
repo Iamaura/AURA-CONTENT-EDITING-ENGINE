@@ -4,6 +4,8 @@ description: Write a short, practical filming list so the next take gives us ang
 ---
 # What to film next time
 
+**Start here:** run `python3.12 Production/connect.py brief shoot-plan` from the engine folder. It shows the research, references, tools, owned assets and past lessons for this job. Read the parts it names before you begin.
+
 Ask for the least that gives the most. Write it so one person with a phone can do it.
 
 - Lock exposure, focus and white balance. 4K, steady frame rate, no beauty filter.

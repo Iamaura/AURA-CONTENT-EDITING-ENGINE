@@ -4,6 +4,8 @@ description: Build and film a 3D place for a music video from our own library - 
 ---
 # Build a place
 
+**Start here:** run `python3.12 Production/connect.py brief world` from the engine folder. It shows the research, references, tools, owned assets and past lessons for this job. Read the parts it names before you begin.
+
 Run from the engine folder. `$ARGUMENTS` is the place, the word and the feeling.
 
 1. Say the shot in one line: the place, the word, the move, and what the artist is doing in it.

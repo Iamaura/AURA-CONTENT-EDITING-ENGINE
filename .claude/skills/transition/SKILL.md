@@ -4,6 +4,8 @@ description: Choose and render a transition between two clips from 499 working m
 ---
 # Move between two worlds
 
+**Start here:** run `python3.12 Production/connect.py brief transition` from the engine folder. It shows the research, references, tools, owned assets and past lessons for this job. Read the parts it names before you begin.
+
 Run from the engine folder. `$ARGUMENTS` is the two shots and the word or beat.
 
 1. Ask what causes the change: a hand, a word, an object, a light. If nothing causes it, use a straight cut.

@@ -4,6 +4,8 @@ description: Slide the camera sideways through real wall edges, each room with i
 ---
 # Room Train
 
+**Start here:** run `python3.12 Production/connect.py brief room-train` from the engine folder. It shows the research, references, tools, owned assets and past lessons for this job. Read the parts it names before you begin.
+
 **When:** chapters, routine, a life in rooms
 
 **How:** Real walls with thickness. The edge passes near the lens and hides each change. The camera never quite stops. Any room can hold a picture of the take on its back wall.

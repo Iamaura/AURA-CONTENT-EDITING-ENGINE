@@ -4,6 +4,8 @@ description: Put two worlds in one frame with one action and one word across the
 ---
 # Twin Worlds
 
+**Start here:** run `python3.12 Production/connect.py brief twin-worlds` from the engine folder. It shows the research, references, tools, owned assets and past lessons for this job. Read the parts it names before you begin.
+
 **When:** two sides, then and now
 
 **How:** Match eye line, size and action first. The line leans and rests in the middle for a phrase, then clears.

@@ -4,6 +4,8 @@ description: Give a stand-still performance a camera move that means something -
 ---
 # Move the camera for a reason
 
+**Start here:** run `python3.12 Production/connect.py brief camera-move` from the engine folder. It shows the research, references, tools, owned assets and past lessons for this job. Read the parts it names before you begin.
+
 IAMAURA's note, 2027-01-01: the takes are standing still, so the camera must move in a meaningful way.
 
 **A move says something.** Write it as: *the camera does ___ because the artist ___.* No reason, no move.

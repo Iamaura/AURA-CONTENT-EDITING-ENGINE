@@ -4,6 +4,8 @@ description: Travel through a letter, screen, sign, print or eye into the next w
 ---
 # Frame Portal
 
+**Start here:** run `python3.12 Production/connect.py brief frame-portal` from the engine folder. It shows the research, references, tools, owned assets and past lessons for this job. Read the parts it names before you begin.
+
 **When:** memory, looking deeper, a story inside a story
 
 **How:** The camera speeds up into the hole of an O, A, D, P, R or B and the next world is already inside it. For a real object, build it with `world` and put the take on its screen.

@@ -4,6 +4,8 @@ description: See the world through impossible or broken glass - prism split, mir
 ---
 # Glass with a reason
 
+**Start here:** run `python3.12 Production/connect.py brief optical-distortion` from the engine folder. It shows the research, references, tools, owned assets and past lessons for this job. Read the parts it names before you begin.
+
 | The line is about | Glass |
 |---|---|
 | Two minds, temptation | `prism` |

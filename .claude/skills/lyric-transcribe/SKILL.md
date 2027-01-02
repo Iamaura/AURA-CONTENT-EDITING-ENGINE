@@ -4,6 +4,8 @@ description: Make a first draft of the lyrics with a time for every word, on thi
 ---
 # A draft, never the truth
 
+**Start here:** run `python3.12 Production/connect.py brief lyric-transcribe` from the engine folder. It shows the research, references, tools, owned assets and past lessons for this job. Read the parts it names before you begin.
+
 1. Ask IAMAURA for the written lyrics first. They are right; this is not.
 2. Otherwise, or to get times:
 

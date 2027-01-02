@@ -4,6 +4,8 @@ description: Find and download free, rights-clear production assets into the AUR
 ---
 # Source an asset
 
+**Start here:** run `python3.12 Production/connect.py brief source` from the engine folder. It shows the research, references, tools, owned assets and past lessons for this job. Read the parts it names before you begin.
+
 Run from the engine folder (`AURA-CONTENT-EDITING-ENGINE`). `$ARGUMENTS` is what to look for, or an effect id.
 
 1. Confirm the drive: `python3 Production/workspace.py storage`. If it is not connected, stop and say so.

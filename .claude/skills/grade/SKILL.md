@@ -4,6 +4,8 @@ description: Colour a shot or a whole video - film-stock looks, matching a refer
 ---
 # Colour it
 
+**Start here:** run `python3.12 Production/connect.py brief grade` from the engine folder. It shows the research, references, tools, owned assets and past lessons for this job. Read the parts it names before you begin.
+
 Run from the engine folder. `$ARGUMENTS` is the shot and the feeling, or a reference still.
 
 1. Balance first. Shots should match each other before any look goes on. Judge skin, black level and the brightest point.

@@ -4,6 +4,8 @@ description: Keep the artist exactly still while place, light and words change a
 ---
 # Still Point
 
+**Start here:** run `python3.12 Production/connect.py brief still-point` from the engine folder. It shows the research, references, tools, owned assets and past lessons for this job. Read the parts it names before you begin.
+
 **When:** conviction, being the only constant
 
 **How:** Hard changes on the cues. No easing. The light on the artist changes on the same frame as the place.

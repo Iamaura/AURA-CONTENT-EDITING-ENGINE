@@ -4,6 +4,8 @@ description: Save what IAMAURA said about real work, with its evidence. Runs whe
 ---
 # Learn
 
+**Start here:** run `python3.12 Production/connect.py brief aura-learn` from the engine folder. It shows the research, references, tools, owned assets and past lessons for this job. Read the parts it names before you begin.
+
 1. Take IAMAURA's exact words. Keep our reading separate and short.
 2. `python3.12 Production/learn.py add --said "..." --about camera,type --shot <id> --evidence <file> --verdict approved|rejected|note --lesson "..."`
    - An approval needs `--scope look`, `treatment` or `release`. Only an explicit "release it" is `release`.

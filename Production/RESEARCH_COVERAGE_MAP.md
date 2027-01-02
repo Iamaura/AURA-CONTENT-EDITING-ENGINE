@@ -12,6 +12,10 @@ This is the canonical map from the research chats to repository packets, impleme
 | 06 Creative Intelligence & Evaluation | [division06](verification/division06/README.md) | #1, #11–#15 | Curriculum and diagnostics present; qualification remains open |
 | 07 DaVinci Resolve & Fusion | [resolve](resolve/README.md) | #1, #6, #10, #17 | Capability registry and benchmarks present; host validation remains open |
 
+## How commands use it
+
+[connections.json](connections.json) ties each skill, command and agent to the parts of these packets it needs. `python3.12 Production/connect.py map` lists the commands by division, `brief <name>` opens one, `find "<words>"` searches everything, and `check` fails when research is left unused. The latest [catch-up report](CATCH_UP.md) says what is known, unknown, blocked and next.
+
 ## Consolidation issue
 
 Use [Issue #22](https://github.com/Iamaura/AURA-CONTENT-EDITING-ENGINE/issues/22) as the catch-up and coverage audit entry point for a new agent.

@@ -4,6 +4,8 @@ description: Let movement drag one world's colours into the next, or break both 
 ---
 # Motion Mosh
 
+**Start here:** run `python3.12 Production/connect.py brief motion-mosh` from the engine folder. It shows the research, references, tools, owned assets and past lessons for this job. Read the parts it names before you begin.
+
 **When:** the strongest change in the song
 
 **How:** Cut the artist out, place the word in each clip, then drag colour and corrupt. Face stays solid through `--mattes`.

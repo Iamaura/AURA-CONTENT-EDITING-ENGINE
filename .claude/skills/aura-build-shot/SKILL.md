@@ -4,6 +4,8 @@ description: Build one approved shot from plan to motion proof. Runs when IAMAUR
 ---
 # Build a shot
 
+**Start here:** run `python3.12 Production/connect.py brief aura-build-shot` from the engine folder. It shows the research, references, tools, owned assets and past lessons for this job. Read the parts it names before you begin.
+
 Needs an approved board row. One shot at a time.
 
 1. `checks.py source`. A drifting take: [camera-track](../camera-track/SKILL.md). [word-sync](../word-sync/SKILL.md). [clean-cutout](../clean-cutout/SKILL.md).

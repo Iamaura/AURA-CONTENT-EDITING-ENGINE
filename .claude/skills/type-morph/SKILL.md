@@ -4,6 +4,8 @@ description: Design and build a world change and its words as one move - solid l
 ---
 # Words and worlds in one move
 
+**Start here:** run `python3.12 Production/connect.py brief type-morph` from the engine folder. It shows the research, references, tools, owned assets and past lessons for this job. Read the parts it names before you begin.
+
 Run from the engine folder. Read `Production/CREATIVE_DECISIONS.md` and [the playbook section](../../../Production/EDITOR_PLAYBOOK.md#words-and-worlds-move-as-one) first. Then [choreography.md](choreography.md) for the craft, [shot-file.md](shot-file.md) for the settings, [benchmark.md](benchmark.md) for the test shot and what it taught us.
 
 **The test for every shot:** take the word out. If the world change still makes complete sense, the word was a caption. Redesign it.

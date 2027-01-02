@@ -30,6 +30,8 @@ IAMAURA's direction: **world morphing includes kinetic typography every time.** 
 
 ## Start here
 
+**Everything is connected through one tool.** Before any skill, command or agent work, run `python3.12 Production/connect.py brief <its name>`: it lists the research, references, effects, Resolve notes, owned assets and past lessons for that job. To look for anything, run `python3.12 Production/connect.py find "<plain words>"`. New research, tools and skills go in [connections.json](Production/connections.json); `connect.py check` fails when something is left out.
+
 Follow the [Cinematic Production Intelligence Protocol](Production/CINEMATIC_PROTOCOL.md), IAMAURA's standing brief. Open every assignment with its production report: run `python3 Production/studio.py`, then follow [.claude/skills/production-report](.claude/skills/production-report/SKILL.md). Where an older document disagrees, the protocol wins; approval gates still apply.
 
 Every finished piece goes to the media drive, every time: `python3 Production/deliver.py <project-id> <file>`. A piece is not finished until that prints `delivered`. That is a preview copy; a release goes out only with `--master <packet.json>`. In a new copy of this repo, turn on the push check once: `git config core.hooksPath .githooks`. Tell IAMAURA the full path. Deleting the Mac copy needs a yes.

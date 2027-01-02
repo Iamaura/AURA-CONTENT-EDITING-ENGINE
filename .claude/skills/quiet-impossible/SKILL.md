@@ -4,6 +4,8 @@ description: Place one impossible thing in an ordinary scene with exact light an
 ---
 # Quiet Impossible
 
+**Start here:** run `python3.12 Production/connect.py brief quiet-impossible` from the engine folder. It shows the research, references, tools, owned assets and past lessons for this job. Read the parts it names before you begin.
+
 **When:** dry humour, unease, calm surrealism
 
 **How:** Ordinary room, one broken rule, steady camera. Needs a clean empty plate. Build the thing with `world`, light it from the room, add its shadow and reflection.

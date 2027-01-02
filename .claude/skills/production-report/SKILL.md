@@ -4,6 +4,8 @@ description: Open a new AURA video or scene the way the Cinematic Production Pro
 ---
 # Production report
 
+**Start here:** run `python3.12 Production/connect.py brief production-report` from the engine folder. It shows the research, references, tools, owned assets and past lessons for this job. Read the parts it names before you begin.
+
 Run from the engine folder. Follow `Production/CINEMATIC_PROTOCOL.md`.
 
 1. `git fetch`, then `git status -sb`. Merge only if it is clean to do so; never discard local work.

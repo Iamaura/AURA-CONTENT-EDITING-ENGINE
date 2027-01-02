@@ -4,6 +4,8 @@ description: Open the next world through liquid or iridescent film that starts i
 ---
 # Fluid Aperture
 
+**Start here:** run `python3.12 Production/connect.py brief liquid-world` from the engine folder. It shows the research, references, tools, owned assets and past lessons for this job. Read the parts it names before you begin.
+
 **When:** flow, temptation, letting go
 
 **How:** The letters are the first openings. The next world is bent inside the liquid, then the openings join and take over. `looks.water` runs the same liquid along the artist.

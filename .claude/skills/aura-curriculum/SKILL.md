@@ -4,6 +4,8 @@ description: Select existing research and a measurable exercise. Use for /aura-c
 ---
 # Select existing research and a measurable exercise
 
+**Start here:** run `python3.12 Production/connect.py brief aura-curriculum` from the engine folder. It shows the research, references, tools, owned assets and past lessons for this job. Read the parts it names before you begin.
+
 Read [the evaluation guide](../../../Production/verification/EVALUATION.md). Use the existing project and verify the scope. Keep private reports local.
 
 Run `python3.12 Production/evaluate.py curriculum typography` with actual inputs. One director rubric key or technical.

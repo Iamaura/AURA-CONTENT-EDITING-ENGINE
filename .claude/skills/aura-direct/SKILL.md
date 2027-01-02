@@ -4,6 +4,8 @@ description: Read a performance and recommend a vision for the video. Runs when 
 ---
 # Direct
 
+**Start here:** run `python3.12 Production/connect.py brief aura-direct` from the engine folder. It shows the research, references, tools, owned assets and past lessons for this job. Read the parts it names before you begin.
+
 1. [production-report](../production-report/SKILL.md): what we have.
 2. [performance-select](../performance-select/SKILL.md) then [lyric-transcribe](../lyric-transcribe/SKILL.md) if no lyrics came, and [lyric-reading](../lyric-reading/SKILL.md).
 3. [treatment](../treatment/SKILL.md): hand it to the `creative-director` agent. Three visions, one recommendation.

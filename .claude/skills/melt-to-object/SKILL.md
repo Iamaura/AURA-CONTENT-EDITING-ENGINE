@@ -4,6 +4,8 @@ description: Turn solid letters into an object that matters to the lyric, or an 
 ---
 # Melt to Object
 
+**Start here:** run `python3.12 Production/connect.py brief melt-to-object` from the engine folder. It shows the research, references, tools, owned assets and past lessons for this job. Read the parts it names before you begin.
+
 **When:** a word becoming a thing
 
 **How:** Cast both in one material. The letters sag, run together, pull toward the object and land a little too far before they settle. The object can be a ring, a sphere or any library model.
