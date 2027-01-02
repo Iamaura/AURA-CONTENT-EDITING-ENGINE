@@ -163,6 +163,32 @@ class Timeline(unittest.TestCase):
             with self.assertRaises(ValueError):
                 timeline.build(cut(500, 0))
 
+    def test_pe003a_build_counts_real_frames(self):
+        with tempfile.TemporaryDirectory() as d:
+            def film(name, rate, *how):
+                p = f"{d}/{name}.mov"
+                subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-f", "lavfi", "-i", f"testsrc=s=96x96:r={rate}:d=2.002", *how, p], check=True)
+                return p
+
+            def cut(file, n, fps, **more):
+                return {"fps": fps, "name": "t", "shots": [dict(id="S01", file=file, **{"in": 0}, frames=n, **more)]}
+            slow = film("slow", "24000/1001")
+            p = f"{d}/slow.otio"
+            timeline.otio.adapters.write_to_file(timeline.build(cut(slow, 48, "24000/1001")), p)
+            self.assertEqual(timeline.check(p), [])
+            r = timeline.Reader(p)
+            self.assertEqual((str(r.rate), r.tracks[0]["items"][0]["spare"], r.notes), ("24000/1001", (0, 0), []))
+            for bad in (cut(slow, 49, "24000/1001"), cut(slow, 48, 23.976), cut(slow, 47.5, "24000/1001"),
+                        cut(slow, 48, "24000/1001", markers=[dict(at=48, name="late")])):
+                with self.assertRaises(ValueError):
+                    timeline.build(bad)
+            jumpy = film("jumpy", 30, "-vf", "select='lt(n,20)+not(mod(n,3))'", "-fps_mode", "vfr")
+            with self.assertRaisesRegex(ValueError, "changes its frame rate"):
+                timeline.build(cut(jumpy, 20, 30))
+            p = f"{d}/jumpy.otio"
+            timeline.otio.adapters.write_to_file(timeline.build(cut(jumpy, 20, 30, uneven=True)), p)
+            self.assertIn(("mapped", "S01", "the clip's own frame rate changes"), timeline.Reader(p).notes)
+
 
 if __name__ == "__main__":
     unittest.main()
