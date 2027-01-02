@@ -169,7 +169,7 @@ def unlike(path, good, v):
         return [dict(kind="damage", a=0, b=0, text="The known good copy must be the render itself: another file, and not H.264 or HEVC, which can hide damage too")]
     grid = max(12, min(72, v["width"] // 20 * 2))
     # shrink first, compare second: grain averages out, a broken patch does not
-    side = lambda i, name: f"[{i}:v:0]scale={grid}:{grid}:flags=area,format=yuv420p,setpts=N/30/TB[{name}]"
+    side = lambda i, name: f"[{i}:v:0]scale={grid}:{grid}:flags=area,format=yuv420p,settb=1/30,setpts=N[{name}]"  # one shared clock: Matroska rounds its times to 1 ms, which paired the wrong frames
     r = call(["ffmpeg", "-nostdin", "-v", "error", "-i", path, "-i", good, "-filter_complex",
               f"{side(0, 'a')};{side(1, 'b')};[a][b]blend=all_mode=difference:shortest=1,signalstats,metadata=print:file=-[z]",
               "-map", "[z]", "-fps_mode", "passthrough", "-f", "null", "-"], text=True)

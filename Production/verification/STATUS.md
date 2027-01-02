@@ -16,9 +16,9 @@ T1 (single parts) and T2 (parts working together) use made-up files. "Pass" ther
 | AV-01 | Pass | Pass on one delivered pilot, 65 frames | A long real cut |
 | AV-02 | Pass | Pass on the same pilot | A real cut with planned black or flashes |
 | AV-03 | Pass | Pilot `.mov` sound matches the original sample for sample at 16 bits; `.mp4` is within the limits below | Blocked: a person watching and listening to the whole file |
-| CI-01 | Pass on GitHub for what runs there | Does not apply | Blocked: GitHub's machine has no FFmpeg, so those tests are skipped and listed there |
+| CI-01 | Pass on GitHub, sound and picture included, with nothing skipped | Does not apply | GitHub uses FFmpeg 6.1 and the Mac 8.1. Effects that need more than plain Python run only on the Mac |
 | CI-02 | Pass | Push check is on in the main copy | Work done by hand or inside a script is not seen |
-| CI-03 | Pass: every deliberate break noticed on the Mac; on GitHub, all but the 9 that need FFmpeg | Does not apply | Blocked: those 9 |
+| CI-03 | Pass: every deliberate break noticed on the Mac and on GitHub | Does not apply | Nothing for the listed breaks. New checks need new breaks |
 | LY-01 | Pass | One real draft lined up with hand marks | A person checking the words |
 | LY-02 | Pass | **Fail on the draft as it stands:** of 121 hand marks, 102 lined up and 25 were within two frames; the middle one was 4.6 frames out | The hand marks are themselves approximate |
 | LY-03 | Pass, structure only | Not run | A real brief, three real concepts and IAMAURA's choice |

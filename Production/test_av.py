@@ -263,11 +263,15 @@ class Picture(Base):
 
     def test_av02_a_still_moment_is_settled_by_the_render(self):
         smooth = lambda k: bytes(int(110 + 50 * math.sin((x + k) / 9) + 30 * math.cos((y + k) / 13)) for y in range(160) for x in range(96))
-        path = [3 * i for i in range(30)] + [87.3 + 3 * i for i in range(30)]  # the hand almost stops once
+        path = [3 * i for i in range(30)] + [87.03 + 3 * i for i in range(30)]  # the hand almost stops once
         self.make("hand.mov", [smooth(k) for k in path])
-        ff("-i", self.d / "hand.mov", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", 30, self.d / "hand.mp4")
-        self.assertIn("stood still", " ".join(f["text"] for f in av.picture(self.d / "hand.mp4", 60)))
-        self.assertEqual([f for f in av.picture(self.d / "hand.mp4", 60, self.d / "hand.mov") if f["kind"] == "repeat"], [])
+        # no lossy step: what an encoder keeps of so small a move differs between FFmpeg versions
+        ff("-i", self.d / "hand.mov", "-c:v", "ffv1", "-pix_fmt", "yuv420p", self.d / "hand.mkv")
+        self.assertIn("stood still", " ".join(f["text"] for f in av.picture(self.d / "hand.mkv", 60)))
+        self.assertEqual(av.picture(self.d / "hand.mkv", 60, self.d / "hand.mov"), [])
+        # a frame that really is wrong is still found when the render is given
+        self.make("held.mov", [smooth(k) for k in path[:30] + [path[29]] + path[31:]])
+        self.assertTrue(av.picture(self.d / "held.mov", 60, self.d / "hand.mov"))
 
     def test_av02_frame_numbers_when_the_file_starts_late(self):
         pics = self.pics[:20] + [bytes(96 * 160)] * 5 + self.pics[25:40] + [self.pics[39]] * 12 + self.pics[52:]
