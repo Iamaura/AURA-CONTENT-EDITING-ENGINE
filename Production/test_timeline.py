@@ -59,7 +59,7 @@ class Exact(unittest.TestCase):
             got, off = timeline.exact_rate(label)
             self.assertEqual(got, real)
             self.assertGreater(off, 0)  # accepted, and said to be a label
-        for bad in (23.9, 29.5, 0, -24, None, True, float("nan"), float("inf"), "23.976"):
+        for bad in (23.9, 29.5, 0, -24, None, True, float("nan"), float("inf"), "23.976", "1/0"):
             with self.assertRaises(ValueError, msg=bad):
                 timeline.exact_rate(bad)
         with self.assertRaises(ValueError):
@@ -167,6 +167,76 @@ class Exact(unittest.TestCase):
         for tracks in ((), (track(),), (track(clip("S1", 0, 0)),), (track(clip("S1", 0, 5, 23.5)),)):
             with self.assertRaises(ValueError):
                 timeline.Reader(self.save(*tracks))
+
+    def test_pe003a_shortened_sound_is_heard(self):
+        v, long = track(clip("S1", 0, 50)), clip("Song", 0, 50, file="/m/s.wav")
+        a = self.save(v, track(long, kind="Audio"), track(clip("Hit", 0, 40), kind="Audio"))
+        quiet = self.save(v, track(clip("Song", 0, 10, file="/m/s.wav"), gap(40), kind="Audio"), track(clip("Hit", 0, 40), kind="Audio"))
+        self.assertTrue(any("SONG CHANGED" in x for x in timeline.compare(a, quiet)))
+        short = self.save(v, track(long, kind="Audio"), track(clip("Hit", 0, 5), kind="Audio"))
+        self.assertEqual(timeline.parity(a, short), ["A2 length: 40 to 5 frames", "Sound Hit on A2: frames 40 to 5"])
+        b = self.save(track(clip("S1", 0, 30)), track(clip("Song", 0, 30, file="/m/s.wav"), kind="Audio"))
+        c = self.save(v, track(long, kind="Audio"))
+        self.assertFalse(any("SONG CHANGED" in x for x in timeline.compare(c, b)))  # a shorter cut is not another song
+
+    def test_pe003a_markers_and_notes_everywhere(self):
+        def mark(n=1, **more):
+            return dict({"OTIO_SCHEMA": "Marker.2", "name": "OUT", "color": "RED", "comment": "", "marked_range": span(27, n, 30)}, **more)
+
+        def save(on_clip=(), on_track=(), on_song=(), on_all=(), notes=None):
+            p = self.save(track(clip("S1", 0, 50, markers=list(on_clip), metadata=notes or {}), markers=list(on_track)), track(clip("Song", 0, 50, markers=list(on_song)), kind="Audio"))
+            d = json.loads(p.read_text())
+            d["tracks"]["markers"] = list(on_all)
+            p.write_text(json.dumps(d))
+            return p
+        bare = save()
+        for where in ("on_clip", "on_track", "on_song", "on_all"):
+            self.assertEqual(len(timeline.parity(save(**{where: [mark()]}), bare)), 1, where)
+        for other in (mark(2), mark(color="BLUE"), mark(comment="x")):
+            self.assertEqual(timeline.parity(save([mark()]), save([other])), ["S1: markers changed"])
+        noted = save(notes={"Resolve_OTIO": {"a": 1}})
+        self.assertEqual(timeline.parity(noted, bare), ["S1: notes lost or changed from Resolve_OTIO"])
+        self.assertEqual(timeline.parity(bare, noted), [])
+        self.assertIn(("unread", "S1", "notes from Resolve_OTIO"), timeline.Reader(noted).notes)
+
+    def test_pe003a_whole_tracks_and_the_whole_edit(self):
+        warp = {"OTIO_SCHEMA": "Effect.1", "effect_name": "Blur"}
+        plain = self.save(track(clip("S1", 0, 50)))
+        for more in (dict(enabled=False), dict(source_range=span(0, 9, 30)), dict(effects=[warp])):
+            self.assertEqual(len(timeline.compare(plain, self.save(track(clip("S1", 0, 50), **more)))), 1, more)
+        p = self.save(track(clip("S1", 0, 50)))
+        d = json.loads(p.read_text())
+        d["tracks"]["effects"] = [warp]
+        p.write_text(json.dumps(d))
+        self.assertEqual(timeline.compare(plain, p), ["The whole edit: effects none to Effect Blur"])
+        self.assertEqual(timeline.compare(plain, self.save(track(clip("S1", 0, 50)), track())), ["Picture tracks: 1 to 2"])
+        self.assertEqual(timeline.compare(plain, self.save(track(clip("S1", 0, 50)), track(kind="Subtitle"))), ["Tracks we cannot read changed"])
+        self.assertEqual(timeline.compare(plain, self.save(track(clip("S1", 0, 50)), global_start_time=t(86400, 24))), ["Start time: 0 to 3600 seconds"])
+
+    def test_pe003a_impossible_transitions(self):
+        one = self.notes(track(clip("S1", 100, 4), dissolve(20, 20), clip("S2", 100, 4)))
+        self.assertEqual(one, ["S1: is 4 frames long, but transitions use 20 of it", "S2: is 4 frames long, but transitions use 20 of it"])
+        two = self.notes(track(clip("S1", 100, 50), dissolve(6, 6), clip("S2", 100, 10), dissolve(6, 6), clip("S3", 100, 50)))
+        self.assertEqual(two, ["S2: is 10 frames long, but transitions use 12 of it"])
+        sides = self.notes(track(clip("S1", 100, 50, have=(0, 153)), dissolve(7, 3), clip("S2", 7, 50)))
+        self.assertEqual(sides, [])  # 3 spare after the first, 7 before the second: exactly enough
+        self.assertEqual(len(self.notes(track(clip("S1", 100, 50, have=(0, 153)), dissolve(3, 7), clip("S2", 7, 50)))), 1)
+        v = track(clip("S1", 0, 50))
+        pair = clip("A", 100, 25), clip("B", 100, 25)
+        x, y = self.save(v, track(pair[0], dissolve(2, 2), pair[1], kind="Audio")), self.save(v, track(*pair, kind="Audio"))
+        self.assertEqual(timeline.compare(x, y), ["Sound transitions changed: 1 to 0"])
+
+    def test_pe003a_unknown_length_rate_and_path(self):
+        c = clip("S1", 999999, 5)
+        del c["media_references"]["D"]["available_range"]
+        self.assertEqual(len(self.notes(track(c))), 1)
+        made = clip("S1", 0, 5)
+        made["media_references"]["D"]["OTIO_SCHEMA"] = "GeneratorReference.1"
+        self.assertEqual(self.notes(track(made)), ["S1: media is a GeneratorReference"])
+        a, b = self.save(track(clip("S0", 0, 30), clip("S1", 0, 60, 60))), self.save(track(clip("S0", 0, 30), clip("S1", 0, 30)))
+        self.assertIn("S1: its frames are counted at 60, the edit at 30", [f"{w}: {x}" for _, w, x in timeline.Reader(a).notes])
+        self.assertTrue(timeline.parity(a, b))
+        self.assertEqual(timeline.check(self.save(track(clip("S1", 0, 5, file="/usr/../etc/hosts")))), ["S1 at frame 0: unsafe media path"])
 
 
 if __name__ == "__main__":

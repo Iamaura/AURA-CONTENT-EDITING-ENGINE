@@ -2,6 +2,7 @@
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 import json
+import os
 import unittest
 
 import publish
@@ -19,7 +20,8 @@ class Publish(Drive):
     def spec(self, version="v001", **more):
         return dict(dict(project_id="demo", shot_id="sh-010", artifact_id="beauty", version=version, kind="pass_sequence",
                          producer=dict(role_id="07", agent_id="builder", run_id="run-1"), receiver=dict(role_id="08"), dependencies=["ast-wood@v1"],
-                         frames=dict(start=0, end_exclusive=3, name="beauty_####.exr")), **more)
+                         frames=dict(start=0, end_exclusive=3, name="beauty_####.exr", fps="24000/1001"),
+                         host=dict(app="Blender", version="4.5"), tests=["opened the sequence"]), **more)
 
     def work(self, version="v001", **more):
         folder = publish.begin(self.spec(version, **more))
@@ -42,14 +44,14 @@ class Publish(Drive):
 
     def test_pe002a_a_version_appears_whole_and_can_be_found(self):
         folder = self.work()
-        self.assertEqual(registry.load().versions("demo.sh-010.beauty"), [])  # unfinished work is invisible
+        self.assertEqual(registry.load().versions("demo.sh-010.passes.beauty"), [])  # unfinished work is invisible
         seal = publish.submit(folder, "run-1")
-        self.assertEqual(registry.load().versions("demo.sh-010.beauty"), [])
+        self.assertEqual(registry.load().versions("demo.sh-010.passes.beauty"), [])
         final = publish.review(folder, self.note(seal))
         self.assertEqual((final.name, folder.exists()), ("v001", False))
         reg = registry.load()
-        self.assertEqual(reg.check(["demo.sh-010.beauty@v001"])["order"], ["ast-wood@v1", "demo.sh-010.beauty@v001"])
-        self.assertEqual(reg.affected(["ast-wood@v1"]), ["demo.sh-010.beauty@v001"])
+        self.assertEqual(reg.check(["demo.sh-010.passes.beauty@v001"])["order"], ["ast-wood@v1", "demo.sh-010.passes.beauty@v001"])
+        self.assertEqual(reg.affected(["ast-wood@v1"]), ["demo.sh-010.passes.beauty@v001"])
         receipt = json.loads((final / "publish.json").read_text())
         self.assertEqual((receipt["artist_release_status"], receipt["manifest_sha256"], list(receipt["closure"])), ("not_requested", seal, ["ast-wood@v1"]))
 
@@ -118,7 +120,7 @@ class Publish(Drive):
         (folder / "files/beauty_0000.exr").write_bytes(b"swapped after submitting")
         self.refuses("files changed", publish.review, folder, self.note(seal))
         self.assertFalse((folder / "review.json").exists())
-        self.assertEqual(registry.load().versions("demo.sh-010.beauty"), [])
+        self.assertEqual(registry.load().versions("demo.sh-010.passes.beauty"), [])
 
     def test_pe002a_sent_back_work_needs_a_new_number(self):
         folder = self.work()
@@ -140,7 +142,7 @@ class Publish(Drive):
     def test_pe002a_choosing_and_going_back(self):
         self.done("v001")
         self.done("v002")
-        a, b = "demo.sh-010.beauty@v001", "demo.sh-010.beauty@v002"
+        a, b = "demo.sh-010.passes.beauty@v001", "demo.sh-010.passes.beauty@v002"
         publish.select(a, "editor", "first good one")
         publish.select(b, "editor", "better edge")
         self.refuses("already in use", publish.select, b, "editor", "again")
@@ -149,12 +151,12 @@ class Publish(Drive):
         self.assertEqual({k: v for k, v in self.files_now().items() if "/selection/" not in k}, before)
         self.assertEqual([(r["key"], r["used"]) for r in publish.status("demo", "sh-010")], [(a, True), (b, False)])
         self.assertEqual(len(list(self.drive.rglob("selection/*.json"))), 3)
-        self.refuses("no record", publish.select, "demo.sh-010.beauty@v009", "editor", "x")
+        self.refuses("no record", publish.select, "demo.sh-010.passes.beauty@v009", "editor", "x")
         self.refuses("not a published", publish.select, "ast-wood@v1", "editor", "x")
 
     def test_pe002a_a_changed_input_marks_its_users_and_edits_nothing(self):
         final = self.done()
-        key = "demo.sh-010.beauty@v001"
+        key = "demo.sh-010.passes.beauty@v001"
         publish.select(key, "editor", "good")
         kept = (final / "publish.json").read_bytes()
         (self.wood / "original/a.bin").write_bytes(b"other")
@@ -169,8 +171,139 @@ class Publish(Drive):
         (final / "files/beauty_0000.exr").write_bytes(b"new")
         d["files"][0].update(bytes=3, sha256=w.sha256(final / "files/beauty_0000.exr"))
         (final / "publish.json").write_text(json.dumps(d))
-        self.assertEqual(self.codes("demo.sh-010.beauty@v001"), ["record_changed"])
-        self.refuses("record_changed", publish.select, "demo.sh-010.beauty@v001", "editor", "x")
+        self.assertEqual(self.codes("demo.sh-010.passes.beauty@v001"), ["record_changed"])
+        self.refuses("record_changed", publish.select, "demo.sh-010.passes.beauty@v001", "editor", "x")
+
+    def rewrite(self, folder, data):
+        """Change a file and its record together, so the record alone looks fine."""
+        (folder / "original/a.bin").write_bytes(data)
+        d = json.loads((folder / "asset.json").read_text())
+        d["files"][0].update(sha256=w.sha256(folder / "original/a.bin"), bytes=len(data))
+        (folder / "asset.json").write_text(json.dumps(d))
+
+    def test_pe002a_a_quiet_change_far_below_is_seen_everywhere(self):
+        self.asset("ast-table", needs=["ast-wood@v1"])  # the table does not pin its wood
+        first = self.work("v001", dependencies=["ast-table@v1"])
+        second = self.work("v002", dependencies=["ast-table@v1"])
+        publish.review(first, self.note(publish.submit(first, "run-1")))
+        key = "demo.sh-010.passes.beauty@v001"
+        publish.select(key, "editor", "good")
+        self.rewrite(self.wood, b"different wood")
+        self.assertEqual(self.codes("ast-table@v1"), [])
+        self.refuses("ast-wood@v1 changed since", publish.submit, second, "run-1")
+        self.assertEqual(self.codes(key), ["changed_since_pinned"])
+        self.assertEqual(self.cli(publish, "status", "demo")[0], 1)
+
+    def test_pe002a_an_optional_input_that_turns_up_later(self):
+        folder = self.work(dependencies=[dict(key="ast-lamp@v1", required=False)])
+        self.asset("ast-lamp")
+        self.refuses("ast-lamp@v1 changed since", publish.submit, folder, "run-1")
+
+    def test_pe002a_a_wrong_fingerprint_in_the_request(self):
+        self.refuses("changed since", publish.begin, self.spec(dependencies=[dict(key="ast-wood@v1", manifest_sha256="0" * 64)]))
+
+    def test_pe002a_one_name_for_two_kinds(self):
+        self.done()
+        folder = publish.begin(self.spec(kind="comp", frames=None))
+        (folder / "files/a.comp").write_bytes(b"c")
+        publish.review(folder, self.note(publish.submit(folder, "run-1")))
+        for k in ("passes", "fusion"):
+            self.assertEqual(self.codes(f"demo.sh-010.{k}.beauty@v001"), [])
+
+    def test_pe002a_nothing_unusable_is_published(self):
+        for words, needs in (("exact version", [dict(key="ast-lamp", required=False)]), ("cannot need itself", [dict(key="demo.sh-010.passes.beauty@v001", required=False)])):
+            self.refuses(words, publish.begin, self.spec(dependencies=needs))
+        for change in (dict(host={}), dict(tests=[]), dict(frames=dict(start=0, end_exclusive=3, name="a_#.exr", fps=23.976)), dict(frames=dict(start=0, end_exclusive=3, name="a:_#.exr", fps=24))):
+            with self.assertRaises(ValueError):
+                publish.begin(self.spec(**change))
+        folder = publish.begin(self.spec(kind="comp", frames=None))
+        (folder / "files/a:b.comp").write_bytes(b"c")
+        self.refuses("unsafe", publish.submit, folder, "run-1")
+
+    def test_pe002a_a_reservation_that_was_moved_or_edited(self):
+        folder = self.work()
+        seal = publish.submit(folder, "run-1")
+        d = json.loads((folder / "reservation.json").read_text())
+        (folder / "reservation.json").write_text(json.dumps(dict(d, producer=dict(d["producer"], agent_id="someone"))))
+        self.refuses("reservation changed", publish.review, folder, self.note(seal))
+        (folder / "reservation.json").write_text(json.dumps(d))
+        moved = folder.rename(folder.with_name("v005.partial"))
+        self.refuses("another folder", publish.review, moved, self.note(seal))
+
+    def test_pe002a_records_are_whole_or_absent(self):
+        folder = self.work()
+        n = self.note(publish.submit(folder, "run-1"))
+
+        def cut(*_):
+            raise OSError("power cut")
+        real = os.fsync
+        os.fsync = cut
+        try:
+            with self.assertRaises(OSError):
+                publish.review(folder, n)
+        finally:
+            os.fsync = real
+        self.assertFalse((folder / "review.json").exists())
+        (folder / ".review.json.lock").mkdir()  # left by a crash, long ago
+        os.utime(folder / ".review.json.lock", (1, 1))
+        self.assertEqual(publish.review(folder, n).name, "v001")
+
+    def test_pe002a_two_writers_one_record(self):
+        def go(i):
+            try:
+                publish.write_new(self.drive / "r.json", dict(i=i))
+                return i
+            except FileExistsError:
+                return None
+        with ThreadPoolExecutor(8) as pool:
+            won = [i for i in pool.map(go, range(8)) if i is not None]
+        self.assertEqual([json.loads((self.drive / "r.json").read_text())["i"]], won)
+        self.assertEqual(sorted(p.name for p in self.drive.iterdir() if "r.json" in p.name), ["r.json"])
+
+    def test_pe002a_the_choice_is_held_to_its_exact_files(self):
+        final, key = self.done(), "demo.sh-010.passes.beauty@v001"
+        publish.select(key, "editor", "good")
+        d = json.loads((final / "publish.json").read_text())
+        (final / "files/beauty_0000.exr").write_bytes(b"new")  # redo every fingerprint too
+        d["files"][0].update(bytes=3, sha256=w.sha256(final / "files/beauty_0000.exr"))
+        d["manifest_sha256"] = d["review"]["manifest_sha256"] = registry.manifest(d["id"], d["version"], d["files"], d["dependencies"])
+        d["receipt_sha256"] = registry.seal(d)
+        (final / "publish.json").write_text(json.dumps(d))
+        self.assertEqual(self.codes(key), [])
+        self.assertEqual(publish.status("demo")[0]["why"], "not the version that was chosen")
+        final.rename(self.drive / "gone")
+        self.assertEqual([(r["state"], r["used"]) for r in publish.status("demo")], [("chosen, but it is not there", True)])
+        self.assertEqual(self.cli(publish, "status", "demo")[0], 1)
+
+    def test_pe002a_a_hole_or_damage_in_the_choices(self):
+        self.done("v001")
+        self.done("v002")
+        for v in ("v001", "v002"):
+            publish.select(f"demo.sh-010.passes.beauty@{v}", "editor", "x")
+        log = next(self.drive.rglob("selection"))
+        (log / "000002.json").write_text("{")
+        self.assertIn("cannot be read", publish.status("demo")[0]["state"])
+        (log / "000002.json").rename(log / "000003.json")
+        (log / "000003.json").write_text("{\"number\": 3}")
+        self.refuses("has a hole", publish.select, "demo.sh-010.passes.beauty@v001", "editor", "x")
+
+    def test_pe002a_any_edit_to_a_receipt_or_folder_shows(self):
+        final, key = self.done(), "demo.sh-010.passes.beauty@v001"
+        kept = (final / "publish.json").read_text()
+        for change in (dict(state="revise"), dict(artist_release_status="approved_exact_version"), dict(frames=None), dict(review=dict(json.loads(kept)["review"], reviewer_id="builder"))):
+            (final / "publish.json").write_text(json.dumps(dict(json.loads(kept), **change)))
+            self.assertEqual(self.codes(key), ["record_changed"], change)
+        d = json.loads(kept)
+        d["review"]["decision"] = "blocked"
+        (final / "publish.json").write_text(json.dumps(dict(d, receipt_sha256=registry.seal(d))))
+        self.assertEqual(self.codes(key), ["record_changed"])
+        (final / "publish.json").write_text(json.dumps(dict(json.loads(kept), id="demo.sh-010.passes.other")))
+        self.assertEqual(len(registry.load().bad), 1)
+        (final / "publish.json").write_text(kept)
+        (final / "files/.DS_Store").write_bytes(b"finder")
+        self.assertEqual(self.codes(key), [])
+        (final / "files/late.exr").write_bytes(b"x")
+        self.assertEqual(self.codes(key), ["extra_file"])
 
 
 if __name__ == "__main__":

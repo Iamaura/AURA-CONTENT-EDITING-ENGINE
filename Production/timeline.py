@@ -46,7 +46,10 @@ def exact_rate(x):
     if isinstance(x, bool) or x is None:
         raise ValueError(f"not a rate: {x!r}")
     if isinstance(x, (str, int, Fraction)):
-        r = Fraction(x)
+        try:
+            r = Fraction(x)
+        except ZeroDivisionError:
+            raise ValueError(f"not a rate: {x!r}")
         if r <= 0 or isinstance(x, str) and "." in x:
             raise ValueError(f"not a rate: {x!r}")
         return r, Fraction(0)
@@ -146,19 +149,22 @@ class Reader:
         if self.rate is None:
             raise ValueError(f"{Path(path).name} has no clip with a length")
         self.start = self.time(t.get("global_start_time"), "timeline start") or Fraction(0)
-        self.extras(t["tracks"], "the whole edit")
-        self.tracks, count = [], {}
+        self.whole = self.facts(t["tracks"], "the whole edit", Fraction(0))
+        self.whole["notes"] = [self.whole["notes"], self.meta(t, "the whole edit")]
+        self.tracks, self.odd, count = [], [], {}
         for x in tracks:
             kind = x.get("kind")
             count[kind] = count.get(kind, 0) + 1
             name = f"{str(kind)[:1]}{count[kind]}"
             if self.kind(x) != "Track" or kind not in ("Video", "Audio"):
+                self.odd.append(json.dumps(x, sort_keys=True))
                 self.note("blocked", name, f"{self.kind(x)} {kind or ''} is not a picture or sound track".replace("  ", " "))
                 continue
-            self.extras(x, name)
+            facts = self.facts(x, name, Fraction(0))
             if x.get("source_range"):
+                facts["extras"].append("trimmed " + json.dumps(x["source_range"], sort_keys=True))
                 self.note("blocked", name, "the track itself is trimmed")
-            self.tracks.append(dict(kind=kind, place=name, number=count[kind], items=self.items(x, name)))
+            self.tracks.append(dict(facts, kind=kind, place=name, number=count[kind], items=self.items(x, name)))
 
     @staticmethod
     def kind(x):
@@ -201,6 +207,23 @@ class Reader:
             self.note("blocked", where, "switched off")
         return names
 
+    def meta(self, x, where):
+        """Private notes other apps leave. Kept apart by app, compared, but not understood."""
+        m = {k: json.dumps(v, sort_keys=True) for k, v in (x.get("metadata") or {}).items()}
+        others = sorted(set(m) - {"aura"})
+        if others:
+            self.note("unread", where, "notes from " + ", ".join(others))
+        return m
+
+    def facts(self, x, where, zero):
+        """What anything on a timeline can carry besides its place: effects, markers, notes."""
+        marks = []
+        for m in x.get("markers") or []:
+            r = m["marked_range"]
+            marks.append((m.get("name") or "", self.frames(r["start_time"], where) - zero, self.frames(r["duration"], where), m.get("color"), m.get("comment") or "",
+                          json.dumps(m.get("metadata") or {}, sort_keys=True)))
+        return dict(extras=self.extras(x, where), markers=marks, notes=self.meta(x, where))
+
     def items(self, track, place):
         out, at, seen = [], Fraction(0), {}
         children = track.get("children") or []
@@ -208,8 +231,9 @@ class Reader:
             kind, name = self.kind(c), c.get("name") or self.kind(c)
             seen[name] = seen.get(name, 0) + 1
             label = name + (f" (use {seen[name]})" if seen[name] > 1 else "") + (f" on {place}" if place not in ("V1", "A1") else "")
-            row = dict(type=kind, name=name, label=label, at=at, frames=Fraction(0), extras=self.extras(c, label))
+            row = dict(type=kind, name=name, label=label, at=at, frames=Fraction(0))
             if kind == "Transition":
+                row.update(extras=self.extras(c, label), notes=self.meta(c, label))
                 row.update(style=c.get("transition_type"), before=self.frames(c["in_offset"], label), after=self.frames(c["out_offset"], label))
                 if not (0 < i < len(children) - 1 and self.kind(children[i - 1]) != "Transition" != self.kind(children[i + 1])):
                     self.note("blocked", label, "a transition that is not between two clips")
@@ -224,6 +248,13 @@ class Reader:
             if not use:
                 raise ValueError(f"{label}: no length")
             row.update({"in": self.frames(use["start_time"], label), "frames": self.frames(use["duration"], label), "file": ref.get("target_url")})
+            row.update(self.facts(c, label, row["in"]))
+            row["notes"] = [row["notes"], self.meta(ref, label)]
+            row["rate"] = exact_rate(use["duration"]["rate"])[0]
+            if track["kind"] == "Video" and row["rate"] != self.rate:
+                self.note("mapped", label, f"its frames are counted at {row['rate']}, the edit at {self.rate}")
+            if self.kind(ref) == "ExternalReference" and not have:
+                self.note("blocked", label, "the length of its file is not written down, so its frames cannot be checked")
             if row["frames"] <= 0:
                 raise ValueError(f"{label}: no length")
             if track["kind"] == "Video" and row["frames"].denominator != 1:
@@ -233,11 +264,16 @@ class Reader:
             if have:
                 row["spare"] = (row["in"] - self.frames(have["start_time"], label),
                                 self.frames(have["start_time"], label) + self.frames(have["duration"], label) - row["in"] - row["frames"])
-            row["markers"] = [(m.get("name") or "", self.frames(m["marked_range"]["start_time"], label) - row["in"]) for m in c.get("markers") or []]
             for k, v in ((c.get("metadata") or {}).get("aura") or {}).items():
                 self.note("mapped", label, "the clip's own frame rate changes" if k == "uneven" else f"{k.replace('_', ' ')} is {v}, the edit is {self.rate}")
             at += row["frames"]
             out.append(row)
+        for i, row in enumerate(out):  # transitions may not use more of a clip than there is
+            if row["type"] in ("Clip", "Gap"):
+                taken = (out[i - 1]["after"] if i and out[i - 1]["type"] == "Transition" else 0) + \
+                        (out[i + 1]["before"] if i + 1 < len(out) and out[i + 1]["type"] == "Transition" else 0)
+                if taken > row["frames"]:
+                    self.note("blocked", row["label"], f"is {row['frames']} frames long, but transitions use {taken} of it")
         for i, row in enumerate(out):  # a transition needs real frames past each cut
             if row["type"] == "Transition" and 0 < i < len(out) - 1:
                 for side, item, want in ((1, out[i - 1], row["after"]), (0, out[i + 1], row["before"])):
@@ -255,7 +291,9 @@ def check(path):
             bad.append(f"{where}: empty space of {r['frames']} frames")
         elif r["type"] == "Clip":
             url = urlparse(r["file"] or "")
-            if url.scheme not in ("file", "") or url.netloc not in ("", "localhost") or not url.path or not Path(unquote(url.path)).is_file():
+            if ".." in unquote(url.path).split("/"):
+                bad.append(f"{where}: unsafe media path")
+            elif url.scheme not in ("file", "") or url.netloc not in ("", "localhost") or not url.path or not Path(unquote(url.path)).is_file():
                 bad.append(f"{where}: its media is missing")
             if r.get("spare") and min(r["spare"]) < 0:
                 bad.append(f"{where}: asks for frames its file does not have")
@@ -275,45 +313,79 @@ def pairs(a, b):
     return out, a, b
 
 
+def lost(x, y):
+    """Notes that were there and are gone or different. An app adding its own notes is no change to the edit."""
+    x, y = (v if isinstance(v, list) else [v] for v in (x, y))
+    return sorted({k for m, n in zip(x, y) for k in m if n.get(k) != m[k]})
+
+
+def differ(x, y):
+    d = []
+    if x["extras"] != y["extras"]:
+        d.append(f"effects {', '.join(x['extras']) or 'none'} to {', '.join(y['extras']) or 'none'}")
+    if x.get("markers") != y.get("markers"):
+        d.append("markers changed")
+    if lost(x["notes"], y["notes"]):
+        d.append("notes lost or changed from " + ", ".join(lost(x["notes"], y["notes"])))
+    return d
+
+
 def compare(old, new):
     a, b, out = Reader(old), Reader(new), []
     if a.rate != b.rate:
         out.append(f"Frame rate: {a.rate} to {b.rate}")
     if a.start != b.start:
         out.append(f"Start time: {a.start} to {b.start} seconds")
+    out += [f"The whole edit: {d}" for d in differ(a.whole, b.whole)]
+    if a.odd != b.odd:
+        out.append("Tracks we cannot read changed")
 
-    def rows(t, kind):
-        return [dict(r, track=x["number"]) for x in t.tracks if x["kind"] == kind for r in x["items"]]
+    def rows(t, kind, *types):
+        return [dict(r, track=x["number"]) for x in t.tracks if x["kind"] == kind for r in x["items"] if r["type"] in types]
 
-    def length(t, kind):
-        return max([sum(r["frames"] for r in x["items"]) for x in t.tracks if x["kind"] == kind] or [0])
+    def lengths(t, kind):
+        return {x["place"]: sum(r["frames"] for r in x["items"]) for x in t.tracks if x["kind"] == kind}
     for kind, word in (("Video", "Picture"), ("Audio", "Song")):
-        n = [length(t, kind) for t in (a, b)]
-        if n[0] != n[1]:
-            out.append(f"{word} length: {n[0]} to {n[1]} frames")
-        count = [sum(x["kind"] == kind for x in t.tracks) for t in (a, b)]
-        if count[0] != count[1]:
-            out.append(f"{word} tracks: {count[0]} to {count[1]}")
-    song = [[(r["track"], r["file"], r["in"] / t.rate, r["at"] / t.rate, r["extras"]) for r in rows(t, "Audio") if r["type"] == "Clip"] for t in (a, b)]
+        x, y = lengths(a, kind), lengths(b, kind)
+        whole_cut = [max(list(n.values()) or [0]) for n in (x, y)]
+        if whole_cut[0] != whole_cut[1]:
+            out.append(f"{word} length: {whole_cut[0]} to {whole_cut[1]} frames")
+        if len(x) != len(y):
+            out.append(f"{word} tracks: {len(x)} to {len(y)}")
+        out += [f"{k} length: {x[k]} to {y[k]} frames" for k in x if k in y and x[k] != y[k] and [x[k], y[k]] != whole_cut]
+    there = {x["place"]: x for x in b.tracks}
+    for x in a.tracks:
+        if x["place"] in there:
+            out += [f"{x['place']}: {d}" for d in differ(x, there[x["place"]])]
+    # Where the sound is, and where it is silent. A song that only ends with a shorter cut is the same song.
+    song = [[(r["track"], r["type"], r.get("file"), r["in"] / t.rate if r["type"] == "Clip" else r["frames"] / t.rate, r["at"] / t.rate, r["extras"])
+             for r in rows(t, "Audio", "Clip", "Gap")] for t in (a, b)]
     if song[0] != song[1]:
         out.append("THE SONG CHANGED: another file, start or position")
-    clips = [[r for r in rows(t, "Video") if r["type"] == "Clip"] for t in (a, b)]
-    both, gone, fresh = pairs(*clips)
+    both, gone, fresh = pairs(rows(a, "Video", "Clip"), rows(b, "Video", "Clip"))
     out += [f"{r['label']} was removed" for r in gone] + [f"{r['label']} is new" for r in fresh]
     for x, y in sorted(both, key=lambda p: (p[0]["track"], p[0]["at"])):
-        d = [f"{w} {x[w]} to {y[w]}" for w in ("at", "in", "frames", "track") if x[w] != y[w]]
+        d = [f"{w} {x[w]} to {y[w]}" for w in ("at", "in", "frames", "track", "rate") if x[w] != y[w] and not (w == "rate" and a.rate != b.rate)]
         if x["file"] != y["file"]:
             d.append("different file")
-        if x["extras"] != y["extras"]:
-            d.append(f"effects {', '.join(x['extras']) or 'none'} to {', '.join(y['extras']) or 'none'}")
-        if x["markers"] != y["markers"]:
-            d.append("markers changed")
+        if x.get("spare") != y.get("spare") and "frames" not in " ".join(d) and x["in"] == y["in"]:
+            d.append("the length written for its file changed")
+        d += differ(x, y)
         if d:
             out.append(f"{x['label']}: " + ", ".join(d))
+    for x, y in pairs(rows(a, "Audio", "Clip"), rows(b, "Audio", "Clip"))[0]:
+        d = [f"frames {x['frames']} to {y['frames']}"] if x["frames"] / a.rate != y["frames"] / b.rate else []
+        d += [q for q in differ(x, y) if not q.startswith("effects")]
+        if d:
+            out.append(f"Sound {x['label']}: " + ", ".join(d))
+    gaps = [[(r["track"], r["at"], r["frames"], r["extras"], r["markers"]) for r in rows(t, "Video", "Gap")] for t in (a, b)]
+    if gaps[0] != gaps[1]:
+        out.append("Empty spaces changed")
     for kind, word in (("Video", "Transitions"), ("Audio", "Sound transitions")):
-        moves = [[(r["track"], r["at"], r["style"], r["before"], r["after"]) for r in rows(t, kind) if r["type"] == "Transition"] for t in (a, b)]
-        if moves[0] != moves[1]:
-            out.append(f"{word} changed: {len(moves[0])} to {len(moves[1])}" if len(moves[0]) != len(moves[1]) else f"{word} changed")
+        moves = [rows(t, kind, "Transition") for t in (a, b)]
+        seen = [[(r["track"], r["at"], r["style"], r["before"], r["after"], r["extras"]) for r in m] for m in moves]
+        if seen[0] != seen[1] or any(lost(x["notes"], y["notes"]) for x, y in zip(*moves)):
+            out.append(f"{word} changed" + (f": {len(moves[0])} to {len(moves[1])}" if len(moves[0]) != len(moves[1]) else ""))
     return out
 
 

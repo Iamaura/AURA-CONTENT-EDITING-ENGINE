@@ -14,7 +14,8 @@ never IAMAURA's yes to release. Names and run IDs are typed in: the records agre
 spec.json: {"project_id", "shot_id", "artifact_id", "version": "v001", "kind": "comp",
   "producer": {"role_id", "agent_id", "run_id"}, "receiver": {"role_id"},
   "dependencies": [{"key": "ID@VERSION", "role": "plate"}], "host": {"app", "version"},
-  "frames": {"start": 0, "end_exclusive": 48, "name": "beauty_######.exr"} or null, "limitations": []}
+  "frames": {"start": 0, "end_exclusive": 48, "name": "beauty_######.exr", "fps": "24000/1001"} or null,
+  "tests": ["what was run on it"], "limitations": []}
 review.json: {"role_id", "reviewer_id", "run_id", "decision": "accept" | "revise" | "blocked",
   "manifest_sha256", "date", "checked": ["what was opened and seen"], "defects": []}
 """
@@ -25,10 +26,13 @@ import os
 from pathlib import Path
 import re
 import sys
+import time
+import uuid
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from director_gate import when, who  # noqa: E402
 import registry  # noqa: E402
+import timeline  # noqa: E402
 import workspace  # noqa: E402
 
 KINDS = {"scene": "02_Blender", "comp": "03_Fusion", "plate": "04_Plates", "pass_sequence": "05_Passes", "cache": "05_Passes",
@@ -52,21 +56,49 @@ def read(path):
 
 
 def write_new(path, data):
-    """Create only. Two writers cannot both succeed."""
-    with open(path, "x", encoding="utf-8") as f:
+    """Create only, and only whole: two writers cannot both succeed, and a power cut never leaves half a record.
+    The drive's format has no links, so a folder is the lock. It is held for a moment; one left by a crash is cleared after a minute."""
+    path = Path(path)
+    temp, lock = path.with_name(f".{path.name}.{uuid.uuid4().hex}.tmp"), path.with_name(f".{path.name}.lock")
+    with open(temp, "x", encoding="utf-8") as f:
         f.write(json.dumps(data, indent=1, ensure_ascii=False) + "\n")
         f.flush()
         os.fsync(f.fileno())
+    try:
+        for _ in range(100):
+            try:
+                lock.mkdir()
+                break
+            except FileExistsError:
+                try:
+                    if time.time() - lock.stat().st_mtime > 60:
+                        lock.rmdir()
+                except FileNotFoundError:
+                    pass
+                time.sleep(.02)
+        else:
+            raise ValueError(f"{path.name} is being written by someone else. Try again in a minute")
+        try:
+            if path.exists():
+                raise FileExistsError(str(path))
+            temp.rename(path)
+        finally:
+            lock.rmdir()
+    finally:
+        temp.unlink(missing_ok=True)
 
 
 def now():
     return datetime.now(timezone.utc).isoformat(timespec="seconds")
 
 
-def inputs(rows, pinned):
+def inputs(rows, own, before=None):
     """Every input resolved, hashed and cleared. Returns them with fingerprints, and everything beneath them."""
     rows = registry.needs_of(rows)
     need(len({r["key"] for r in rows}) == len(rows), "the same input is listed twice")
+    for r in rows:
+        need(registry.NAME.fullmatch(registry.split(r["key"])[1]), f"{r['key']} no_version: name an exact version, even for an optional input")
+        need(r["key"] != own, "a version cannot need itself")
     reg = registry.load()
     found = reg.check([r["key"] for r in rows if r["required"] or r["key"] in reg.nodes])
     bad = [f"{p['key']} {p['code']}: {p['detail']}" for p in found["problems"]]
@@ -74,9 +106,10 @@ def inputs(rows, pinned):
         have = found["manifests"].get(r["key"])
         if r["manifest_sha256"] and have and have != r["manifest_sha256"]:
             bad.append(f"{r['key']} changed since this work began")
-        if pinned and have and not r["manifest_sha256"]:
-            bad.append(f"{r['key']} was absent when this work began and is here now")
         r["manifest_sha256"] = r["manifest_sha256"] or have
+    if before is not None:  # also what lies beneath the inputs, which they may not pin themselves
+        now_held = found["manifests"]
+        bad += [f"{k} changed since this work began" for k in sorted(before.keys() | now_held.keys()) if before.get(k) != now_held.get(k)]
     need(not bad, "inputs are not ready: " + "; ".join(bad))
     return rows, found["manifests"]
 
@@ -86,7 +119,8 @@ def expected(frames):
     need(isinstance(frames, dict) and type(frames.get("start")) is int and type(frames.get("end_exclusive")) is int
          and 0 <= frames["start"] < frames["end_exclusive"], "frames need whole numbers, start before end_exclusive")
     name = frames.get("name")
-    need(text(name) and "/" not in name and len(re.findall("#+", name)) == 1, "frames need one file name with #### where the number goes")
+    need(text(name) and not set(name) & set("/\\:") and len(re.findall("#+", name)) == 1, "frames need one file name with #### where the number goes")
+    timeline.build_rate(frames.get("fps"))
     width = len(re.search("#+", name)[0])
     return {re.sub("#+", f"{n:0{width}d}", name) for n in range(frames["start"], frames["end_exclusive"])}
 
@@ -100,12 +134,16 @@ def begin(spec):
     need(all(who(maker.get(k)) for k in ("role_id", "agent_id", "run_id")), "producer needs role_id, agent_id and run_id")
     need(who(taker.get("role_id")), "receiver needs role_id")
     need(isinstance(spec.get("limitations", []), list), "limitations must be a list")
+    host, tests = spec.get("host"), spec.get("tests")
+    need(isinstance(host, dict) and text(host.get("app")) and text(host.get("version")), "host needs the app and its version")
+    need(isinstance(tests, list) and tests and all(map(text, tests)), "tests: say what was run on it")
     if spec.get("frames") is not None:
         expected(spec["frames"])
     need(kind != "pass_sequence" or spec.get("frames"), "a pass sequence needs its frames")
     shot_folder = workspace.safe_local(f"Private/Projects/{project}/04_Shots/{shot}")
     need(shot_folder.is_dir(), f"{project}:{shot} has no folder yet. Run workspace.py init with --shot {project}:{shot}")
-    needs, _ = inputs(spec["dependencies"], False)
+    ident = registry.publish_id(project, shot, KINDS[kind], artifact)
+    needs, closure = inputs(spec["dependencies"], f"{ident}@{version}")
     parent = workspace.safe_local(f"Private/Projects/{project}/04_Shots/{shot}/{KINDS[kind]}/{artifact}")
     parent.mkdir(parents=True, exist_ok=True)
     final, work = parent / version, parent / f"{version}.partial"
@@ -118,8 +156,8 @@ def begin(spec):
         work.rmdir()
         raise ValueError(f"{version} was published a moment ago. Use the next number")
     write_new(work / "reservation.json", dict(
-        schema_version=1, id=f"{project}.{shot}.{artifact}", version=version, kind=kind, producer=maker, receiver=taker,
-        dependencies=needs, frames=spec.get("frames"), host=spec.get("host") or {}, limitations=spec.get("limitations", []), reserved_utc=now()))
+        schema_version=1, id=ident, version=version, kind=kind, producer=maker, receiver=taker,
+        dependencies=needs, closure=closure, frames=spec.get("frames"), host=host, tests=tests, limitations=spec.get("limitations", []), reserved_utc=now()))
     (work / "files").mkdir()
     return work
 
@@ -132,7 +170,7 @@ def opened(folder):
     need((work / "reservation.json").is_file(), "there is no open reservation here")
     d = read(work / "reservation.json")
     parts = work.relative_to(root).parts
-    need(d["id"] == f"{parts[0]}.{parts[2]}.{parts[4]}" and parts[5] == d["version"] + ".partial" and KINDS[d["kind"]] == parts[3],
+    need(d["id"] == registry.publish_id(parts[0], parts[2], parts[3], parts[4]) and parts[5] == d["version"] + ".partial" and KINDS[d["kind"]] == parts[3],
          "the reservation belongs to another folder")
     return work, d
 
@@ -142,7 +180,8 @@ def members(work, frames):
     found = {}
     for p in sorted((work / "files").rglob("*")):
         need(not p.is_symlink(), f"{p.name} is a link, not a file")
-        if p.is_file() and not p.name.startswith("._"):
+        if p.is_file() and not registry.junk(p.name):
+            registry.inside(work, p.relative_to(work).as_posix())
             found[p.relative_to(work).as_posix()] = p
     need(found, "the files folder is empty")
     empty = [k for k, p in found.items() if not p.stat().st_size]
@@ -159,7 +198,7 @@ def submit(folder, run_id):
     work, d = opened(folder)
     need(who(run_id) == who(d["producer"]["run_id"]), "only the run that reserved this version can submit it")
     need(not (work / "candidate.json").exists(), "already submitted. Changes need the next version number")
-    needs, closure = inputs(d["dependencies"], True)
+    needs, closure = inputs(d["dependencies"], f"{d['id']}@{d['version']}", d["closure"])
     files = members(work, d["frames"])
     d.update(files=files, dependencies=needs, closure=closure, submitted_utc=now(),
              manifest_sha256=registry.manifest(d["id"], d["version"], files, needs))
@@ -171,7 +210,7 @@ def review(folder, r):
     work, d = opened(folder)
     need((work / "candidate.json").is_file(), "nothing was submitted here yet")
     c = read(work / "candidate.json")
-    need(all(c.get(k) == d[k] for k in ("id", "version", "kind", "producer", "receiver", "frames")), "the reservation changed after it was submitted")
+    need(all(c.get(k) == d[k] for k in ("id", "version", "kind", "producer", "receiver", "frames", "dependencies", "closure", "host", "tests")), "the reservation changed after it was submitted")
     need(r.get("decision") in ("accept", "revise", "blocked"), "decision is accept, revise or blocked")
     need(r.get("role_id") == c["receiver"]["role_id"], f"the receiving role is {c['receiver']['role_id']}")
     need(who(r.get("reviewer_id")) and who(r["reviewer_id"]) != who(c["producer"]["agent_id"]), "the maker cannot review their own work")
@@ -183,8 +222,8 @@ def review(folder, r):
     need(isinstance(r.get("defects"), list) and (r["decision"] == "accept" or r["defects"]), "name the defects")
     if r["decision"] == "accept":  # look again at the real files and inputs, not at the earlier answer
         need(members(work, c["frames"]) == c["files"], "the files changed after they were submitted")
-        needs, closure = inputs(c["dependencies"], True)
-        need(registry.manifest(c["id"], c["version"], c["files"], needs) == c["manifest_sha256"] and closure == c["closure"], "the inputs changed after this was submitted")
+        needs, _ = inputs(c["dependencies"], f"{c['id']}@{c['version']}", c["closure"])
+        need(registry.manifest(c["id"], c["version"], c["files"], needs) == c["manifest_sha256"], "the submission was edited")
     try:
         write_new(work / "review.json", r)
     except FileExistsError:
@@ -192,6 +231,7 @@ def review(folder, r):
     if r["decision"] != "accept":
         return None
     receipt = dict(c, state="published", review=r, published_utc=when(r["date"]).isoformat(), artist_release_status="not_requested")
+    receipt["receipt_sha256"] = registry.seal(receipt)
     try:
         write_new(work / "publish.json", receipt)
     except FileExistsError:
@@ -226,7 +266,7 @@ def select(key, by, why):
     now_used = log[-1]["key"] if log else None
     need(now_used != key, f"{key} is already in use")
     (folder / "selection").mkdir(exist_ok=True)
-    row = dict(number=len(log) + 1, key=key, manifest_sha256=reg.nodes[key][0]["manifest"], before=now_used, by=by, why=why, chosen_utc=now())
+    row = dict(number=len(log) + 1, key=key, manifest_sha256=reg.nodes[key][0]["manifest"], receipt_sha256=reg.nodes[key][0]["seal"], before=now_used, by=by, why=why, chosen_utc=now())
     try:
         write_new(folder / "selection" / f"{row['number']:06d}.json", row)
     except FileExistsError:
@@ -237,25 +277,40 @@ def select(key, by, why):
 def status(project, shot=None):
     root = workspace.safe_local(f"Private/Projects/{workspace.valid_id(project)}/04_Shots")
     reg, out = registry.load(), []
-    for folder in sorted({p.parent for p in root.glob(f"{workspace.valid_id(shot) if shot else '*'}/*/*/*") if p.is_dir() and
-                          ((p / "publish.json").is_file() or (p / "reservation.json").is_file())}):
-        log = chosen(folder)
-        used = log[-1]["key"] if log else None
+    spot = workspace.valid_id(shot) if shot else "*"
+    folders = {p.parent for p in root.glob(f"{spot}/*/*/*") if (p / "publish.json").is_file() or (p / "reservation.json").is_file()}
+    folders |= {p.parent for p in root.glob(f"{spot}/*/*/selection") if p.is_dir()}  # even if every version of it is gone
+    for folder in sorted(folders):
+        at = folder.relative_to(root).parts
+        ident = registry.publish_id(project, *at)
+        try:
+            last = (chosen(folder) or [None])[-1]
+            used = last and last["key"]
+        except (OSError, ValueError, KeyError) as e:
+            out.append(dict(key=ident, state="its list of choices cannot be read", used=True, why=str(e)))
+            last = used = None
+        keys = []
         for p in sorted(folder.iterdir()):
             if (p / "publish.json").is_file() and not p.name.endswith(".partial"):
-                key = f"{folder.relative_to(root).parts[0]}.{folder.name}@{p.name}"
-                key = f"{project}.{key}"
-                bad = reg.check([key])["problems"]
-                out.append(dict(key=key, state="needs a new check" if bad else "published", used=key == used,
-                                why="; ".join(f"{b['key']} {b['code']}" for b in bad)))
+                key = f"{ident}@{p.name}"
+                keys.append(key)
+                why = [f"{b['key']} {b['code']}" for b in reg.check([key])["problems"]]
+                node, _ = reg.one(key)
+                if key == used and node and (last["manifest_sha256"], last["receipt_sha256"]) != (node["manifest"], node["seal"]):
+                    why.append("not the version that was chosen")
+                out.append(dict(key=key, state="needs a new check" if why else "published", used=key == used, why="; ".join(why)))
             elif (p / "reservation.json").is_file():
-                state = "being made"
-                if (p / "review.json").is_file():
-                    state = {"accept": "accepted, not finished publishing", "revise": "sent back", "blocked": "blocked"}[read(p / "review.json")["decision"]]
-                elif (p / "candidate.json").is_file():
-                    state = "waiting for review"
-                d = read(p / "reservation.json")
-                out.append(dict(key=f"{d['id']}@{d['version']}", state=state, used=False, why=""))
+                try:
+                    state = "being made"
+                    if (p / "review.json").is_file():
+                        state = {"accept": "accepted, not finished publishing", "revise": "sent back", "blocked": "blocked"}[read(p / "review.json")["decision"]]
+                    elif (p / "candidate.json").is_file():
+                        state = "waiting for review"
+                except (OSError, ValueError, KeyError):
+                    state = "its review cannot be read"
+                out.append(dict(key=f"{ident}@{p.name[:-len('.partial')]}", state=state, used=False, why=""))
+        if used and used not in keys:
+            out.append(dict(key=used, state="chosen, but it is not there", used=True, why=""))
     return out
 
 

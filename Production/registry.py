@@ -14,6 +14,7 @@ import argparse
 from collections import defaultdict, deque
 import hashlib
 import json
+import os
 from pathlib import Path, PurePosixPath
 import re
 import sys
@@ -25,6 +26,7 @@ import workspace  # noqa: E402
 NAME = re.compile(r"[a-z0-9][a-z0-9._-]*")
 HASH = re.compile(r"[0-9a-f]{64}")
 RIGHTS = {"clear": "cleared", "cleared": "cleared", "not_applicable": "not_applicable", "restricted": "restricted"}
+PAPERS = {"reservation.json", "candidate.json", "review.json", "publish.json"}
 ORIGINAL = "original"  # a camera or song file never changes, so this is its only version
 
 
@@ -46,6 +48,21 @@ def manifest(ident, version, files, needs):
     body = dict(id=ident, version=version, files=sorted([f["path"], f["bytes"], f["sha256"]] for f in files),
                 needs=sorted([n["key"], n["role"], n["required"], n.get("manifest_sha256") or ""] for n in needs))
     return hashlib.sha256(json.dumps(body, sort_keys=True, separators=(",", ":"), ensure_ascii=True).encode()).hexdigest()
+
+
+def seal(record):
+    """One fingerprint for a whole receipt. It shows an edit; it cannot stop someone who also redoes the fingerprint."""
+    body = {k: v for k, v in record.items() if k != "receipt_sha256"}
+    return hashlib.sha256(json.dumps(body, sort_keys=True, separators=(",", ":"), ensure_ascii=True).encode()).hexdigest()
+
+
+def publish_id(project, shot, folder, artifact):
+    """demo + sh-010 + 05_Passes + beauty is demo.sh-010.passes.beauty, so a comp and a plate can share a name."""
+    return f"{project}.{shot}.{folder.split('_', 1)[1].lower()}.{artifact}"
+
+
+def junk(name):
+    return name.startswith("._") or name == ".DS_Store"
 
 
 def inside(root, relative):
@@ -118,6 +135,11 @@ class Registry:
         out = []
         if node["recorded"] and node["recorded"] != node["manifest"]:
             out.append(problem("record_changed", node["key"], "the record was edited after it was published"))
+        out += [problem("record_changed", node["key"], f) for f in node.get("faults", [])]
+        if node["kind"] == "publish":
+            have = {p.relative_to(node["root"]).as_posix() for p in node["root"].rglob("*") if not p.is_dir() and not junk(p.name)}
+            have = {h for h in have if h not in PAPERS and not (h.startswith(".") and h.endswith(".tmp"))}
+            out += [problem("extra_file", node["key"], "was added after publishing", h) for h in sorted(have - {f["path"] for f in node["files"]})]
         if not node["files"] and node["kind"] != "shot":
             out.append(problem("missing_member", node["key"], "the record lists no files"))
         for f in node["files"]:
@@ -169,6 +191,10 @@ class Registry:
                 path.append(key)
                 stack.append((key, required, None, True))
                 problems += self.files(node, hashes)
+                for k, was in node.get("closure", {}).items():  # everything beneath it, as it was on the day
+                    below = self.nodes.get(k, [])
+                    if len(below) == 1 and below[0]["manifest"] != was:
+                        problems.append(problem("changed_since_pinned", k, f"not what {key} was made with"))
                 if rights and node["rights"] not in ("cleared", "not_applicable"):
                     problems.append(problem("rights", key, f"rights are {node['rights']}"))
                 stack += [(n["key"], n["required"], n["manifest_sha256"], None) for n in reversed(node["needs"])]
@@ -235,8 +261,43 @@ def add_project(reg, p, d):
 
 def add_publish(reg, p, d):
     same(d["version"], p.parent.name, "version")
+    at = p.relative_to(workspace.safe_local("Private/Projects")).parts
+    same(d["id"], publish_id(at[0], at[2], at[3], at[4]), "id")
+    r, faults = d["review"], []
+    if d.get("receipt_sha256") != seal(d):
+        faults.append("the receipt was edited after it was published")
+    if d.get("state") != "published" or r.get("decision") != "accept" or r.get("manifest_sha256") != d["manifest_sha256"]:
+        faults.append("the receipt does not hold an accepted review of these files")
     reg.add("publish", d["id"], d["version"], p.parent, d["files"], d["dependencies"], "not_applicable", d.get("kind", ""),
-            recorded=d["manifest_sha256"], extra=dict(receipt=d))
+            recorded=d["manifest_sha256"], extra=dict(closure=dict(d["closure"]), faults=faults, seal=d.get("receipt_sha256")))
+
+
+def find(reg, base, pattern):
+    """Files matching a/*/b.json. A folder that cannot be opened, or a record one level too high, is named as bad."""
+    parts, out = pattern.split("/"), []
+
+    def go(folder, i):
+        if i == len(parts) - 1 or parts[i] != "*":
+            p = folder / parts[i]
+            if p.exists() or p.is_symlink():
+                out.append(p) if i == len(parts) - 1 else go(p, i + 1)
+            return
+        try:
+            rows = sorted(os.scandir(folder), key=lambda e: e.name)
+        except OSError as e:
+            reg.bad.append(problem("unreadable", folder.name, e.strerror or "cannot open this folder", workspace.logical(folder)))
+            return
+        for e in rows:
+            if e.is_dir():
+                go(Path(e.path), i + 1)
+            elif e.name == parts[-1]:
+                reg.bad.append(problem("bad_record", folder.name, "a record in the wrong place", workspace.logical(Path(e.path))))
+    try:
+        if base.is_dir():
+            go(base, 0)
+    except OSError as e:
+        reg.bad.append(problem("unreadable", base.name, str(e)))
+    return out
 
 
 def load():
@@ -254,11 +315,11 @@ def load():
                 add(reg, p, json.loads(p.read_text(encoding="utf-8")))
             except (OSError, ValueError, KeyError, TypeError, AttributeError) as e:
                 reg.bad.append(problem("bad_record", p.parent.name, f"{type(e).__name__}: {e}", workspace.logical(p)))
-    read(library.glob("Assets/*/*/*/asset.json"), add_asset)
-    read(library.glob("Published/*/*/*/asset.json"), add_asset)
-    read(library.glob("Media/*/*/media.json"), add_media)
-    read(projects.glob("*/00_Admin/project.json"), add_project)
-    read(projects.glob("*/04_Shots/*/*/*/*/publish.json"), add_publish)
+    read(find(reg, library, "Assets/*/*/*/asset.json"), add_asset)
+    read(find(reg, library, "Published/*/*/*/asset.json"), add_asset)
+    read(find(reg, library, "Media/*/*/media.json"), add_media)
+    read(find(reg, projects, "*/00_Admin/project.json"), add_project)
+    read(find(reg, projects, "*/04_Shots/*/*/*/*/publish.json"), add_publish)
     old, known = library / "BlenderAssets", set()
 
     def add_list(reg, p, rows):
@@ -266,7 +327,7 @@ def load():
             known.add(a["id"])
             add_legacy(reg, old, a)
     read([p for p in [old / "registry.json"] if p.is_file()], add_list)
-    read(old.glob("*/*/source.json"), lambda reg, p, a: None if a["id"] in known else add_legacy(reg, old, a))
+    read(find(reg, old, "*/*/source.json"), lambda reg, p, a: None if a["id"] in known else add_legacy(reg, old, a))
     return reg
 
 
@@ -293,6 +354,8 @@ def main():
             _, trouble = reg.one(k)
             if trouble and trouble["code"] == "no_version":
                 raise ValueError(f"{k}: {trouble['detail']}")
+            if trouble and trouble["code"] == "missing" and not any(n["key"] == k for f in reg.nodes.values() for x in f for n in x["needs"]):
+                raise ValueError(f"{k}: no record has or needs this version. Check the spelling")
         print("\n".join(reg.affected(a.key)) or "Nothing on record was made from it")
     else:
         r = reg.check(a.key, not a.fast)

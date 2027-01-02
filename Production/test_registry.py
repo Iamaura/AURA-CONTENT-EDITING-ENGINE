@@ -225,6 +225,35 @@ class Resolve(Drive):
         self.assertEqual(self.codes("ast-polyhaven-paid@2k"), ["rights"])
         self.assertEqual(registry.load().affected(["med-000001@original"]), ["demo.sh-010@working"])
 
+    def test_pe001a_places_that_cannot_be_read_are_named(self):
+        self.asset("ast-wood")
+        group = self.drive / "Library/Assets/Materials"
+        (group / "ast-wood/asset.json").write_text("{}")
+        shut = self.drive / "Library/Assets/Shut"
+        shut.mkdir()
+        real = registry.os.scandir
+
+        def scan(p):
+            if Path(p) == shut:
+                raise PermissionError(13, "Permission denied")
+            return real(p)
+        with mock.patch.object(registry.os, "scandir", scan):
+            self.assertEqual(sorted(p["code"] for p in registry.load().bad), ["bad_record", "unreadable"])
+
+    def test_pe001a_a_misspelled_name_is_not_unused(self):
+        self.asset("ast-wood")
+        self.assertEqual(self.cli(registry, "affected", "ast-wood@v1")[0], 0)
+        self.assertEqual(self.cli(registry, "affected", "ast-wodo@v1")[0], 2)
+
+    def test_pe001a_a_file_listed_twice_and_a_take_kept_elsewhere(self):
+        row = dict(relative_path="original/a.bin", sha256="0" * 64, bytes=1)
+        self.asset("ast-twice", files=[row, dict(row, relative_path="original/A.bin")])
+        home = self.drive / "Library/Media/Footage/med-000001"
+        home.mkdir(parents=True)
+        (home / "media.json").write_text(json.dumps(dict(media_id="med-000001", canonical_relative_path="Private/Library/Media/Footage/other/t.mov", sha256="0" * 64, bytes=1)))
+        reg = registry.load()
+        self.assertEqual((len(reg.nodes), len(reg.bad)), (0, 2))
+
 
 if __name__ == "__main__":
     unittest.main()
