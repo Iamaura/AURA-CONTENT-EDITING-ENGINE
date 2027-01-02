@@ -158,6 +158,7 @@ class Timeline(unittest.TestCase):
             for name, c in (("a", cut(50, 0)), ("b", cut(40, 0)), ("c", cut(50, 5))):
                 timeline.otio.adapters.write_to_file(timeline.build(c), f"{d}/{name}.otio")
             self.assertEqual(timeline.check(d + "/a.otio"), [])
+            self.assertNotIn("file:/", Path(d, "a.otio").read_text())  # PE-003-B: Resolve 21.2.2 refuses a timeline with file:// media
             self.assertIn("S01: frames 50 to 40", timeline.compare(d + "/a.otio", d + "/b.otio"))
             self.assertTrue(any("SONG CHANGED" in x for x in timeline.compare(d + "/a.otio", d + "/c.otio")))
             with self.assertRaises(ValueError):

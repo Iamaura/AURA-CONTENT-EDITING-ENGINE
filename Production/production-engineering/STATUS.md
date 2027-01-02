@@ -9,7 +9,7 @@ Results for the [test register](acceptance-matrix.json) under [#17](https://gith
 | PE-002-A publishing | Pass, 27 tests | Two computers on one drive, and a real power cut. A crash in the instant a record is saved leaves an empty lock folder; the tool names it, and a person removes it |
 | PE-002-B a real handoff | Not run | A real shot published, reopened by the next role, and taken back |
 | PE-003-A exact time | Pass, 20 tests | Drop-frame timecode and sound channel layout are not read |
-| PE-003-B through Resolve | Blocked | Needs a duplicate Resolve project and IAMAURA's yes. Resolve 21.2.2 is installed; its edition was not checked |
+| PE-003-B through Resolve | Cuts pass, clip names do not (below) | Transitions, speed changes, switched-on effects, colour, and comparing the rendered picture |
 | PE-004 to PE-013 | Not run | Not started |
 
 Each test group also has deliberate breaks: the code is broken on purpose and the named test must notice. Two reviewers who did not build this tried to break it, in three rounds. They confirmed 13, 11 and 5 faults, several of them false "ok" answers. All were then fixed and given tests. No reviewer has looked at the last five fixes again.
@@ -27,6 +27,26 @@ Each test group also has deliberate breaks: the code is broken on purpose and th
 - `publish.py` keeps work in `<version>.partial` until the receiving role accepts it, then the whole version appears at once. Published versions are never changed. Going back means choosing an older version.
 - `timeline.py` counts in exact fractions. What it cannot carry is listed as blocked. Private notes from other apps are compared but listed as unread, because it cannot tell what they mean.
 - Picture clips are now counted frame by frame, and a clip whose own frame rate changes is refused until its shot says `"uneven": true`.
+
+## Through Resolve and back, 2027-01-01
+
+Resolve 21.2.2, run from its own Scripts menu, on a copy of a real project. The eight existing projects and the saved original kept the same hashes.
+
+| Trip | Result |
+|---|---|
+| 31 timelines from a real project, out, in and out again | No difference in any of them |
+| Made-up edits at 30 and 24000/1001, with trims, a marker and a song | Every cut, trim, marker, rate and the song came back exactly. Every clip came back with its file's name instead of its shot ID |
+| A change of one frame, made on purpose | Noticed |
+
+What the trip taught, now in the code and its tests:
+
+- Resolve refused the whole timeline when media was written as `file://`. `build` now writes plain paths, and both forms are read as one file.
+- Resolve renames clips after their files. `parity` says "renamed", and still counts it as a difference, so shot IDs must be read from our own timeline file.
+- Resolve writes a switched-off Dynamic Zoom on every clip. That is no longer called a loss. A switched-on effect still blocks.
+- A still picture held on screen is no longer called missing frames.
+- A timeline with no start time comes back starting at one hour.
+
+The real timelines left Resolve and returned to the same project, so this does not show that another app would read them the same way.
 
 ## Measured on the real library, 2027-01-01
 

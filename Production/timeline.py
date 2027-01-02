@@ -27,6 +27,7 @@ import workspace  # noqa: E402
 
 NTSC = [Fraction(n * 1000, 1001) for n in (24, 30, 48, 60, 120)]
 SONG = "THE SONG CHANGED"  # the one change that stops the work by itself
+STILLS = (".png", ".jpg", ".jpeg", ".tif", ".tiff", ".webp", ".heic")
 NEAR = Fraction(1, 200)  # 23.98 is a label for 24000/1001; 24 is ten times further away than this
 
 
@@ -112,7 +113,8 @@ def build(cfg):
                 note["source_rate"] = str(own)
         if start < 0 or count < 1 or start + count > total:
             raise ValueError(f"{name}: wants frames {start} to {start + count}, the file has {total}")
-        return otio.schema.Clip(name, otio.schema.ExternalReference(file.as_uri(), span(0, total)), span(start, count), metadata={"aura": note} if note else {})
+        # A plain path: Resolve 21.2.2 refuses the whole timeline when media is written as file://
+        return otio.schema.Clip(name, otio.schema.ExternalReference(str(file), span(0, total)), span(start, count), metadata={"aura": note} if note else {})
     t = otio.schema.Timeline(cfg["name"])
     v = otio.schema.Track("Picture", kind=otio.schema.TrackKind.Video)
     if len({s["id"] for s in cfg["shots"]}) != len(cfg["shots"]):
@@ -133,6 +135,17 @@ def build(cfg):
 
 
 # ---- read ----
+
+def media_path(url):
+    """A media address as a plain path. Apps write both /a b.mov and file:///a%20b.mov for one file. Anything else is left as written."""
+    u = urlparse(url or "")
+    return unquote(u.path) if u.scheme == "file" and u.netloc in ("", "localhost") and not (u.query or u.fragment) else url
+
+
+def resting(e):
+    """An effect Resolve lists on a clip but has switched off, such as the Dynamic Zoom it writes on every clip."""
+    return Reader.kind(e) == "Effect" and ((e.get("metadata") or {}).get("Resolve_OTIO") or {}).get("Enabled") is False
+
 
 class Reader:
     """A timeline file in exact numbers. Anything not carried over is written down in .notes as mapped or blocked."""
@@ -200,7 +213,11 @@ class Reader:
         """Names of the effects on something. None of them survive as plain cuts, so each one blocks."""
         names = []
         for e in x.get("effects") or []:
-            what = self.kind(e) + (f" x{e['time_scalar']}" if "time_scalar" in e else f" {e.get('effect_name') or e.get('name') or ''}".rstrip())
+            own = ((e.get("metadata") or {}).get("Resolve_OTIO") or {}).get("Effect Name")
+            what = self.kind(e) + (f" x{e['time_scalar']}" if "time_scalar" in e else f" {own or e.get('effect_name') or e.get('name') or ''}".rstrip())
+            if resting(e):
+                self.note("mapped", where, f"effect {what} is there but switched off")
+                continue
             names.append(what)
             self.note("blocked", where, f"effect {what}")
         if x.get("enabled") is False:
@@ -222,8 +239,10 @@ class Reader:
         for m in x.get("markers") or []:
             r = m["marked_range"]
             marks.append((m.get("name") or "", self.frames(r["start_time"], where) - zero, self.frames(r["duration"], where), m.get("color"), m.get("comment") or ""))
-        return dict(extras=self.extras(x, where), settings=[self.bare(e) for e in x.get("effects") or []], markers=marks,
-                    notes=[self.meta(x, where)] + [self.meta(m, where) for m in (x.get("markers") or []) + (x.get("effects") or [])])
+        live = [e for e in x.get("effects") or [] if not resting(e)]
+        return dict(extras=self.extras(x, where), settings=[self.bare(e) for e in live], markers=marks,
+                    resting=[json.dumps(e, sort_keys=True) for e in x.get("effects") or [] if resting(e)],
+                    notes=[self.meta(x, where)] + [self.meta(m, where) for m in (x.get("markers") or []) + live])
 
     @staticmethod
     def bare(x):
@@ -252,7 +271,7 @@ class Reader:
             use = c.get("source_range") or have
             if not use:
                 raise ValueError(f"{label}: no length")
-            row.update({"in": self.frames(use["start_time"], label), "frames": self.frames(use["duration"], label), "file": ref.get("target_url")})
+            row.update({"in": self.frames(use["start_time"], label), "frames": self.frames(use["duration"], label), "file": media_path(ref.get("target_url"))})
             row.update(self.facts(c, label, row["in"]))
             row["notes"].insert(0, self.meta(ref, label))
             row["media"] = [] if self.kind(ref) in ("ExternalReference", "MissingReference", "") else [self.bare(ref)]
@@ -268,7 +287,8 @@ class Reader:
                 self.note("blocked", label, f"is {row['frames']} frames long, so it ends between frames")
             if kind == "Clip" and ref and self.kind(ref) not in ("ExternalReference", "MissingReference"):
                 self.note("blocked", label, f"media is a {self.kind(ref)}")
-            if have:
+            held = Path(row["file"] or "").suffix.lower() in STILLS and have and self.frames(have["duration"], label) == 1
+            if have and not held:  # one still picture can be held for any length
                 row["spare"] = (row["in"] - self.frames(have["start_time"], label),
                                 self.frames(have["start_time"], label) + self.frames(have["duration"], label) - row["in"] - row["frames"])
             for k, v in ((c.get("metadata") or {}).get("aura") or {}).items():
@@ -297,10 +317,9 @@ def check(path):
         if r["type"] == "Gap":
             bad.append(f"{where}: empty space of {r['frames']} frames")
         elif r["type"] == "Clip":
-            url = urlparse(r["file"] or "")
-            if ".." in unquote(url.path).split("/"):
+            if ".." in (r["file"] or "").split("/"):
                 bad.append(f"{where}: unsafe media path")
-            elif url.scheme not in ("file", "") or url.netloc not in ("", "localhost") or not url.path or not Path(unquote(url.path)).is_file():
+            elif not r["file"] or not Path(r["file"]).is_file():
                 bad.append(f"{where}: its media is missing")
             if r.get("spare") and min(r["spare"]) < 0:
                 bad.append(f"{where}: asks for frames its file does not have")
@@ -339,11 +358,15 @@ def heard(t):
 
 
 def pairs(a, b):
-    """The same clip in both edits. Two uses of one name are told apart by file and trim first, then by order."""
+    """The same clip in both edits. Two uses of one name are told apart by file and trim first, then by order.
+    A clip left over with the same file, trim and place under another name was renamed: Resolve names clips after their files."""
+    def key(r, *more):
+        return [r[k] for k in ("file", "in", "frames", *more)]
     a, b, out = list(a), list(b), []
-    for same in (lambda x, y: (x["file"], x["in"], x["frames"]) == (y["file"], y["in"], y["frames"]), lambda x, y: True):
+    for same in (lambda x, y: x["name"] == y["name"] and key(x) == key(y), lambda x, y: x["name"] == y["name"],
+                 lambda x, y: x["file"] and key(x, "at", "track") == key(y, "at", "track")):
         for x in list(a):
-            y = next((y for y in b if y["name"] == x["name"] and same(x, y)), None)
+            y = next((y for y in b if same(x, y)), None)
             if y:
                 out.append((x, y))
                 a.remove(x)
@@ -357,11 +380,13 @@ def lost(x, y):
 
 
 def differ(x, y):
-    d = []
+    d = [f"renamed to {y['name']}"] if x.get("name") != y.get("name") else []
     if x["extras"] != y["extras"]:
         d.append(f"effects {', '.join(x['extras']) or 'none'} to {', '.join(y['extras']) or 'none'}")
     elif x.get("settings") != y.get("settings"):
         d.append("effect settings changed")
+    if any(e not in y.get("resting", []) for e in x.get("resting", [])):
+        d.append("a switched-off effect was lost or changed")
     if x.get("markers") != y.get("markers"):
         d.append("markers changed")
     if x.get("media") != y.get("media"):

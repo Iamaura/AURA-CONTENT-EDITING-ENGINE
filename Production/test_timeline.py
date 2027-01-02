@@ -205,7 +205,7 @@ class Exact(unittest.TestCase):
         def sound(*items):
             return self.save(v, track(*items, kind="Audio"))
         a = sound(gap(5), clip("Song", 0, 45, markers=[m]))
-        self.assertEqual(timeline.parity(a, sound(gap(5), clip("New", 0, 45))), ["Sound Song was removed", "Sound New is new"])
+        self.assertEqual(timeline.parity(a, sound(gap(5), clip("New", 0, 45))), ["Sound Song: renamed to New, markers changed"])
         self.assertEqual(timeline.parity(sound(dict(gap(5), markers=[m]), clip("Song", 0, 45)), sound(gap(5), clip("Song", 0, 45))), ["Silences changed"])
         x = self.save(track(clip("S1", 0, 5), dict(gap(5), metadata={"app": 1}), clip("S2", 0, 5)))
         self.assertIn("Empty spaces changed", timeline.parity(x, self.save(track(clip("S1", 0, 5), gap(5), clip("S2", 0, 5)))))
@@ -279,6 +279,49 @@ class Exact(unittest.TestCase):
         self.assertIn("S1: its frames are counted at 60, the edit at 30", [f"{w}: {x}" for _, w, x in timeline.Reader(a).notes])
         self.assertTrue(timeline.parity(a, b))
         self.assertEqual(timeline.check(self.save(track(clip("S1", 0, 5, file="/usr/../etc/hosts")))), ["S1 at frame 0: unsafe media path"])
+
+    def test_pe003b_one_file_written_two_ways(self):
+        f = self.dir / "a #1 100%25.mov"
+        f.write_bytes(b"x")
+        link = clip("S1", 0, 10)
+        link["media_references"]["D"]["target_url"] = f.as_uri()
+        plain = clip("S1", 0, 10)
+        plain["media_references"]["D"]["target_url"] = str(f)
+        a, b = (self.save(track(c), track(dict(c, name="Song"), kind="Audio")) for c in (link, plain))
+        self.assertEqual((timeline.parity(a, b), timeline.check(a), timeline.check(b)), ([], [], []))
+        for other in ("file://elsewhere" + str(f), "https://example.com/a.mov", "", None):
+            plain["media_references"]["D"]["target_url"] = other
+            self.assertTrue(any("media is missing" in x for x in timeline.check(self.save(track(plain)))), other)
+
+    def test_pe003b_an_effect_resolve_left_switched_off(self):
+        def zoom(on, scale=0.8):
+            return {"OTIO_SCHEMA": "Effect.1", "name": "", "effect_name": "Resolve Effect",
+                    "metadata": {"Resolve_OTIO": {"Effect Name": "Dynamic Zoom", "Enabled": on, "Parameters": [scale]}}}
+        none, off, other, on = (self.save(track(clip("S1", 0, 10, effects=e))) for e in ([], [zoom(False)], [zoom(False, 0.5)], [zoom(True)]))
+        self.assertEqual(timeline.parity(none, off), [])  # it changes no picture, so gaining one is no loss
+        self.assertIn(("mapped", "S1", "effect Effect Dynamic Zoom is there but switched off"), timeline.Reader(off).notes)
+        for back in (none, other):
+            self.assertEqual(timeline.parity(off, back), ["S1: a switched-off effect was lost or changed"])
+        self.assertIn("returned, S1: effect Effect Dynamic Zoom", timeline.parity(off, on))
+        odd = zoom(False)
+        odd["metadata"]["Resolve_OTIO"]["Enabled"] = None  # only a plain "off" counts as off
+        self.assertTrue(timeline.parity(none, self.save(track(clip("S1", 0, 10, effects=[odd])))))
+        warp = dict(zoom(False), OTIO_SCHEMA="LinearTimeWarp.1", time_scalar=2.0)
+        self.assertTrue(timeline.parity(none, self.save(track(clip("S1", 0, 10, effects=[warp])))))
+
+    def test_pe003b_a_still_can_be_held(self):
+        for name, have, fine in (("a.PNG", (0, 1), True), ("a.png", (0, 5), False), ("a.mov", (0, 1), False)):
+            f = self.dir / name
+            f.write_bytes(b"x")
+            found = timeline.check(self.save(track(clip("S1", 0, 10, file=str(f), have=have))))
+            self.assertEqual(found == [], fine, (name, have, found))
+
+    def test_pe003b_a_renamed_clip_is_not_a_lost_clip(self):
+        a = self.save(track(clip("S1", 0, 10), clip("S2", 50, 10)))
+        b = self.save(track(clip("a.mov", 0, 10), clip("a.mov", 50, 10)))
+        self.assertEqual(timeline.parity(a, b), ["S1: renamed to a.mov", "S2: renamed to a.mov"])
+        moved = timeline.compare(a, self.save(track(clip("a.mov", 1, 10), clip("S2", 50, 10))))
+        self.assertEqual(moved, ["S1 was removed", "a.mov is new"])  # a new name and a new trim is not assumed to be the same clip
 
 
 if __name__ == "__main__":

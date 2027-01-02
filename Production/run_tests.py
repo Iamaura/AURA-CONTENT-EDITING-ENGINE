@@ -88,6 +88,11 @@ BREAKS = [
     ('timeline.py', 'if taken > row["frames"]:', 'if False:', 'test_timeline.Exact.test_pe003a_impossible_transitions', 'PE-003-A'),
     ('timeline.py', 'if x.get("markers") != y.get("markers"):', 'if False:', 'test_timeline.Exact.test_pe003a_markers_and_notes_everywhere', 'PE-003-A'),
     ('timeline.py', 'elif silence(b) / b.rate', 'elif 0 * silence(b) / b.rate', 'test_timeline.Exact.test_pe003a_the_song_alarm_rings_only_for_the_song', 'PE-003-A'),
+    ('timeline.py', 'if resting(e):\n                self.note("mapped"', 'if False:\n                self.note("mapped"', 'test_timeline.Exact.test_pe003b_an_effect_resolve_left_switched_off', 'PE-003-B'),
+    ('timeline.py', 'if any(e not in y.get("resting", [])', 'if False and any(e not in y.get("resting", [])', 'test_timeline.Exact.test_pe003b_an_effect_resolve_left_switched_off', 'PE-003-B'),
+    ('timeline.py', 'return unquote(u.path) if u.scheme == "file"', 'return url if u.scheme == "file"', 'test_timeline.Exact.test_pe003b_one_file_written_two_ways', 'PE-003-B'),
+    ('timeline.py', 'if have and not held:', 'if have:', 'test_timeline.Exact.test_pe003b_a_still_can_be_held', 'PE-003-B'),
+    ('timeline.py', 'd = [f"renamed to', 'd = [] and [f"renamed to', 'test_timeline.Exact.test_pe003b_a_renamed_clip_is_not_a_lost_clip', 'PE-003-B'),
 ]
 
 
